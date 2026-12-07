@@ -1,0 +1,220 @@
+/* ============================================================
+   CARTOGRAFFECT — Explorateur Radial Option A (Couronne L1 pure)
+   ============================================================ */
+
+.radial-hero-card {
+  background: radial-gradient(circle at top right, rgba(29, 78, 216, 0.14), transparent 52%),
+              radial-gradient(circle at bottom left, rgba(220, 38, 38, 0.10), transparent 48%),
+              rgba(11, 17, 32, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.radial-panel {
+  background: linear-gradient(180deg, rgba(14, 23, 38, 0.92) 0%, rgba(7, 11, 20, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 1.25rem;
+}
+
+.compact-ei-legend {
+  background: rgba(9, 14, 26, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 0.95rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.ei-gradient-bar {
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #1D4ED8 0%, #0284C7 25%, #64748B 50%, #EA580C 75%, #DC2626 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+.ring-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.73rem;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ring-chip:hover {
+  border-color: rgba(226, 232, 240, 0.48);
+  background: rgba(30, 41, 59, 0.92);
+}
+
+.ring-chip.is-equilibrium {
+  border-color: rgba(148, 163, 184, 0.48);
+  background: rgba(100, 116, 139, 0.14);
+  color: #f8fafc;
+}
+
+.ring-chip.is-active {
+  border-color: #818cf8;
+  background: rgba(99, 102, 241, 0.24);
+  color: #ffffff;
+}
+
+.viz-canvas-2d {
+  width: 100%;
+  height: 540px;
+  position: relative;
+  border-radius: 1rem;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.68) 0%, rgba(7, 11, 20, 0.98) 78%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.viz-canvas-2d svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.viz-canvas-3d {
+  width: 100%;
+  height: 540px;
+  position: relative;
+  border-radius: 1rem;
+  background: radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.82) 0%, rgba(5, 8, 16, 0.99) 80%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.viz-canvas-3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.radial-tooltip {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.75rem;
+  background: rgba(7, 11, 20, 0.96);
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  color: #f1f5f9;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.72);
+  max-width: 295px;
+}
+
+.ctrl-btn {
+  padding: 0.34rem 0.62rem;
+  border-radius: 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.88);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  background: rgba(30, 41, 59, 0.95);
+  color: #ffffff;
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.ctrl-btn.is-active {
+  background: rgba(79, 70, 229, 0.9);
+  border-color: rgba(129, 140, 248, 0.65);
+  color: #ffffff;
+}
+
+.contrast-banner {
+  border-radius: 0.95rem;
+  padding: 0.8rem 0.95rem;
+  background: linear-gradient(90deg, rgba(29, 78, 216, 0.16) 0%, rgba(100, 116, 139, 0.12) 50%, rgba(220, 38, 38, 0.16) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.legacy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  background: rgba(217, 119, 6, 0.14);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.lexical-list-scroll {
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.lex-row {
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.68);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+}
+
+.lex-row:hover {
+  border-color: rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.82);
+}
+
+.lex-row.is-selected {
+  border-color: rgba(244, 114, 182, 0.72);
+  background: rgba(236, 72, 153, 0.14);
+}
+
+.lex-row.is-antagonist {
+  border-color: rgba(56, 189, 248, 0.72);
+  background: rgba(14, 165, 233, 0.12);
+}
+
+.fullscreen-radial-panel {
+  position: fixed !important;
+  inset: 1rem !important;
+  z-index: 75 !important;
+  height: calc(100vh - 2rem) !important;
+  width: calc(100vw - 2rem) !important;
+  max-width: none !important;
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.fullscreen-radial-panel .viz-canvas-2d,
+.fullscreen-radial-panel .viz-canvas-3d {
+  flex: 1 1 auto;
+  height: auto !important;
+  min-height: 0;
+}
+
+@media (max-width: 1024px) {
+  .viz-canvas-2d,
+  .viz-canvas-3d {
+    height: 440px;
+  }
+}
