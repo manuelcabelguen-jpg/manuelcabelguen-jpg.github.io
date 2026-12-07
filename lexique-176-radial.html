@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Couronne L1 &amp; Gradient Inhibiteur–Excitateur Lexicon176 | CARTOGRAFFECT</title>
+    <meta name="description" content="Prévisualisation interactive 2D (D3.js) et 3D (Three.js) sur couronne L1 pure avec encodage couleur, taille et halo du gradient Inhibiteur vers Excitateur (100 % Lexicon176, CC-BY-4.0).">
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#070b14">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script defer src="https://d3js.org/d3.v7.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script defer src="js/lexicon176_radial_explorer.js"></script>
+
+    <link rel="stylesheet" href="assets/styles.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/lexicon176_radial.css">
+</head>
+<body class="bg-cosmic-900 text-slate-200 min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
+    <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 w-full backdrop-blur-xl border-b border-white/[0.08] bg-[#070b14]/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+                <img src="assets/logo-96.png" width="96" height="96" alt="Cartograffect" class="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105" loading="eager">
+                <div class="flex flex-col leading-none">
+                    <span class="font-heading font-bold text-lg tracking-wider text-white">CARTOGRAFFECT</span>
+                    <span class="text-[10px] font-mono text-slate-400 tracking-tight hidden sm:block mt-0.5">Couronne L<sub>1</sub> pure &amp; Gradient E/I &bull; Option A</span>
+                </div>
+            </a>
+
+            <nav aria-label="Navigation" class="hidden md:flex items-center gap-1.5 text-[13px]">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Accueil</a>
+                <a href="taxonomie-affective.html" class="px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Taxonomie (v3.0.0)</a>
+                <a href="article.html" class="px-3 py-1.5 rounded-lg font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">L'Article</a>
+                <span class="px-3 py-1.5 rounded-lg font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-500/40">Lexicon176 &bull; Option A</span>
+            </nav>
+
+            <div class="flex items-center gap-2 text-xs">
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+                    CC-BY-4.0 &bull; 100 % Lexicon176
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenu-principal" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full space-y-5 pb-20">
+        <!-- Hero & Scientific Framing -->
+        <section class="radial-hero-card rounded-3xl p-5 sm:p-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/35 text-xs font-mono text-indigo-200">
+                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                    <span>Option A &bull; Couronne L<sub>1</sub> pure + Gradient E/I couleur / taille / halo</span>
+                </div>
+                <div id="datasetSummaryBadge" class="text-xs font-mono text-slate-300 bg-slate-900/80 border border-slate-700/80 px-3 py-1 rounded-full">
+                    Chargement de Lexicon176…
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <h1 class="font-heading text-xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    Couronne L<sub>1</sub> Pure &amp; Gradient <span class="text-indigo-300">Inhibiteur &rarr; Excitateur</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-4xl">
+                    Chaque état périphérique occupe strictement sa coordonnée entière de couronne <code>(X<sub>crown</sub>, Y<sub>crown</sub>)</code> avec <code>|X<sub>crown</sub>| + |Y<sub>crown</sub>| = 2Z &minus; 2</code> (et les 8 opérateurs centraux en <code>(0, 0)</code>).
+                    Le gradient autonome <code>&beta;<sub>E/I</sub> &isin; [&minus;1.0, +1.0]</code> est encodé par la couleur divergente, le rayon du marqueur et son halo, avec étiquettes externes anti-collision et cordes d'antagonisme <code>&Ascr;</code> à la demande.
+                </p>
+            </div>
+        </section>
+
+        <!-- Primary Controls Bar -->
+        <section class="radial-panel p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span id="scopeStatusLabel" class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-indigo-200">
+                        Portée active : Z = 0..5 (86 entrées)
+                    </span>
+
+                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 cursor-pointer text-xs font-medium text-slate-200 hover:border-indigo-400/50 transition-colors">
+                        <input id="toggleZ6Z7" type="checkbox" class="accent-indigo-500 w-4 h-4 cursor-pointer">
+                        <span>Afficher l'extension Z = 6–7 (176 entrées)</span>
+                    </label>
+
+                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 cursor-pointer text-xs font-medium text-slate-200 hover:border-sky-400/50 transition-colors">
+                        <input id="toggleL2Rival" type="checkbox" class="accent-sky-400 w-4 h-4 cursor-pointer">
+                        <span>Contour rival L<sub>2</sub> (Prédiction P1)</span>
+                    </label>
+
+                    <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 cursor-pointer text-xs font-medium text-slate-200 hover:border-pink-400/50 transition-colors">
+                        <input id="toggleAllChords" type="checkbox" class="accent-pink-500 w-4 h-4 cursor-pointer">
+                        <span>Afficher toutes les cordes</span>
+                    </label>
+                </div>
+
+                <div class="inline-flex rounded-xl bg-slate-950/80 p-1 border border-slate-800 gap-1" role="group" aria-label="Disposition des vues">
+                    <button type="button" class="ctrl-btn is-active" data-layout-mode="split">2D + 3D</button>
+                    <button type="button" class="ctrl-btn" data-layout-mode="2d">2D seul</button>
+                    <button type="button" class="ctrl-btn" data-layout-mode="3d">3D seul</button>
+                </div>
+            </div>
+
+            <!-- Preset pairs & Clear -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80 text-xs">
+                <span class="font-mono text-slate-400 uppercase tracking-wider text-[11px]">Repères :</span>
+                <button type="button" class="ctrl-btn" data-preset-label="Panique">Panique [+1.0] &harr; Soulagement [&minus;1.0]</button>
+                <button type="button" class="ctrl-btn" data-preset-label="Désespoir">Désespoir [&minus;1.0] &harr; Espoir [0.0]</button>
+                <button type="button" class="ctrl-btn" data-preset-label="Consternation">Consternation &harr; Émerveillement (legacy)</button>
+                <button type="button" class="ctrl-btn" data-preset-label="Colère">Colère &harr; Calme (Z=2)</button>
+                <button type="button" class="ctrl-btn" data-preset-label="Enthousiasme">Enthousiasme &harr; Ennui (Axiale)</button>
+                <button type="button" id="clearSelectionBtn" class="ctrl-btn ml-auto" title="Revenir à l'état repos sans corde">Repos (aucune corde)</button>
+            </div>
+        </section>
+
+        <!-- Synchronized 2D + 3D Views -->
+        <section id="vizGrid" class="grid grid-cols-1 xl:grid-cols-2 gap-5 items-start">
+            <!-- 2D Panel -->
+            <article id="panel2D" class="radial-panel p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading text-base sm:text-lg font-bold text-white">Carte 2D — Couronne L<sub>1</sub> pure (D3.js v7)</h2>
+                        <p class="text-[11px] text-slate-400">
+                            Étiquettes externes anti-collision &bull; Survol ou clic pour tracer la corde d'antagonisme <code>&Ascr;</code>
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="zoomIn2DBtn" class="ctrl-btn" title="Zoom avant 2D">+</button>
+                        <button type="button" id="zoomOut2DBtn" class="ctrl-btn" title="Zoom arrière 2D">&minus;</button>
+                        <button type="button" id="reset2DBtn" class="ctrl-btn" title="Réinitialiser la vue 2D">Réinit.</button>
+                        <button type="button" id="expand2DBtn" class="ctrl-btn" title="Agrandir la vue 2D">Agrandir</button>
+                    </div>
+                </div>
+
+                <!-- Stratum selector for pure 2D L1 crown -->
+                <div class="flex flex-wrap items-center gap-1.5 text-xs" id="stratumSelector2D" role="group" aria-label="Strate 2D">
+                    <span class="font-mono text-[11px] text-slate-400 mr-1">Couronne 2D :</span>
+                    <button type="button" class="ctrl-btn" data-2d-z="2">Z = 2</button>
+                    <button type="button" class="ctrl-btn" data-2d-z="3">Z = 3</button>
+                    <button type="button" class="ctrl-btn" data-2d-z="4">Z = 4</button>
+                    <button type="button" class="ctrl-btn is-active" data-2d-z="5">Z = 5</button>
+                    <button type="button" class="ctrl-btn" data-2d-z="6" disabled>Z = 6</button>
+                    <button type="button" class="ctrl-btn" data-2d-z="7" disabled>Z = 7</button>
+                    <button type="button" class="ctrl-btn" data-2d-z="all">Superposer</button>
+                </div>
+
+                <div id="canvas2D" class="viz-canvas-2d" aria-label="Carte radiale 2D interactive sur couronne L1 pure"></div>
+
+                <!-- Compact horizontal E/I legend directly below 2D map -->
+                <div class="compact-ei-legend space-y-2.5" aria-label="Légende du gradient inhibiteur-excitateur">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span class="font-semibold text-white">
+                            Système inhibiteur (trophotrope) &longleftarrow; Équilibre E/I &longrightarrow; Système excitateur (ergotrope)
+                        </span>
+                        <span class="font-mono text-slate-400">Cliquer pour filtrer</span>
+                    </div>
+                    <div class="ei-gradient-bar" aria-hidden="true"></div>
+                    <div id="ringLegendChips" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </article>
+
+            <!-- 3D Panel -->
+            <article id="panel3D" class="radial-panel p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-heading text-base sm:text-lg font-bold text-white">Empilement 3D des Couronnes L<sub>1</sub> (Three.js r128)</h2>
+                        <p class="text-[11px] text-slate-400">
+                            Glisser pour orbiter &bull; Molette libre pour défiler la page (boutons +/&minus; pour zoomer)
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" id="zoomIn3DBtn" class="ctrl-btn" title="Zoom avant 3D">+</button>
+                        <button type="button" id="zoomOut3DBtn" class="ctrl-btn" title="Zoom arrière 3D">&minus;</button>
+                        <button type="button" id="reset3DBtn" class="ctrl-btn" title="Réinitialiser la caméra 3D">Réinit.</button>
+                        <button type="button" id="expand3DBtn" class="ctrl-btn" title="Agrandir la vue 3D">Agrandir</button>
+                    </div>
+                </div>
+
+                <!-- 3D color mode toggle -->
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <div class="inline-flex items-center gap-1.5">
+                        <span class="font-mono text-[11px] text-slate-400">Couleur :</span>
+                        <div class="inline-flex rounded-lg bg-slate-950/80 p-0.5 border border-slate-800 gap-1" role="group" aria-label="Couleur 3D">
+                            <button type="button" class="ctrl-btn is-active" data-3d-color="ei">Gradient E/I</button>
+                            <button type="button" class="ctrl-btn" data-3d-color="quadrant">Quadrants</button>
+                        </div>
+                    </div>
+                    <span id="quadrant3DLegend" class="hidden font-mono text-[11px] text-slate-400">
+                        Q1 (+,+) vert &bull; Q2 (&minus;,+) rose &bull; Q3 (&minus;,&minus;) violet &bull; Q4 (+,&minus;) cyan
+                    </span>
+                </div>
+
+                <div id="canvas3D" class="viz-canvas-3d" aria-label="Vue 3D interactive des couronnes L1 empilées"></div>
+            </article>
+        </section>
+
+        <!-- Pair Inspector & Lexical Browser -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <!-- Left: Pair Inspector -->
+            <article class="lg:col-span-5 radial-panel p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <h2 class="font-heading text-lg font-bold text-white">Inspection &amp; Contraste E/I</h2>
+                    <button type="button" id="swapAntagonistBtn" class="ctrl-btn" disabled>Basculer vers l'antagoniste &harr;</button>
+                </div>
+
+                <div id="pairInspectorBody" class="space-y-4 text-xs sm:text-sm"></div>
+            </article>
+
+            <!-- Right: Lexical Browser -->
+            <article class="lg:col-span-7 radial-panel p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                    <div>
+                        <h2 class="font-heading text-lg font-bold text-white">Navigateur Lexical (100 % Lexicon176)</h2>
+                        <p id="lexicalCountInfo" class="text-xs text-slate-400">0 entrée affichée</p>
+                    </div>
+                    <button type="button" id="resetFiltersBtn" class="ctrl-btn">Réinitialiser les filtres</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    <div>
+                        <label for="searchInput" class="block text-[11px] font-mono text-slate-400 mb-1">Recherche (sans accents)</label>
+                        <input id="searchInput" type="search" placeholder="Ex. panique, serenite…" class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-indigo-400">
+                    </div>
+                    <div>
+                        <label for="filterZ" class="block text-[11px] font-mono text-slate-400 mb-1">Strate Z</label>
+                        <select id="filterZ" class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-400">
+                            <option value="all">Toutes (portée active)</option>
+                            <option value="0">Z = 0 (Point de Veille)</option>
+                            <option value="1">Z = 1 (Surprise)</option>
+                            <option value="2">Z = 2 (Prototypes)</option>
+                            <option value="3">Z = 3</option>
+                            <option value="4">Z = 4</option>
+                            <option value="5">Z = 5</option>
+                            <option value="6">Z = 6 (Extension)</option>
+                            <option value="7">Z = 7 (Extension)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterGeom" class="block text-[11px] font-mono text-slate-400 mb-1">Type géométrique</label>
+                        <select id="filterGeom" class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-400">
+                            <option value="all">Tous (Centre, Ax., Diag., Lat.)</option>
+                            <option value="Centre">Centre</option>
+                            <option value="Axiale">Axiale</option>
+                            <option value="Diagonale">Diagonale</option>
+                            <option value="Laterale">Laterale</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterRegime" class="block text-[11px] font-mono text-slate-400 mb-1">Régime E/I</label>
+                        <select id="filterRegime" class="w-full px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-xs text-white focus:outline-none focus:border-indigo-400">
+                            <option value="all">Tous les régimes</option>
+                            <option value="inhibition_profonde">&minus;1.0 &bull; Inhibition profonde</option>
+                            <option value="inhibition_moderee">&minus;0.5 &bull; Inhibition modérée</option>
+                            <option value="equilibre_EI">0.0 &bull; Équilibre E/I</option>
+                            <option value="excitation_soutenue">+0.5 &bull; Excitation soutenue</option>
+                            <option value="excitation_maximale">+1.0 &bull; Excitation maximale</option>
+                            <option value="prototype_z2">Z = 2 &bull; Prototype canonique</option>
+                            <option value="centre_suspension">0.0 &bull; Centre suspension</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pinned Antagonist Banner when filtered out -->
+                <div id="pinnedAntagonistSlot" class="hidden"></div>
+
+                <!-- Filtered List -->
+                <div id="lexicalList" class="lexical-list-scroll space-y-2 pr-1"></div>
+            </article>
+        </section>
+    </main>
+
+    <div id="radialTooltip" class="radial-tooltip" role="status" aria-live="polite"></div>
+
+    <footer class="border-t border-slate-800/90 bg-cosmic-950 py-8 text-slate-400 text-xs mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-4">
+            <div>
+                &copy; 2024&ndash;2026 Manuel Cabelguen, Ph. D. &bull; <code>Lexicon176</code> (CC-BY-4.0, zéro corpus tiers).
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="taxonomie-affective.html" class="hover:text-white transition-colors">Taxonomie v3.0.0</a>
+                <a href="article.html" class="hover:text-white transition-colors">Article scientifique</a>
+                <a href="index.html" class="hover:text-white transition-colors">Accueil</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
