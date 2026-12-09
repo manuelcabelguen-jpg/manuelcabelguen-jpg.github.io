@@ -101,18 +101,18 @@
         "sha256": "e318b1d02750b82c1d86859e7af1be81459c604099283d3b7c2a11af4987771a"
       }
     },
+    "tableau_1b_explorer": {
+      "status": "canonical_interactive_visualizer_v3",
+      "html_path": "exports/cartograffect_tableau1b_2d3d.html",
+      "json_path": "exports/tableau1b_v3.json",
+      "builder_script": "scripts/build_tableau1b_viewer.py",
+      "states_count": 110,
+      "subsectors_count": 17,
+      "conjugate_pairs_count": 8,
+      "strata_range": "Z in {0..5}",
+      "third_party_corpora": []
+    },
     "strate_1_extensions": {
-      "lexicon": {
-        "path": "extensions/lexicon",
-        "status": "exploratory_subordinate",
-        "epistemic_status_file": "extensions/lexicon/EPISTEMIC_STATUS.md",
-        "archive_warning_file": "extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md",
-        "data_provenance_file": "DATA_PROVENANCE.md",
-        "theorems_verified": 10,
-        "sorry_count": 0,
-        "lean_challenges_count": 3,
-        "summary": "Audit lexical et géométrique exploratoire de Strate 1 (3 modules actifs dans extensions/lexicon/lean/, 10/10 théorèmes géométriques Lean 4, 0 sorry, 0 constante statistique Python codée en dur ; banc GEW 3.0 / Plutchik sans surcharges manuelles avec H2 et H4 rapportées comme non corroborées ; tables TSV v2.1.0 signalées comme archive historique sous ancien axe Y hybride)."
-      },
       "in_silico": {
         "path": "extensions/in_silico",
         "status": "exploratory_subordinate",

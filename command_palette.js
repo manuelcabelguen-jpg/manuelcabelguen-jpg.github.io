@@ -44,7 +44,7 @@
       { id: 'comp1', title: en ? '1. The Predictive Engine — Perceptual, Subjective, Attentional Interfaces & A/C Gradients' : '1. Le Moteur Prédictif — Interfaces Perceptive, Subjective, Attentionnelle & Gradients A/C', category: en ? 'Model' : 'Modèle', filterKey: 'Modèle', url: 'moteur-predictif.html', icon: ICONS.engine, badge: en ? 'Level 1' : 'Niveau 1' },
       { id: 'comp2', title: en ? '2. The Affective Core — (X, Y, Z) Space, L₁ Norm & Central Operators' : '2. Le Noyau Affectif — Espace (X, Y, Z), Norme L₁ & Opérateurs Centraux', category: en ? 'Model' : 'Modèle', filterKey: 'Modèle', url: 'noyau-affectif.html', icon: ICONS.core, badge: en ? 'Level 2' : 'Niveau 2' },
       { id: 'comp3', title: en ? '3. The Affective Matrix — Lexicographic Valence, Z=2 Prototypes & Dissipation' : '3. La Matrice Affective — Valence Lexicographique, Prototypes Z=2 & Dissipation', category: en ? 'Model' : 'Modèle', filterKey: 'Modèle', url: 'matrice-affective.html', icon: ICONS.matrix, badge: en ? 'Level 3' : 'Niveau 3' },
-      { id: 't1', title: en ? `4. Affective Taxonomy — Interactive 2D/3D Map of ${statesCount} States (Z=0 to Z=7)` : `4. La Taxonomie Affective — Carte Interactive 2D/3D des ${statesCount} États (Z=0 à Z=7)`, category: 'Exploration', filterKey: 'Exploration', url: 'taxonomie-affective.html', icon: ICONS.taxonomy, badge: en ? 'Level 4' : 'Niveau 4' },
+      { id: 't1', title: en ? '4. Affective Taxonomy — Table 1b 2D/3D Explorer (17 Subsectors, 110 Landmarks, Z=0..5)' : '4. La Taxonomie Affective — Visualiseur Tableau 1b 2D/3D (17 Sous-secteurs, 110 Repères, Z=0..5)', category: 'Exploration', filterKey: 'Exploration', url: 'taxonomie-affective.html', icon: ICONS.taxonomy, badge: en ? 'Level 4' : 'Niveau 4' },
       { id: 't4', title: en ? `Theoretical Paper — Full Monograph ${tag} (Dr. M. Cabelguen)` : `Article Théorique — Monographie Intégrale ${tag} (Dr M. Cabelguen)`, category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'article.html', icon: ICONS.article, badge: `${en ? 'CIPO' : 'OPIC'} ${cipo}` },
       { id: 'lean4', title: en ? `Formal Verification (${proversCount} Provers) — ${theorems} Theorems, ${leanModulesCount} .lean Modules & 0 Sorry (DOI: ${codeDoi})` : `Vérification Formelle (${proversCount} Prouveurs) — ${theorems} Théorèmes, ${leanModulesCount} Modules .lean & 0 Sorry (DOI: ${codeDoi})`, category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: `https://doi.org/${codeDoi}`, icon: ICONS.lean, badge: en ? 'Formal' : 'Formel' },
       { id: 't5', title: en ? 'Corpus & Proofs — Historical Models & Formal Verification' : 'Corpus & Preuves — Modèles Historiques & Vérification Formelle', category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'scholar_drive.html', icon: ICONS.corpus, badge: 'Corpus' },
@@ -57,8 +57,6 @@
       { id: 'z3', title: en ? 'Stratum Z = 3 — Reactive Emotions (|X|+|Y|=4, 16 affects)' : 'Strate Z = 3 — Émotions Réactives (|X|+|Y|=4, 16 affects)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-3', icon: 'Z3', badge: 'Émoi' },
       { id: 'z4', title: en ? 'Stratum Z = 4 — Reflexive & Relational Feelings (|X|+|Y|=6)' : 'Strate Z = 4 — Sentiments Réflexifs & Relationnels (|X|+|Y|=6)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-4', icon: 'Z4', badge: 'Réserve' },
       { id: 'z5', title: en ? 'Stratum Z = 5 — Enduring Dispositions & Moods (|X|+|Y|=8)' : 'Strate Z = 5 — Orientations Durables & Humeurs (|X|+|Y|=8)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-5', icon: 'Z5', badge: 'Recul' },
-      { id: 'z6', title: en ? 'Stratum Z = 6 — Affective Identities (|X|+|Y|=10, Saisissement)' : 'Strate Z = 6 — Identités Affectives (|X|+|Y|=10, Saisissement)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-6', icon: 'Z6', badge: 'Saisissement' },
-      { id: 'z7', title: en ? 'Stratum Z = 7 — Transcendental Feelings (|X|+|Y|=12, Suspension)' : 'Strate Z = 7 — Sentiments Transcendantaux (|X|+|Y|=12, Suspension)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-7', icon: 'Z7', badge: 'Suspension' },
 
       // Prototypes Axiaux et Diagonaux Clés
       { id: 'p_joie', title: en ? 'Joie (Joy) — X0 / Y+2 / Z2 (Drive / Mobilization Y+)' : 'Joie — X0 / Y+2 / Z2 (Élan / Mobilisation Y+)', category: en ? 'Key Affect' : 'Affect Clé', filterKey: 'Affect', url: 'taxonomie-affective.html?id=Joie', icon: 'Y+', badge: 'Axial' },
@@ -80,11 +78,24 @@
 
   let searchableItems = buildDefaultIndex();
 
-  // Si cartograffect_model.js expose ses 176 émotions, enrichissement dynamique complet
+  // Enrichissement dynamique (Tableau 1b prioritaire, sinon cartograffect_model.js)
   function refreshModelData() {
     const baseIndex = buildDefaultIndex();
-    if (window.CartograffectModel && Array.isArray(window.CartograffectModel.emotions)) {
-      const existingIds = new Set(baseIndex.map(i => i.id));
+    const existingIds = new Set(baseIndex.map(i => i.id));
+    if (window.CartograffectTableau1b && window.CartograffectTableau1b.dataset && Array.isArray(window.CartograffectTableau1b.dataset.entries)) {
+      const t1bItems = window.CartograffectTableau1b.dataset.entries
+        .filter(e => !existingIds.has(`t1b-${e.id}`))
+        .map(e => ({
+          id: `t1b-${e.id}`,
+          title: `${e.label_fr} (${e.label_en}) — (${e.x}, ${e.y}, Z=${e.z}) · ${e.subsector_lean}`,
+          category: `Tableau 1b • Z=${e.z}`,
+          filterKey: 'Affect',
+          url: `taxonomie-affective.html?id=${encodeURIComponent(e.label_fr)}&z=${e.z}`,
+          icon: e.pole_side === 'center' ? 'C' : (e.geometry === 'axial' ? 'Ax' : (e.geometry === 'diagonal' ? 'Dg' : 'Lt')),
+          badge: e.pair_code || `Z=${e.z}`
+        }));
+      searchableItems = [...baseIndex, ...t1bItems];
+    } else if (window.CartograffectModel && Array.isArray(window.CartograffectModel.emotions)) {
       const emotionsFormatted = window.CartograffectModel.emotions
         .filter(e => !existingIds.has(`emo-${e.name}`))
         .map(e => ({

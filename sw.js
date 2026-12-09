@@ -1,10 +1,10 @@
 /**
  * CARTOGRAFFECT — Service Worker (PWA & Offline Scientific Archive)
- * Version: v3.0.0-r1
+ * Version: v3.0.0-r2
  * License: AGPL-3.0-or-later
  */
 
-const CACHE_NAME = 'cartograffect-v3.0.0-r1';
+const CACHE_NAME = 'cartograffect-v3.0.0-r2';
 
 const PRECACHE_ASSETS = [
   './',
@@ -20,9 +20,11 @@ const PRECACHE_ASSETS = [
   './emotions.html',
   './assets/styles.min.css',
   './style.css',
+  './css/tableau1b_explorer.css',
   './script.js',
   './js/compendium_payload.js',
   './js/i18n.js',
+  './js/tableau1b_explorer.js',
   './cartograffect_model.js',
   './cartograffect_theory.js',
   './dynamic_cartograffect.js',
@@ -32,6 +34,7 @@ const PRECACHE_ASSETS = [
   './bilingual_modal.js',
   './corpus_system.js',
   './data/site-payload.json',
+  './data/tableau1b_v3.json',
   './manifest.webmanifest'
 ];
 
