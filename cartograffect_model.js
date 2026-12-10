@@ -2486,8 +2486,17 @@
         ]
 ];
 
-    // Palette des groupes géométriques
+    // Palette des groupes géométriques (Option 1A + rétrocompatibilité prototypes/opérateurs)
     CartograffectModel.groupColors = {
+        "Contrôle +": "#facc15",
+        "Contrôle −": "#38bdf8",
+        "Attente −": "#c084fc",
+        "Attente +": "#4ade80",
+        "Affrontement": "#f87171",
+        "Accommodation": "#22d3ee",
+        "Synergie +": "#f472b6",
+        "Synergie −": "#94a3b8",
+        "Opérateur central": "#a78bfa",
         "Joie": "#facc15",
         "Tristesse": "#60a5fa",
         "Peur": "#c084fc",

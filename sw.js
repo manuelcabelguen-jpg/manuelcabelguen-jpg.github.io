@@ -1,10 +1,10 @@
 /**
  * CARTOGRAFFECT — Service Worker (PWA & Offline Scientific Archive)
- * Version: v3.0.0-r1
+ * Version: v3.0.0-r7
  * License: AGPL-3.0-or-later
  */
 
-const CACHE_NAME = 'cartograffect-v3.0.0-r1';
+const CACHE_NAME = 'cartograffect-v3.0.0-r7';
 
 const PRECACHE_ASSETS = [
   './',
@@ -25,8 +25,8 @@ const PRECACHE_ASSETS = [
   './js/i18n.js',
   './cartograffect_model.js',
   './cartograffect_theory.js',
-  './dynamic_cartograffect.js',
-  './octahedral_navigator.js',
+  './js/tableau1b_data.js',
+  './js/taxonomy_unified_explorer.js',
   './hero_octahedron.js',
   './command_palette.js',
   './bilingual_modal.js',
@@ -65,12 +65,23 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith('site-payload.json') || req.mode === 'navigate') {
+  // Never serve cached assets in local preview environments
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+    return;
+  }
+
+  const isFreshAsset =
+    req.mode === 'navigate' ||
+    /\.(?:html|js|css|json)$/i.test(url.pathname);
+
+  if (isFreshAsset) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
           return res;
         })
         .catch(() => caches.match(req))

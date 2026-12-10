@@ -198,7 +198,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     
                     <!-- Left Column: Résumé Vulgarisé & Vision Fondamentale -->
-                    <div class="lg:col-span-6 space-y-6">
+                    <div class="lg:col-span-7 space-y-6">
                         <div>
                             <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-purple-900/50 text-purple-300 border border-purple-500/30 mb-3">
                                 <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
@@ -260,146 +260,88 @@
                                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
                                 <span>Vivre le Voyage affectif (2 min) &rarr;</span>
                             </a>
-                            <a href="taxonomie-affective.html" class="px-4 py-3 rounded-xl font-bold text-slate-100 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 shadow-lg transition-all text-xs sm:text-sm flex items-center gap-2">
-                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>
-                                <span>Explorer la Carte 3D</span>
+                            <a href="moteur-predictif.html" class="px-4 py-3 rounded-xl font-bold text-slate-100 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 shadow-lg transition-all text-xs sm:text-sm flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                <span>Découvrir le Modèle (1 &rarr; 4)</span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Right Column: Cartograffect Dynamique 3D / 2D (Inférence Active & Couronnes de Manhattan) -->
-                    <div class="lg:col-span-6 flex flex-col items-center">
-                        <div class="w-full relative rounded-2xl bg-gradient-to-b from-slate-900/90 via-cosmic-800/90 to-cosmic-900/95 border border-purple-500/30 p-4 sm:p-5 shadow-2xl shadow-purple-950/40 backdrop-blur-xl flex flex-col gap-3">
-                            
-                            <!-- Control Toolbar & Visual Header Bar -->
-                            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80 text-xs">
-                                <div class="flex items-center gap-2">
-                                    <span class="relative flex h-2.5 w-2.5">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                                    </span>
-                                    <span class="font-heading font-bold text-white text-xs sm:text-sm tracking-wide">
-                                        Cartograffect Dynamique
-                                    </span>
-                                    <span class="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-purple-900/50 text-purple-300 border border-purple-500/30">
-                                        176 Entrées &bull; Inférence Active
-                                    </span>
-                                </div>
-
-                                <!-- View Mode & Interactive Buttons -->
-                                <div class="flex items-center gap-1.5 ml-auto">
-                                    <!-- 3D / 2D Mode Switcher -->
-                                    <div class="bg-slate-800/90 p-0.5 rounded-lg border border-slate-700/70 flex items-center shadow-inner" id="viewModeGroup">
-                                        <button type="button" id="btnView3D" aria-pressed="true" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all bg-indigo-600 text-white shadow-sm flex items-center gap-1" title="Perspective 3D Octaédrique">
-                                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>3D</span>
-                                        </button>
-                                        <button type="button" id="btnView2D" aria-pressed="false" class="px-2.5 py-1 text-[11px] font-semibold rounded-md transition-all text-slate-300 hover:text-white hover:bg-slate-700/60 flex items-center gap-1" title="Projection 2D Losanges Manhattan">
-                                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 22 12 12 22 2 12"/></svg><span>2D</span>
-                                        </button>
+                    <!-- Right Column: Le Modèle Progressif — 4 niveaux emboîtés -->
+                    <div class="lg:col-span-5 flex flex-col items-center">
+                        <div class="w-full relative rounded-2xl bg-gradient-to-b from-slate-900/90 via-cosmic-800/90 to-cosmic-900/95 border border-purple-500/30 p-5 sm:p-6 shadow-2xl shadow-purple-950/40 backdrop-blur-xl flex flex-col gap-4">
+                            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
+                                <div class="flex items-center gap-2.5">
+                                    <img src="assets/logo-96.png" width="96" height="96" alt="" class="h-7 w-auto object-contain shrink-0" loading="eager">
+                                    <div>
+                                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-purple-300 block">Le Modèle Progressif</span>
+                                        <h2 class="font-heading font-bold text-white text-sm sm:text-base leading-tight">Architecture en 4 niveaux emboîtés</h2>
                                     </div>
-
-                                    <!-- Auto Orbit Button -->
-                                    <button type="button" id="btnAutoRotate" aria-label="Basculer la rotation automatique" aria-pressed="true" class="p-1.5 px-2 text-[11px] font-semibold text-indigo-300 bg-indigo-950/60 border border-indigo-500/40 rounded-lg transition-all flex items-center gap-1 shadow-sm" title="Basculer la rotation automatique">
-                                        <svg id="rotateIcon" class="w-3.5 h-3.5 inline-block animate-spin shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-                                    </button>
-
-                                    <!-- Trigger Pulse Button -->
-                                    <button type="button" id="btnPulseWave" class="px-2.5 py-1 text-[11px] font-bold text-amber-200 bg-amber-950/60 hover:bg-amber-900 border border-amber-500/40 rounded-lg transition-all flex items-center gap-1 shadow-sm" title="Déclencher un cycle d'inférence active">
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 20 9 4 6 12 2 12"/></svg><span class="hidden xs:inline">Pulsation</span>
-                                    </button>
                                 </div>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/35 shrink-0">
+                                    4 étapes
+                                </span>
                             </div>
 
-                            <!-- Strata Filter Pill Bar -->
-                            <div class="flex flex-wrap items-center gap-1 pb-2 text-[11px] font-mono border-b border-slate-800/60" id="heroStrataFilters">
-                                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider shrink-0 mr-1">Strates :</span>
-                                <div class="flex flex-wrap items-center gap-1">
-                                    <button data-z="all" class="hero-strata-btn active px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-600 text-white transition-all">Toutes (176)</button>
-                                    <button data-z="2" class="hero-strata-btn px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Z=0..2 Prototypes</button>
-                                    <button data-z="3" class="hero-strata-btn px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Z=3</button>
-                                    <button data-z="4" class="hero-strata-btn px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Z=4</button>
-                                    <button data-z="5" class="hero-strata-btn px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Z=5</button>
-                                    <button data-z="6" class="hero-strata-btn px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Z=6</button>
-                                    <button data-z="7" class="hero-strata-btn px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all">Z=7</button>
-                                </div>
-                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Le modèle se déploie étape par étape&nbsp;: de l'écart de prédiction initial jusqu'à la cartographie interactive 2D/3D complète des 176 états.
+                            </p>
 
-                            <!-- Interactive 3D/2D Canvas Visualizer Container -->
-                            <div class="relative w-full aspect-square max-w-[560px] mx-auto rounded-xl bg-gradient-to-b from-[#060a14] via-[#09101f] to-[#04070d] border border-slate-800/90 shadow-inner overflow-hidden select-none cursor-grab active:cursor-grabbing" id="heroVisualizerContainer">
-                                
-                                <canvas id="heroCartograffectCanvas" class="w-full h-full block"></canvas>
-
-                                <!-- Floating Glassmorphic HUD Badge (Hover/Select info) -->
-                                <div id="heroAffectHud" class="absolute top-3 left-3 right-3 sm:right-auto sm:max-w-xs pointer-events-none transition-all duration-300 opacity-95">
-                                    <div class="rounded-xl bg-slate-950/85 backdrop-blur-md border border-purple-500/40 p-3 shadow-xl text-left space-y-1">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <div class="flex items-center gap-1.5">
-                                                <span id="hudAffectDot" class="w-2.5 h-2.5 rounded-full bg-yellow-400 shadow-sm shadow-yellow-400/50"></span>
-                                                <span id="hudAffectName" class="font-heading font-extrabold text-white text-sm">Joie</span>
-                                                <span id="hudAffectCode" class="font-mono text-[10px] text-purple-300 px-1.5 py-0.2 rounded bg-purple-950/70 border border-purple-600/40">X0 / Y+2 / Z2</span>
-                                            </div>
-                                            <span id="hudAffectType" class="text-[9px] uppercase tracking-wider font-bold text-slate-400 font-mono">Axiale</span>
+                            <div class="space-y-2.5">
+                                <a href="moteur-predictif.html" class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-purple-500/30 hover:border-purple-400/60 transition-all group">
+                                    <span class="w-7 h-7 rounded-lg bg-purple-500/20 border border-purple-500/35 text-purple-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-xs font-bold text-white flex items-center justify-between gap-2">
+                                            <span>Moteur Prédictif</span>
+                                            <span class="text-[11px] text-purple-300 group-hover:text-white transition-colors">&rarr;</span>
                                         </div>
-                                        <div class="text-[11px] text-slate-300 font-medium" id="hudAffectDesc">
-                                            Orientation axiale Y+2 (contrôlabilité du monde maximale).
-                                        </div>
-                                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 pt-1 border-t border-slate-800">
-                                            <span id="hudAffectFormula">|X| + |Y| = 2 (Z=2)</span>
-                                            <span id="hudAffectSym" class="text-indigo-300">Opposé : Tristesse</span>
-                                        </div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">Interfaces, seuils d'hystérésis &amp; gradients A/C</div>
                                     </div>
-                                </div>
+                                </a>
 
-                                <!-- Zoom Controls + Rotation Drag Helper Indicator -->
-                                <div class="absolute bottom-3 right-3 flex items-center gap-1.5 z-10">
-                                    <div class="flex items-center rounded-md border border-slate-800 bg-slate-900/90 backdrop-blur-sm overflow-hidden">
-                                        <button type="button" id="btnHeroZoomIn" onclick="window.heroVisualizerZoom && window.heroVisualizerZoom(-4)" title="Zoom avant" aria-label="Zoom avant sur la carte 3D" class="px-2 py-1 text-[11px] font-mono font-bold text-slate-300 hover:text-white hover:bg-indigo-600/60 transition-colors">+</button>
-                                        <span class="w-px h-3.5 bg-slate-800"></span>
-                                        <button type="button" id="btnHeroZoomOut" onclick="window.heroVisualizerZoom && window.heroVisualizerZoom(4)" title="Zoom arrière" aria-label="Zoom arrière sur la carte 3D" class="px-2 py-1 text-[11px] font-mono font-bold text-slate-300 hover:text-white hover:bg-indigo-600/60 transition-colors">&minus;</button>
+                                <a href="noyau-affectif.html" class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-sky-500/30 hover:border-sky-400/60 transition-all group">
+                                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-500/35 text-sky-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-xs font-bold text-white flex items-center justify-between gap-2">
+                                            <span>Noyau Affectif</span>
+                                            <span class="text-[11px] text-sky-300 group-hover:text-white transition-colors">&rarr;</span>
+                                        </div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">Espace géométrique (X, Y, Z) &amp; budget en norme L₁</div>
                                     </div>
-                                    <div id="dragHint" class="pointer-events-none text-[10px] font-mono text-slate-400/80 bg-slate-900/80 px-2.5 py-1 rounded-md border border-slate-800 backdrop-blur-sm flex items-center gap-1.5">
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg><span>Glisser 3D &bull; Ctrl+Molette ou +/&minus;</span>
-                                    </div>
-                                </div>
+                                </a>
 
-                                <!-- Orientation Compass / Axes Overlay -->
-                                <div class="absolute bottom-3 left-3 pointer-events-none text-[9px] font-mono text-slate-400/80 bg-slate-900/70 px-2 py-1 rounded-md border border-slate-800/80 flex flex-col gap-0.5">
-                                    <div class="text-purple-300 font-bold">+Y Contrôle (Action)</div>
-                                    <div class="text-sky-300 font-bold">&plusmn;X Attente (Modèle)</div>
-                                    <div class="text-emerald-300 font-bold">+Z Profondeur / Temps</div>
-                                </div>
+                                <a href="matrice-affective.html" class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-emerald-500/30 hover:border-emerald-400/60 transition-all group">
+                                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-xs font-bold text-white flex items-center justify-between gap-2">
+                                            <span>Matrice Affective</span>
+                                            <span class="text-[11px] text-emerald-300 group-hover:text-white transition-colors">&rarr;</span>
+                                        </div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">Valence lexicographique, 8 prototypes Z=2 &amp; dissipation</div>
+                                    </div>
+                                </a>
+
+                                <a href="taxonomie-affective.html#carte-interactive" class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/70 hover:bg-slate-800/80 border border-pink-500/30 hover:border-pink-400/60 transition-all group">
+                                    <span class="w-7 h-7 rounded-lg bg-pink-500/20 border border-pink-500/35 text-pink-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-xs font-bold text-white flex items-center justify-between gap-2">
+                                            <span>Taxonomie Affective (176 États)</span>
+                                            <span class="text-[11px] text-pink-300 group-hover:text-white transition-colors">&rarr;</span>
+                                        </div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">Carte interactive unifiée 2D/3D, 8 strates &amp; simulateur</div>
+                                    </div>
+                                </a>
                             </div>
 
-                            <!-- Live Active Inference Trajectory Telemetry Bar -->
-                            <div class="w-full rounded-xl bg-slate-950/70 border border-slate-800/90 p-2.5 sm:p-3 flex flex-col gap-2">
-                                <div class="w-full flex flex-row items-center gap-1.5 text-[10.5px] sm:text-[11px] font-mono whitespace-nowrap overflow-hidden">
-                                    <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse shrink-0"></span>
-                                    <span class="text-slate-300 font-semibold shrink-0">Cycle d'Inférence Active &mdash;</span>
-                                    <span id="activeInferenceStatus" class="text-purple-300 font-bold truncate min-w-0">
-                                        1. Éveil Homéostatique de Fond (0,0,0)
-                                    </span>
-                                </div>
-                                <!-- 4-Step Visual Progress Track -->
-                                <div class="grid grid-cols-4 gap-1.5 text-center text-[10px] font-mono">
-                                    <div id="stepVeille" class="p-1.5 rounded-lg bg-purple-900/40 border border-purple-500/50 text-purple-200 transition-all">
-                                        <div class="font-bold text-[10px]">1. VEILLE</div>
-                                        <div class="text-[9px] text-slate-400">Origine (0,0,0)</div>
-                                    </div>
-                                    <div id="stepSurprise" class="p-1.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 transition-all">
-                                        <div class="font-bold text-[10px]">2. SURPRISE</div>
-                                        <div class="text-[9px] text-slate-400">Écart (0,0,1)</div>
-                                    </div>
-                                    <div id="stepAnticipation" class="p-1.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 transition-all">
-                                        <div class="font-bold text-[10px]">3. ANTICIPATION</div>
-                                        <div class="text-[9px] text-slate-400">Politique (0,0,2)</div>
-                                    </div>
-                                    <div id="stepResolution" class="p-1.5 rounded-lg bg-slate-900/60 border border-slate-800 text-slate-400 transition-all">
-                                        <div class="font-bold text-[10px]">4. RÉSOLUTION</div>
-                                        <div class="text-[9px] text-slate-400" id="stepTargetLabel">Matrice (X,Y,Z)</div>
-                                    </div>
-                                </div>
+                            <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-slate-400">
+                                <span>
+                                    <strong class="text-emerald-300" data-payload="reference_prover">Lean 4</strong>
+                                    <span data-payload="prover_version">4.35.0</span>
+                                    &bull;
+                                    <span data-payload="theorems_substantial">148</span> th.
+                                </span>
+                                <span>Z &isin; {0,1,2} canonique &bull; V3 = 0</span>
                             </div>
-
                         </div>
                     </div>
 
@@ -417,8 +359,7 @@
                         <a href="#partie-matrice-couronnes" class="sticky-tab-btn">3. Norme L&#8321;</a>
                         <a href="#partie-palier-conscience" class="sticky-tab-btn">4. Strates Z=0..7</a>
                         <a href="#architecture-scientifique" class="sticky-tab-btn">5. Architecture &amp; Preuves</a>
-                        <a href="#navigateur-geometrique" class="sticky-tab-btn">6. Explorateur 176</a>
-                        <a href="#section-applications-citation" class="sticky-tab-btn">7. Pour Qui &amp; Citation</a>
+                        <a href="#section-applications-citation" class="sticky-tab-btn">6. Pour Qui &amp; Citation</a>
                     </nav>
                 </div>
             </div>
@@ -1018,13 +959,13 @@
                         </div>
                     </div>
 
-                    <!-- Direct Link to Geometric Radar Below -->
+                    <!-- Direct Link to Unified Explorer in Le Modèle -->
                     <div class="p-4 rounded-2xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-indigo-950/60 border border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
-                        <div class="text-xs text-slate-300">
-                            <strong>Envie d'explorer les 176 entrées en détail ?</strong> Le Navigateur Géométrique plus bas permet d'inspecter chaque strate sur le radar de Manhattan et en projection 3D.
+                        <div class="text-xs text-slate-300 leading-relaxed">
+                            <strong>Envie d'explorer les 176 entrées en détail ?</strong> L'explorateur unifié 2D/3D dans la section <em>Le Modèle (Taxonomie Affective)</em> réunit la carte interactive, les 8 strates Z=0..7, les symétries antagonistes et le simulateur de trajectoires.
                         </div>
-                        <a href="#navigateur-geometrique" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 shadow-md transition-all shrink-0">
-                            Ouvrir le Radar Géométrique &darr;
+                        <a href="taxonomie-affective.html#carte-interactive" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 shadow-md transition-all shrink-0">
+                            Ouvrir la Taxonomie Affective (2D/3D) &rarr;
                         </a>
                     </div>
                 </div>
@@ -1166,139 +1107,8 @@
                     <a href="#partie-palier-conscience" class="hover:text-white flex items-center gap-1.5 transition-colors">
                         <span>&uarr;</span> Précédent : 4. Niveaux de Conscience
                     </a>
-                    <a href="#navigateur-geometrique" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1.5 transition-colors">
-                        <span>Partie 6 : Explorateur 176</span> <span>&darr;</span>
-                    </a>
-                </div>
-            </section>
-
-            <!-- Innovative Geometric Navigator Section: Octahedral Architecture Explorer -->
-            <section id="navigateur-geometrique" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-800/80">
-                <div class="text-center max-w-3xl mx-auto mb-10">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-blue-500/20 text-purple-300 border border-purple-500/30">
-                        <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
-                        INNOVATION GÉOMÉTRIQUE &bull; ARCHITECTURE DES 176 ENTRÉES (8 OPÉRATEURS &amp; 168 POSITIONS)
-                    </span>
-                    <h2 class="text-3xl sm:text-4xl font-heading font-black text-white mt-3">
-                        L'Explorateur Interactif : <span class="bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent">Voyage au Cœur des 176 Émotions</span>
-                    </h2>
-                    <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
-                        Naviguez au sein des 8 niveaux de conscience pour découvrir chaque famille d'affects, comprendre leurs contraires et explorer la géométrie de nos transitions émotionnelles.
-                    </p>
-                </div>
-
-                <!-- Avertissement Archive Exploratoire v2 (Option 1A / DECISIONS_V3.md) -->
-                <div class="rounded-2xl bg-amber-950/60 border border-amber-500/40 p-4 sm:p-5 mb-6 text-xs space-y-1.5 shadow-lg max-w-5xl mx-auto">
-                    <div class="font-mono font-bold text-amber-200 uppercase tracking-wider">
-                        Archive exploratoire v2 (coordonnées antérieures à l'Option 1A — hors cœur normatif v3.0)
-                    </div>
-                    <p class="text-slate-300 leading-relaxed">
-                        Le cœur normatif v3.0 (<code>DECISIONS_V3.md</code>) borne la discrétisation à <code>Z &isin; {0, 1, 2}</code> (11 états) et sépare strictement la contrôlabilité instrumentale <code>Y</code> du canal d'activation autonome <code>A &ge; 0</code>. Les coordonnées <code>Z &ge; 3</code> ci-dessous (ex.&nbsp;<em>Terreur</em> <code>X&minus;1/Y+9/Z6</code>, <em>Angoisse</em> <code>X&minus;3/Y+7/Z6</code>, <em>Sérénité</em> <code>X+2/Y&minus;4/Z4</code>) reflètent le pavage exploratoire v2 hérité de <code>Lexicon176.lean</code> (axe <code>Y</code> hybride antérieur à l'Option 1A) et ne doivent pas être interprétées comme normatives en v3.0.
-                    </p>
-                </div>
-
-                <!-- Strata Selector Pills (Z=0 to Z=7) -->
-                <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar" id="strataPillsContainer">
-                    <!-- Injected dynamically via JS or rendered as buttons -->
-                </div>
-
-                <!-- Interactive Dual Cockpit (Radar Manhattan + Fiche Computationnelle) -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    
-                    <!-- Left Column: Dynamic Manhattan Radar (SVG) -->
-                    <div class="lg:col-span-6 rounded-2xl bg-cosmic-850/80 border border-slate-800 p-6 shadow-2xl relative overflow-hidden flex flex-col items-center">
-                        <div class="w-full flex items-center justify-between pb-3 border-b border-slate-800 text-xs">
-                            <span class="font-mono text-slate-300 font-semibold flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
-                                <span id="radarStrataTitle">Strate Z = 2</span>
-                            </span>
-                            <span class="text-purple-400 font-mono text-[11px]" id="radarFormulaBadge">|X| + |Y| = 2 &bull; 8 positions</span>
-                        </div>
-
-                        <!-- SVG Canvas for Current Manhattan Ring -->
-                        <div class="relative w-full max-w-[440px] aspect-square my-4 flex items-center justify-center">
-                            <svg id="stratumRadarSvg" viewBox="-14.5 -14.5 29 29" class="w-full h-full transform rotate-0 transition-transform duration-500">
-                                <!-- Axes -->
-                                <line x1="-13.5" y1="0" x2="13.5" y2="0" stroke="#334155" stroke-width="0.15" stroke-dasharray="0.5, 0.5"/>
-                                <line x1="0" y1="-13.5" x2="0" y2="13.5" stroke="#334155" stroke-width="0.15" stroke-dasharray="0.5, 0.5"/>
-                                <!-- Manhattan diamond and points dynamically drawn -->
-                                <g id="radarDiamondGroup"></g>
-                                <g id="radarPointsGroup"></g>
-                            </svg>
-                            <!-- Center label helper -->
-                            <div class="absolute inset-0 pointer-events-none flex flex-col justify-between p-2 text-[9px] font-mono text-slate-300 uppercase">
-                                <div class="text-center text-purple-400 font-semibold">+Y Contrôle (Action)</div>
-                                <div class="flex justify-between">
-                                    <span class="text-sky-400 font-semibold">-X Attente (Maintien)</span>
-                                    <span class="text-sky-400 font-semibold">+X Attente (Mise à jour)</span>
-                                </div>
-                                <div class="text-center text-purple-400 font-semibold">-Y Contrôle (Repli / Acceptation)</div>
-                            </div>
-                        </div>
-
-                        <div class="w-full text-center text-xs text-slate-300 flex items-center justify-center gap-4 pt-2 border-t border-slate-800">
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-400"></span> Opérateur Central</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-400"></span> Axiales (X=0 / Y=0)</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-pink-400"></span> Diagonales (|X|=|Y|)</span>
-                            <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Latérales</span>
-                        </div>
-                    </div>
-
-                    <!-- Right Column: Interactive Strata Identity & Emotion Card -->
-                    <div class="lg:col-span-6 space-y-5">
-                        
-                        <!-- Strata Overview Box -->
-                        <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 shadow-xl space-y-3">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                <div>
-                                    <span class="text-[10px] font-mono uppercase tracking-widest text-purple-400 font-bold" id="strataBadge">STRATE Z=2 &bull; PROTOTYPES</span>
-                                    <h3 class="text-xl font-heading font-bold text-white mt-0.5" id="strataHeading">Première couronne (8 prototypes) &amp; Opérateur Anticipation (0,0,2)</h3>
-                                </div>
-                                <div class="sm:text-right">
-                                    <div class="text-xs font-mono font-bold text-indigo-300" id="strataCount">9 Entrées sur la strate (8 prototypes sur la couronne N(2)=8 + 1 opérateur central)</div>
-                                    <div class="text-[10px] font-mono text-slate-300" id="strataManhattanRadius">Rayon r = 2Z - 2 = 2</div>
-                                </div>
-                            </div>
-                            <p class="text-xs text-slate-300 leading-relaxed" id="strataDescription">
-                                L'Anticipation (0,0,2) occupe le centre comme opérateur descendant d'orientation, tandis que les huit prototypes fondamentaux occupent la première couronne.
-                            </p>
-                            
-                            <!-- Typology Quick Filter Buttons -->
-                            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-800/80">
-                                <span class="text-[10px] font-bold uppercase text-slate-300 mr-1">Filtrer :</span>
-                                <button onclick="filterRadarByType('all')" class="geo-type-btn active px-2.5 py-1 rounded text-xs font-semibold bg-purple-600 text-white" data-type="all">Toutes</button>
-                                <button onclick="filterRadarByType('operator')" class="geo-type-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white" data-type="operator">Opérateur</button>
-                                <button onclick="filterRadarByType('axial')" class="geo-type-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white" data-type="axial">Axiales</button>
-                                <button onclick="filterRadarByType('diagonal')" class="geo-type-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white" data-type="diagonal">Diagonales</button>
-                                <button onclick="filterRadarByType('lateral')" class="geo-type-btn px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white" data-type="lateral">Latérales</button>
-                            </div>
-                        </div>
-
-                        <!-- Emotion Quick Selector Grid -->
-                        <div class="rounded-2xl bg-slate-900/80 border border-slate-800 p-5 shadow-xl space-y-3">
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="font-bold text-slate-300 uppercase tracking-wider text-[11px]">Positions de la strate courante</span>
-                                <span class="text-slate-300 font-mono text-[10px]" id="currentListCount">8 affects affichés</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1" id="strataAffectButtons">
-                                <!-- Populated dynamically -->
-                            </div>
-                        </div>
-
-                        <!-- Selected Affect Identity & Correspondence Card -->
-                        <div class="rounded-2xl bg-gradient-to-br from-cosmic-800 via-slate-900 to-purple-950/30 border border-purple-500/30 p-5 shadow-2xl space-y-4" id="affectDetailCard">
-                            <!-- Populated dynamically -->
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="section-nav-footer text-slate-400">
-                    <a href="#architecture-scientifique" class="hover:text-white flex items-center gap-1.5 transition-colors">
-                        <span>&uarr;</span> Précédent : 5. Architecture &amp; Preuves
-                    </a>
-                    <a href="#section-applications-citation" class="text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1.5 transition-colors">
-                        <span>Partie 7 : Pour Qui &amp; Citation</span> <span>&darr;</span>
+                    <a href="#section-applications-citation" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1.5 transition-colors">
+                        <span>Partie 6 : Pour Qui &amp; Citation</span> <span>&darr;</span>
                     </a>
                 </div>
             </section>
@@ -1474,8 +1284,8 @@
                 </div>
 
                 <div class="section-nav-footer text-slate-400">
-                    <a href="#navigateur-geometrique" class="hover:text-white flex items-center gap-1.5 transition-colors">
-                        <span>&uarr;</span> Précédent : 6. Explorateur 176
+                    <a href="#architecture-scientifique" class="hover:text-white flex items-center gap-1.5 transition-colors">
+                        <span>&uarr;</span> Précédent : 5. Architecture &amp; Preuves
                     </a>
                     <a href="#hero-resume" class="text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1.5 transition-colors">
                         <span>Retour en haut : La Boussole</span> <span>&uarr;</span>
@@ -1635,8 +1445,6 @@
     <script src="js/compendium_payload.js"></script>
     <script src="cartograffect_model.js"></script>
     <script src="cartograffect_theory.js"></script>
-    <script src="octahedral_navigator.js"></script>
-    <script src="dynamic_cartograffect.js"></script>
     <script src="script.js"></script>
     <script src="bilingual_modal.js"></script>
     <script src="command_palette.js"></script>
