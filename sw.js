@@ -1,10 +1,10 @@
 /**
  * CARTOGRAFFECT — Service Worker (PWA & Offline Scientific Archive)
- * Version: v3.0.0-r7
+ * Version: v3.0.0-r8
  * License: AGPL-3.0-or-later
  */
 
-const CACHE_NAME = 'cartograffect-v3.0.0-r7';
+const CACHE_NAME = 'cartograffect-v3.0.0-r8';
 
 const PRECACHE_ASSETS = [
   './',

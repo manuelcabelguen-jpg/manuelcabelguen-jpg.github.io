@@ -1,0 +1,68 @@
+{
+  "01-boussole-interieure": {
+    "filename": "01-boussole-interieure.jpg",
+    "width": 1400,
+    "height": 787,
+    "kb": 115.7
+  },
+  "02-origines-spinoza-descartes": {
+    "filename": "02-origines-spinoza-descartes.jpg",
+    "width": 1600,
+    "height": 686,
+    "kb": 164.2
+  },
+  "03-cerveau-predictif-ecart": {
+    "filename": "03-cerveau-predictif-ecart.jpg",
+    "width": 1280,
+    "height": 720,
+    "kb": 134.7
+  },
+  "04-deux-leviers-xy": {
+    "filename": "04-deux-leviers-xy.jpg",
+    "width": 1280,
+    "height": 720,
+    "kb": 88.8
+  },
+  "05-couronne-l1-manhattan": {
+    "filename": "05-couronne-l1-manhattan.jpg",
+    "width": 1280,
+    "height": 720,
+    "kb": 126.8
+  },
+  "06-elevation-conscience-z": {
+    "filename": "06-elevation-conscience-z.jpg",
+    "width": 1600,
+    "height": 686,
+    "kb": 110.1
+  },
+  "07-moteur-predictif-hero": {
+    "filename": "07-moteur-predictif-hero.jpg",
+    "width": 1200,
+    "height": 900,
+    "kb": 139.5
+  },
+  "08-noyau-affectif-hero": {
+    "filename": "08-noyau-affectif-hero.jpg",
+    "width": 1200,
+    "height": 900,
+    "kb": 138.1
+  },
+  "09-matrice-affective-hero": {
+    "filename": "09-matrice-affective-hero.jpg",
+    "width": 1200,
+    "height": 900,
+    "kb": 189.2
+  },
+  "10-taxonomie-affective-hero": {
+    "filename": "10-taxonomie-affective-hero.jpg",
+    "width": 1200,
+    "height": 900,
+    "kb": 195.0
+  },
+  "11-voyage-seuil-eveil": {
+    "filename": "11-voyage-seuil-eveil.jpg",
+    "width": 1600,
+    "height": 686,
+    "kb": 124.9
+  }
+}

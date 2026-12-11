@@ -36,7 +36,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="if(typeof katex!=='undefined'&&typeof renderMathInElement==='function'){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
     <link rel="stylesheet" href="assets/styles.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3.0.0-r8">
     <style>
         .matrix-node {
             cursor: pointer;
@@ -207,30 +207,43 @@
 
         <!-- Hero Section -->
         <section class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-950/50 via-cosmic-850 to-cosmic-900 border border-emerald-500/25 p-6 sm:p-10 shadow-2xl">
-            <div class="max-w-4xl space-y-4">
-                <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono">
-                    <span>COMPOSANTE 3 / 4</span>
-                    <span class="text-emerald-500">&bull;</span>
-                    <span>AffectiveMatrix.lean</span>
-                    <span class="text-emerald-500">&bull;</span>
-                    <span>Article §6 &amp; Fig. 3</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono">
+                        <span>COMPOSANTE 3 / 4</span>
+                        <span class="text-emerald-500">&bull;</span>
+                        <span>AffectiveMatrix.lean</span>
+                        <span class="text-emerald-500">&bull;</span>
+                        <span>Article §6 &amp; Fig. 3</span>
+                    </div>
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                        3. La Matrice Affective : Valence, Régimes Énergétiques &amp; Prototypes Z=2
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                        C'est ici que la géométrie pré-valencée du <a href="noyau-affectif.html" class="text-sky-300 underline decoration-sky-500/40 hover:text-white">Noyau Affectif</a> s'incarne en vécu subjectif structuré. En intégrant le signe de l'<strong>Attente (Axe X)</strong>, le régime du <strong>Contrôle (Axe Y)</strong> et une cause inférée, la Matrice dérive la <strong>loi de primauté hédonique lexicographique</strong>, découple la <strong>valence</strong> du <strong>régime énergétique</strong>, engendre les <strong>8 prototypes d'émotions primaires (Z=2)</strong> et gouverne leur <strong>dissipation allostatique</strong> vers le repos.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#lab-matrice-z2" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 transition-all">
+                            Explorer la Figure 3 (Z=2) ↓
+                        </a>
+                        <a href="#lab-dissipation" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition-all">
+                            Simuler la Dissipation Allostatique ↓
+                        </a>
+                        <a href="taxonomie-affective.html" class="px-4 py-2 rounded-xl bg-pink-950/60 hover:bg-pink-900/70 text-pink-200 border border-pink-500/40 text-xs sm:text-sm font-semibold transition-all">
+                            Niveau 4 : Taxonomie (176 états) &rarr;
+                        </a>
+                    </div>
                 </div>
-                <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                    3. La Matrice Affective : Valence, Régimes Énergétiques &amp; Prototypes Z=2
-                </h1>
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                    C'est ici que la géométrie pré-valencée du <a href="noyau-affectif.html" class="text-sky-300 underline decoration-sky-500/40 hover:text-white">Noyau Affectif</a> s'incarne en vécu subjectif structuré. En intégrant le signe de l'<strong>Attente (Axe X)</strong>, le régime du <strong>Contrôle (Axe Y)</strong> et une cause inférée, la Matrice dérive la <strong>loi de primauté hédonique lexicographique</strong>, découple la <strong>valence</strong> du <strong>régime énergétique</strong>, engendre les <strong>8 prototypes d'émotions primaires (Z=2)</strong> et gouverne leur <strong>dissipation allostatique</strong> vers le repos.
-                </p>
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="#lab-matrice-z2" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 transition-all">
-                        Explorer la Figure 3 (Z=2) ↓
-                    </a>
-                    <a href="#lab-dissipation" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition-all">
-                        Simuler la Dissipation Allostatique ↓
-                    </a>
-                    <a href="taxonomie-affective.html" class="px-4 py-2 rounded-xl bg-pink-950/60 hover:bg-pink-900/70 text-pink-200 border border-pink-500/40 text-xs sm:text-sm font-semibold transition-all">
-                        Niveau 4 : Taxonomie (176 états) &rarr;
-                    </a>
+                <div class="lg:col-span-5">
+                    <figure class="editorial-visual editorial-visual--hero editorial-visual--emerald">
+                        <div class="editorial-visual__frame">
+                            <img src="assets/illustrations/09-matrice-affective-hero.jpg" width="1200" height="900" alt="Illustration éditoriale d'une couronne losange émeraude portant huit foyers lumineux colorés reliés par de fines cordes dorées vers un centre apaisé" class="editorial-visual__img" loading="eager" fetchpriority="high" decoding="async">
+                        </div>
+                        <figcaption class="editorial-visual__caption">
+                            <span class="editorial-visual__tag">Composante 3 &middot; Matrice</span>
+                            <span>Huit foyers prototypiques reliés par symétrie antagoniste et trajectoires graduelles de retour au repos.</span>
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </section>

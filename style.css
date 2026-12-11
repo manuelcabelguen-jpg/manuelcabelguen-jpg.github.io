@@ -1346,6 +1346,100 @@ header.site-header {
 }
 
 /* ============================================================
+   Editorial Illustrations (Nano Banana 3 — Conceptual Visuals)
+   ============================================================ */
+.editorial-visual {
+    --ev-accent: #818cf8;
+    --ev-border: rgba(129, 140, 248, 0.28);
+    --ev-glow: rgba(99, 102, 241, 0.16);
+    margin: 0;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background-color: #070b14;
+    border: 1px solid var(--ev-border);
+    box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.editorial-visual:hover {
+    border-color: var(--ev-accent);
+    box-shadow: 0 24px 52px -20px rgba(0, 0, 0, 0.9), 0 0 36px -14px var(--ev-glow);
+}
+.editorial-visual--indigo  { --ev-accent: #a5b4fc; --ev-border: rgba(129, 140, 248, 0.30); --ev-glow: rgba(129, 140, 248, 0.28); }
+.editorial-visual--purple  { --ev-accent: #c084fc; --ev-border: rgba(168, 85, 247, 0.32);  --ev-glow: rgba(168, 85, 247, 0.28); }
+.editorial-visual--sky     { --ev-accent: #7dd3fc; --ev-border: rgba(56, 189, 248, 0.32);  --ev-glow: rgba(56, 189, 248, 0.26); }
+.editorial-visual--emerald { --ev-accent: #6ee7b7; --ev-border: rgba(16, 185, 129, 0.32);  --ev-glow: rgba(16, 185, 129, 0.26); }
+.editorial-visual--pink    { --ev-accent: #f9a8d4; --ev-border: rgba(236, 72, 153, 0.32);  --ev-glow: rgba(236, 72, 153, 0.26); }
+.editorial-visual--amber   { --ev-accent: #fcd34d; --ev-border: rgba(245, 158, 11, 0.32);  --ev-glow: rgba(245, 158, 11, 0.24); }
+
+.editorial-visual__frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background-color: #070b14;
+}
+.editorial-visual__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at center, transparent 58%, rgba(7, 11, 20, 0.55) 100%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.14) 0%, transparent 16%, transparent 82%, rgba(7, 11, 20, 0.72) 100%);
+}
+.editorial-visual--panoramic .editorial-visual__frame {
+    aspect-ratio: 21 / 9;
+    max-height: 320px;
+}
+.editorial-visual--wide .editorial-visual__frame {
+    aspect-ratio: 16 / 9;
+}
+.editorial-visual--compact .editorial-visual__frame {
+    aspect-ratio: 16 / 9;
+    max-height: 210px;
+}
+.editorial-visual--hero .editorial-visual__frame {
+    aspect-ratio: 4 / 3;
+}
+.editorial-visual__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.editorial-visual:hover .editorial-visual__img {
+    transform: scale(1.025);
+}
+.editorial-visual__caption {
+    padding: 0.65rem 0.95rem;
+    background: rgba(7, 11, 20, 0.92);
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.65rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: #cbd5e1;
+}
+.editorial-visual__tag {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ev-accent);
+    white-space: nowrap;
+}
+@media (max-width: 639px) {
+    .editorial-visual--panoramic .editorial-visual__frame {
+        aspect-ratio: 16 / 9;
+        max-height: 220px;
+    }
+}
+
+/* ============================================================
    WCAG 2.1 Accessibility: Skip Link, Focus & Reduced Motion
    ============================================================ */
 .skip-link {
@@ -1384,6 +1478,9 @@ header.site-header {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+    }
+    .editorial-visual:hover .editorial-visual__img {
+        transform: none !important;
     }
     *,
     *::before,

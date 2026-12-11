@@ -841,6 +841,53 @@ body.is-ruptured #veille-last.glitch { animation: glitch 0.42s steps(2, end) 1; 
 }
 
 /* --------------------------------------------------------------------------
+   Illustration éditoriale du seuil (Nano Banana 3)
+   -------------------------------------------------------------------------- */
+.v-seuil-visual {
+    margin: 1.6rem 0 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid rgba(129, 140, 248, 0.24);
+    background: #070b14;
+    box-shadow: 0 22px 48px -22px rgba(0, 0, 0, 0.85);
+}
+.v-seuil-visual__frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    overflow: hidden;
+    background: #070b14;
+}
+.v-seuil-visual__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at center, transparent 58%, rgba(7, 11, 20, 0.58) 100%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.12) 0%, transparent 18%, transparent 80%, rgba(7, 11, 20, 0.72) 100%);
+}
+.v-seuil-visual__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.v-seuil-visual__caption {
+    padding: 0.65rem 1rem;
+    background: rgba(7, 11, 20, 0.9);
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+@media (max-width: 639px) {
+    .v-seuil-visual__frame {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* --------------------------------------------------------------------------
    Mouvement réduit
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
