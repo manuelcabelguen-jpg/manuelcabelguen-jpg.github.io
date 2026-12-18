@@ -26,7 +26,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST = Path(__file__).resolve().parent / "illustrations_manifest.json"
-BG_RGB = (7, 11, 20)  # #070b14 cosmic canvas
+BG_RGB = (255, 255, 255)  # #ffffff archival paper canvas
 
 
 def extract_image_bytes(response: Any) -> bytes | None:

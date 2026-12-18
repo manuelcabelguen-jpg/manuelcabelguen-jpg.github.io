@@ -1,38 +1,38 @@
 /**
  * CARTOGRAFFECT — Service Worker (PWA & Offline Scientific Archive)
- * Version: v3.0.0-r8
+ * Version: v3.4.0-light
  * License: AGPL-3.0-or-later
  */
 
-const CACHE_NAME = 'cartograffect-v3.0.0-r8';
+const CACHE_NAME = 'cartograffect-v3.4.0-light';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './article.html',
-  './scholar_drive.html',
+  './syntheses.html',
   './moteur-predictif.html',
   './noyau-affectif.html',
   './matrice-affective.html',
   './taxonomie-affective.html',
   './mentions-legales.html',
   './voyage.html',
-  './emotions.html',
   './assets/styles.min.css',
   './style.css',
+  './css/syntheses.css',
   './script.js',
+  './js/syntheses.js',
   './js/compendium_payload.js',
   './js/i18n.js',
   './cartograffect_model.js',
   './cartograffect_theory.js',
   './js/tableau1b_data.js',
   './js/taxonomy_unified_explorer.js',
-  './hero_octahedron.js',
+  './voyage.css',
+  './voyage.js',
   './command_palette.js',
-  './bilingual_modal.js',
   './corpus_system.js',
   './data/site-payload.json',
-  './manifest.webmanifest'
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -84,21 +84,31 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((cached) => {
+            if (cached) return cached;
+            if (req.mode === 'navigate') {
+              return caches.match('./index.html', { ignoreSearch: true }).then((home) => home || Response.error());
+            }
+            return Response.error();
+          })
+        )
     );
     return;
   }
 
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
-        }
-        return res;
-      });
+      return fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
+          return res;
+        })
+        .catch(() => Response.error());
     })
   );
 });

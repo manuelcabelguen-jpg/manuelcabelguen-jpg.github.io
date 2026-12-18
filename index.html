@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Guard de maintenance temporaire -->
     <title>CARTOGRAFFECT | La Boussole Intérieure de nos Émotions</title>
-    <meta name="description" content="Découvrez Cartograffect, la boussole intérieure de nos émotions. Une cartographie claire et interactive de nos 176 états affectifs fondée sur le traitement prédictif. Modèle scientifique par Manuel Cabelguen (Ph. D.).">
+    <meta name="description" content="Cartograffect : boussole des émotions et taxonomie interactive en 2D/3D (198 états, 5 couches Z=0..5) fondée sur le traitement prédictif.">
     
     <link rel="canonical" href="https://www.cartograffect.com/">
 
@@ -14,13 +13,13 @@
     <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#ffffff">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.cartograffect.com/">
     <meta property="og:title" content="CARTOGRAFFECT | La Boussole Intérieure de nos Émotions">
-    <meta property="og:description" content="Découvrez Cartograffect, la boussole intérieure de nos émotions. Une cartographie claire et interactive de nos 176 états affectifs fondée sur le traitement prédictif. Modèle scientifique par Manuel Cabelguen.">
+    <meta property="og:description" content="Cartograffect : boussole des émotions et taxonomie interactive en 2D/3D (198 états, 5 couches Z=0..5) fondée sur le traitement prédictif.">
     <meta property="og:image" content="https://www.cartograffect.com/assets/og-preview.png">
     <meta property="og:locale" content="fr_FR">
 
@@ -28,7 +27,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://www.cartograffect.com/">
     <meta name="twitter:title" content="CARTOGRAFFECT | La Boussole Intérieure de nos Émotions">
-    <meta name="twitter:description" content="Découvrez Cartograffect, la boussole intérieure de nos émotions. Une cartographie claire et interactive de nos 176 états affectifs fondée sur le traitement prédictif. Modèle scientifique par Manuel Cabelguen.">
+    <meta name="twitter:description" content="Cartograffect : boussole des émotions et taxonomie interactive en 2D/3D (198 états, 5 couches Z=0..5) fondée sur le traitement prédictif.">
     <meta name="twitter:image" content="https://www.cartograffect.com/assets/og-preview.png">
 
     <!-- Schema.org JSON-LD -->
@@ -58,23 +57,12 @@
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="assets/styles.min.css">
     
-    <!-- D3.js (deferred to prevent render-blocking) -->
-    <script defer src="https://d3js.org/d3.v7.min.js"></script>
-    
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=3.0.0-r8">
+    <link rel="stylesheet" href="style.css?v=3.4.0-light">
 </head>
 <body class="bg-cosmic-900 text-slate-200 min-h-screen selection:bg-purple-600 selection:text-white">
+    <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
     <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
-
-    <!-- Fullscreen Title Particle Animation (Optional / Replayable) -->
-    <div id="title-screen" class="fixed inset-0 bg-cosmic-900 z-50 flex-col items-center justify-center cursor-pointer transition-opacity duration-700 hidden" style="display: none;">
-        <svg id="title-animation" class="w-full h-full"></svg>
-        <div class="absolute bottom-8 text-xs tracking-wider uppercase text-slate-300 bg-slate-800/90 px-5 py-2.5 rounded-full border border-slate-700/80 shadow-xl backdrop-blur-md hover:bg-slate-700 hover:text-white hover:border-purple-500/50 transition-all duration-300 flex items-center gap-2">
-            <span>Passer l'introduction &rarr;</span>
-            <kbd class="px-1.5 py-0.5 text-[10px] bg-slate-900/80 border border-slate-600/60 rounded text-slate-400">Échap</kbd>
-        </div>
-    </div>
 
     <!-- Main Content Container (Instantly visible for immediate value and top LCP performance) -->
     <div id="main-content" class="flex flex-col min-h-screen w-full opacity-100 transition-opacity duration-500">
@@ -92,15 +80,16 @@
 
             <!-- Desktop Primary Navigation -->
             <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-1">
-                <a href="index.html" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/35 transition-colors">Accueil</a>
-                <a href="voyage.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors inline-flex items-center gap-1.5" title="Parcours expérientiel guidé (2 min)">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/35 transition-colors whitespace-nowrap">Accueil</a>
+                <a href="voyage.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap" title="Parcours expérientiel guidé (2 min)">
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                     <span>Le Voyage</span>
                 </a>
+                <a href="syntheses.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">Synth&egrave;ses</a>
 
                 <!-- Le Modèle Dropdown -->
                 <div class="relative" id="modelDropdownWrapper">
-                    <button type="button" id="modelDropdownBtn" aria-expanded="false" aria-haspopup="true" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors inline-flex items-center gap-1">
+                    <button type="button" id="modelDropdownBtn" aria-expanded="false" aria-haspopup="true" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors inline-flex items-center gap-1 whitespace-nowrap">
                         <span>Le Mod&egrave;le</span>
                         <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                     </button>
@@ -130,14 +119,14 @@
                             <span class="w-6 h-6 rounded-md bg-pink-500/20 border border-pink-500/35 text-pink-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">4</span>
                             <div>
                                 <div class="text-xs font-semibold text-white">Taxonomie Affective</div>
-                                <div class="text-[11px] text-slate-400">176 &eacute;tats, strates Z=0..7 &amp; carte 2D/3D</div>
+                                <div class="text-[11px] text-slate-400">5 couches (Z=0..5) &amp; carte 2D/3D</div>
                             </div>
                         </a>
                     </div>
                 </div>
 
-                <a href="article.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">L'Article</a>
-                <a href="scholar_drive.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Corpus &amp; Preuves</a>
+                <a href="article.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">L'Article</a>
+                <a href="scholar_drive.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">Corpus &amp; Preuves</a>
             </nav>
 
             <!-- Action Controls -->
@@ -148,13 +137,14 @@
                     <kbd class="hidden xl:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-slate-800 text-slate-400 rounded border border-slate-700">&#8984;K</kbd>
                 </button>
 
-                <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-colors" title="English / Français Summary">
+                <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-colors whitespace-nowrap" title="English / Français Summary" aria-label="FR | EN (UI only)">
                     <svg class="w-3.5 h-3.5 text-indigo-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-                    <span>FR | EN (UI only)</span>
+                    <span class="lang-label-full">FR | EN (UI only)</span>
+                    <span class="lang-label-short" aria-hidden="true">FR | EN</span>
                 </button>
 
-                <a href="taxonomie-affective.html#carte-interactive" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-sm transition-colors">
-                    <span>Carte 176</span>
+                <a href="taxonomie-affective.html#carte-interactive" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-sm transition-colors whitespace-nowrap">
+                    <span>Carte 2D/3D</span>
                     <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
                 </a>
 
@@ -181,11 +171,12 @@
             </button>
 
             <a href="voyage.html"><span class="menu-dot bg-amber-400"></span>Le Voyage affectif (2 min)</a>
+            <a href="syntheses.html"><span class="menu-dot bg-indigo-500"></span>Synth&egrave;ses Visuelles</a>
             <a href="index.html"><span class="menu-dot bg-indigo-400"></span>Accueil</a>
             <a href="moteur-predictif.html"><span class="menu-dot bg-purple-400"></span>1. Moteur Pr&eacute;dictif</a>
             <a href="noyau-affectif.html"><span class="menu-dot bg-sky-400"></span>2. Noyau Affectif (X,Y,Z)</a>
             <a href="matrice-affective.html"><span class="menu-dot bg-emerald-400"></span>3. Matrice Affective</a>
-            <a href="taxonomie-affective.html"><span class="menu-dot bg-pink-400"></span>4. Taxonomie (176 &eacute;tats)</a>
+            <a href="taxonomie-affective.html"><span class="menu-dot bg-pink-400"></span>4. Taxonomie (5 couches &middot; Z=0..5)</a>
             <a href="article.html"><span class="menu-dot bg-slate-300"></span>L'Article Scientifique</a>
             <a href="scholar_drive.html"><span class="menu-dot bg-slate-400"></span>Corpus &amp; Preuves formelles</a>
             <a href="mentions-legales.html"><span class="menu-dot bg-slate-500"></span>Mentions L&eacute;gales &amp; PI</a>
@@ -194,28 +185,30 @@
 
         <!-- Hero Section: Résumé Vulgarisé de l'Article Scientifique Fondateur -->
         <main id="contenu-principal" class="flex-grow">
-            <section id="hero-resume" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <section id="hero-resume" class="page-section hero-editorial-band max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-7">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
                     
                     <!-- Left Column: Résumé Vulgarisé & Vision Fondamentale -->
-                    <div class="lg:col-span-7 space-y-6">
+                    <div class="lg:col-span-7 space-y-4">
                         <div>
-                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-purple-900/50 text-purple-300 border border-purple-500/30 mb-3">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-purple-900/50 text-purple-300 border border-purple-500/30 mb-2">
                                 <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
                                 Sciences Cognitives &bull; Psychologie des Émotions
                             </div>
                             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black tracking-tight text-white leading-tight">
                                 La Boussole Intérieure de nos <span class="bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400 bg-clip-text text-transparent">Émotions</span>
                             </h1>
-                            <p class="text-sm sm:text-base font-semibold text-purple-200 mt-2">
+                            <p class="text-sm sm:text-base font-semibold text-purple-200 mt-1.5">
                                 Comprendre, cartographier et modéliser ce que nous ressentons : une architecture théorique formalisée des processus affectifs en inférence active
                             </p>
-                            <div class="inline-flex flex-wrap items-center gap-2 mt-3 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-purple-500/20 text-xs text-slate-300">
-                                <span class="font-bold text-white">Manuel Cabelguen</span>
-                                <span class="text-slate-500">&bull;</span>
-                                <span>Ph. D. en psychologie, <span data-payload="author_affiliation">Psychologue clinicien, chercheur indépendant en psychologie, Sainte-Agathe-des-Monts, Québec, Canada</span></span>
-                                <span class="text-slate-500">&bull;</span>
-                                <span class="text-purple-300 font-mono font-medium">CARTOGRAFFECT &bull; OPIC n° 1233199 (expression littéraire et graphique) &bull; V3 = 0 (non diagnostique)</span>
+                            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mt-2.5 px-3 py-2 rounded-xl bg-slate-900/80 border border-purple-500/20 text-xs text-slate-300">
+                                <span class="font-bold text-white whitespace-nowrap">Manuel Cabelguen</span>
+                                <span class="text-slate-400">Ph. D. en psychologie, <span data-payload="author_affiliation">Psychologue clinicien, chercheur indépendant en psychologie, Sainte-Agathe-des-Monts, Québec, Canada</span></span>
+                                <span class="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-purple-300 font-mono text-[11px] font-medium">
+                                    <span class="px-1.5 py-0.5 rounded bg-purple-950/60 border border-purple-500/30 whitespace-nowrap">CARTOGRAFFECT</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-800/70 border border-slate-700/60 whitespace-nowrap">OPIC n° 1233199</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-800/70 border border-slate-700/60 whitespace-nowrap">Modèle théorique (non diagnostique)</span>
+                                </span>
                             </div>
                         </div>
 
@@ -242,7 +235,7 @@
                         </div>
 
                         <!-- Synthèse vulgarisée -->
-                        <div class="space-y-3 text-slate-300 text-sm leading-relaxed">
+                        <div class="space-y-2 text-slate-300 text-xs sm:text-sm leading-relaxed">
                             <p>
                                 <strong>L'hypothèse du cerveau prédictif :</strong> Notre cerveau ne subit pas passivement le monde. Il anticipe en permanence ce qui devrait se produire. Dès qu'un événement imprévu survient, une <em>surprise</em> (énergie libre) jaillit.
                             </p>
@@ -264,6 +257,10 @@
                                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                                 <span>Découvrir le Modèle (1 &rarr; 4)</span>
                             </a>
+                            <a href="syntheses.html" class="px-4 py-3 rounded-xl font-bold text-slate-100 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-indigo-500/35 shadow-lg transition-all text-xs sm:text-sm flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+                                <span>Synth&egrave;ses Visuelles</span>
+                            </a>
                         </div>
                     </div>
 
@@ -284,12 +281,12 @@
                             </div>
 
                             <p class="text-xs text-slate-300 leading-relaxed">
-                                Le modèle se déploie étape par étape&nbsp;: de l'écart de prédiction initial jusqu'à la cartographie interactive 2D/3D complète des 176 états.
+                                Le modèle se déploie étape par étape&nbsp;: de l'écart de prédiction initial jusqu'à la taxonomie à 5 couches (2D/3D, Z=0..5).
                             </p>
 
                             <figure class="editorial-visual editorial-visual--compact editorial-visual--indigo">
                                 <div class="editorial-visual__frame">
-                                    <img src="assets/illustrations/01-boussole-interieure.jpg" width="1400" height="787" alt="Illustration éditoriale d'une boussole céleste en losange lumineux indigo, violet, bleu ciel et ambre sur fond nocturne" class="editorial-visual__img" loading="eager" fetchpriority="high" decoding="async">
+                                    <img src="assets/illustrations/01-boussole-interieure.jpg?v=3.1" width="1400" height="787" alt="Illustration scientifique sur fond blanc d'une boussole architecturale en losanges de Manhattan imbriqués aux lavis indigo, céruléen, émeraude et ambre" class="editorial-visual__img" loading="eager" fetchpriority="high" decoding="async">
                                 </div>
                                 <figcaption class="editorial-visual__caption">
                                     <span class="editorial-visual__tag">Boussole intérieure</span>
@@ -335,10 +332,10 @@
                                     <span class="w-7 h-7 rounded-lg bg-pink-500/20 border border-pink-500/35 text-pink-300 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
                                     <div class="min-w-0 flex-1">
                                         <div class="text-xs font-bold text-white flex items-center justify-between gap-2">
-                                            <span>Taxonomie Affective (176 États)</span>
+                                            <span>Taxonomie Affective (5 couches)</span>
                                             <span class="text-[11px] text-pink-300 group-hover:text-white transition-colors">&rarr;</span>
                                         </div>
-                                        <div class="text-[11px] text-slate-400 mt-0.5">Carte interactive unifiée 2D/3D, 8 strates &amp; simulateur</div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">Carte interactive 2D/3D (Z=0..5) &middot; 198 états</div>
                                     </div>
                                 </a>
                             </div>
@@ -350,11 +347,37 @@
                                     &bull;
                                     <span data-payload="theorems_substantial">148</span> th.
                                 </span>
-                                <span>Z &isin; {0,1,2} canonique &bull; V3 = 0</span>
+                                <span>Z &isin; {0,1,2} canonique &bull; Modèle théorique</span>
                             </div>
                         </div>
                     </div>
 
+                </div>
+            </section>
+
+            <!-- Bandeau de Métriques Clés (Style monographique INTACT) -->
+            <section aria-label="Repères quantitatifs du modèle" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+                <div class="metrics-band">
+                    <div class="metric-tile" style="--metric-accent: #4338ca;">
+                        <div class="metric-tile__kicker">Noyau canonique v3.0</div>
+                        <div class="metric-tile__value"><span data-payload="canonical_states_count">11</span> états</div>
+                        <div class="metric-tile__sub">Discrétisation Z &isin; {0, 1, 2} : 3 opérateurs centraux &amp; 8 prototypes</div>
+                    </div>
+                    <div class="metric-tile" style="--metric-accent: #0369a1;">
+                        <div class="metric-tile__kicker">Taxonomie 5 couches</div>
+                        <div class="metric-tile__value">198 états</div>
+                        <div class="metric-tile__sub">Carte interactive 2D/3D (Z=0..5) &middot; 96 paires antagonistes</div>
+                    </div>
+                    <div class="metric-tile" style="--metric-accent: #047857;">
+                        <div class="metric-tile__kicker">Preuve mécanisée</div>
+                        <div class="metric-tile__value"><span data-payload="theorems_substantial">148</span> théorèmes</div>
+                        <div class="metric-tile__sub"><span data-payload="reference_prover">Lean 4</span> (<span data-payload="prover_version">4.35.0</span>) · <span data-payload="normative_modules_count">8</span> modules · <code data-payload="sorry_count">0</code> sorry</div>
+                    </div>
+                    <div class="metric-tile" style="--metric-accent: #b45309;">
+                        <div class="metric-tile__kicker">Statut épistémique</div>
+                        <div class="metric-tile__value">Modèle théorique</div>
+                        <div class="metric-tile__sub">Cadre non diagnostique · <span data-payload="predictions_count">5</span> prédictions P1–P5</div>
+                    </div>
                 </div>
             </section>
 
@@ -363,16 +386,69 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <nav class="sticky-tabs-track" aria-label="Sommaire rapide de la page d'accueil">
                         <a href="#hero-resume" class="sticky-tab-btn active">Boussole</a>
+                        <a href="#syntheses-visuelles" class="sticky-tab-btn">Synth&egrave;ses</a>
                         <a href="#ancres-epistemologiques" class="sticky-tab-btn">Origines</a>
                         <a href="#partie-moteur-predictif" class="sticky-tab-btn">1. Moteur Pr&eacute;dictif</a>
                         <a href="#partie-noyau-affectif" class="sticky-tab-btn">2. Les 2 Leviers (X, Y)</a>
                         <a href="#partie-matrice-couronnes" class="sticky-tab-btn">3. Norme L&#8321;</a>
-                        <a href="#partie-palier-conscience" class="sticky-tab-btn">4. Strates Z=0..7</a>
+                        <a href="#partie-palier-conscience" class="sticky-tab-btn">4. Strates Z=0..5</a>
                         <a href="#architecture-scientifique" class="sticky-tab-btn">5. Architecture &amp; Preuves</a>
                         <a href="#section-applications-citation" class="sticky-tab-btn">6. Pour Qui &amp; Citation</a>
                     </nav>
                 </div>
             </div>
+
+            <!-- ======================================================== -->
+            <!-- SECTION : SYNTHÈSES SCIENTIFIQUES (v3.0.0)               -->
+            <!-- ======================================================== -->
+            <section id="syntheses-visuelles" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div class="max-w-2xl space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-indigo-950/60 text-indigo-300 border border-indigo-500/30">
+                                <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                                Synth&egrave;ses Scientifiques &bull; v3.0.0
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-heading font-black text-white leading-tight">
+                                Synth&egrave;ses structur&eacute;es de l&rsquo;architecture th&eacute;orique
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                                Deux supports compl&eacute;mentaires synchronis&eacute;s avec le noyau formel v3.0.0 : une pr&eacute;sentation th&eacute;orique en 8 planches et quatre planches sch&eacute;matiques annot&eacute;es.
+                            </p>
+                        </div>
+                        <a href="syntheses.html" class="px-4 py-2.5 rounded-xl font-bold text-xs text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-sm transition-colors inline-flex items-center gap-2 self-start md:self-auto shrink-0">
+                            <span>Acc&eacute;der aux Synth&egrave;ses</span>
+                            <span>&rarr;</span>
+                        </a>
+                    </div>
+
+                    <div class="syn-home-triptych">
+                        <a href="syntheses.html#presentation" class="syn-home-card">
+                            <div class="syn-home-card__thumb">
+                                <img src="assets/illustrations/13-planche-couronne-rolls.jpg" width="1200" height="900" alt="Planche schématique de la couronne losange de Manhattan en quatre quadrants" loading="lazy" decoding="async">
+                            </div>
+                            <div class="syn-home-card__body">
+                                <span class="syn-home-card__kicker">01 &middot; Expos&eacute; structur&eacute;</span>
+                                <h3 class="syn-home-card__title">Pr&eacute;sentation th&eacute;orique en 8 planches</h3>
+                                <p class="syn-home-card__desc">Expos&eacute; formel, couronne interactive Z=2, notes m&eacute;thodologiques, vue grille et export PDF.</p>
+                                <span class="syn-home-card__cta">Consulter la pr&eacute;sentation &rarr;</span>
+                            </div>
+                        </a>
+
+                        <a href="syntheses.html#planches" class="syn-home-card">
+                            <div class="syn-home-card__thumb">
+                                <img src="assets/illustrations/12-planche-circuit-affectif.jpg" width="1400" height="787" alt="Planche schématique horizontale du circuit affectif de Cartograffect" loading="lazy" decoding="async">
+                            </div>
+                            <div class="syn-home-card__body">
+                                <span class="syn-home-card__kicker">02 &middot; Planches annot&eacute;es</span>
+                                <h3 class="syn-home-card__title">4 Planches sch&eacute;matiques de synth&egrave;se</h3>
+                                <p class="syn-home-card__desc">Circuit complet, bijection de Rolls (2014), dynamique Options 2a/3b et partition &eacute;pist&eacute;mique V1 / V2 / V3.</p>
+                                <span class="syn-home-card__cta">Consulter les planches &rarr;</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
 
             <!-- ======================================================== -->
             <!-- SECTION : LES ANCRES ÉPISTÉMOLOGIQUES DE LA SCIENCE DES AFFECTS -->
@@ -396,7 +472,7 @@
 
                     <figure class="editorial-visual editorial-visual--panoramic editorial-visual--amber">
                         <div class="editorial-visual__frame">
-                            <img src="assets/illustrations/02-origines-spinoza-descartes.jpg" width="1600" height="686" alt="Illustration panoramique éditoriale reliant une lentille optique géométrique ambre et violette à des ondes concentriques apaisantes bleu ciel" class="editorial-visual__img" loading="lazy" decoding="async">
+                            <img src="assets/illustrations/02-origines-spinoza-descartes.jpg?v=3.1" width="1600" height="686" alt="Illustration panoramique sur fond blanc reliant une lentille optique en laiton et cristal (Spinoza) à des ondes concentriques céruléennes apaisées (Descartes)" class="editorial-visual__img" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="editorial-visual__caption">
                             <span class="editorial-visual__tag">Origines philosophiques</span>
@@ -428,12 +504,12 @@
                                     «&nbsp;Je me suis appliqué à ne pas rire des actions humaines, à ne pas les déplorer, ni à les détester, mais à les <strong>comprendre</strong>. J'ai considéré les affects non comme des vices, mais comme des propriétés qui appartiennent à la nature humaine.&nbsp;»
                                 </blockquote>
                                 <p class="text-xs text-slate-400">
-                                    <strong class="text-purple-300">L'apport Cartograffect&nbsp;:</strong> L'émotion n'est pas une faute morale : le modèle la formalise comme un <em>postulat géométrique heuristique</em> d'allocation attentionnelle (en attente de corroboration empirique V3).
+                                    <strong class="text-purple-300">L'apport Cartograffect&nbsp;:</strong> L'émotion n'est pas une faute morale : le modèle la formalise comme un <em>postulat géométrique heuristique</em> d'allocation attentionnelle.
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
                                 <span>Traité politique, Chap. I, § 4</span>
-                                <button onclick="copyEpistemoQuote('spinoza', this)" class="px-2 py-1 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-500/40 text-purple-200 text-[10px] font-sans font-semibold transition-all">
+                                <button type="button" onclick="copyEpistemoQuote('spinoza', this)" class="px-2 py-1 rounded bg-purple-950/80 hover:bg-purple-900 border border-purple-500/40 text-purple-200 text-[10px] font-sans font-semibold transition-all">
                                     Copier citation
                                 </button>
                             </div>
@@ -465,7 +541,7 @@
                             </div>
                             <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-400">
                                 <span>Les Passions de l'Âme, Art. 46 &amp; 211</span>
-                                <button onclick="copyEpistemoQuote('descartes', this)" class="px-2 py-1 rounded bg-sky-950/80 hover:bg-sky-900 border border-sky-500/40 text-sky-200 text-[10px] font-sans font-semibold transition-all">
+                                <button type="button" onclick="copyEpistemoQuote('descartes', this)" class="px-2 py-1 rounded bg-sky-950/80 hover:bg-sky-900 border border-sky-500/40 text-sky-200 text-[10px] font-sans font-semibold transition-all">
                                     Copier citation
                                 </button>
                             </div>
@@ -507,7 +583,7 @@
 
                         <figure class="editorial-visual editorial-visual--wide editorial-visual--purple">
                             <div class="editorial-visual__frame">
-                                <img src="assets/illustrations/03-cerveau-predictif-ecart.jpg" width="1280" height="720" alt="Illustration éditoriale d'ondes descendantes violettes rencontrant un flux montant bleu ciel et produisant une étincelle dorée au centre" class="editorial-visual__img" loading="lazy" decoding="async">
+                                <img src="assets/illustrations/03-cerveau-predictif-ecart.jpg?v=3.1" width="1280" height="720" alt="Planche scientifique sur fond blanc d'ondes descendantes indigo rencontrant un flux sensoriel céruléen et produisant une interférence or-terracotta ramifiée en deux arcs de résolution" class="editorial-visual__img" loading="lazy" decoding="async">
                             </div>
                             <figcaption class="editorial-visual__caption">
                                 <span class="editorial-visual__tag">Écart de prédiction</span>
@@ -552,50 +628,42 @@
 
                             <!-- SVG Explanatory Diagram -->
                             <div class="relative w-full aspect-[4/3] max-w-[480px] mx-auto flex items-center justify-center">
-                                <svg viewBox="0 0 500 360" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+                                <svg viewBox="0 0 500 360" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <defs>
                                         <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                             <path d="M 0 1 L 10 5 L 0 9 z" fill="context-stroke"/>
                                         </marker>
-                                        <linearGradient id="gradTopDown" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.8"/>
-                                            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.8"/>
-                                        </linearGradient>
-                                        <linearGradient id="gradBottomUp" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#ec4899" stop-opacity="0.8"/>
-                                            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.8"/>
-                                        </linearGradient>
                                     </defs>
 
                                     <!-- Modèle interne / Croyances Box -->
-                                    <rect x="140" y="20" width="220" height="60" rx="12" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="2"/>
-                                    <text x="250" y="45" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">MODÈLE INTERNE &amp; CROYANCES</text>
-                                    <text x="250" y="65" fill="#c4b5fd" font-size="10" text-anchor="middle" font-family="sans-serif">Prédictions &bull; Croyances antérieures</text>
+                                    <rect x="135" y="20" width="230" height="60" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2"/>
+                                    <text x="250" y="45" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle" font-family="Inter, sans-serif">MODÈLE INTERNE &amp; CROYANCES</text>
+                                    <text x="250" y="65" fill="#5b21b6" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">Prédictions &bull; Croyances antérieures</text>
 
                                     <!-- Downward Prediction Arrow -->
-                                    <path d="M 210 85 L 210 145" stroke="#8b5cf6" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
-                                    <text x="135" y="120" fill="#a78bfa" font-size="10" font-weight="bold" font-family="sans-serif">1. Prédiction (Top-Down)</text>
+                                    <path d="M 210 85 L 210 142" stroke="#6d28d9" stroke-width="2.8" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+                                    <text x="198" y="118" fill="#5b21b6" font-size="10" font-weight="bold" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">1. Prédiction (Top-Down)</text>
 
                                     <!-- Central Error Detector (Comparator) -->
-                                    <circle cx="250" cy="180" r="45" fill="#0f172a" stroke="#ec4899" stroke-width="3"/>
-                                    <text x="250" y="175" fill="#f43f5e" font-size="11" font-weight="bold" text-anchor="middle" font-family="sans-serif">COMPARAISON</text>
-                                    <text x="250" y="195" fill="#ffffff" font-size="13" font-weight="black" text-anchor="middle" font-family="sans-serif">&Delta; ÉCART</text>
+                                    <circle cx="250" cy="180" r="45" fill="#ffffff" stroke="#be123c" stroke-width="2.8"/>
+                                    <text x="250" y="175" fill="#be123c" font-size="11" font-weight="bold" text-anchor="middle" font-family="Inter, sans-serif">COMPARAISON</text>
+                                    <text x="250" y="195" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle" font-family="Inter, sans-serif">&Delta; ÉCART</text>
 
                                     <!-- Upward Sensory Arrow -->
-                                    <path d="M 290 275 L 290 225" stroke="#ec4899" stroke-width="3" marker-end="url(#arrow)"/>
-                                    <text x="365" y="250" fill="#f472b6" font-size="10" font-weight="bold" font-family="sans-serif">2. Signaux du Monde</text>
+                                    <path d="M 290 275 L 290 228" stroke="#be185d" stroke-width="2.8" marker-end="url(#arrow)"/>
+                                    <text x="302" y="254" fill="#be185d" font-size="10" font-weight="bold" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">2. Signaux du Monde</text>
 
                                     <!-- Reality / Sensory Inputs Box -->
-                                    <rect x="140" y="280" width="220" height="60" rx="12" fill="#182235" stroke="#38bdf8" stroke-width="2"/>
-                                    <text x="250" y="305" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">MONDE EXTÉRIEUR &amp; CORPS</text>
-                                    <text x="250" y="325" fill="#7dd3fc" font-size="10" text-anchor="middle" font-family="sans-serif">Flux sensoriels réels (Bottom-Up)</text>
+                                    <rect x="135" y="280" width="230" height="60" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+                                    <text x="250" y="305" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle" font-family="Inter, sans-serif">MONDE EXTÉRIEUR &amp; CORPS</text>
+                                    <text x="250" y="325" fill="#0369a1" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">Flux sensoriels réels (Bottom-Up)</text>
 
                                     <!-- Resolution Pathways (Left = Action, Right = Update) -->
-                                    <path d="M 205 180 Q 70 180 70 280" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="4,4"/>
-                                    <text x="70" y="165" fill="#4ade80" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">Action (Changer le monde)</text>
+                                    <path d="M 205 180 Q 70 180 70 280" fill="none" stroke="#059669" stroke-width="2.4" stroke-dasharray="4,4"/>
+                                    <text x="72" y="165" fill="#047857" font-size="10" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">Action (Changer le monde)</text>
 
-                                    <path d="M 295 180 Q 430 180 430 80" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="4,4"/>
-                                    <text x="430" y="195" fill="#facc15" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">Mise à jour (Changer d'avis)</text>
+                                    <path d="M 295 180 Q 430 180 430 80" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="4,4"/>
+                                    <text x="428" y="195" fill="#b45309" font-size="10" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">Mise à jour (Changer d'avis)</text>
                                 </svg>
                             </div>
 
@@ -686,7 +754,7 @@
 
                             <figure class="editorial-visual editorial-visual--compact editorial-visual--sky">
                                 <div class="editorial-visual__frame">
-                                    <img src="assets/illustrations/04-deux-leviers-xy.jpg" width="1280" height="720" alt="Illustration éditoriale de deux axes lumineux orthogonaux formant quatre quadrants atmosphériques en violet, bleu ciel, émeraude et carmin" class="editorial-visual__img" loading="lazy" decoding="async">
+                                    <img src="assets/illustrations/04-deux-leviers-xy.jpg?v=3.1" width="1280" height="720" alt="Composition géométrique sur fond blanc de deux axes orthogonaux contrastant rubans ascendants indigo, strates ardoise, lamelles translucides céruléennes et blocs minéraux terracotta" class="editorial-visual__img" loading="lazy" decoding="async">
                                 </div>
                                 <figcaption class="editorial-visual__caption">
                                     <span class="editorial-visual__tag">Deux leviers (X, Y)</span>
@@ -780,12 +848,11 @@
 
                         <div class="p-4 rounded-2xl bg-cosmic-900 border border-emerald-500/40 font-mono text-center space-y-2">
                             <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-                                <span class="px-3 py-1 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-base sm:text-xl font-black text-emerald-300 tracking-wider">
+                                <span class="px-3 py-1 rounded-xl bg-emerald-950/70 border border-emerald-500/40 text-base sm:text-xl font-black text-emerald-300 tracking-wider whitespace-nowrap">
                                     |X| + |Y| = 2Z - 2
                                 </span>
-                                <span class="text-emerald-400/80 font-sans text-sm" aria-hidden="true">&bull;</span>
-                                <span class="px-3 py-1 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-sm sm:text-lg font-bold text-emerald-400/95 tracking-wide">
-                                    N(Z) = 8(Z - 1) <span class="text-xs font-medium text-slate-400">(pour Z &ge; 2)</span>
+                                <span class="px-3 py-1 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-sm sm:text-lg font-bold text-emerald-400/95 tracking-wide whitespace-nowrap">
+                                    N(Z) = 8(Z - 1) <span class="text-xs font-medium text-slate-400 whitespace-nowrap">(pour Z &ge; 2)</span>
                                 </span>
                             </div>
                             <div class="text-xs text-slate-400">
@@ -795,7 +862,7 @@
 
                         <figure class="editorial-visual editorial-visual--wide editorial-visual--emerald">
                             <div class="editorial-visual__frame">
-                                <img src="assets/illustrations/05-couronne-l1-manhattan.jpg" width="1280" height="720" alt="Illustration éditoriale d'un losange lumineux émeraude et or suspendu au-dessus d'une grille orthogonale nocturne" class="editorial-visual__img" loading="lazy" decoding="async">
+                                <img src="assets/illustrations/05-couronne-l1-manhattan.jpg?v=3.1" width="1280" height="720" alt="Vue isométrique sur fond blanc d'un périmètre losange de Manhattan émeraude et or flottant au-dessus d'une grille cartésienne fine" class="editorial-visual__img" loading="lazy" decoding="async">
                             </div>
                             <figcaption class="editorial-visual__caption">
                                 <span class="editorial-visual__tag">Géométrie L₁</span>
@@ -811,7 +878,7 @@
                                 Sur le plan psychologique, c'est identique : si vous concentrez toute votre énergie dans l'action sur la situation (|Y| = 2), il ne reste plus de ressource pour réviser votre attente (|X| = 0). C'est l'axe axial de la <strong>Joie</strong> (monde conquis) ou de la <strong>Tristesse</strong> (monde perdu).
                             </p>
                             <p class="text-slate-400 text-xs">
-                                Le cœur normatif v3.0 se limite à la discrétisation canonique <strong>Z &isin; {0, 1, 2}</strong> (<strong>11 états</strong> : 3 opérateurs centraux et 8 prototypes primaires) dans une profondeur continue <strong>Z &isin; [0, 5]</strong>. Le pavage de <strong>176 entrées</strong> (8 opérateurs et 168 positions sur Z=0..7) relève d'une <strong>annexe géométrique exploratoire</strong>.
+                                Le cœur normatif v3.0 se limite à la discrétisation canonique <strong>Z &isin; {0, 1, 2}</strong> (<strong>11 états</strong> : 3 opérateurs centraux et 8 prototypes primaires) et se déploie dans la taxonomie hiérarchique à <strong>5 couches (Z=0..5)</strong> comptant 6 opérateurs centraux et 198 positions.
                             </p>
                         </div>
                     </div>
@@ -826,51 +893,43 @@
 
                             <!-- SVG Diamond of Manhattan Ring -->
                             <div class="relative w-full aspect-square max-w-[420px] mx-auto flex items-center justify-center">
-                                <svg viewBox="-140 -140 280 280" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+                                <svg viewBox="-204 -146 408 292" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                     <!-- Axes -->
-                                    <line x1="-120" y1="0" x2="120" y2="0" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
-                                    <line x1="0" y1="-120" x2="0" y2="120" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                    <line x1="-122" y1="0" x2="122" y2="0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
+                                    <line x1="0" y1="-122" x2="0" y2="122" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,4"/>
 
                                     <!-- Manhattan Diamond line (|X|+|Y|=100) -->
-                                    <polygon points="0,-100 100,0 0,100 -100,0" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="2,2"/>
+                                    <polygon points="0,-100 100,0 0,100 -100,0" fill="rgba(5, 150, 105, 0.05)" stroke="#059669" stroke-width="2.2" stroke-dasharray="3,2"/>
 
                                     <!-- Center Operator Anticipation (0,0,2) -->
-                                    <circle cx="0" cy="0" r="14" fill="#6d28d9" stroke="#a78bfa" stroke-width="2"/>
-                                    <text x="0" y="4" fill="#ffffff" font-size="8" font-weight="bold" text-anchor="middle" font-family="sans-serif">ANTICIPATION</text>
+                                    <rect x="-36" y="-10" width="72" height="20" rx="10" fill="#4338ca" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="0" y="3" fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle" font-family="Inter, sans-serif">ANTICIPATION</text>
 
                                     <!-- 4 Axial Emotions (Joie, Tristesse, Courage, Peur) -->
-                                    <!-- Top: Joie (0, +2) -->
-                                    <circle cx="0" cy="-100" r="12" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
-                                    <text x="0" y="-115" fill="#facc15" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">JOIE (0, +2)</text>
+                                    <circle cx="0" cy="-100" r="11" fill="#d97706" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="0" y="-119" fill="#b45309" font-size="9.5" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">JOIE (0, +2)</text>
 
-                                    <!-- Bottom: Tristesse (0, -2) -->
-                                    <circle cx="0" cy="100" r="12" fill="#3b82f6" stroke="#93c5fd" stroke-width="2"/>
-                                    <text x="0" y="125" fill="#60a5fa" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">TRISTESSE (0, -2)</text>
+                                    <circle cx="0" cy="100" r="11" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="0" y="126" fill="#1d4ed8" font-size="9.5" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">TRISTESSE (0, &minus;2)</text>
 
-                                    <!-- Right: Courage (+2, 0) -->
-                                    <circle cx="100" cy="0" r="12" fill="#06b6d4" stroke="#a5f3fc" stroke-width="2"/>
-                                    <text x="105" y="-12" fill="#22d3ee" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">COURAGE (+2, 0)</text>
+                                    <circle cx="100" cy="0" r="11" fill="#0891b2" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="114" y="-12" fill="#0e7490" font-size="9.2" font-weight="bold" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">COURAGE (+2, 0)</text>
 
-                                    <!-- Left: Peur (-2, 0) -->
-                                    <circle cx="-100" cy="0" r="12" fill="#a855f7" stroke="#e9d5ff" stroke-width="2"/>
-                                    <text x="-105" y="-12" fill="#c084fc" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">PEUR (-2, 0)</text>
+                                    <circle cx="-100" cy="0" r="11" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="-114" y="-12" fill="#6d28d9" font-size="9.2" font-weight="bold" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">PEUR (&minus;2, 0)</text>
 
                                     <!-- 4 Diagonal Emotions -->
-                                    <!-- Top-Left: Colère (-1, +1) -->
-                                    <circle cx="-50" cy="-50" r="10" fill="#ef4444" stroke="#fca5a5" stroke-width="1.5"/>
-                                    <text x="-65" y="-62" fill="#f87171" font-size="9" font-weight="bold" text-anchor="middle" font-family="sans-serif">COLÈRE (-1,+1)</text>
+                                    <circle cx="-50" cy="-50" r="9.5" fill="#e11d48" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="-63" y="-61" fill="#be123c" font-size="8.8" font-weight="bold" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">COLÈRE (&minus;1,+1)</text>
 
-                                    <!-- Top-Right: Désir (+1, +1) -->
-                                    <circle cx="50" cy="-50" r="10" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.5"/>
-                                    <text x="65" y="-62" fill="#f472b6" font-size="9" font-weight="bold" text-anchor="middle" font-family="sans-serif">DÉSIR (+1,+1)</text>
+                                    <circle cx="50" cy="-50" r="9.5" fill="#db2777" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="63" y="-61" fill="#be185d" font-size="8.8" font-weight="bold" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">DÉSIR (+1,+1)</text>
 
-                                    <!-- Bottom-Left: Dégoût (-1, -1) -->
-                                    <circle cx="-50" cy="50" r="10" fill="#f97316" stroke="#fed7aa" stroke-width="1.5"/>
-                                    <text x="-65" y="70" fill="#fb923c" font-size="9" font-weight="bold" text-anchor="middle" font-family="sans-serif">DÉGOÛT (-1,-1)</text>
+                                    <circle cx="-50" cy="50" r="9.5" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="-63" y="69" fill="#c2410c" font-size="8.8" font-weight="bold" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">DÉGOÛT (&minus;1,&minus;1)</text>
 
-                                    <!-- Bottom-Right: Calme (+1, -1) -->
-                                    <circle cx="50" cy="50" r="10" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5"/>
-                                    <text x="65" y="70" fill="#34d399" font-size="9" font-weight="bold" text-anchor="middle" font-family="sans-serif">CALME (+1,-1)</text>
+                                    <circle cx="50" cy="50" r="9.5" fill="#059669" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="63" y="69" fill="#047857" font-size="8.8" font-weight="bold" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3" font-family="Inter, sans-serif">CALME (+1,&minus;1)</text>
                                 </svg>
                             </div>
 
@@ -893,7 +952,7 @@
             </section>
 
             <!-- ======================================================== -->
-            <!-- PARTIE 4 : LES 8 PALIERS DE CONSCIENCE (STRATES Z=0..7)  -->
+            <!-- PARTIE 4 : LES 6 PALIERS DE CONSCIENCE (STRATES Z=0..5)  -->
             <!-- ======================================================== -->
             <section id="partie-palier-conscience" class="page-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-800/80">
                 <div class="space-y-8">
@@ -906,13 +965,13 @@
                             4. L'Élévation de la Conscience : <span class="text-pink-400">Du Réflexe Corporel aux Idéaux de Vie</span>
                         </h2>
                         <p class="text-base text-slate-300 leading-relaxed font-light mt-2">
-                            L'axe Z représente l'horizon temporel et la maturité de l'esprit : comment un simple frisson physique devient une émotion vive, puis un sentiment réfléchi, une facette de notre personnalité et une quête de sens.
+                            L'axe Z représente l'horizon temporel et la maturité de l'esprit : comment un simple frisson physique devient une émotion vive, puis un sentiment réfléchi et une facette durable de notre tempérament.
                         </p>
                     </div>
 
                     <figure class="editorial-visual editorial-visual--panoramic editorial-visual--pink">
                         <div class="editorial-visual__frame">
-                            <img src="assets/illustrations/06-elevation-conscience-z.jpg" width="1600" height="686" alt="Illustration panoramique éditoriale de plateformes losanges translucides s'élevant par paliers lumineux du socle vers un ciel nocturne étoilé" class="editorial-visual__img" loading="lazy" decoding="async">
+                            <img src="assets/illustrations/06-elevation-conscience-z.jpg?v=3.1" width="1600" height="686" alt="Panoramique isométrique sur fond blanc de plateformes losanges translucides colorées s'élevant par paliers depuis un point basal indigo vers des strates supérieures élargies" class="editorial-visual__img" loading="lazy" decoding="async">
                         </div>
                         <figcaption class="editorial-visual__caption">
                             <span class="editorial-visual__tag">Élévation hiérarchique (Z)</span>
@@ -920,8 +979,8 @@
                         </figcaption>
                     </figure>
 
-                    <!-- 8 Strata Interactive Visual Cards Grid -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- 6 Strata Interactive Visual Cards Grid (Z=0..5) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         <!-- Z=0 -->
                         <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-750 hover:border-purple-500/50 transition-all space-y-2">
                             <div class="flex items-center justify-between">
@@ -993,36 +1052,12 @@
                                 Attracteurs chroniques : tempérament durable, schémas de vie récurrents.
                             </p>
                         </div>
-
-                        <!-- Z=6 -->
-                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-750 hover:border-purple-500/50 transition-all space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-mono font-bold text-rose-400">STRATE Z=6 (ANNEXE 176)</span>
-                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-rose-300">R=10</span>
-                            </div>
-                            <h3 class="text-sm font-bold text-white">Saisissement — Annexe exploratoire 176</h3>
-                            <p class="text-[11px] text-slate-400 leading-relaxed">
-                                Hors cœur normatif v3.0 (<code>Lexicon176</code>, paires symétriques contrastées positives et négatives).
-                            </p>
-                        </div>
-
-                        <!-- Z=7 -->
-                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-750 hover:border-purple-500/50 transition-all space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-mono font-bold text-cyan-400">STRATE Z=7 (ANNEXE 176)</span>
-                                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">R=12</span>
-                            </div>
-                            <h3 class="text-sm font-bold text-white">Suspension — Annexe exploratoire 176</h3>
-                            <p class="text-[11px] text-slate-400 leading-relaxed">
-                                Hors cœur normatif v3.0 (<code>Lexicon176</code>, pôles extrêmes symétriques incluant apaisement et détresse existentielle).
-                            </p>
-                        </div>
                     </div>
 
                     <!-- Direct Link to Unified Explorer in Le Modèle -->
                     <div class="p-4 rounded-2xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-indigo-950/60 border border-purple-500/30 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="text-xs text-slate-300 leading-relaxed">
-                            <strong>Envie d'explorer les 176 entrées en détail ?</strong> L'explorateur unifié 2D/3D dans la section <em>Le Modèle (Taxonomie Affective)</em> réunit la carte interactive, les 8 strates Z=0..7, les symétries antagonistes et le simulateur de trajectoires.
+                            <strong>Envie d'explorer la carte complète en détail ?</strong> La <em>Taxonomie Affective</em> (5 couches Z=0..5) réunit la carte interactive 2D et 3D (198 états), les symétries antagonistes exactes et la partition fonctionnelle.
                         </div>
                         <a href="taxonomie-affective.html#carte-interactive" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 shadow-md transition-all shrink-0">
                             Ouvrir la Taxonomie Affective (2D/3D) &rarr;
@@ -1050,13 +1085,13 @@
                         L'Architecture Complète de <span class="bg-gradient-to-r from-purple-400 via-indigo-300 to-sky-400 bg-clip-text text-transparent">CARTOGRAFFECT</span>
                     </h2>
                     <p class="text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
-                        Quatre ressources interconnectées matérialisant l'architecture formelle : de la formalisation mathématique mécanisée sous assistant de preuve à la carte interactive des 176 états affectifs.
+                        Quatre ressources interconnectées matérialisant l'architecture formelle : de la formalisation mathématique mécanisée sous assistant de preuve à la carte interactive 2D/3D des 198 états affectifs.
                     </p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     
-                    <!-- Carte 1 : Modèle en 4 Composantes & Taxonomie 176 -->
+                    <!-- Carte 1 : Modèle en 4 Composantes & Taxonomie 5 Couches -->
                     <div class="rounded-2xl bg-gradient-to-b from-blue-950/30 via-slate-900 to-cosmic-900 border border-blue-500/30 p-6 flex flex-col justify-between shadow-xl hover:border-blue-400/60 transition-all duration-300 group">
                         <div class="space-y-4">
                             <div class="w-12 h-12 rounded-xl bg-blue-950/60 border border-blue-500/40 flex items-center justify-center text-blue-300 group-hover:scale-105 transition-transform">
@@ -1064,19 +1099,19 @@
                             </div>
                             <div>
                                 <span class="text-[10px] font-mono uppercase tracking-widest text-blue-400 font-bold block">4 Composantes Emboîtées</span>
-                                <h3 class="text-lg font-heading font-bold text-white mt-1">Du Moteur Prédictif aux 176 États</h3>
+                                <h3 class="text-lg font-heading font-bold text-white mt-1">Du Moteur Prédictif aux 5 Couches</h3>
                             </div>
                             <p class="text-xs text-slate-300 leading-relaxed">
-                                Explorez chaque niveau formel : <a href="moteur-predictif.html" class="text-purple-300 underline">1. Moteur</a>, <a href="noyau-affectif.html" class="text-sky-300 underline">2. Noyau</a>, <a href="matrice-affective.html" class="text-emerald-300 underline">3. Matrice</a> et la carte 2D/3D de la <a href="taxonomie-affective.html" class="text-pink-300 underline">4. Taxonomie</a>.
+                                Explorez chaque niveau formel : <a href="moteur-predictif.html" class="text-purple-300 underline">1. Moteur</a>, <a href="noyau-affectif.html" class="text-sky-300 underline">2. Noyau</a>, <a href="matrice-affective.html" class="text-emerald-300 underline">3. Matrice</a> et la carte 2D/3D de la <a href="taxonomie-affective.html" class="text-pink-300 underline">4. Taxonomie (Z=0..5)</a>.
                             </p>
                             <ul class="text-xs text-slate-400 space-y-1 pt-2 border-t border-slate-800">
-                                <li class="flex items-center gap-1.5"><span class="text-blue-400">✓</span> 176 positions sans collision</li>
+                                <li class="flex items-center gap-1.5"><span class="text-blue-400">✓</span> 198 positions sans collision</li>
                                 <li class="flex items-center gap-1.5"><span class="text-blue-400">✓</span> Inversion centrale &amp; controlatérale</li>
                             </ul>
                         </div>
                         <div class="pt-5 mt-4 border-t border-slate-800">
                             <a href="taxonomie-affective.html" class="inline-flex items-center justify-center w-full px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 transition-colors shadow-lg shadow-blue-950/50 gap-2">
-                                <span>Explorer la Taxonomie (176)</span>
+                                <span>Explorer la Taxonomie (2D/3D)</span>
                                 <span>&rarr;</span>
                             </a>
                         </div>
@@ -1200,9 +1235,9 @@
       <div class="rounded-xl bg-slate-950/70 border border-indigo-500/25 p-4 space-y-1.5">
         <div class="font-mono font-bold text-indigo-300 uppercase tracking-wider text-xs">V2 — Cadre théorique</div>
         <p class="text-slate-300 leading-relaxed">
-          Architecture v3.0 (Options 1A, 2a, 3b) : contrôlabilité instrumentale stricte <span class="font-mono text-white">Y</span> découplée du canal autonome <span class="font-mono text-white">A &ge; 0</span>,
-          discrétisation canonique <span class="font-mono">Z &isin; {0, 1, 2}</span> (<span data-payload="canonical_states_count">11</span> états), profondeur continue <span class="font-mono">Z &isin; [0, 5]</span>,
-          annexe exploratoire <span data-payload="states_count">176</span> états hors cœur normatif, et <strong class="text-white" data-payload="predictions_count">5</strong> prédictions durcies (<span class="font-mono">P1–P5</span>).
+          Architecture v3.0 : contrôlabilité instrumentale stricte <span class="font-mono text-white">Y</span> découplée du canal autonome <span class="font-mono text-white">A &ge; 0</span>,
+          discrétisation canonique <span class="font-mono">Z &isin; {0, 1, 2}</span> (<span data-payload="canonical_states_count">11</span> états), 5 couches hiérarchiques <span class="font-mono">Z &isin; [0, 5]</span> (198 positions),
+          et <strong class="text-white" data-payload="predictions_count">5</strong> prédictions durcies (<span class="font-mono">P1–P5</span>).
         </p>
       </div>
       <div class="rounded-xl bg-slate-950/70 border border-amber-500/30 p-4 space-y-1.5">
@@ -1252,7 +1287,7 @@
                                 </div>
                                 <h3 class="text-lg font-heading font-bold text-white">Psychologues &amp; Cliniciens</h3>
                                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Explorez de manière heuristique la topologie théorique des affects sur la discrétisation canonique (Z &isin; {0, 1, 2}) et la profondeur continue (Z &isin; [0, 5]), en distinguant la contrôlabilité instrumentale stricte (Axe Y), la révision d'attente (Axe X) et le canal autonome (A &ge; 0). Architecture formalisée en attente de corroboration empirique (V3 = 0, usage strictement non clinique et non diagnostique).
+                                    Explorez de manière heuristique la topologie théorique des affects sur la discrétisation canonique (Z &isin; {0, 1, 2}) et la profondeur continue (Z &isin; [0, 5]), en distinguant la contrôlabilité instrumentale stricte (Axe Y), la révision d'attente (Axe X) et le canal autonome (A &ge; 0). Cadre théorique heuristique (usage strictement non clinique et non diagnostique).
                                 </p>
                             </div>
                             <div class="pt-4 mt-4 border-t border-slate-800/80">
@@ -1270,7 +1305,7 @@
                                 </div>
                                 <h3 class="text-lg font-heading font-bold text-white">Chercheurs en Sciences Cognitives</h3>
                                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Exploitez une formalisation rigoureuse en norme L1 de Manhattan et Inférence Active (minimisation de l'énergie libre) intégrant 176 positions affectives et 8 paliers ontologiques.
+                                    Exploitez une formalisation rigoureuse en norme L1 de Manhattan et Inférence Active (minimisation de l'énergie libre) intégrant 5 couches hiérarchiques (Z=0..5) et une formalisation mécanisée en Lean 4.
                                 </p>
                             </div>
                             <div class="pt-4 mt-4 border-t border-slate-800/80">
@@ -1288,7 +1323,7 @@
                                 </div>
                                 <h3 class="text-lg font-heading font-bold text-white">Clarté Émotionnelle Personnelle</h3>
                                 <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Mettez des mots justes sur ce que vous traversez. Comprenez comment naissent vos réactions face à l'imprévu et explorez les trajectoires d'apaisement et de régulation à travers les 84 paires d'équilibres de la boussole.
+                                    Mettez des mots justes sur ce que vous traversez. Comprenez comment naissent vos réactions face à l'imprévu et explorez les trajectoires d'apaisement et de régulation à travers les 96 paires d'équilibres de la boussole.
                                 </p>
                             </div>
                             <div class="pt-4 mt-4 border-t border-slate-800/80">
@@ -1314,7 +1349,7 @@
                                     Expression littéraire et graphique originale enregistrée à l'OPIC n° 1233199 (ne porte pas sur les idées scientifiques ni sur les équations ; la mention du numéro OPIC n'est pas requise pour les citations académiques).
                                 </p>
                             </div>
-                            <button id="btnCopyCitation" onclick="copyApaCitations()" class="self-start sm:self-center px-4 py-2.5 rounded-xl font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-lg transition-all flex items-center gap-2 shrink-0">
+                            <button type="button" id="btnCopyCitation" onclick="copyApaCitations()" class="self-start sm:self-center px-4 py-2.5 rounded-xl font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-lg transition-all flex items-center gap-2 shrink-0">
                                 <span id="copyIcon" class="inline-flex items-center"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
                                 <span id="copyText">Copier la citation APA</span>
                             </button>
@@ -1376,13 +1411,19 @@
                 <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 text-xs">
                     <a href="index.html" class="text-indigo-300 font-semibold transition-colors">Accueil</a>
                     <a href="voyage.html" class="text-slate-300 hover:text-white transition-colors">Le Voyage (2 min)</a>
+                    <a href="syntheses.html" class="text-slate-300 hover:text-white transition-colors">Synth&egrave;ses Visuelles</a>
                     <a href="moteur-predictif.html" class="text-slate-300 hover:text-white transition-colors">1. Moteur Pr&eacute;dictif</a>
                     <a href="noyau-affectif.html" class="text-slate-300 hover:text-white transition-colors">2. Noyau Affectif</a>
                     <a href="matrice-affective.html" class="text-slate-300 hover:text-white transition-colors">3. Matrice Affective</a>
-                    <a href="taxonomie-affective.html" class="text-slate-300 hover:text-white transition-colors">4. Taxonomie (176)</a>
+                    <a href="taxonomie-affective.html" class="text-slate-300 hover:text-white transition-colors">4. Taxonomie (Z=0..5)</a>
                     <a href="article.html" class="text-slate-300 hover:text-white transition-colors">L'Article (<span data-payload="tag">v3.0.0</span>)</a>
                     <a href="scholar_drive.html" class="text-slate-300 hover:text-white transition-colors">Corpus &amp; Preuves</a>
                     <a href="mentions-legales.html" class="text-slate-300 hover:text-white transition-colors col-span-2 pt-1">Mentions L&eacute;gales &amp; Propri&eacute;t&eacute; Intellectuelle</a>
+                    <div class="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[11px] text-slate-400">
+                        <a href="index.html#statut-epistemique" class="hover:text-indigo-300 transition-colors">Statut V1/V2/V3</a>
+                        <a href="article.html#declaration-ia" class="hover:text-indigo-300 transition-colors">Déclaration IA</a>
+                        <a href="https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/blob/main/FORMAL_AUDIT_PACK.md" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition-colors">FORMAL_AUDIT_PACK.md</a>
+                    </div>
                 </div>
             </div>
 
@@ -1391,11 +1432,11 @@
                 <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">R&eacute;f&eacute;rences &amp; Preuves</div>
                 <div class="space-y-1.5 text-xs">
                     <div class="text-slate-300">
-                        Article <span data-payload="tag">v3.0.0</span> :
+                        <span>Article</span> <span data-payload="tag">v3.0.0</span> :
                         <a href="https://doi.org/10.5281/zenodo.24022795" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.24022795</a>
                     </div>
                     <div class="text-slate-300">
-                        Compendium formel <span data-payload="tag">v3.0.0</span> (<span data-payload="theorems_substantial">148</span> th. / <span data-payload="exported_declarations">169</span> décl. &middot; Lean <span data-payload="prover_version">4.35.0</span> &middot; <span data-payload="normative_modules_count">8</span> modules) :
+                        <span>Compendium formel</span> <span data-payload="tag">v3.0.0</span> (<span data-payload="theorems_substantial">148</span> <span>th.</span> / <span data-payload="exported_declarations">169</span> <span>décl.</span> &middot; Lean <span data-payload="prover_version">4.35.0</span> &middot; <span data-payload="normative_modules_count">8</span> <span>modules</span>) :
                         <a href="https://doi.org/10.5281/zenodo.23833938" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.23833938</a>
                     </div>
                     <div class="flex items-center gap-3 pt-1 text-[11px] text-slate-400">
@@ -1506,7 +1547,6 @@
     <script src="cartograffect_model.js"></script>
     <script src="cartograffect_theory.js"></script>
     <script src="script.js"></script>
-    <script src="bilingual_modal.js"></script>
     <script src="command_palette.js"></script>
     <script src="js/i18n.js"></script>
 

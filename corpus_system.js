@@ -1013,6 +1013,23 @@ root.initCorpusEngine = function(config) {
     const countBadge = document.getElementById(countBadgeId);
     const emptyState = document.getElementById(emptyStateId);
 
+    // Synchronise dynamiquement les compteurs de filtres avec les cartes réelles
+    (function syncFilterCounts() {
+        const allCards = container.querySelectorAll(".corpus-card");
+        const domainCounts = { all: allCards.length };
+        allCards.forEach(function(card) {
+            const d = card.getAttribute("data-domain");
+            if (d) domainCounts[d] = (domainCounts[d] || 0) + 1;
+        });
+        filterBtns.forEach(function(btn) {
+            const d = btn.getAttribute("data-domain");
+            const countSpan = btn.querySelector("span:last-child");
+            if (d && countSpan && Object.prototype.hasOwnProperty.call(domainCounts, d)) {
+                countSpan.textContent = "(" + domainCounts[d] + ")";
+            }
+        });
+    })();
+
     function updateView() {
         const cards = container.querySelectorAll(".corpus-card");
         let visibleCount = 0;

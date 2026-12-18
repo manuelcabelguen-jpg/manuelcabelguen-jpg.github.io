@@ -1,14 +1,13 @@
 /**
- * CARTOGRAFFECT — Carte 2D Pleine Largeur Tableau 1b Normatif (v3.0, Z=0..5)
+ * CARTOGRAFFECT — Explorateur Unifié 2D & 3D à 5 Couches (Z=0..5)
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * Fonctionnalités :
- *   - Carte 2D haute résolution pleine largeur (width: 100%, min-height: 75vh, fond #0b0f19)
- *   - Barre unique supérieure : couches (Total, Z=1..5) + sélecteur / recherche d'état
+ *   - Carte 2D haute résolution pleine largeur (width: 100%, min-height: 75vh, fond #ffffff)
+ *   - Vue 3D interactive (pyramide inversée Z=0..5 sur Canvas HiDPI, zéro dépendance CDN)
+ *   - Bascule instantanée 2D / 3D / 2D + 3D synchronisée sur le même état sélectionné
+ *   - Barre unique supérieure : couches (Total, Z=1..5), mode de vue + recherche d'état
  *   - Ligne unique inférieure : État sélectionné ↔ Opposé exact
- *   - Halo #0b0f19 (4–6 px) sur toutes les étiquettes, titres d'axes hors losange Z=5
- *   - Aucune mention de quadrants (Q1..Q4)
- *   - Compatibilité conservée avec les cartes §7.2 (#strates-z)
  */
 (function () {
     'use strict';
@@ -16,7 +15,7 @@
     const isEn = () => Boolean(window.CartograffectI18n && window.CartograffectI18n.getLang() === 'en');
     const prefersReducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    const BG_HEX = '#0b0f19';
+    const BG_HEX = '#ffffff';
 
     function normText(s) {
         return String(s || '')
@@ -26,26 +25,41 @@
             .trim();
     }
 
+    function escapeHtml(text) {
+        return String(text || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
     function bootTaxonomy() {
         const TB = window.CartograffectTableau1b;
         if (!TB) return;
 
-        const dataset = TB.buildDataset('A'); // 198 états Tableau 1b
+        const dataset = TB.buildDataset('A'); // 198 états (5 couches Z=0..5)
         let selectedNode = dataset.byLabel.get('colère') || dataset.nodes[0];
 
         const STATE = {
             layer: 'all', // 'all' (Total) | '1' | '2' | '3' | '4' | '5'
+            viewMode: '2d', // '2d' | '3d' | 'split'
             hoveredId: null,
+            hoveredIds: [],
             cam2d: { zoom: 1.0, panX: 0, panY: 0 },
+            cam3d: { yaw: -0.68, pitch: 0.44, zoom: 1.0, autoRotate: false },
+            isolateLayer3d: false,
             screenPts2d: [],
+            screenPts3d: [],
+            raf3dId: null,
+            lastAutoTs: 0,
             dropdownOpen: false,
             dropdownActiveIdx: -1
         };
 
         function getNodeColor(n) {
-            if (!n) return '#c084fc';
+            if (!n) return '#7c3aed';
             const fm = TB.FAMILY_META[n.family];
-            return fm ? fm.color : '#c084fc';
+            return fm ? fm.color : '#7c3aed';
         }
 
         function findNodeByName(name) {
@@ -124,7 +138,7 @@
             }
 
             updateBottomStatusBar();
-            draw2D();
+            drawActiveViews();
         }
 
         function getFilteredSearchList(query) {
@@ -283,6 +297,46 @@
         const canvas2d = document.getElementById('canvas2d');
         const tooltipEl = document.getElementById('tooltip2D');
 
+        function resolve1D(items, minGap, minY, maxY) {
+            if (items.length <= 1) return;
+            items.sort((a, b) => a.ty - b.ty);
+            const span = Math.max(1, maxY - minY);
+            const heights = items.map((it) => it.boxH || minGap);
+            let totalReq = -heights[heights.length - 1] * 0.5;
+            for (let i = 0; i < heights.length; i++) {
+                totalReq += i === 0 ? heights[0] * 0.5 : (heights[i - 1] * 0.5 + heights[i] * 0.5 + 1.5);
+            }
+            const compress = totalReq > span ? span / totalReq : 1.0;
+            const reqGap = (i) => Math.max(
+                Math.min(minGap, Math.max(6, span / (items.length - 1))),
+                ((heights[i - 1] + heights[i]) * 0.5 + 1.5) * compress
+            );
+            for (let i = 1; i < items.length; i++) {
+                const g = reqGap(i);
+                if (items[i].ty - items[i - 1].ty < g) {
+                    items[i].ty = items[i - 1].ty + g;
+                }
+            }
+            if (items[items.length - 1].ty > maxY) {
+                items[items.length - 1].ty = maxY;
+                for (let i = items.length - 2; i >= 0; i--) {
+                    const g = reqGap(i + 1);
+                    if (items[i + 1].ty - items[i].ty < g) {
+                        items[i].ty = items[i + 1].ty - g;
+                    }
+                }
+            }
+            if (items[0].ty < minY) {
+                items[0].ty = minY;
+                for (let i = 1; i < items.length; i++) {
+                    const g = reqGap(i);
+                    if (items[i].ty - items[i - 1].ty < g) {
+                        items[i].ty = items[i - 1].ty + g;
+                    }
+                }
+            }
+        }
+
         function draw2D() {
             if (!canvas2d) return;
             const rect = canvas2d.getBoundingClientRect();
@@ -302,24 +356,26 @@
             const W = rect.width;
             const H = rect.height;
 
-            // Background #0b0f19
+            // Background #ffffff
             ctx.fillStyle = BG_HEX;
             ctx.fillRect(0, 0, W, H);
 
             const zActive = STATE.layer === 'all' ? 5 : Math.max(2, Number(STATE.layer));
             const maxR = Math.max(2, 2 * zActive - 2);
 
-            // Reserve outer space so axis titles always stay outside the outer diamond (including Z=5)
-            const padX = Math.min(180, Math.max(116, W * 0.14));
-            const padY = Math.min(72, Math.max(48, H * 0.095));
-            const availR = Math.max(80, Math.min((W - padX * 2) * 0.5, (H - padY * 2) * 0.5));
+            // Reserve outer space so all external labels & axis titles fit cleanly around the outer diamond
+            const isMobile = W < 640;
+            const padX = isMobile ? Math.max(54, W * 0.14) : Math.min(220, Math.max(175, W * 0.165));
+            const padY = isMobile ? Math.max(46, H * 0.09) : Math.min(54, Math.max(46, H * 0.068));
+            const availR = Math.max(70, Math.min((W - padX * 2) * 0.5, (H - padY * 2) * 0.5));
             const baseScale = availR / maxR;
             const scale = baseScale * STATE.cam2d.zoom;
             const cx = W / 2 + STATE.cam2d.panX;
             const cy = H / 2 + STATE.cam2d.panY;
             const to2D = (x, y) => [cx + x * scale, cy - y * scale];
+            const zBoost = Math.min(1.35, Math.pow(Math.max(1, STATE.cam2d.zoom), 0.3));
 
-            // Uniform subtle background inside the outer L1 diamond (NO quadrants)
+            // Uniform subtle paper tint inside the outer L1 diamond (NO quadrants)
             ctx.save();
             ctx.beginPath();
             [[maxR, 0], [0, maxR], [-maxR, 0], [0, -maxR]].forEach(([px, py], i) => {
@@ -328,7 +384,7 @@
                 else ctx.lineTo(sx, sy);
             });
             ctx.closePath();
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.35)';
+            ctx.fillStyle = 'rgba(241, 245, 249, 0.55)';
             ctx.fill();
             ctx.restore();
 
@@ -348,17 +404,18 @@
                 });
                 ctx.closePath();
                 const isOuter = idx === radii.length - 1;
-                ctx.strokeStyle = isOuter ? 'rgba(168, 85, 247, 0.52)' : 'rgba(148, 163, 184, 0.16)';
+                ctx.strokeStyle = isOuter ? 'rgba(124, 58, 237, 0.55)' : 'rgba(148, 163, 184, 0.36)';
                 ctx.lineWidth = isOuter ? 1.6 : 1;
                 if (!isOuter) ctx.setLineDash([4, 4]);
                 ctx.stroke();
                 ctx.restore();
 
-                const [lx, ly] = to2D(0, r);
+                const [topX, topY] = to2D(0, r);
                 const lbl = STATE.layer === 'all'
                     ? `Z=${idx + 2}`
                     : (isSingleHighZ ? ['¼', '½', '¾', `Z=${STATE.layer}`][idx] : `Z=${STATE.layer}`);
-                drawHaloText(ctx, lbl, lx + 8, ly - 5, '600 10px "JetBrains Mono", monospace', '#94a3b8', 'left', 'bottom', 4.5);
+                const ringFont = '600 8.5px "JetBrains Mono", monospace';
+                drawHaloText(ctx, lbl, topX, topY + 11, ringFont, '#64748b', 'center', 'top', 4);
             });
 
             // Subtle diagonal guides
@@ -369,7 +426,7 @@
                 ctx.beginPath();
                 ctx.moveTo(cx, cy);
                 ctx.lineTo(sx, sy);
-                ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
                 ctx.lineWidth = 1;
                 ctx.stroke();
             }
@@ -382,7 +439,7 @@
             const [tipBottomX, tipBottomY] = to2D(0, -maxR);
 
             ctx.save();
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.36)';
+            ctx.strokeStyle = 'rgba(71, 85, 105, 0.48)';
             ctx.lineWidth = 1.4;
             ctx.beginPath();
             ctx.moveTo(tipLeftX - 10, tipLeftY);
@@ -391,52 +448,6 @@
             ctx.lineTo(tipTopX, tipTopY - 10);
             ctx.stroke();
             ctx.restore();
-
-            // Axis titles pushed strictly OUTSIDE the Z=5 (or active) diamond with #0b0f19 halo
-            drawHaloText(
-                ctx,
-                en ? 'Expectation +X' : 'Attente +X',
-                tipRightX + 18,
-                tipRightY,
-                '700 12px "Inter", system-ui, sans-serif',
-                '#34d399',
-                'left',
-                'middle',
-                5
-            );
-            drawHaloText(
-                ctx,
-                en ? 'Expectation −X' : 'Attente −X',
-                tipLeftX - 18,
-                tipLeftY,
-                '700 12px "Inter", system-ui, sans-serif',
-                '#fb7185',
-                'right',
-                'middle',
-                5
-            );
-            drawHaloText(
-                ctx,
-                en ? 'Control +Y' : 'Contrôle +Y',
-                tipTopX,
-                tipTopY - 22,
-                '700 12px "Inter", system-ui, sans-serif',
-                '#7dd3fc',
-                'center',
-                'bottom',
-                5
-            );
-            drawHaloText(
-                ctx,
-                en ? 'Control −Y' : 'Contrôle −Y',
-                tipBottomX,
-                tipBottomY + 22,
-                '700 12px "Inter", system-ui, sans-serif',
-                '#60a5fa',
-                'center',
-                'top',
-                5
-            );
 
             const visibleNodes = dataset.nodes.filter(isVisibleInLayer);
             const sel = selectedNode;
@@ -452,7 +463,7 @@
                 ctx.beginPath();
                 ctx.moveTo(x1, y1);
                 ctx.lineTo(x2, y2);
-                ctx.strokeStyle = '#fbbf24';
+                ctx.strokeStyle = '#d97706';
                 ctx.lineWidth = 2.6;
                 ctx.setLineDash([7, 5]);
                 ctx.stroke();
@@ -461,24 +472,34 @@
 
             // Draw nodes
             STATE.screenPts2d = [];
-            for (const n of visibleNodes) {
+            const drawOrder = [...visibleNodes].sort((a, b) => {
+                const rank = (n) => {
+                    if (sel && n.id === sel.id) return 4;
+                    if (ant && n.id === ant.id) return 3;
+                    if (STATE.hoveredId === n.id || STATE.hoveredIds.includes(n.id)) return 2;
+                    return n.kind === 'CANON86' ? 1 : 0;
+                };
+                return rank(a) - rank(b);
+            });
+
+            for (const n of drawOrder) {
                 const [sx, sy] = to2D(n.x, n.y);
                 const isSel = sel && n.id === sel.id;
                 const isAnt = ant && n.id === ant.id && (!sel || n.id !== sel.id);
-                const isHov = STATE.hoveredId === n.id;
+                const isHov = STATE.hoveredId === n.id || STATE.hoveredIds.includes(n.id);
                 const col = getNodeColor(n);
-                const baseR = n.kind === 'CANON86' ? 5.8 : (n.kind === 'CENTRE' ? 6.2 : 4.7);
-                const r = (isSel || isAnt) ? baseR + 2.2 : baseR;
+                const baseR = n.kind === 'CANON86' ? 5.6 : (n.kind === 'CENTRE' ? 6.0 : 4.5);
+                const r = (isSel || isAnt) ? baseR + 2.0 : baseR;
 
                 if (isSel) {
                     ctx.save();
                     ctx.beginPath();
                     ctx.arc(sx, sy, r + 9, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(244, 114, 182, 0.22)';
+                    ctx.fillStyle = 'rgba(190, 24, 93, 0.16)';
                     ctx.fill();
                     ctx.beginPath();
                     ctx.arc(sx, sy, r + 5.5, 0, Math.PI * 2);
-                    ctx.strokeStyle = '#ffffff';
+                    ctx.strokeStyle = '#0f172a';
                     ctx.lineWidth = 2.4;
                     ctx.stroke();
                     ctx.restore();
@@ -486,11 +507,11 @@
                     ctx.save();
                     ctx.beginPath();
                     ctx.arc(sx, sy, r + 8, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(251, 191, 36, 0.18)';
+                    ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
                     ctx.fill();
                     ctx.beginPath();
                     ctx.arc(sx, sy, r + 5, 0, Math.PI * 2);
-                    ctx.strokeStyle = '#fbbf24';
+                    ctx.strokeStyle = '#d97706';
                     ctx.lineWidth = 2.2;
                     ctx.stroke();
                     ctx.restore();
@@ -498,100 +519,353 @@
                     ctx.save();
                     ctx.beginPath();
                     ctx.arc(sx, sy, r + 5, 0, Math.PI * 2);
-                    ctx.strokeStyle = '#f472b6';
+                    ctx.strokeStyle = '#be185d';
                     ctx.lineWidth = 1.8;
                     ctx.stroke();
                     ctx.restore();
                 }
 
-                drawMarker(ctx, sx, sy, n.kind, r, col, BG_HEX, 1.4);
+                drawMarker(ctx, sx, sy, n.kind, r, col, BG_HEX, 1.35);
                 STATE.screenPts2d.push({ id: n.id, sx, sy, r: r + 5 });
             }
 
-            // Labels with #0b0f19 halo (4-6 px) + emphasis on selected and opposite
-            const placedBoxes = [];
-            const nonKeyCandidates = visibleNodes
-                .filter((n) => !(sel && n.id === sel.id) && !(ant && n.id === ant.id) && n.id !== STATE.hoveredId)
-                .sort((a, b) => {
-                    const pa = a.kind === 'CANON86' ? 2 : (a.kind === 'CENTRE' ? 1 : 0);
-                    const pb = b.kind === 'CANON86' ? 2 : (b.kind === 'CENTRE' ? 1 : 0);
-                    return pb - pa;
-                });
+            // ===================== FULL-COVERAGE LABEL PLACEMENT (100% OF POINTS) =====================
+            // Group visible nodes by exact (x, y) coordinate so co-located points in Total mode stack cleanly
+            const coordGroups = new Map();
+            for (const n of visibleNodes) {
+                const key = `${n.x.toFixed(4)},${n.y.toFixed(4)}`;
+                if (!coordGroups.has(key)) coordGroups.set(key, []);
+                coordGroups.get(key).push(n);
+            }
 
-            const computeLabelPos = (n, isHighlighted) => {
-                const [sx, sy] = to2D(n.x, n.y);
-                if (n.x === 0 && n.y === 0) {
-                    return {
-                        lx: sx + 12,
-                        ly: sy - 14,
-                        align: 'left'
-                    };
+            const placedLabels = [];
+            const rightOuter = [];
+            const leftOuter = [];
+            const ringCorridors = new Map();
+            const fScale = isMobile ? 0.78 : 1.0;
+
+            for (const [, arr] of coordGroups) {
+                arr.sort((a, b) => a.z - b.z);
+                const rep = arr[0];
+                const [sx, sy] = to2D(rep.x, rep.y);
+                const l1 = Math.round((Math.abs(rep.x) + Math.abs(rep.y)) * 100) / 100;
+
+                // Determine if any node in this group is highlighted (selected > opposite > hover)
+                let keyRole = null;
+                let keyNode = null;
+                if (selVisible && sel && arr.some((n) => n.id === sel.id)) {
+                    keyRole = 'selected';
+                    keyNode = sel;
+                } else if (antVisible && ant && arr.some((n) => n.id === ant.id)) {
+                    keyRole = 'opposite';
+                    keyNode = ant;
+                } else if (STATE.hoveredId != null && arr.some((n) => n.id === STATE.hoveredId || STATE.hoveredIds.includes(n.id))) {
+                    keyRole = 'hover';
+                    keyNode = arr.find((n) => n.id === STATE.hoveredId || STATE.hoveredIds.includes(n.id)) || arr[0];
                 }
-                const angle = Math.atan2(-n.y, n.x);
-                const dist = isHighlighted ? 14 : 11;
-                return {
-                    lx: sx + Math.cos(angle) * dist,
-                    ly: sy + Math.sin(angle) * dist,
-                    align: n.x > 0.15 ? 'left' : (n.x < -0.15 ? 'right' : 'center')
-                };
+
+                if (rep.x === 0 && rep.y === 0) {
+                    const lines = arr.length > 1
+                        ? [
+                            { text: `${arr[0].label} · ${arr[1].label}`, nodes: [arr[0], arr[1]] },
+                            { text: `${arr[2].label} · ${arr[3].label}`, nodes: [arr[2], arr[3]] },
+                            { text: `${arr[4].label} · ${arr[5].label}`, nodes: [arr[4], arr[5]] }
+                        ]
+                        : [{ text: rep.label, nodes: [rep] }];
+                    const fs = (arr.length > 1 ? 6.8 : 10.5) * fScale * zBoost;
+                    placedLabels.push({
+                        lines, arr, keyRole, keyNode, rep,
+                        sx, sy, tx: sx, ty: arr.length > 1 ? sy : sy + 16,
+                        align: 'center', fs, leader: false
+                    });
+                    continue;
+                }
+
+                const lines = arr.map((a) => ({ text: a.label, nodes: [a] }));
+                const isOuter = Math.abs(l1 - maxR) < 0.05;
+
+                if (isOuter) {
+                    const baseFs = (isMobile ? 7.5 : (STATE.layer === 'all' ? 9.2 : 10.5)) * zBoost;
+                    const boxH = lines.length * baseFs * 1.15;
+                    if (Math.abs(rep.x) < 1e-6) {
+                        const top = rep.y > 0;
+                        placedLabels.push({
+                            lines, arr, keyRole, keyNode, rep,
+                            sx, sy, tx: sx, ty: sy + (top ? -15 : 16),
+                            align: 'center', fs: baseFs, leader: false
+                        });
+                    } else if (rep.x > 0) {
+                        rightOuter.push({
+                            lines, arr, keyRole, keyNode, rep,
+                            sx, sy, tx: sx + 20, ty: sy,
+                            align: 'left', fs: baseFs, boxH, leader: true
+                        });
+                    } else {
+                        leftOuter.push({
+                            lines, arr, keyRole, keyNode, rep,
+                            sx, sy, tx: sx - 20, ty: sy,
+                            align: 'right', fs: baseFs, boxH, leader: true
+                        });
+                    }
+                } else if (STATE.layer !== 'all') {
+                    // Single stratum interior ring (max 8 points on 0.5 * R): ample room beside each point
+                    const fs = (isMobile ? 7.5 : 10.0) * zBoost;
+                    const align = rep.x > 0.1 ? 'left' : (rep.x < -0.1 ? 'right' : 'center');
+                    const dx = rep.x > 0.1 ? 10 : (rep.x < -0.1 ? -10 : 0);
+                    const dy = rep.x === 0 ? (rep.y > 0 ? -13 : 14) : (rep.y > 0 ? -8 : 10);
+                    placedLabels.push({
+                        lines, arr, keyRole, keyNode, rep,
+                        sx, sy, tx: sx + dx, ty: sy + dy,
+                        align, fs, leader: false
+                    });
+                } else {
+                    // Total mode interior rings (R = 2, 3, 4, 6)
+                    if (Math.abs(rep.x) < 1e-6) {
+                        const top = rep.y > 0;
+                        if (l1 === 3 && top) {
+                            placedLabels.push({
+                                lines, arr, keyRole, keyNode, rep,
+                                sx, sy, tx: sx + 8, ty: sy,
+                                align: 'left', fs: 7.5 * fScale * zBoost, leader: false
+                            });
+                        } else {
+                            const dy = top ? (l1 === 2 ? -14 : -13) : (l1 === 2 ? 15 : 14);
+                            placedLabels.push({
+                                lines, arr, keyRole, keyNode, rep,
+                                sx, sy, tx: sx, ty: sy + dy,
+                                align: 'center', fs: (l1 >= 4 ? 7.6 : 7.8) * fScale * zBoost, leader: false
+                            });
+                        }
+                    } else if (Math.abs(rep.y) < 1e-6) {
+                        const right = rep.x > 0;
+                        if (l1 === 6) {
+                            placedLabels.push({
+                                lines, arr, keyRole, keyNode, rep,
+                                sx, sy, tx: sx + (right ? 8 : -8), ty: sy - 11,
+                                align: right ? 'left' : 'right',
+                                fs: 7.4 * fScale * zBoost, leader: false
+                            });
+                        } else if (l1 === 4) {
+                            placedLabels.push({
+                                lines, arr, keyRole, keyNode, rep,
+                                sx, sy, tx: sx + (right ? 8 : -8), ty: sy - 11,
+                                align: right ? 'left' : 'right',
+                                fs: 7.3 * fScale * zBoost, leader: false
+                            });
+                        } else if (l1 === 3) {
+                            placedLabels.push({
+                                lines, arr, keyRole, keyNode, rep,
+                                sx, sy, tx: sx, ty: sy - 13,
+                                align: 'center', fs: 7.4 * fScale * zBoost, leader: false
+                            });
+                        } else {
+                            placedLabels.push({
+                                lines, arr, keyRole, keyNode, rep,
+                                sx, sy, tx: sx, ty: sy + 16,
+                                align: 'center', fs: 7.2 * fScale * zBoost, leader: false
+                            });
+                        }
+                    } else if (l1 === 2) {
+                        const top = rep.y > 0;
+                        placedLabels.push({
+                            lines, arr, keyRole, keyNode, rep,
+                            sx, sy, tx: sx, ty: sy + (top ? -3 : 8),
+                            align: 'center', fs: 7.3 * fScale * zBoost, leader: false
+                        });
+                    } else if (l1 === 3) {
+                        const top = rep.y > 0;
+                        placedLabels.push({
+                            lines, arr, keyRole, keyNode, rep,
+                            sx, sy, tx: sx, ty: sy + (top ? -12 : 12),
+                            align: 'center', fs: 7.4 * fScale * zBoost, leader: false
+                        });
+                    } else {
+                        const side = rep.x > 0 ? 'R' : 'L';
+                        const qy = rep.y > 0 ? 'T' : 'B';
+                        const k = `${l1}_${side}_${qy}`;
+                        if (!ringCorridors.has(k)) ringCorridors.set(k, []);
+                        const fs = (l1 === 6 ? 7.1 : 7.3) * fScale * zBoost;
+                        const boxH = lines.length === 2 ? fs * 2.15 : fs * 1.15;
+                        ringCorridors.get(k).push({
+                            lines, arr, keyRole, keyNode, rep,
+                            sx, sy, tx: sx + (rep.x > 0 ? 8 : -8), ty: sy,
+                            align: rep.x > 0 ? 'left' : 'right',
+                            fs, boxH, leader: true
+                        });
+                    }
+                }
+            }
+
+            // Relax outer diamond columns (world-anchored when zoomed in so labels track points naturally)
+            const worldOuter = STATE.cam2d.zoom > 1.05;
+            const oMinY = worldOuter ? tipTopY - 10 : Math.max(24, tipTopY - 2);
+            const oMaxY = worldOuter ? tipBottomY + 10 : Math.min(H - 24, tipBottomY + 2);
+            const baseOuterGap = STATE.layer === 'all'
+                ? Math.max(9.0, Math.min(20.0, (oMaxY - oMinY) / Math.max(1, rightOuter.length - 1)))
+                : Math.max(11.0, Math.min(22.0, (oMaxY - oMinY) / Math.max(1, rightOuter.length - 1)));
+            const outerMinGap = baseOuterGap * Math.min(1.4, Math.max(1, STATE.cam2d.zoom));
+
+            resolve1D(rightOuter, outerMinGap, oMinY, oMaxY);
+            resolve1D(leftOuter, outerMinGap, oMinY, oMaxY);
+            for (const it of rightOuter) {
+                const contourX = cx + Math.max(0, maxR * scale - Math.abs(it.ty - cy));
+                it.tx = Math.max(it.sx + 18, contourX + 22);
+                placedLabels.push(it);
+            }
+            for (const it of leftOuter) {
+                const contourX = cx - Math.max(0, maxR * scale - Math.abs(it.ty - cy));
+                it.tx = Math.min(it.sx - 18, contourX - 22);
+                placedLabels.push(it);
+            }
+
+            // Relax interior quadrant corridors in Total mode (R = 4, R = 6)
+            for (const [k, items] of ringCorridors) {
+                const [l1Str, side, qy] = k.split('_');
+                const l1 = Number(l1Str);
+                const rPx = l1 * scale;
+                const minY = qy === 'T' ? cy - rPx + 10 : cy + 16;
+                const maxY = qy === 'T' ? cy - 26 : cy + rPx - 10;
+                const gap = l1 === 6
+                    ? Math.max(8.0, Math.min(11.5, (maxY - minY) / Math.max(1, items.length - 1)))
+                    : 11;
+                resolve1D(items, gap, minY, maxY);
+                for (const it of items) {
+                    const dAtTy = Math.max(0, rPx - Math.abs(it.ty - cy));
+                    const edgeX = side === 'R' ? cx + dAtTy : cx - dAtTy;
+                    it.tx = side === 'R' ? Math.max(it.sx + 8, edgeX + 8) : Math.min(it.sx - 8, edgeX - 8);
+                    placedLabels.push(it);
+                }
+            }
+
+            // Draw subtle leader lines for displaced labels
+            for (const item of placedLabels) {
+                if (!item.leader) continue;
+                const dist = Math.hypot(item.tx - item.sx, item.ty - item.sy);
+                if (dist <= 11 && Math.abs(item.ty - item.sy) <= 4) continue;
+                const endX = item.align === 'left' ? item.tx - 3 : (item.align === 'right' ? item.tx + 3 : item.tx);
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(item.sx, item.sy);
+                ctx.lineTo(endX, item.ty);
+                if (item.keyRole === 'selected') {
+                    ctx.strokeStyle = 'rgba(190, 24, 93, 0.72)';
+                    ctx.lineWidth = 1.5;
+                } else if (item.keyRole === 'opposite') {
+                    ctx.strokeStyle = 'rgba(217, 119, 6, 0.72)';
+                    ctx.lineWidth = 1.5;
+                } else {
+                    ctx.strokeStyle = 'rgba(100, 116, 139, 0.36)';
+                    ctx.lineWidth = 0.85;
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Axis titles placed strictly OUTSIDE the diamond and clear of all equatorial vertex labels
+            const axisFont = isMobile ? '700 10.5px "Inter", system-ui, sans-serif' : '700 12px "Inter", system-ui, sans-serif';
+            const rightMid = rightOuter.filter((it) => Math.abs(it.ty - cy) < 28);
+            const leftMid = leftOuter.filter((it) => Math.abs(it.ty - cy) < 28);
+
+            ctx.save();
+            ctx.font = axisFont;
+            const labelPosX = en ? 'Expectation +X' : 'Attente +X';
+            const labelNegX = en ? 'Expectation −X' : 'Attente −X';
+            const labelPosY = en ? 'Control +Y' : 'Contrôle +Y';
+            const labelNegY = en ? 'Control −Y' : 'Contrôle −Y';
+            const wPosX = ctx.measureText(labelPosX).width;
+            const wNegX = ctx.measureText(labelNegX).width;
+            ctx.restore();
+
+            const measurePlacedWidth = (it) => {
+                ctx.save();
+                ctx.font = `${it.keyRole ? 700 : 600} ${(it.keyRole ? 12.2 : it.fs).toFixed(1)}px "Inter", system-ui, sans-serif`;
+                const w = Math.max(...it.lines.map((l) => ctx.measureText(l.text).width)) + (it.keyRole ? 14 : 0);
+                ctx.restore();
+                return w;
             };
 
-            // Reserve boxes for highlighted labels first so regular labels never overlap them
-            const keyNodes = [];
-            if (STATE.hoveredId != null) {
-                const hv = dataset.nodes[STATE.hoveredId];
-                if (hv && isVisibleInLayer(hv) && (!sel || hv.id !== sel.id) && (!ant || hv.id !== ant.id)) {
-                    keyNodes.push({ n: hv, role: 'hover' });
-                }
+            const rightEdge = rightMid.length
+                ? Math.max(...rightMid.map((it) => it.tx + measurePlacedWidth(it)))
+                : tipRightX + 20;
+            const leftEdge = leftMid.length
+                ? Math.min(...leftMid.map((it) => it.tx - measurePlacedWidth(it)))
+                : tipLeftX - 20;
+
+            const axisSpecs = isMobile
+                ? [
+                    { text: en ? '← Expectation −X' : '← Attente −X', x: 8, y: Math.max(18, tipTopY + 4), color: '#be123c', align: 'left', base: 'top' },
+                    { text: en ? 'Expectation +X →' : 'Attente +X →', x: W - 8, y: Math.max(18, tipTopY + 4), color: '#047857', align: 'right', base: 'top' },
+                    { text: labelPosY, x: tipTopX, y: Math.max(14, tipTopY - 26), color: '#0369a1', align: 'center', base: 'bottom' },
+                    { text: labelNegY, x: tipBottomX, y: Math.min(H - 10, tipBottomY + 28), color: '#1d4ed8', align: 'center', base: 'top' }
+                ]
+                : [
+                    (worldOuter || rightEdge + 14 + wPosX <= W - 6)
+                        ? { text: labelPosX, x: rightEdge + 14, y: tipRightY, color: '#047857', align: 'left', base: 'middle' }
+                        : { text: labelPosX, x: W - 12, y: Math.max(18, tipTopY + 10), color: '#047857', align: 'right', base: 'top' },
+                    (worldOuter || leftEdge - 14 - wNegX >= 6)
+                        ? { text: labelNegX, x: leftEdge - 14, y: tipLeftY, color: '#be123c', align: 'right', base: 'middle' }
+                        : { text: labelNegX, x: 12, y: Math.max(18, tipTopY + 10), color: '#be123c', align: 'left', base: 'top' },
+                    { text: labelPosY, x: tipTopX, y: worldOuter ? tipTopY - 32 : Math.max(14, tipTopY - 32), color: '#0369a1', align: 'center', base: 'bottom' },
+                    { text: labelNegY, x: tipBottomX, y: worldOuter ? tipBottomY + 33 : Math.min(H - 10, tipBottomY + 33), color: '#1d4ed8', align: 'center', base: 'top' }
+                ];
+
+            axisSpecs.forEach((ax) => {
+                drawHaloText(ctx, ax.text, ax.x, ax.y, axisFont, ax.color, ax.align, ax.base, 5);
+            });
+
+            // Draw all regular (non-highlighted) labels with crisp #ffffff halo
+            for (const item of placedLabels) {
+                if (item.keyRole) continue;
+                const lineStep = item.fs * 1.08;
+                const startY = item.ty - ((item.lines.length - 1) * lineStep) / 2;
+                item.lines.forEach((ln, idx) => {
+                    const node = ln.nodes[0];
+                    const isPrimary = node && (node.kind === 'CANON86' || node.kind === 'CENTRE');
+                    const subScale = (idx > 0 && item.lines.length === 2) ? 0.88 : 1.0;
+                    const fontSize = (item.fs * subScale).toFixed(1);
+                    const weight = isPrimary ? 600 : 500;
+                    const font = `${weight} ${fontSize}px "Inter", system-ui, sans-serif`;
+                    const fillColor = idx > 0 ? '#475569' : (isPrimary ? '#0f172a' : '#334155');
+                    drawHaloText(ctx, ln.text, item.tx, startY + idx * lineStep, font, fillColor, item.align, 'middle', 4.5);
+                });
             }
-            if (antVisible && ant && (!sel || ant.id !== sel.id)) keyNodes.push({ n: ant, role: 'opposite' });
-            if (selVisible && sel) keyNodes.push({ n: sel, role: 'selected' });
 
-            for (const { n } of keyNodes) {
-                const { lx, ly, align } = computeLabelPos(n, true);
-                ctx.font = '700 13.5px "Inter", system-ui, sans-serif';
-                const textW = ctx.measureText(n.label).width + 14;
-                const boxX = align === 'left' ? lx - 6 : (align === 'right' ? lx - textW + 6 : lx - textW / 2);
-                placedBoxes.push({ x1: boxX, y1: ly - 12, x2: boxX + textW, y2: ly + 12 });
-            }
+            // Draw highlighted groups (hover < opposite < selected) last on top inside a clean pill
+            const rolePriority = { hover: 1, opposite: 2, selected: 3 };
+            const keyItems = placedLabels
+                .filter((it) => Boolean(it.keyRole))
+                .sort((a, b) => rolePriority[a.keyRole] - rolePriority[b.keyRole]);
 
-            // Regular labels with 5px #0b0f19 halo
-            for (const n of nonKeyCandidates) {
-                if (STATE.layer === 'all' && n.kind === 'CENTRE') continue;
-                const { lx, ly, align } = computeLabelPos(n, false);
-                const font = n.kind === 'CANON86'
-                    ? '600 11px "Inter", system-ui, sans-serif'
-                    : '500 10.5px "Inter", system-ui, sans-serif';
-                ctx.font = font;
-                const textW = ctx.measureText(n.label).width;
-                const boxX = align === 'left' ? lx : (align === 'right' ? lx - textW : lx - textW / 2);
-                const box = { x1: boxX - 3, y1: ly - 9, x2: boxX + textW + 3, y2: ly + 9 };
+            for (const item of keyItems) {
+                const role = item.keyRole;
+                const compactPill = STATE.layer === 'all' && item.lines.length > 1;
+                const baseFontSize = compactPill ? (role === 'hover' ? 10.2 : 10.6) : (role === 'hover' ? 11.5 : 12.2);
+                const sibFontSize = compactPill ? 8.4 : 9.6;
+                const lineStep = compactPill ? 11.5 : (baseFontSize + 2.5);
+                let maxTw = 0;
+                const lineSpecs = item.lines.map((ln) => {
+                    const isKeyLine = item.keyNode && ln.nodes.some((nd) => nd.id === item.keyNode.id);
+                    const fSize = isKeyLine ? baseFontSize : sibFontSize;
+                    const weight = isKeyLine ? 700 : 500;
+                    const font = `${weight} ${fSize}px "Inter", system-ui, sans-serif`;
+                    ctx.font = font;
+                    const tw = ctx.measureText(ln.text).width;
+                    if (tw > maxTw) maxTw = tw;
+                    return { text: ln.text, font, isKeyLine };
+                });
 
-                const collides = placedBoxes.some((b) => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
-                if (collides) continue;
-                placedBoxes.push(box);
-
-                const fillColor = n.kind === 'CANON86' ? '#f1f5f9' : '#cbd5e1';
-                drawHaloText(ctx, n.label, lx, ly, font, fillColor, align, 'middle', 5);
-            }
-
-            // Highlighted labels drawn last on top with 6px #0b0f19 halo + subtle pill border
-            for (const { n, role } of keyNodes) {
-                const { lx, ly, align } = computeLabelPos(n, true);
-                const font = role === 'hover'
-                    ? '700 12.5px "Inter", system-ui, sans-serif'
-                    : '700 13.5px "Inter", system-ui, sans-serif';
-                ctx.font = font;
-                const tw = ctx.measureText(n.label).width;
-                const pillW = tw + 14;
-                const pillH = 22;
-                const pillX = align === 'left' ? lx - 7 : (align === 'right' ? lx - tw - 7 : lx - pillW / 2);
-                const pillY = ly - pillH / 2;
+                const pillW = maxTw + (compactPill ? 12 : 14);
+                const pillH = Math.max(compactPill ? 20 : 21, lineSpecs.length * lineStep + (compactPill ? 5 : 6));
+                const rawPillX = item.align === 'left'
+                    ? item.tx - (compactPill ? 6 : 7)
+                    : (item.align === 'right' ? item.tx - maxTw - (compactPill ? 6 : 7) : item.tx - pillW / 2);
+                const pillX = worldOuter ? rawPillX : Math.max(4, Math.min(Math.max(4, W - pillW - 4), rawPillX));
+                const pillY = worldOuter ? item.ty - pillH / 2 : Math.max(4, Math.min(Math.max(4, H - pillH - 4), item.ty - pillH / 2));
 
                 ctx.save();
-                ctx.fillStyle = 'rgba(11, 15, 25, 0.92)';
-                ctx.strokeStyle = role === 'selected' ? '#f472b6' : (role === 'opposite' ? '#fbbf24' : '#94a3b8');
-                ctx.lineWidth = role === 'hover' ? 1.2 : 1.7;
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+                ctx.strokeStyle = role === 'selected' ? '#be185d' : (role === 'opposite' ? '#d97706' : '#64748b');
+                ctx.lineWidth = role === 'hover' ? 1.3 : 1.8;
                 ctx.beginPath();
                 if (typeof ctx.roundRect === 'function') {
                     ctx.roundRect(pillX, pillY, pillW, pillH, 6);
@@ -602,8 +876,21 @@
                 ctx.stroke();
                 ctx.restore();
 
-                const textCol = role === 'selected' ? '#ffffff' : (role === 'opposite' ? '#fde68a' : '#f8fafc');
-                drawHaloText(ctx, n.label, lx, ly, font, textCol, align, 'middle', 6);
+                const activeCol = role === 'selected' ? '#9d174d' : (role === 'opposite' ? '#b45309' : '#0f172a');
+                const firstLineY = pillY + pillH / 2 - ((lineSpecs.length - 1) * lineStep) / 2;
+                lineSpecs.forEach((sp, idx) => {
+                    drawHaloText(
+                        ctx,
+                        sp.text,
+                        pillX + pillW / 2,
+                        firstLineY + idx * lineStep,
+                        sp.font,
+                        sp.isKeyLine ? activeCol : '#475569',
+                        'center',
+                        'middle',
+                        4
+                    );
+                });
             }
         }
 
@@ -624,40 +911,370 @@
                 });
             }
             updateBottomStatusBar();
-            draw2D();
+            drawActiveViews();
+        }
+
+        // ===================== 3D PYRAMID ENGINE (HiDPI Canvas, zero CDN) =====================
+        const canvas3d = document.getElementById('canvas3d');
+        const chart2dEl = document.getElementById('chart-2d');
+        const chart3dEl = document.getElementById('chart-3d');
+        const viewsGridEl = document.getElementById('mapViewsGrid');
+
+        function project3DPoint(x, y, z, w, h) {
+            const yaw = STATE.cam3d.yaw;
+            const pitch = STATE.cam3d.pitch;
+            const cy = Math.cos(yaw);
+            const sy = Math.sin(yaw);
+            const cp = Math.cos(pitch);
+            const sp = Math.sin(pitch);
+
+            const zCentered = (z - 2.5) * 1.95;
+            const rx = x * cy - y * sy;
+            const ry = x * sy + y * cy;
+            const up = zCentered * cp + ry * sp;
+            const depth = -ry * cp + zCentered * sp;
+
+            const baseScale = Math.min(w, h) * 0.044 * STATE.cam3d.zoom;
+            const camDist = 28;
+            const persp = camDist / (camDist - depth * 0.52);
+            return {
+                sx: w / 2 + rx * baseScale * persp,
+                sy: h / 2 - up * baseScale * persp,
+                depth,
+                scale: persp
+            };
+        }
+
+        function draw3D() {
+            if (!canvas3d || STATE.viewMode === '2d') return;
+            const rect = canvas3d.getBoundingClientRect();
+            if (rect.width < 10 || rect.height < 10) return;
+
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const targetW = Math.round(rect.width * dpr);
+            const targetH = Math.round(rect.height * dpr);
+            if (canvas3d.width !== targetW || canvas3d.height !== targetH) {
+                canvas3d.width = targetW;
+                canvas3d.height = targetH;
+            }
+            const ctx = canvas3d.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const en = isEn();
+            const W = rect.width;
+            const H = rect.height;
+
+            ctx.fillStyle = BG_HEX;
+            ctx.fillRect(0, 0, W, H);
+
+            const isSuperposed = STATE.layer === 'all';
+            const activeZNum = isSuperposed ? null : Number(STATE.layer);
+            const isolated = STATE.isolateLayer3d && activeZNum !== null;
+            const baseLayers = isolated ? [activeZNum] : [0, 1, 2, 3, 4, 5];
+            const layersToDraw = Math.sin(STATE.cam3d.pitch) < 0 ? [...baseLayers].reverse() : baseLayers;
+
+            // Central vertical spine Z=0 -> Z=5
+            if (!isolated || activeZNum <= 1) {
+                const spine0 = project3DPoint(0, 0, 0, W, H);
+                const spine5 = project3DPoint(0, 0, 5, W, H);
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = 'rgba(71, 85, 105, 0.45)';
+                ctx.lineWidth = 1.4;
+                ctx.moveTo(spine0.sx, spine0.sy);
+                ctx.lineTo(spine5.sx, spine5.sy);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Inverted pyramid ridge lines from Z=2 corners to Z=5 corners
+            if (!isolated) {
+                ctx.save();
+                ctx.strokeStyle = 'rgba(100, 116, 139, 0.28)';
+                ctx.lineWidth = 1;
+                for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+                    const pLow = project3DPoint(dx * 2, dy * 2, 2, W, H);
+                    const pTop = project3DPoint(dx * 8, dy * 8, 5, W, H);
+                    ctx.beginPath();
+                    ctx.moveTo(pLow.sx, pLow.sy);
+                    ctx.lineTo(pTop.sx, pTop.sy);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            // Stratum L1 diamonds (Z=2..5)
+            for (const z of layersToDraw) {
+                if (z < 2) continue;
+                const rz = 2 * z - 2;
+                const isActiveLayer = activeZNum === null || activeZNum === z;
+                const corners = [
+                    project3DPoint(0, rz, z, W, H),
+                    project3DPoint(rz, 0, z, W, H),
+                    project3DPoint(0, -rz, z, W, H),
+                    project3DPoint(-rz, 0, z, W, H)
+                ];
+
+                ctx.save();
+                ctx.beginPath();
+                corners.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.sx, pt.sy) : ctx.lineTo(pt.sx, pt.sy)));
+                ctx.closePath();
+                ctx.fillStyle = isActiveLayer ? 'rgba(124, 58, 237, 0.06)' : 'rgba(148, 163, 184, 0.06)';
+                ctx.fill();
+                ctx.strokeStyle = isActiveLayer ? 'rgba(124, 58, 237, 0.65)' : 'rgba(148, 163, 184, 0.34)';
+                ctx.lineWidth = isActiveLayer ? 1.65 : 1.0;
+                ctx.stroke();
+
+                // Inner A = 0.50 iso-activation diamond
+                if (isActiveLayer) {
+                    const inner = [
+                        project3DPoint(0, rz * 0.5, z, W, H),
+                        project3DPoint(rz * 0.5, 0, z, W, H),
+                        project3DPoint(0, -rz * 0.5, z, W, H),
+                        project3DPoint(-rz * 0.5, 0, z, W, H)
+                    ];
+                    ctx.beginPath();
+                    inner.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.sx, pt.sy) : ctx.lineTo(pt.sx, pt.sy)));
+                    ctx.closePath();
+                    ctx.setLineDash([3, 3]);
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+                }
+                ctx.restore();
+
+                const tagPt = project3DPoint(rz + 0.55, 0, z, W, H);
+                drawHaloText(
+                    ctx,
+                    `Z=${z}`,
+                    tagPt.sx + 4,
+                    tagPt.sy,
+                    '600 10px "JetBrains Mono", monospace',
+                    isActiveLayer ? '#4338ca' : '#94a3b8',
+                    'left',
+                    'middle',
+                    3.5
+                );
+
+                const refLayerZ = (activeZNum !== null && activeZNum >= 2 && isolated) ? activeZNum : 5;
+                if (z === refLayerZ) {
+                    const pXp = project3DPoint(rz + 0.85, 0, z, W, H);
+                    const pXm = project3DPoint(-(rz + 0.85), 0, z, W, H);
+                    const pYp = project3DPoint(0, rz + 0.85, z, W, H);
+                    const pYm = project3DPoint(0, -(rz + 0.85), z, W, H);
+                    drawHaloText(ctx, '+X', pXp.sx, pXp.sy - 12, '700 10px "JetBrains Mono", monospace', '#047857', 'center', 'middle', 3.5);
+                    drawHaloText(ctx, '−X', pXm.sx, pXm.sy - 12, '700 10px "JetBrains Mono", monospace', '#be123c', 'center', 'middle', 3.5);
+                    drawHaloText(ctx, '+Y', pYp.sx, pYp.sy - 10, '700 10px "JetBrains Mono", monospace', '#0369a1', 'center', 'middle', 3.5);
+                    drawHaloText(ctx, '−Y', pYm.sx, pYm.sy + 12, '700 10px "JetBrains Mono", monospace', '#1d4ed8', 'center', 'middle', 3.5);
+                }
+            }
+
+            const sel = selectedNode;
+            const ant = sel ? dataset.nodes[sel.partnerId] : null;
+            const visibleEntries = dataset.nodes.filter((n) => !isolated || n.z === activeZNum);
+
+            // Connecting chord between selected state and its exact opposite
+            if (sel && ant && sel.kind !== 'CENTRE' && ant.id !== sel.id && (!isolated || sel.z === activeZNum)) {
+                const pSel = project3DPoint(sel.x, sel.y, sel.z, W, H);
+                const pAnt = project3DPoint(ant.x, ant.y, ant.z, W, H);
+                ctx.save();
+                ctx.beginPath();
+                ctx.setLineDash([6, 4]);
+                ctx.strokeStyle = '#d97706';
+                ctx.lineWidth = 2.4;
+                ctx.moveTo(pSel.sx, pSel.sy);
+                ctx.lineTo(pAnt.sx, pAnt.sy);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Project and depth-sort visible nodes (Painter's Algorithm)
+            const projected = visibleEntries.map((n) => ({ n, ...project3DPoint(n.x, n.y, n.z, W, H) }));
+            projected.sort((a, b) => a.depth - b.depth);
+
+            STATE.screenPts3d = [];
+            const pendingLabels = [];
+
+            for (const pt of projected) {
+                const n = pt.n;
+                const isSel = sel && n.id === sel.id;
+                const isAnt = ant && n.id === ant.id && (!sel || n.id !== sel.id);
+                const isHov = STATE.hoveredId === n.id || STATE.hoveredIds.includes(n.id);
+                const isActiveZ = activeZNum === null || n.z === activeZNum;
+                const alpha = (isActiveZ || isSel || isAnt || isHov) ? 0.96 : 0.28;
+                const col = getNodeColor(n);
+                const baseR = (n.kind === 'CANON86' ? 5.0 : (n.kind === 'CENTRE' ? 5.4 : 4.0)) * Math.max(0.8, Math.min(1.3, pt.scale));
+                const r = (isSel || isAnt) ? baseR + 2.0 : baseR;
+
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                if (isSel) {
+                    ctx.beginPath();
+                    ctx.arc(pt.sx, pt.sy, r + 8, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(190, 24, 93, 0.16)';
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(pt.sx, pt.sy, r + 5, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#0f172a';
+                    ctx.lineWidth = 2.2;
+                    ctx.stroke();
+                } else if (isAnt) {
+                    ctx.beginPath();
+                    ctx.arc(pt.sx, pt.sy, r + 7, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(pt.sx, pt.sy, r + 4.5, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#d97706';
+                    ctx.lineWidth = 2.0;
+                    ctx.stroke();
+                } else if (isHov) {
+                    ctx.beginPath();
+                    ctx.arc(pt.sx, pt.sy, r + 4.5, 0, Math.PI * 2);
+                    ctx.strokeStyle = '#be185d';
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+                }
+
+                drawMarker(ctx, pt.sx, pt.sy, n.kind, r, col, BG_HEX, 1.3);
+                ctx.restore();
+
+                STATE.screenPts3d.push({ id: n.id, sx: pt.sx, sy: pt.sy, r: Math.max(8, r + 4) });
+
+                if (isSel || isAnt || isHov || n.kind === 'CENTRE' || n.z === 2 || (isActiveZ && n.kind === 'CANON86')) {
+                    const prio = isSel ? 100 : (isAnt ? 90 : (isHov ? 85 : (n.kind === 'CENTRE' ? 70 : (n.z === 2 ? 50 : 30))));
+                    pendingLabels.push({ n, sx: pt.sx, sy: pt.sy, r, isSel, isAnt, isHov, prio });
+                }
+            }
+
+            // Anti-collision 3D labels
+            pendingLabels.sort((a, b) => b.prio - a.prio || a.n.z - b.n.z);
+            const placedBoxes = [];
+            for (const item of pendingLabels) {
+                const fontSize = item.isSel ? 11.5 : (item.isAnt || item.isHov ? 10.6 : 9.4);
+                const font = `${item.isSel || item.isAnt || item.isHov ? 700 : 600} ${fontSize}px "Inter", system-ui, sans-serif`;
+                ctx.save();
+                ctx.font = font;
+                const tw = ctx.measureText(item.n.label).width;
+                ctx.restore();
+                const lx = item.sx + item.r + 5;
+                const ly = item.sy;
+                const bx = lx - 2;
+                const by = ly - 7;
+                const bw = tw + 6;
+                const bh = 14;
+                const collides = placedBoxes.some((b) => !(bx + bw < b.x || bx > b.x + b.w || by + bh < b.y || by > b.y + b.h));
+                if (collides && !item.isSel && !item.isAnt && !item.isHov) continue;
+                placedBoxes.push({ x: bx, y: by, w: bw, h: bh });
+                const col = item.isSel ? '#9d174d' : (item.isAnt ? '#b45309' : (item.isHov ? '#be185d' : '#0f172a'));
+                drawHaloText(ctx, item.n.label, lx, ly, font, col, 'left', 'middle', 4);
+            }
+
+            const zLbl = activeZNum === null ? (en ? 'All layers Z=0..5' : 'Toutes couches Z=0..5') : `Z = ${activeZNum}`;
+            drawHaloText(ctx, `${zLbl} · |X|+|Y| ≤ R(Z)`, 14, 20, '600 10.5px "JetBrains Mono", monospace', '#475569', 'left', 'middle', 4);
+        }
+
+        function drawActiveViews() {
+            if (STATE.viewMode === '2d' || STATE.viewMode === 'split') draw2D();
+            if (STATE.viewMode === '3d' || STATE.viewMode === 'split') draw3D();
+        }
+
+        function stopAutoRotate() {
+            if (STATE.raf3dId !== null) {
+                cancelAnimationFrame(STATE.raf3dId);
+                STATE.raf3dId = null;
+            }
+            STATE.lastAutoTs = 0;
+        }
+
+        function tickAutoRotate(ts) {
+            if (!STATE.cam3d.autoRotate || STATE.viewMode === '2d' || document.hidden || prefersReducedMotion()) {
+                stopAutoRotate();
+                return;
+            }
+            if (STATE.lastAutoTs) {
+                const dt = Math.min(0.05, (ts - STATE.lastAutoTs) / 1000);
+                STATE.cam3d.yaw += dt * 0.35;
+                draw3D();
+            }
+            STATE.lastAutoTs = ts;
+            STATE.raf3dId = requestAnimationFrame(tickAutoRotate);
+        }
+
+        function syncAutoRotate() {
+            const rotBtn = document.getElementById('autoRotate3dBtn');
+            const effective = STATE.cam3d.autoRotate && STATE.viewMode !== '2d' && !prefersReducedMotion();
+            if (rotBtn) {
+                rotBtn.classList.toggle('is-active', STATE.cam3d.autoRotate);
+                rotBtn.setAttribute('aria-pressed', String(STATE.cam3d.autoRotate));
+            }
+            if (effective && !document.hidden) {
+                if (STATE.raf3dId === null) {
+                    STATE.lastAutoTs = 0;
+                    STATE.raf3dId = requestAnimationFrame(tickAutoRotate);
+                }
+            } else {
+                stopAutoRotate();
+            }
+        }
+
+        function setViewMode(mode) {
+            const next = (mode === '3d' || mode === 'split') ? mode : '2d';
+            STATE.viewMode = next;
+            document.querySelectorAll('#viewModeBar .view-mode-btn').forEach((btn) => {
+                const act = btn.dataset.view === next;
+                btn.classList.toggle('active', act);
+                btn.setAttribute('aria-pressed', String(act));
+            });
+            if (chart2dEl) chart2dEl.classList.toggle('hidden', next === '3d');
+            if (chart3dEl) chart3dEl.classList.toggle('hidden', next === '2d');
+            if (viewsGridEl) viewsGridEl.classList.toggle('map-views-grid--split', next === 'split');
+            syncAutoRotate();
+            requestAnimationFrame(() => drawActiveViews());
         }
 
         // ===================== INTERACTIONS SOURIS / CLAVIER =====================
-        function hitTest(pts, mx, my) {
-            let best = null;
+        function hitTestAll(pts, mx, my) {
             let bestD = Infinity;
+            const hits = [];
             for (const p of pts) {
                 const d = Math.hypot(mx - p.sx, my - p.sy);
-                if (d <= p.r + 4 && d < bestD) {
-                    bestD = d;
-                    best = p.id;
+                if (d <= p.r + 4) {
+                    if (d < bestD - 1.5) {
+                        bestD = d;
+                        hits.length = 0;
+                        hits.push(p.id);
+                    } else if (Math.abs(d - bestD) <= 1.5) {
+                        hits.push(p.id);
+                    }
                 }
             }
-            return best;
+            return hits.sort((a, b) => dataset.nodes[a].z - dataset.nodes[b].z);
         }
 
-        function showTooltip(id, clientX, clientY) {
+        function showTooltip(ids, clientX, clientY) {
             if (!tooltipEl) return;
-            if (id == null) {
+            if (!ids || !ids.length) {
                 tooltipEl.style.opacity = '0';
                 return;
             }
-            const n = dataset.nodes[id];
-            if (!n) {
+            const nodes = ids.map((id) => dataset.nodes[id]).filter(Boolean);
+            if (!nodes.length) {
                 tooltipEl.style.opacity = '0';
                 return;
             }
-            tooltipEl.innerHTML = `
-                <div class="font-bold text-white">${n.label}</div>
-                <div class="font-mono text-[11px] text-pink-300">(${n.xFrac}, ${n.yFrac}, Z=${n.z})</div>
-                <div class="text-[10px] text-amber-300 font-mono">↔ ${n.partnerLabel}</div>
-            `;
-            tooltipEl.style.left = `${Math.min(clientX + 14, window.innerWidth - 220)}px`;
+            const en = isEn();
+            tooltipEl.innerHTML = nodes.map((n, idx) => `
+                <div class="${idx > 0 ? 'mt-1.5 pt-1.5 border-t border-slate-200' : ''}">
+                    <div class="font-bold text-slate-900">${escapeHtml(n.label)}</div>
+                    <div class="font-mono text-[11px] text-pink-700">(${escapeHtml(n.xFrac)}, ${escapeHtml(n.yFrac)}, Z=${n.z})</div>
+                    <div class="text-[10px] text-amber-700 font-mono">↔ ${escapeHtml(n.partnerLabel)}</div>
+                </div>
+            `).join('') + (nodes.length > 1
+                ? `<div class="mt-1 pt-1 border-t border-slate-200 text-[10px] text-slate-500 font-mono">${en ? 'Click to cycle strata' : 'Clic : alterner de strate'}</div>`
+                : '');
+            tooltipEl.style.left = `${Math.min(clientX + 14, window.innerWidth - 230)}px`;
             tooltipEl.style.top = `${Math.max(12, clientY - 14)}px`;
             tooltipEl.style.opacity = '1';
         }
@@ -679,26 +1296,34 @@
             window.addEventListener('mouseup', (e) => {
                 if (drag2d && !drag2d.moved) {
                     const r = canvas2d.getBoundingClientRect();
-                    const hit = hitTest(STATE.screenPts2d, e.clientX - r.left, e.clientY - r.top);
-                    if (hit != null && dataset.nodes[hit]) handleEmotionSelect(dataset.nodes[hit]);
+                    const hits = hitTestAll(STATE.screenPts2d, e.clientX - r.left, e.clientY - r.top);
+                    if (hits.length) {
+                        const curIdx = selectedNode ? hits.indexOf(selectedNode.id) : -1;
+                        const nextId = curIdx >= 0 ? hits[(curIdx + 1) % hits.length] : hits[0];
+                        if (dataset.nodes[nextId]) handleEmotionSelect(dataset.nodes[nextId]);
+                    }
                 }
                 drag2d = null;
             });
             canvas2d.addEventListener('mousemove', (e) => {
                 if (drag2d) return;
                 const r = canvas2d.getBoundingClientRect();
-                const hit = hitTest(STATE.screenPts2d, e.clientX - r.left, e.clientY - r.top);
-                if (hit !== STATE.hoveredId) {
-                    STATE.hoveredId = hit;
-                    canvas2d.style.cursor = hit != null ? 'pointer' : 'grab';
-                    draw2D();
+                const hits = hitTestAll(STATE.screenPts2d, e.clientX - r.left, e.clientY - r.top);
+                const primaryHit = hits.length ? hits[0] : null;
+                const changed = primaryHit !== STATE.hoveredId || hits.join(',') !== STATE.hoveredIds.join(',');
+                if (changed) {
+                    STATE.hoveredId = primaryHit;
+                    STATE.hoveredIds = hits;
+                    canvas2d.style.cursor = primaryHit != null ? 'pointer' : 'grab';
+                    drawActiveViews();
                 }
-                showTooltip(hit, e.clientX, e.clientY);
+                showTooltip(hits, e.clientX, e.clientY);
             });
             canvas2d.addEventListener('mouseleave', () => {
                 STATE.hoveredId = null;
+                STATE.hoveredIds = [];
                 showTooltip(null, 0, 0);
-                draw2D();
+                drawActiveViews();
             });
             canvas2d.addEventListener('wheel', (e) => {
                 e.preventDefault();
@@ -707,6 +1332,135 @@
                 draw2D();
             }, { passive: false });
             canvas2d.addEventListener('dblclick', () => {
+                STATE.cam2d = { zoom: 1.0, panX: 0, panY: 0 };
+                draw2D();
+            });
+        }
+
+        // 3D pointer orbit, zoom & hit-testing
+        if (canvas3d) {
+            let orbit3d = null;
+            canvas3d.addEventListener('pointerdown', (e) => {
+                orbit3d = { x: e.clientX, y: e.clientY, yaw: STATE.cam3d.yaw, pitch: STATE.cam3d.pitch, moved: false };
+            });
+            window.addEventListener('pointermove', (e) => {
+                if (!orbit3d) return;
+                const dx = e.clientX - orbit3d.x;
+                const dy = e.clientY - orbit3d.y;
+                if (Math.hypot(dx, dy) > 4) orbit3d.moved = true;
+                STATE.cam3d.yaw = orbit3d.yaw + dx * 0.008;
+                STATE.cam3d.pitch = Math.max(-1.45, Math.min(1.52, orbit3d.pitch + dy * 0.008));
+                draw3D();
+            });
+            window.addEventListener('pointerup', (e) => {
+                if (orbit3d && !orbit3d.moved) {
+                    const r = canvas3d.getBoundingClientRect();
+                    const hits = hitTestAll(STATE.screenPts3d, e.clientX - r.left, e.clientY - r.top);
+                    if (hits.length) {
+                        const curIdx = selectedNode ? hits.indexOf(selectedNode.id) : -1;
+                        const nextId = curIdx >= 0 ? hits[(curIdx + 1) % hits.length] : hits[0];
+                        if (dataset.nodes[nextId]) handleEmotionSelect(dataset.nodes[nextId]);
+                    }
+                }
+                orbit3d = null;
+            });
+            canvas3d.addEventListener('pointermove', (e) => {
+                if (orbit3d) return;
+                const r = canvas3d.getBoundingClientRect();
+                const hits = hitTestAll(STATE.screenPts3d, e.clientX - r.left, e.clientY - r.top);
+                const primaryHit = hits.length ? hits[0] : null;
+                const changed = primaryHit !== STATE.hoveredId || hits.join(',') !== STATE.hoveredIds.join(',');
+                if (changed) {
+                    STATE.hoveredId = primaryHit;
+                    STATE.hoveredIds = hits;
+                    canvas3d.style.cursor = primaryHit != null ? 'pointer' : 'grab';
+                    drawActiveViews();
+                }
+                showTooltip(hits, e.clientX, e.clientY);
+            });
+            canvas3d.addEventListener('pointerleave', () => {
+                STATE.hoveredId = null;
+                STATE.hoveredIds = [];
+                showTooltip(null, 0, 0);
+                drawActiveViews();
+            });
+            canvas3d.addEventListener('wheel', (e) => {
+                if (!e.ctrlKey) return;
+                e.preventDefault();
+                const f = e.deltaY < 0 ? 1.12 : 0.89;
+                STATE.cam3d.zoom = Math.min(2.8, Math.max(0.55, STATE.cam3d.zoom * f));
+                draw3D();
+            }, { passive: false });
+            canvas3d.addEventListener('dblclick', () => {
+                STATE.cam3d.yaw = -0.68;
+                STATE.cam3d.pitch = 0.44;
+                STATE.cam3d.zoom = 1.0;
+                draw3D();
+            });
+        }
+
+        // 3D control bindings
+        document.getElementById('zoomIn3dBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            STATE.cam3d.zoom = Math.min(2.8, STATE.cam3d.zoom * 1.18);
+            draw3D();
+        });
+        document.getElementById('zoomOut3dBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            STATE.cam3d.zoom = Math.max(0.55, STATE.cam3d.zoom / 1.18);
+            draw3D();
+        });
+        document.getElementById('isolate3dBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            STATE.isolateLayer3d = !STATE.isolateLayer3d;
+            const btn = e.currentTarget;
+            btn.classList.toggle('is-active', STATE.isolateLayer3d);
+            btn.setAttribute('aria-pressed', String(STATE.isolateLayer3d));
+            draw3D();
+        });
+        document.getElementById('autoRotate3dBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            STATE.cam3d.autoRotate = !STATE.cam3d.autoRotate;
+            syncAutoRotate();
+        });
+        document.getElementById('reset3dBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            STATE.cam3d.yaw = -0.68;
+            STATE.cam3d.pitch = 0.44;
+            STATE.cam3d.zoom = 1.0;
+            draw3D();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopAutoRotate();
+            else syncAutoRotate();
+        });
+
+        // View mode buttons
+        document.querySelectorAll('#viewModeBar .view-mode-btn').forEach((btn) => {
+            btn.addEventListener('click', () => setViewMode(btn.dataset.view));
+        });
+
+        // Zoom controls bindings
+        const zoomInBtn = document.getElementById('zoomIn2dBtn');
+        const zoomOutBtn = document.getElementById('zoomOut2dBtn');
+        const zoomResetBtn = document.getElementById('zoomReset2dBtn');
+        if (zoomInBtn) {
+            zoomInBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                STATE.cam2d.zoom = Math.min(4.5, STATE.cam2d.zoom * 1.25);
+                draw2D();
+            });
+        }
+        if (zoomOutBtn) {
+            zoomOutBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                STATE.cam2d.zoom = Math.max(0.55, STATE.cam2d.zoom * 0.8);
+                draw2D();
+            });
+        }
+        if (zoomResetBtn) {
+            zoomResetBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 STATE.cam2d = { zoom: 1.0, panX: 0, panY: 0 };
                 draw2D();
             });
@@ -766,43 +1520,88 @@
             });
         }
 
-        if (typeof ResizeObserver !== 'undefined' && canvas2d && canvas2d.parentElement) {
-            new ResizeObserver(() => draw2D()).observe(canvas2d.parentElement);
+        if (typeof ResizeObserver !== 'undefined') {
+            if (canvas2d && canvas2d.parentElement) {
+                new ResizeObserver(() => draw2D()).observe(canvas2d.parentElement);
+            }
+            if (canvas3d && canvas3d.parentElement) {
+                new ResizeObserver(() => draw3D()).observe(canvas3d.parentElement);
+            }
         }
-        window.addEventListener('resize', draw2D);
+        window.addEventListener('resize', drawActiveViews);
 
         // ===================== BOOTSTRAP =====================
         renderStrataCards();
 
-        const params = new URLSearchParams(window.location.search);
-        const targetName = params.get('id') || params.get('highlight');
-        const targetZ = params.get('z');
-        const hash = window.location.hash;
+        function applyUrlState(fromHashChange) {
+            const params = new URLSearchParams(window.location.search);
+            const targetName = !fromHashChange ? (params.get('id') || params.get('highlight')) : null;
+            const targetZ = !fromHashChange ? params.get('z') : null;
+            const targetView = !fromHashChange ? params.get('view') : null;
+            const hash = window.location.hash;
 
-        if (targetZ && /^[1-5]$/.test(targetZ)) {
-            STATE.layer = targetZ;
-        } else if (targetZ && /^[67]$/.test(targetZ)) {
-            STATE.layer = '5';
-        } else if (hash && /^#strate-([1-5])$/.test(hash)) {
-            STATE.layer = hash.replace('#strate-', '');
-        } else if (hash && /^#strate-([67])$/.test(hash)) {
-            STATE.layer = '5';
+            let reqLayer = null;
+            let scrollToMap = false;
+
+            if (targetZ && /^[0-5]$/.test(targetZ)) {
+                reqLayer = targetZ === '0' ? 'all' : targetZ;
+            } else if (targetZ && /^[67]$/.test(targetZ)) {
+                reqLayer = '5';
+            }
+
+            if (hash && /^#strate-([0-5])$/.test(hash)) {
+                const hZ = hash.replace('#strate-', '');
+                reqLayer = hZ === '0' ? 'all' : hZ;
+                scrollToMap = fromHashChange;
+            } else if (hash && /^#strate-([67])$/.test(hash)) {
+                reqLayer = '5';
+                scrollToMap = fromHashChange;
+            } else if (hash === '#vue-3d') {
+                setViewMode('3d');
+                scrollToMap = fromHashChange;
+            }
+
+            if (reqLayer !== null) {
+                setLayerFilter(reqLayer);
+                if (hash === '#strate-0' || targetZ === '0') {
+                    const veille = findNodeByName('Point de Veille');
+                    if (veille) handleEmotionSelect(veille);
+                }
+            }
+
+            if (!fromHashChange) {
+                let initEm = targetName ? findNodeByName(targetName) : null;
+                if (!initEm && /^[1-5]$/.test(STATE.layer)) {
+                    const atZ = dataset.nodes.filter((n) => String(n.z) === STATE.layer);
+                    initEm = atZ.find((e) => e.kind !== 'CENTRE') || atZ[0];
+                }
+                if (!initEm && (hash === '#strate-0' || targetZ === '0')) {
+                    initEm = findNodeByName('Point de Veille');
+                }
+                if (!initEm) initEm = findNodeByName('Colère') || dataset.nodes[0];
+
+                setLayerFilter(STATE.layer);
+                handleEmotionSelect(initEm);
+                if (targetView === '3d' || targetView === 'split' || hash === '#vue-3d') {
+                    setViewMode(targetView === 'split' ? 'split' : '3d');
+                } else {
+                    setViewMode('2d');
+                }
+            }
+
+            if (scrollToMap) {
+                const targetEl = document.getElementById('carte-interactive');
+                if (targetEl) targetEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+            }
         }
 
-        let initEm = targetName ? findNodeByName(targetName) : null;
-        if (!initEm && /^[1-5]$/.test(STATE.layer)) {
-            const atZ = dataset.nodes.filter((n) => String(n.z) === STATE.layer);
-            initEm = atZ.find((e) => e.kind !== 'CENTRE') || atZ[0];
-        }
-        if (!initEm) initEm = findNodeByName('Colère') || dataset.nodes[0];
-
-        setLayerFilter(STATE.layer);
-        handleEmotionSelect(initEm);
+        applyUrlState(false);
+        window.addEventListener('hashchange', () => applyUrlState(true));
 
         window.addEventListener('cartograffect:lang-change', () => {
             renderStrataCards();
             updateBottomStatusBar();
-            draw2D();
+            drawActiveViews();
         });
     }
 

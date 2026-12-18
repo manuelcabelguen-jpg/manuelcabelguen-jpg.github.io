@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Guard de maintenance temporaire -->
     <title>2. Le Noyau Affectif : Géométrie (X, Y, Z) &amp; Norme L₁ | CARTOGRAFFECT</title>
-    <meta name="description" content="Composante 2 de Cartograffect : le Noyau affectif (CoreAffect.lean). Espace de coordonnées (X, Y, Z) pré-valencé, loi des couronnes |X|+|Y|=2Z-2, positions axiales instables et attracteurs diagonaux.">
+    <meta name="description" content="Le Noyau affectif Cartograffect : géométrie pré-valencée (X, Y, Z), norme de Manhattan |X|+|Y|=2Z-2, couronnes et positions axiales ou diagonales.">
     <link rel="canonical" href="https://www.cartograffect.com/noyau-affectif.html">
 
     <!-- Favicons -->
@@ -13,7 +12,7 @@
     <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#ffffff">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -23,18 +22,21 @@
     <meta property="og:image" content="https://www.cartograffect.com/assets/og-preview.png">
     <meta property="og:locale" content="fr_FR">
 
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://www.cartograffect.com/noyau-affectif.html">
+    <meta name="twitter:title" content="2. Le Noyau Affectif : Géométrie (X, Y, Z) &amp; Norme L₁ | CARTOGRAFFECT">
+    <meta name="twitter:description" content="Projection géométrique des gradients d'Attente (Axe X) et de Contrôle (Axe Y) selon la profondeur Z et la loi de conservation |X|+|Y|=2Z-2.">
+    <meta name="twitter:image" content="https://www.cartograffect.com/assets/og-preview.png">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Modèle & Théorie Cartograffect -->
-    <script src="cartograffect_model.js"></script>
-    <script src="cartograffect_theory.js"></script>
-
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="assets/styles.min.css">
-    <link rel="stylesheet" href="style.css?v=3.0.0-r8">
+    <link rel="stylesheet" href="style.css?v=3.4.0-light">
 </head>
 <body class="bg-cosmic-900 text-slate-200 min-h-screen flex flex-col selection:bg-sky-600 selection:text-white">
     <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
@@ -52,15 +54,16 @@
 
             <!-- Desktop Primary Navigation -->
             <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-1">
-                <a href="index.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Accueil</a>
-                <a href="voyage.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors inline-flex items-center gap-1.5" title="Parcours expérientiel guidé (2 min)">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">Accueil</a>
+                <a href="voyage.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap" title="Parcours expérientiel guidé (2 min)">
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                     <span>Le Voyage</span>
                 </a>
+                <a href="syntheses.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">Synth&egrave;ses</a>
 
                 <!-- Le Modèle Dropdown -->
                 <div class="relative" id="modelDropdownWrapper">
-                    <button type="button" id="modelDropdownBtn" aria-expanded="false" aria-haspopup="true" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/35 transition-colors inline-flex items-center gap-1">
+                    <button type="button" id="modelDropdownBtn" aria-expanded="false" aria-haspopup="true" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/35 transition-colors inline-flex items-center gap-1 whitespace-nowrap">
                         <span>Le Mod&egrave;le</span>
                         <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                     </button>
@@ -90,14 +93,14 @@
                             <span class="w-6 h-6 rounded-md bg-pink-500/20 border border-pink-500/35 text-pink-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">4</span>
                             <div>
                                 <div class="text-xs font-semibold text-white">Taxonomie Affective</div>
-                                <div class="text-[11px] text-slate-400">176 &eacute;tats, strates Z=0..7 &amp; carte 2D/3D</div>
+                                <div class="text-[11px] text-slate-400">5 couches (Z=0..5) &amp; carte 2D/3D</div>
                             </div>
                         </a>
                     </div>
                 </div>
 
-                <a href="article.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">L'Article</a>
-                <a href="scholar_drive.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors">Corpus &amp; Preuves</a>
+                <a href="article.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">L'Article</a>
+                <a href="scholar_drive.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">Corpus &amp; Preuves</a>
             </nav>
 
             <!-- Action Controls -->
@@ -108,13 +111,14 @@
                     <kbd class="hidden xl:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-slate-800 text-slate-400 rounded border border-slate-700">&#8984;K</kbd>
                 </button>
 
-                <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-colors" title="English / Français Summary">
+                <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-colors whitespace-nowrap" title="English / Français Summary" aria-label="FR | EN (UI only)">
                     <svg class="w-3.5 h-3.5 text-indigo-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
-                    <span>FR | EN (UI only)</span>
+                    <span class="lang-label-full">FR | EN (UI only)</span>
+                    <span class="lang-label-short" aria-hidden="true">FR | EN</span>
                 </button>
 
-                <a href="taxonomie-affective.html#carte-interactive" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-sm transition-colors">
-                    <span>Carte 176</span>
+                <a href="taxonomie-affective.html#carte-interactive" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-sm transition-colors whitespace-nowrap">
+                    <span>Carte 2D/3D</span>
                     <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
                 </a>
 
@@ -141,11 +145,12 @@
             </button>
 
             <a href="voyage.html"><span class="menu-dot bg-amber-400"></span>Le Voyage affectif (2 min)</a>
+            <a href="syntheses.html"><span class="menu-dot bg-indigo-500"></span>Synth&egrave;ses Visuelles</a>
             <a href="index.html"><span class="menu-dot bg-indigo-400"></span>Accueil</a>
             <a href="moteur-predictif.html"><span class="menu-dot bg-purple-400"></span>1. Moteur Pr&eacute;dictif</a>
             <a href="noyau-affectif.html"><span class="menu-dot bg-sky-400"></span>2. Noyau Affectif (X,Y,Z)</a>
             <a href="matrice-affective.html"><span class="menu-dot bg-emerald-400"></span>3. Matrice Affective</a>
-            <a href="taxonomie-affective.html"><span class="menu-dot bg-pink-400"></span>4. Taxonomie (176 &eacute;tats)</a>
+            <a href="taxonomie-affective.html"><span class="menu-dot bg-pink-400"></span>4. Taxonomie (5 couches &middot; Z=0..5)</a>
             <a href="article.html"><span class="menu-dot bg-slate-300"></span>L'Article Scientifique</a>
             <a href="scholar_drive.html"><span class="menu-dot bg-slate-400"></span>Corpus &amp; Preuves formelles</a>
             <a href="mentions-legales.html"><span class="menu-dot bg-slate-500"></span>Mentions L&eacute;gales &amp; PI</a>
@@ -157,32 +162,32 @@
 
         <!-- 4-Step Architectural Stepper -->
         <nav aria-label="Les 4 composantes emboîtées de Cartograffect" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <a href="moteur-predictif.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-purple-500/40 transition-all flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-slate-800 text-purple-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">1</span>
+            <a href="moteur-predictif.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-purple-500/40 transition-all flex items-center gap-2.5 sm:gap-3">
+                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-800 text-purple-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">1</span>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-200 truncate">Moteur Prédictif</div>
-                    <div class="text-[10px] text-slate-400 font-mono truncate">Interfaces &amp; Gradients A/C</div>
+                    <div class="text-xs font-bold text-slate-200 leading-tight">Moteur Prédictif</div>
+                    <div class="text-[10px] text-slate-400 font-mono leading-tight mt-0.5">Interfaces &amp; Gradients A/C</div>
                 </div>
             </a>
-            <a href="noyau-affectif.html" class="p-3 rounded-2xl bg-sky-950/60 border-2 border-sky-500/70 shadow-lg shadow-sky-950/40 flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
+            <a href="noyau-affectif.html" class="p-3 rounded-2xl bg-sky-950/60 border-2 border-sky-500/70 shadow-lg shadow-sky-950/40 flex items-center gap-2.5 sm:gap-3">
+                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-sky-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold text-white truncate">Noyau Affectif</div>
-                    <div class="text-[10px] text-sky-300 font-mono truncate">Espace (X,Y,Z) &amp; L₁</div>
+                    <div class="text-xs font-bold text-white leading-tight">Noyau Affectif</div>
+                    <div class="text-[10px] text-sky-300 font-mono leading-tight mt-0.5">Espace (X,Y,Z) &amp; L₁</div>
                 </div>
             </a>
-            <a href="matrice-affective.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/40 transition-all flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-slate-800 text-emerald-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">3</span>
+            <a href="matrice-affective.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-emerald-500/40 transition-all flex items-center gap-2.5 sm:gap-3">
+                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-800 text-emerald-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">3</span>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-200 truncate">Matrice Affective</div>
-                    <div class="text-[10px] text-slate-400 font-mono truncate">Valence &amp; Prototypes Z=2</div>
+                    <div class="text-xs font-bold text-slate-200 leading-tight">Matrice Affective</div>
+                    <div class="text-[10px] text-slate-400 font-mono leading-tight mt-0.5">Valence &amp; Prototypes Z=2</div>
                 </div>
             </a>
-            <a href="taxonomie-affective.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-pink-500/40 transition-all flex items-center gap-3">
-                <span class="w-8 h-8 rounded-xl bg-slate-800 text-pink-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">4</span>
+            <a href="taxonomie-affective.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-pink-500/40 transition-all flex items-center gap-2.5 sm:gap-3">
+                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-800 text-pink-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">4</span>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-200 truncate">Taxonomie Affective</div>
-                    <div class="text-[10px] text-slate-400 font-mono truncate">176 États &amp; Carte 2D/3D</div>
+                    <div class="text-xs font-bold text-slate-200 leading-tight">Taxonomie Affective</div>
+                    <div class="text-[10px] text-slate-400 font-mono leading-tight mt-0.5">5 couches (Z=0..5) &middot; 2D/3D</div>
                 </div>
             </a>
         </nav>
@@ -212,7 +217,7 @@
                 <div class="lg:col-span-5">
                     <figure class="editorial-visual editorial-visual--hero editorial-visual--sky">
                         <div class="editorial-visual__frame">
-                            <img src="assets/illustrations/08-noyau-affectif-hero.jpg" width="1200" height="900" alt="Illustration éditoriale d'un cône inversé en 3D composé de couronnes losanges translucides bleu ciel et indigo flottant dans l'espace nocturne" class="editorial-visual__img" loading="eager" fetchpriority="high" decoding="async">
+                            <img src="assets/illustrations/08-noyau-affectif-hero.jpg?v=3.1" width="1200" height="900" alt="Illustration isométrique sur fond blanc d'un cône inversé pointe vers le bas composé de cinq cadres losanges translucides céruléen, cobalt et indigo" class="editorial-visual__img" loading="eager" fetchpriority="high" decoding="async">
                         </div>
                         <figcaption class="editorial-visual__caption">
                             <span class="editorial-visual__tag">Composante 2 &middot; Noyau</span>
@@ -237,18 +242,16 @@
                     <button type="button" data-z="3" class="z-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">Z=3 (R=4)</button>
                     <button type="button" data-z="4" class="z-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">Z=4 (R=6)</button>
                     <button type="button" data-z="5" class="z-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">Z=5 (R=8)</button>
-                    <button type="button" data-z="6" class="z-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">Z=6 (R=10)</button>
-                    <button type="button" data-z="7" class="z-btn px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-slate-800 text-slate-300 border border-slate-700">Z=7 (R=12)</button>
                 </div>
             </div>
 
-            <!-- Avertissement Archive Exploratoire v2 (Option 1A / DECISIONS_V3.md) -->
+            <!-- Précision épistémologique v3.0 -->
             <div class="rounded-2xl bg-amber-950/60 border border-amber-500/40 p-4 sm:p-5 text-xs space-y-1.5 shadow-lg">
                 <div class="font-mono font-bold text-amber-200 uppercase tracking-wider">
-                    Archive exploratoire v2 (coordonnées antérieures à l'Option 1A — hors cœur normatif v3.0)
+                    Cœur normatif Z &isin; {0, 1, 2} &amp; Coupes géométriques Z = 3..5
                 </div>
                 <p class="text-slate-300 leading-relaxed">
-                    Le cœur normatif v3.0 (<code>DECISIONS_V3.md</code>) borne la discrétisation à <code>Z &isin; {0, 1, 2}</code> (11 états) et sépare strictement la contrôlabilité instrumentale <code>Y</code> du canal d'activation autonome <code>A &ge; 0</code>. Les coordonnées <code>Z &ge; 3</code> ci-dessous (ex.&nbsp;<em>Terreur</em> <code>X&minus;1/Y+9/Z6</code>, <em>Angoisse</em> <code>X&minus;3/Y+7/Z6</code>, <em>Sérénité</em> <code>X+2/Y&minus;4/Z4</code>) reflètent le pavage exploratoire v2 hérité de <code>Lexicon176.lean</code> (axe <code>Y</code> hybride antérieur à l'Option 1A) et ne doivent pas être interprétées comme normatives en v3.0.
+                    La discrétisation normative v3.0 se borne à <code>Z &isin; {0, 1, 2}</code> (11 états) et sépare strictement la contrôlabilité instrumentale <code>Y</code> du canal d'activation autonome <code>A &ge; 0</code>. Les coupes géométriques <code>Z = 3..5</code> (<code>R = 4, 6, 8</code>) illustrent la géométrie pré-valencée de périmètre <code>|X| + |Y| = 2Z &minus; 2</code> ; consultez <a href="taxonomie-affective.html" class="underline text-amber-200 hover:text-white">Taxonomie Affective</a> pour la taxonomie structurée complète sur <code>Z = 0..5</code> (carte interactive 2D/3D).
                 </p>
             </div>
 
@@ -261,12 +264,12 @@
                     </div>
 
                     <div class="w-full max-w-[520px] mx-auto aspect-square bg-cosmic-900 rounded-xl border border-slate-800 p-2">
-                        <svg id="coreSvg" viewBox="-15 -15 30 30" class="w-full h-full select-none"></svg>
+                        <svg id="coreSvg" viewBox="-11.6 -11.2 23.2 22.8" class="w-full h-full select-none" aria-hidden="true"></svg>
                     </div>
 
                     <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-300 pt-2 border-t border-slate-800">
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-500 border border-white"></span> Opérateur central (0,0,Z)</span>
-                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cosmic-900 border-2 border-sky-400"></span> Axiale (Charge négative instable sous P2 — Option 3b)</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cosmic-900 border-2 border-sky-400"></span> Axiale (Charge négative instable sous P2)</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-pink-400"></span> Diagonale (métastable : |X|=|Y|)</span>
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rotate-45 bg-emerald-400"></span> Latérale (|X|&ne;|Y|, Z&ge;3)</span>
                     </div>
@@ -375,7 +378,7 @@
                 <span class="text-xs font-mono uppercase tracking-widest text-purple-400 font-bold">Section 5.2 • Loi des Couronnes &amp; Précautions</span>
                 <h2 class="text-2xl font-heading font-bold text-white">Cône d'Amorçage, Norme L₁ &amp; Stabilité des Régimes</h2>
                 <div class="p-4 rounded-xl bg-cosmic-900 border border-sky-500/40 font-mono text-center space-y-1">
-                    <div class="text-base sm:text-lg font-bold text-sky-300">|X| + |Y| = 2Z − 2 &nbsp;&bull;&nbsp; N(Z) = 8(Z − 1) &nbsp;(Z &ge; 2)</div>
+                    <div class="text-base sm:text-lg font-bold text-sky-300">|X| + |Y| = 2Z − 2 &nbsp;&bull;&nbsp; N(Z) = 8(Z − 1) &nbsp;<span class="whitespace-nowrap">(Z &ge; 2)</span></div>
                     <div class="text-[11px] text-slate-400">Certifié dans CoreAffect.lean (théorème <code>crownRadius_eq_formula</code>)</div>
                 </div>
                 <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
@@ -389,7 +392,7 @@
 
         <!-- Table of Strata Radii -->
         <section class="rounded-2xl bg-cosmic-850 border border-slate-800 p-6 overflow-x-auto">
-            <h3 class="text-lg font-heading font-bold text-white mb-4">Discrétisation canonique Z &isin; {0, 1, 2} (11 États) &amp; Annexe exploratoire 176 États (Z = 0..7)</h3>
+            <h3 class="text-lg font-heading font-bold text-white mb-4">Discrétisation canonique Z &isin; {0, 1, 2} (11 États) &amp; Couronnes du Noyau (Z = 0..5 — 86 Positions)</h3>
             <table class="w-full text-left text-xs font-mono">
                 <thead>
                     <tr class="border-b border-slate-700 text-slate-400 uppercase">
@@ -407,8 +410,6 @@
                     <tr><td class="py-2 text-indigo-300">Z = 3</td><td class="text-white">Émoi</td><td>4</td><td>16 (+1 op.)</td><td>4 axiales, 4 diagonales, 8 latérales</td></tr>
                     <tr><td class="py-2 text-sky-300">Z = 4</td><td class="text-white">Réserve</td><td>6</td><td>24 (+1 op.)</td><td>4 axiales, 4 diagonales, 16 latérales</td></tr>
                     <tr><td class="py-2 text-cyan-300">Z = 5</td><td class="text-white">Recul</td><td>8</td><td>32 (+1 op.)</td><td>4 axiales, 4 diagonales, 24 latérales</td></tr>
-                    <tr><td class="py-2 text-emerald-300">Z = 6</td><td class="text-white">Saisissement</td><td>10</td><td>40 (+1 op.)</td><td>4 axiales, 4 diagonales, 32 lat&eacute;rales</td></tr>
-                    <tr><td class="py-2 text-rose-300">Z = 7</td><td class="text-white">Suspension</td><td>12</td><td>48 (+1 op.)</td><td>4 axiales, 4 diagonales, 40 lat&eacute;rales</td></tr>
                 </tbody>
             </table>
 
@@ -416,7 +417,7 @@
                 <div class="rounded-xl bg-amber-950/25 border border-amber-500/30 p-4 space-y-2">
                     <div class="font-mono font-bold text-amber-300 uppercase tracking-wider text-[11px]">D&eacute;sambigu&iuml;sation &bull; Z &ne; Intensit&eacute; &Eacute;motionnelle</div>
                     <p class="text-slate-300 leading-relaxed">
-                        Une strate <strong>Z</strong> &eacute;lev&eacute;e ne signifie pas une &eacute;motion «&nbsp;plus forte&nbsp;» : une <em>Peur</em> brute (&minus;2, 0, Z=2) ou une <em>Col&egrave;re</em> explosive (&minus;1, +1, Z=2) peuvent &ecirc;tre physiologiquement tr&egrave;s intenses &agrave; court terme, tandis qu'une <em>Nostalgie</em> ou une <em>M&eacute;lancolie</em> (Z=5..6) mobilise un horizon temporel et identitaire large &agrave; basse activation. <strong>Z mesure la profondeur d'int&eacute;gration temporelle et g&eacute;n&eacute;rative</strong>, non l'amplitude instantan&eacute;e.
+                        Une strate <strong>Z</strong> &eacute;lev&eacute;e ne signifie pas une &eacute;motion «&nbsp;plus forte&nbsp;» : une <em>Peur</em> brute (&minus;2, 0, Z=2) ou une <em>Col&egrave;re</em> explosive (&minus;1, +1, Z=2) peuvent &ecirc;tre physiologiquement tr&egrave;s intenses &agrave; court terme, tandis qu'une <em>M&eacute;lancolie</em> ou un <em>D&eacute;sespoir</em> (Z=5) mobilise un horizon temporel et identitaire large &agrave; basse activation. <strong>Z mesure la profondeur d'int&eacute;gration temporelle et g&eacute;n&eacute;rative</strong>, non l'amplitude instantan&eacute;e.
                     </p>
                 </div>
                 <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-4 space-y-2">
@@ -471,19 +472,19 @@
                 <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 text-xs">
                     <a href="index.html" class="text-slate-300 hover:text-white transition-colors">Accueil</a>
                     <a href="voyage.html" class="text-slate-300 hover:text-white transition-colors">Le Voyage (2 min)</a>
+                    <a href="syntheses.html" class="text-slate-300 hover:text-white transition-colors">Synth&egrave;ses Visuelles</a>
                     <a href="moteur-predictif.html" class="text-slate-300 hover:text-white transition-colors">1. Moteur Pr&eacute;dictif</a>
                     <a href="noyau-affectif.html" class="text-indigo-300 font-semibold transition-colors">2. Noyau Affectif</a>
                     <a href="matrice-affective.html" class="text-slate-300 hover:text-white transition-colors">3. Matrice Affective</a>
-                    <a href="taxonomie-affective.html" class="text-slate-300 hover:text-white transition-colors">4. Taxonomie (176)</a>
+                    <a href="taxonomie-affective.html" class="text-slate-300 hover:text-white transition-colors">4. Taxonomie (Z=0..5)</a>
                     <a href="article.html" class="text-slate-300 hover:text-white transition-colors">L'Article (<span data-payload="tag">v3.0.0</span>)</a>
                     <a href="scholar_drive.html" class="text-slate-300 hover:text-white transition-colors">Corpus &amp; Preuves</a>
                     <a href="mentions-legales.html" class="text-slate-300 hover:text-white transition-colors col-span-2 pt-1">Mentions L&eacute;gales &amp; Propri&eacute;t&eacute; Intellectuelle</a>
-                    <span class="text-slate-600">&bull;</span>
-                    <a href="index.html#statut-epistemique" class="hover:text-indigo-300 transition-colors">Statut V1/V2/V3</a>
-                    <span class="text-slate-600">&bull;</span>
-                    <a href="article.html#declaration-ia" class="hover:text-indigo-300 transition-colors">Déclaration IA</a>
-                    <span class="text-slate-600">&bull;</span>
-                    <a href="https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/blob/main/FORMAL_AUDIT_PACK.md" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition-colors">FORMAL_AUDIT_PACK.md</a>
+                    <div class="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[11px] text-slate-400">
+                        <a href="index.html#statut-epistemique" class="hover:text-indigo-300 transition-colors">Statut V1/V2/V3</a>
+                        <a href="article.html#declaration-ia" class="hover:text-indigo-300 transition-colors">Déclaration IA</a>
+                        <a href="https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/blob/main/FORMAL_AUDIT_PACK.md" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition-colors">FORMAL_AUDIT_PACK.md</a>
+                    </div>
                 </div>
             </div>
 
@@ -492,11 +493,11 @@
                 <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">R&eacute;f&eacute;rences &amp; Preuves</div>
                 <div class="space-y-1.5 text-xs">
                     <div class="text-slate-300">
-                        Article <span data-payload="tag">v3.0.0</span> :
+                        <span>Article</span> <span data-payload="tag">v3.0.0</span> :
                         <a href="https://doi.org/10.5281/zenodo.24022795" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.24022795</a>
                     </div>
                     <div class="text-slate-300">
-                        Compendium formel <span data-payload="tag">v3.0.0</span> (<span data-payload="theorems_substantial">148</span> th. / <span data-payload="exported_declarations">169</span> décl. &middot; Lean <span data-payload="prover_version">4.35.0</span> &middot; <span data-payload="normative_modules_count">8</span> modules) :
+                        <span>Compendium formel</span> <span data-payload="tag">v3.0.0</span> (<span data-payload="theorems_substantial">148</span> <span>th.</span> / <span data-payload="exported_declarations">169</span> <span>décl.</span> &middot; Lean <span data-payload="prover_version">4.35.0</span> &middot; <span data-payload="normative_modules_count">8</span> <span>modules</span>) :
                         <a href="https://doi.org/10.5281/zenodo.23833938" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.23833938</a>
                     </div>
                     <div class="flex items-center gap-3 pt-1 text-[11px] text-slate-400">
@@ -509,6 +510,9 @@
         </div>
     </footer>
 
+    <!-- Modèle & Théorie Cartograffect -->
+    <script src="cartograffect_model.js"></script>
+    <script src="cartograffect_theory.js"></script>
     <script>
         (function () {
             const svg = document.getElementById('coreSvg');
@@ -525,8 +529,8 @@
             const qz = params.get('z');
             const qx = params.get('x');
             const qy = params.get('y');
-            if (qz !== null && !isNaN(Number(qz)) && Number(qz) >= 0 && Number(qz) <= 7) {
-                currentZ = Number(qz);
+            if (qz !== null && !isNaN(Number(qz))) {
+                currentZ = Math.max(0, Math.min(5, Math.floor(Number(qz))));
             }
             if (qx !== null && qy !== null && !isNaN(Number(qx)) && !isNaN(Number(qy))) {
                 selectedPoint = { x: Number(qx), y: Number(qy), z: currentZ };
@@ -554,22 +558,22 @@
                 }
 
                 let html = '';
-                // Grid lines
-                for (let i = -12; i <= 12; i += 2) {
-                    html += `<line x1="${i}" y1="-13" x2="${i}" y2="13" stroke="rgba(51,65,85,0.28)" stroke-width="0.06"/>`;
-                    html += `<line x1="-13" y1="${i}" x2="13" y2="${i}" stroke="rgba(51,65,85,0.28)" stroke-width="0.06"/>`;
+                // Grid lines bounded to Z<=5 (R<=8)
+                for (let i = -8; i <= 8; i += 2) {
+                    html += `<line x1="${i}" y1="-9" x2="${i}" y2="9" stroke="rgba(148,163,184,0.35)" stroke-width="0.05"/>`;
+                    html += `<line x1="-9" y1="${i}" x2="9" y2="${i}" stroke="rgba(148,163,184,0.35)" stroke-width="0.05"/>`;
                 }
                 // Main Axes (SVG Y inverted relative to math Y)
-                html += `<line x1="-13.5" y1="0" x2="13.5" y2="0" stroke="#475569" stroke-width="0.14"/>`;
-                html += `<line x1="0" y1="-13.5" x2="0" y2="13.5" stroke="#475569" stroke-width="0.14"/>`;
-                html += `<text x="0" y="-13.8" fill="#c084fc" font-size="0.8" font-weight="bold" text-anchor="middle">${en ? '+Y Control (Action)' : '+Y Contrôle (Action)'}</text>`;
-                html += `<text x="0" y="14.5" fill="#94a3b8" font-size="0.8" font-weight="bold" text-anchor="middle">${en ? '−Y Control (Withdrawal)' : '−Y Contrôle (Repli)'}</text>`;
-                html += `<text x="13.6" y="0.3" fill="#38bdf8" font-size="0.75" font-weight="bold" text-anchor="end">${en ? '+X Expectation' : '+X Attente'}</text>`;
-                html += `<text x="-13.6" y="0.3" fill="#94a3b8" font-size="0.75" font-weight="bold" text-anchor="start">${en ? '−X Expectation' : '−X Attente'}</text>`;
+                html += `<line x1="-9.4" y1="0" x2="9.4" y2="0" stroke="#64748b" stroke-width="0.11"/>`;
+                html += `<line x1="0" y1="-9.4" x2="0" y2="9.4" stroke="#64748b" stroke-width="0.11"/>`;
+                html += `<text x="0" y="-10.05" fill="#6d28d9" font-size="0.6" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="0.24">${en ? '+Y Control (Action)' : '+Y Contrôle (Action)'}</text>`;
+                html += `<text x="0" y="10.7" fill="#475569" font-size="0.6" font-weight="bold" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="0.24">${en ? '−Y Control (Withdrawal)' : '−Y Contrôle (Repli)'}</text>`;
+                html += `<text x="11.1" y="-0.48" fill="#0369a1" font-size="0.56" font-weight="bold" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="0.24">${en ? '+X Expectation' : '+X Attente'}</text>`;
+                html += `<text x="-11.1" y="-0.48" fill="#475569" font-size="0.56" font-weight="bold" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="0.24">${en ? '−X Expectation' : '−X Attente'}</text>`;
 
                 // L1 Diamond if Z >= 2
                 if (R > 0) {
-                    html += `<polygon points="0,${-R} ${R},0 0,${R} ${-R},0" fill="rgba(56, 189, 248, 0.05)" stroke="#38bdf8" stroke-width="0.16" stroke-dasharray="0.45 0.3"/>`;
+                    html += `<polygon points="0,${-R} ${R},0 0,${R} ${-R},0" fill="rgba(2, 132, 199, 0.05)" stroke="#0284c7" stroke-width="0.12" stroke-dasharray="0.35 0.22"/>`;
                 }
 
                 // Points on this stratum
@@ -577,25 +581,43 @@
                     const sx = item.x;
                     const sy = -item.y; // Invert Y for SVG
                     const isSel = selectedPoint && selectedPoint.x === item.x && selectedPoint.y === item.y && selectedPoint.z === item.z;
-                    const ring = isSel ? `<circle cx="${sx}" cy="${sy}" r="0.95" fill="none" stroke="#ffffff" stroke-width="0.14" stroke-dasharray="0.25 0.15"/>` : '';
+                    const ring = isSel ? `<circle cx="${sx}" cy="${sy}" r="0.72" fill="none" stroke="#0f172a" stroke-width="0.11" stroke-dasharray="0.2 0.12"/>` : '';
                     const a11yAttrs = `tabindex="0" role="button" aria-label="${item.name} (${item.x}, ${item.y}, Z=${item.z})"`;
 
                     if (item.type === 'operator') {
-                        html += `${ring}<circle class="core-node cursor-pointer" ${a11yAttrs} data-x="${item.x}" data-y="${item.y}" data-z="${item.z}" cx="${sx}" cy="${sy}" r="0.62" fill="#8b5cf6" stroke="#ffffff" stroke-width="0.12"/>`;
+                        html += `${ring}<circle class="core-node cursor-pointer" ${a11yAttrs} data-x="${item.x}" data-y="${item.y}" data-z="${item.z}" cx="${sx}" cy="${sy}" r="0.46" fill="#6d28d9" stroke="#ffffff" stroke-width="0.1"/>`;
                     } else if (item.type === 'axial') {
-                        html += `${ring}<circle class="core-node cursor-pointer" ${a11yAttrs} data-x="${item.x}" data-y="${item.y}" data-z="${item.z}" cx="${sx}" cy="${sy}" r="0.58" fill="#070b14" stroke="#38bdf8" stroke-width="0.18"/>`;
+                        html += `${ring}<circle class="core-node cursor-pointer" ${a11yAttrs} data-x="${item.x}" data-y="${item.y}" data-z="${item.z}" cx="${sx}" cy="${sy}" r="0.43" fill="#ffffff" stroke="#0284c7" stroke-width="0.14"/>`;
                     } else if (item.type === 'diagonal') {
-                        html += `${ring}<circle class="core-node cursor-pointer" ${a11yAttrs} data-x="${item.x}" data-y="${item.y}" data-z="${item.z}" cx="${sx}" cy="${sy}" r="0.56" fill="#f472b6" stroke="#fdf2f8" stroke-width="0.1"/>`;
+                        html += `${ring}<circle class="core-node cursor-pointer" ${a11yAttrs} data-x="${item.x}" data-y="${item.y}" data-z="${item.z}" cx="${sx}" cy="${sy}" r="0.42" fill="#db2777" stroke="#ffffff" stroke-width="0.08"/>`;
                     } else {
-                        html += `${ring}<rect class="core-node cursor-pointer" ${a11yAttrs} data-x="${item.x}" data-y="${item.y}" data-z="${item.z}" x="${sx - 0.36}" y="${sy - 0.36}" width="0.72" height="0.72" transform="rotate(45 ${sx} ${sy})" fill="#34d399" stroke="#064e3b" stroke-width="0.08"/>`;
+                        html += `${ring}<rect class="core-node cursor-pointer" ${a11yAttrs} data-x="${item.x}" data-y="${item.y}" data-z="${item.z}" x="${sx - 0.27}" y="${sy - 0.27}" width="0.54" height="0.54" transform="rotate(45 ${sx} ${sy})" fill="#059669" stroke="#ffffff" stroke-width="0.06"/>`;
                     }
 
-                    // Coordinate label for Z <= 3 or selected
+                    // Coordinate label for Z <= 2 or non-lateral or selected (outward radial offset avoids diamond edges and axes)
                     if (z <= 2 || isSel || item.type !== 'lateral') {
-                        const labelOffY = sy >= 0 ? 1.15 : -0.85;
-                        const labelOffX = item.type === 'operator' ? 0.9 : 0;
-                        const anchor = item.type === 'operator' ? 'start' : 'middle';
-                        html += `<text x="${sx + labelOffX}" y="${sy + (item.type === 'operator' ? -0.6 : labelOffY)}" fill="#e2e8f0" font-size="0.62" font-family="Fira Code, monospace" text-anchor="${anchor}" pointer-events="none">(${item.x},${item.y})</text>`;
+                        let lx, ly, anchor;
+                        if (item.type === 'operator') {
+                            lx = sx + 0.72;
+                            ly = sy - 0.55;
+                            anchor = 'start';
+                        } else if (sy === 0) {
+                            lx = sx + (sx > 0 ? 0.58 : -0.58);
+                            ly = 0.82;
+                            anchor = sx > 0 ? 'start' : 'end';
+                        } else if (sx === 0) {
+                            lx = 0.55;
+                            ly = sy > 0 ? sy + 0.85 : sy - 0.55;
+                            anchor = 'start';
+                        } else {
+                            const hypot = Math.hypot(sx, sy) || 1;
+                            const ux = sx / hypot;
+                            const uy = sy / hypot;
+                            lx = sx + ux * 0.86;
+                            ly = sy + uy * 0.86 + (uy > 0 ? 0.32 : -0.04);
+                            anchor = sx > 0 ? 'start' : 'end';
+                        }
+                        html += `<text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" fill="#1e293b" font-size="0.48" font-family="JetBrains Mono, monospace" text-anchor="${anchor}" paint-order="stroke" stroke="#ffffff" stroke-width="0.24" pointer-events="none">(${item.x},${item.y})</text>`;
                     }
                 });
 
@@ -734,7 +756,6 @@
         }
     </script>
     <script src="js/compendium_payload.js"></script>
-    <script src="bilingual_modal.js"></script>
     <script src="command_palette.js"></script>
     <script src="js/i18n.js"></script>
 </body>

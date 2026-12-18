@@ -27,6 +27,7 @@ THEORY_JS_PATH = ROOT / "cartograffect_theory.js"
 
 HTML_FILES = [
     "index.html",
+    "syntheses.html",
     "article.html",
     "scholar_drive.html",
     "moteur-predictif.html",

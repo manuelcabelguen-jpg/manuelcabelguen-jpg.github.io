@@ -18,6 +18,20 @@
         'Architecture hiérarchique affective': 'Hierarchical Affective Architecture',
         'Accueil': 'Home',
         'Le Voyage': 'The Journey',
+        'Synthèses': 'Syntheses',
+        'Synthèses Visuelles': 'Visual Syntheses',
+        'Synthèses Scientifiques • v3.0.0': 'Scientific Syntheses • v3.0.0',
+        'Synthèses structurées de l’architecture théorique': 'Structured syntheses of the theoretical architecture',
+        'Deux supports complémentaires synchronisés avec le noyau formel v3.0.0 : une présentation théorique en 8 planches et quatre planches schématiques annotées.': 'Two complementary formats synchronized with the v3.0.0 formal core: an 8-plate theoretical presentation and four annotated schematic plates.',
+        'Accéder aux Synthèses': 'Open Syntheses',
+        '01 · Exposé structuré': '01 · Structured Exposition',
+        'Présentation théorique en 8 planches': 'Theoretical presentation in 8 plates',
+        'Exposé formel, couronne interactive Z=2, notes méthodologiques, vue grille et export PDF.': 'Formal exposition, interactive Z=2 crown, methodological notes, grid view, and PDF export.',
+        'Consulter la présentation →': 'View presentation →',
+        '02 · Planches annotées': '02 · Annotated Plates',
+        '4 Planches schématiques de synthèse': '4 Synthesis Schematic Plates',
+        'Circuit complet, bijection de Rolls (2014), dynamique Options 2a/3b et partition épistémique V1 / V2 / V3.': 'Complete circuit, Rolls (2014) bijection, Options 2a/3b dynamics, and V1 / V2 / V3 epistemic partition.',
+        'Consulter les planches →': 'Inspect schematic plates →',
         'Le Modèle': 'The Model',
         'Moteur Prédictif': 'Predictive Engine',
         'Interfaces, seuils & gradients A/C': 'Interfaces, thresholds & A/C gradients',
@@ -58,7 +72,9 @@
     'Déclaration IA': 'AI Disclosure',
         'Compendium formel': 'Formal Compendium',
         'prouveurs) :': 'provers):',
+        'prouveur) :': 'prover):',
         'prouveurs ·': 'provers ·',
+        'prouveur ·': 'prover ·',
         'GitHub Compendium': 'GitHub Compendium',
         "Architecture computationnelle et taxonomique des affects fondée sur le traitement prédictif, l'inférence active et la régulation allostatique.":
             'Computational and taxonomic architecture of affect grounded in predictive processing, active inference, and allostatic regulation.',
@@ -71,6 +87,7 @@
         'Origines': 'Origins',
         '2. Les 2 Leviers (X, Y)': '2. The 2 Levers (X, Y)',
         '3. Norme L₁': '3. L₁ Norm',
+        '4. Strates Z=0..5': '4. Strata Z=0..5',
         '4. Strates Z=0..7': '4. Strata Z=0..7',
         '5. Architecture & Preuves': '5. Architecture & Proofs',
         '6. Pour Qui & Citation': '6. Audience & Citation',
@@ -96,6 +113,7 @@
         '4 étapes': '4 steps',
         'Taxonomie Affective (176 États)': 'Affective Taxonomy (176 States)',
         'Carte interactive unifiée 2D/3D, 8 strates & simulateur': 'Unified 2D/3D interactive map, 8 strata & simulator',
+        'Ouvrir la Taxonomie Affective (Carte 2D) →': 'Open Affective Taxonomy (2D Map) →',
         'Ouvrir la Taxonomie Affective (2D/3D) →': 'Open Affective Taxonomy (2D/3D) →',
         'Précédent : 5. Architecture & Preuves': 'Previous: 5. Architecture & Proofs',
         'Partie 6 : Pour Qui & Citation': 'Part 6: Audience & Citation',
@@ -254,6 +272,7 @@
         'Synthèse Didactique : Le Moteur Prédictif': 'Didactic Summary: The Predictive Engine',
         'Synthèse Didactique : Le Noyau Affectif (X, Y, Z)': 'Didactic Summary: The Affective Core (X, Y, Z)',
         'Synthèse Didactique : La Matrice & la Règle Lexicographique': 'Didactic Summary: The Matrix & Lexicographic Rule',
+        'Synthèse Didactique : La Taxonomie Hiérarchique (Z = 0..5)': 'Didactic Summary: The Hierarchical Taxonomy (Z = 0..5)',
         'Synthèse Didactique : La Taxonomie Hiérarchique (176 États)': 'Didactic Summary: The Hierarchical Taxonomy (176 States)',
         'Synthèse Didactique : Unification, Clinique & Réfutabilité': 'Didactic Summary: Unification, Clinical Practice & Falsifiability',
         'Synthèse Didactique : L’Affect comme Opérateur Adaptatif': 'Didactic Summary: Affect as an Adaptive Operator',
@@ -307,6 +326,7 @@
         'Sous seuil': 'Below threshold',
         'Précision allouée (Π)': 'Allocated precision (Π)',
         "Seuil d'engagement": 'Engagement threshold',
+        'Profondeur d (Z = 2..5)': 'Depth d (Z = 2..5)',
         'Profondeur d (Z = 2 + d)': 'Depth d (Z = 2 + d)',
         'Suspension descendante (R5)': 'Descending suspension (R5)',
         "Retient l'affect sur (0, 0, Z) quand Π < seuil.": 'Holds affect on (0, 0, Z) when Π < threshold.',
@@ -324,7 +344,10 @@
         '50% / 50% (Lean strict)': '50% / 50% (Strict Lean)',
         'Règle formelle (CoreAffect.lean) :': 'Formal rule (CoreAffect.lean):',
         'la neutralité globale': 'global neutrality',
+        'reste au': 'remains at',
+        'Point de Veille': 'Wake Point',
         'suppose au moins un gradient polarisé sous engagement (': 'requires at least one polarized gradient under engagement (',
+        'seuil': 'threshold',
         'Déploiement Z=2': 'Z=2 Deployment',
         'Attente : A+ (Décharge)': 'Expectation: A+ (Discharge)',
         'Contrôle : C+ (Décharge)': 'Control: C+ (Discharge)',
@@ -447,6 +470,8 @@
         'Coupe du Noyau Affectif & Loi des Couronnes L₁': 'Affective Core Cross-Section & L₁ Crown Law',
         'Contrôle Primaire (Y) & Contrôle Secondaire (X)': 'Primary Control (Y) & Secondary Control (X)',
         "Cône d'Amorçage, Norme L₁ & Stabilité des Régimes": 'Priming Cone, L₁ Norm & Regime Stability',
+        'Cœur normatif Z ∈ {0, 1, 2} & Coupes géométriques Z = 3..5 (Option 1A)': 'Normative Core Z ∈ {0, 1, 2} & Geometric Cross-Sections Z = 3..5 (Option 1A)',
+        'Discrétisation canonique Z ∈ {0, 1, 2} (11 États) & Couronnes du Noyau (Z = 0..5 — 86 Positions)': 'Canonical Discretization Z ∈ {0, 1, 2} (11 States) & Core Crowns (Z = 0..5 — 86 Positions)',
         'Répartition Certifiée des Couronnes (Z = 0 à Z = 7) — Total : 176 Entrées': 'Certified Crown Distribution (Z = 0 to Z = 7) — Total: 176 Entries',
         'Passer à la Matrice Affective →': 'Continue to Affective Matrix →',
 
@@ -468,7 +493,58 @@
         'Tableau 1b (Z=0..5) · 198/246': 'Table 1b (Z=0..5) · 198/246',
         '4. Taxonomie (Tableau 1b · Z=0..5)': '4. Taxonomy (Table 1b · Z=0..5)',
         '4. Taxonomie (Z=0..5)': '4. Taxonomy (Z=0..5)',
+        '5 couches (Z=0..5) & carte 2D/3D': '5 layers (Z=0..5) & 2D/3D map',
+        '4. Taxonomie (5 couches · Z=0..5)': '4. Taxonomy (5 layers · Z=0..5)',
+        '5 couches (Z=0..5) · 2D/3D': '5 layers (Z=0..5) · 2D/3D',
         'Carte 2D/3D': '2D/3D Map',
+        'Carte 2D / 3D': '2D / 3D Map',
+        'Explorer la Carte 2D / 3D ↓': 'Explore 2D / 3D Map ↓',
+        'Explorer la Carte 2D/3D (5 couches)': 'Explore 2D/3D Map (5 layers)',
+        'Explorer la Taxonomie (2D/3D)': 'Explore Taxonomy (2D/3D)',
+        'Ouvrir la Taxonomie Affective (2D/3D) →': 'Open Affective Taxonomy (2D/3D) →',
+        'Niveau 4 : Taxonomie (5 Couches · Carte 2D/3D) →': 'Level 4: Taxonomy (5 Layers · 2D/3D Map) →',
+        'Niveau 4 : La Taxonomie Affective (5 Couches & Carte 2D/3D) →': 'Level 4: Affective Taxonomy (5 Layers & 2D/3D Map) →',
+        'Taxonomie Affective (5 couches)': 'Affective Taxonomy (5 layers)',
+        'Carte interactive 2D/3D (Z=0..5) · 198 états': 'Interactive 2D/3D map (Z=0..5) · 198 states',
+        'Z ∈ {0,1,2} canonique • Modèle théorique': 'Z ∈ {0,1,2} canonical • Theoretical model',
+        'Taxonomie 5 couches': '5-Layer Taxonomy',
+        '198 états': '198 states',
+        'Carte interactive 2D/3D (Z=0..5) · 96 paires antagonistes': 'Interactive 2D/3D map (Z=0..5) · 96 antagonistic pairs',
+        'Modèle théorique': 'Theoretical model',
+        'Cadre non diagnostique ·': 'Non-diagnostic framework ·',
+        'prédictions P1–P5': 'P1–P5 predictions',
+        'Modèle théorique (non diagnostique)': 'Theoretical model (non-diagnostic)',
+        'Modèle théorique · Non diagnostique': 'Theoretical model · Non-diagnostic',
+        'Du Moteur Prédictif aux 5 Couches': 'From Predictive Engine to 5 Layers',
+        '198 positions sans collision': '198 collision-free positions',
+        'Taxonomie à 5 Couches (2D/3D)': '5-Layer Taxonomy (2D/3D)',
+        '198 Positions': '198 Positions',
+        '5 Couches (Z=0..5)': '5 Layers (Z=0..5)',
+        '2D': '2D',
+        '3D': '3D',
+        'Isoler Z': 'Isolate Z',
+        'Rotation': 'Rotate',
+        'Glisser : pivoter • Ctrl+Molette ou +/− : zoom • Clic : sélectionner': 'Drag: orbit • Ctrl+Wheel or +/−: zoom • Click: select',
+        'AffectiveTaxonomy.lean (v3.0) • 5 Couches (Z=0..5)': 'AffectiveTaxonomy.lean (v3.0) • 5 Layers (Z=0..5)',
+        '4. La Taxonomie Affective Hiérarchique : 5 Couches (Z=0..5) & Carte 2D/3D': '4. Hierarchical Affective Taxonomy: 5 Layers (Z=0..5) & 2D/3D Map',
+        '§7.2 — Les 6 Strates (Point de Veille + 5 Couches Z=1..5)': '§7.2 — The 6 Strata (Wake Point + 5 Layers Z=1..5)',
+        'Architecture des 5 Couches • 6 Opérateurs, 86 Canoniques & 198 Positions': '5-Layer Architecture • 6 Operators, 86 Canonical & 198 Positions',
+        'Statut épistémologique • Partition discrète vs Attracteurs': 'Epistemic Status • Discrete Partition vs Attractors',
+        'Prédiction 2 — Instabilité des Axiales en Charge': 'Prediction 2 — Charged Axial Instability',
+        '5. Horizon Z ∈ [0, 5] & Retour à la Veille': '5. Horizon Z ∈ [0, 5] & Return to Wake',
+        'Article': 'Paper',
+        'Compendium formel': 'Formal Compendium',
+        'th.': 'thm.',
+        'décl.': 'decl.',
+        'modules': 'modules',
+        'Dynamique verticale pas-à-pas :': 'Stepwise vertical dynamics:',
+        'Découplage P1 / P2 :': 'P1 / P2 Decoupling:',
+        'Cœur normatif Z ∈ {0, 1, 2} & Coupes géométriques Z = 3..5': 'Normative Core Z ∈ {0, 1, 2} & Geometric Cross-Sections Z = 3..5',
+        'Axiale (Charge négative instable sous P2)': 'Axial (Unstable negative charge under P2)',
+        "STATUT DE L'ACTIVATION (CANAL AUTONOME A ≥ 0)": 'AROUSAL STATUS (AUTONOMOUS CHANNEL A ≥ 0)',
+        'Tristesse (0,−2,2) vs Joie (0,+2,2) : asymétrie Charge vs Décharge': 'Sadness (0,−2,2) vs Joy (0,+2,2): Charge vs Discharge Asymmetry',
+        'Canal autonome A ≥ 0': 'Autonomous channel A ≥ 0',
+        'Licences libres et séparation physique stricte': 'Open licenses and strict physical separation',
         '4. La Taxonomie Affective Hiérarchique : 5 Couches (Z=0..5) & Carte 2D / 3D': '4. Hierarchical Affective Taxonomy: 5 Layers (Z=0..5) & 2D / 3D Map',
         'Explorer le Tableau 1b (2D / 3D) ↓': 'Explore Table 1b (2D / 3D) ↓',
         'Les 5 Couches Z=0..5 ↓': 'The 5 Layers Z=0..5 ↓',
@@ -735,6 +811,10 @@
         'Panique (−3, +1, 3)': 'Panic (−3, +1, 3)',
         'Extase (+8, +2, 6)': 'Ecstasy (+8, +2, 6)',
         'Fureur (−4, +6, 6)': 'Fury (−4, +6, 6)',
+        'Espoir (+7, +1, 5)': 'Hope (+7, +1, 5)',
+        'Fierté (+4, +2, 4)': 'Pride (+4, +2, 4)',
+        'Frustration (−3, +3, 4)': 'Frustration (−3, +3, 4)',
+        'Exaspération (−2, +2, 3)': 'Exasperation (−2, +2, 3)',
         'Chagrin (−1, −3, 3)': 'Grief (−1, −3, 3)',
         'Courage (+2, 0, 2)': 'Courage (+2, 0, 2)',
         'Rechercher un état parmi les 176': 'Search among the 176 states',
@@ -828,7 +908,108 @@
         'Z=3 • Émoi (0,0,3) [Émotions Réactives & Histoire Immédiate] :': 'Z=3 • Stir (0,0,3) [Reactive Emotions & Immediate History]:',
         'Z=2 • Anticipation (0,0,2) [Première Couronne Prototypique] :': 'Z=2 • Anticipation (0,0,2) [First Prototypical Crown]:',
         'Rupture de veille • Écart non orienté': 'Wake disruption • Unoriented discrepancy',
-        'Maintien homéostatique de fond': 'Baseline homeostatic maintenance'
+        'Maintien homéostatique de fond': 'Baseline homeostatic maintenance',
+
+        // Phase 2/3 Navigation, Lexicon176 Radial, Taxonomie §7-§8, Article, Scholar & Mentions
+        'Tableau 1b (Z=0..5) & carte 2D': 'Table 1b (Z=0..5) & 2D map',
+        'Annexe · Lexicon176 (2D + 3D)': 'Appendix · Lexicon176 (2D + 3D)',
+        'Couronne L₁ pure & gradient E/I (Z=0..7)': 'Pure L₁ crown & E/I gradient (Z=0..7)',
+        'Annexe Lexicon176 (2D/3D)': 'Lexicon176 Appendix (2D/3D)',
+        'Tableau 1b (Z=0..5) · Carte 2D': 'Table 1b (Z=0..5) · 2D Map',
+        'Niveau 4 : Taxonomie (Tableau 1b · Carte 2D) →': 'Level 4: Taxonomy (Table 1b · 2D Map) →',
+        'Niveau 4 : La Taxonomie Affective (Tableau 1b & Carte 2D) →': 'Level 4: The Affective Taxonomy (Table 1b & 2D Map) →',
+        'Taxonomie Affective (Tableau 1b)': 'Affective Taxonomy (Table 1b)',
+        'Carte 2D interactive (Z=0..5, 198/246) & annexe 2D/3D Lexicon176': 'Interactive 2D map (Z=0..5, 198/246) & 2D/3D Lexicon176 appendix',
+        'Tableau 1b & Annexe': 'Table 1b & Appendix',
+        '4. La Taxonomie Affective Hiérarchique : 5 Couches (Z=0..5) & Carte 2D': '4. Hierarchical Affective Taxonomy: 5 Layers (Z=0..5) & 2D Map',
+        'Explorer le Tableau 1b (Carte 2D) ↓': 'Explore Table 1b (2D Map) ↓',
+        'Explorateur 2D + 3D (Annexe Lexicon176, Z=0..7) →': '2D + 3D Explorer (Lexicon176 Appendix, Z=0..7) →',
+        "Voir l'explorateur 2D + 3D (Annexe Lexicon176, Z=0..7)": 'Open 2D + 3D Explorer (Lexicon176 Appendix, Z=0..7)',
+        'Carte 2D Tableau 1b (Z=0..5)': 'Table 1b 2D Map (Z=0..5)',
+        'COMPOSANTE 4 / 4': 'COMPONENT 4 / 4',
+        'AffectiveTaxonomy.lean (v3.0) • Tableau 1b Normatif (Option 1A)': 'AffectiveTaxonomy.lean (v3.0) • Normative Table 1b (Option 1A)',
+        'Article §7–8 & Fig. 4': 'Paper §7–8 & Fig. 4',
+        'Composante 4 · Taxonomie': 'Component 4 · Taxonomy',
+        'Atlas hiérarchique en cinq couches losanges concentriques structurées par symétries miroir.': 'Hierarchical atlas in five concentric diamond layers structured by mirror symmetries.',
+        'Architecture du Tableau 1b • 86 Canoniques, Voie A (198) & Voie B (246)': 'Table 1b Architecture • 86 Canonical, Path A (198) & Path B (246)',
+        'Statut épistémologique (R1) • Partition discrète vs Attracteurs': 'Epistemic Status (R1) • Discrete Partition vs Attractors',
+        '§8 — Dialogue Théorique, Clinique & Prédictions Falsifiables': '§8 — Theoretical Dialogue, Clinical Practice & Falsifiable Predictions',
+        'Prédiction 1 durcie — Compromis budgétaire directionnel L₁ (X vs Y)': 'Hardened Prediction 1 — L₁ Directional Budget Trade-off (X vs Y)',
+        'Prédiction 2 (Option 3b) — Instabilité des Axiales en Charge': 'Prediction 2 (Option 3b) — Charged Axial Instability',
+        'Prédiction 3 — Profondeur Z & Inertie': 'Prediction 3 — Stratum Depth Z & Inertia',
+        'Apport Clinique : Normothymie vs Dépression': 'Clinical Contribution: Euthymia vs Depression',
+        'Vérification Formelle & Propriété Intellectuelle': 'Formal Verification & Intellectual Property',
+        "Synthèse Didactique de l'Introduction": 'Didactic Summary: Introduction',
+        'Didactique Interactive • Vérification Formelle': 'Interactive Didactics • Formal Verification',
+        '71 références': '71 references',
+        'Toutes (71)': 'All (71)',
+        'Inférence Active (22)': 'Active Inference (22)',
+        'Partenariats Scientifiques, Cliniques & Licences Logiciel': 'Scientific & Clinical Partnerships & Software Licensing',
+        'Annexe Exploratoire Lexicon176 • Couronne L': 'Exploratory Appendix Lexicon176 • Pure L',
+        'pure + Gradient E/I': 'pure crown + E/I gradient',
+        'Chargement de Lexicon176…': 'Loading Lexicon176…',
+        'Couronne L': 'Pure L',
+        'Pure & Gradient': 'Crown & Gradient',
+        'Inhibiteur → Excitateur': 'Inhibitory → Excitatory',
+        'Portée active : Z = 0..5 (86 entrées)': 'Active scope: Z = 0..5 (86 entries)',
+        "Afficher l'extension Z = 6–7 (176 entrées)": 'Show Z = 6–7 extension (176 entries)',
+        'Contour rival L': 'Rival contour L',
+        '(Prédiction P1)': '(Prediction P1)',
+        'Afficher toutes les cordes': 'Show all chords',
+        '2D seul': '2D only',
+        '3D seul': '3D only',
+        'Repères :': 'Presets:',
+        'Panique [+1.0] ↔ Soulagement [−1.0]': 'Panic [+1.0] ↔ Relief [−1.0]',
+        'Désespoir [−1.0] ↔ Espoir [0.0]': 'Despair [−1.0] ↔ Hope [0.0]',
+        'Consternation ↔ Émerveillement (legacy)': 'Consternation ↔ Wonder (legacy)',
+        'Colère ↔ Calme (Z=2)': 'Anger ↔ Calm (Z=2)',
+        'Enthousiasme ↔ Ennui (Axiale)': 'Enthusiasm ↔ Boredom (Axial)',
+        'Repos (aucune corde)': 'Rest (no chord)',
+        'Carte 2D — Couronne L': '2D Map — Pure L',
+        'pure (D3.js v7)': 'crown (D3.js v7)',
+        "Étiquettes externes anti-collision • Survol ou clic pour tracer la corde d'antagonisme": 'Anti-overlap external labels • Hover or click to draw antagonism chord',
+        'à la demande.': 'on demand.',
+        'Couronne 2D :': '2D Crown:',
+        'Superposer': 'Overlay all',
+        'Système inhibiteur (trophotrope) ⟵ Équilibre E/I ⟶ Système excitateur (ergotrope)': 'Inhibitory system (trophotropic) ⟵ E/I Balance ⟶ Excitatory system (ergotropic)',
+        'Cliquer pour filtrer': 'Click to filter',
+        'Réinit.': 'Reset',
+        'Agrandir': 'Expand',
+        'Empilement 3D des Couronnes L': '3D Stacking of Pure L',
+        '(Three.js r128)': 'Crowns (Three.js r128)',
+        'Glisser pour orbiter • Molette libre pour défiler la page (boutons +/− pour zoomer)': 'Drag to orbit • Free scroll wheel for page (+/− buttons to zoom)',
+        'Couleur :': 'Color:',
+        'Gradient E/I': 'E/I Gradient',
+        'Quadrants': 'Quadrants',
+        'Q1 (+,+) vert • Q2 (−,+) rose • Q3 (−,−) violet • Q4 (+,−) cyan': 'Q1 (+,+) green • Q2 (−,+) pink • Q3 (−,−) purple • Q4 (+,−) cyan',
+        'Inspection & Contraste E/I': 'Inspection & E/I Contrast',
+        "Basculer vers l'antagoniste ↔": 'Switch to antagonist ↔',
+        'Navigateur Lexical (100 % Lexicon176)': 'Lexical Browser (100% Lexicon176)',
+        'Réinitialiser les filtres': 'Reset filters',
+        'Recherche (sans accents)': 'Search (accent-insensitive)',
+        'Strate Z': 'Stratum Z',
+        'Toutes (portée active)': 'All (active scope)',
+        'Z = 0 (Point de Veille)': 'Z = 0 (Wake Point)',
+        'Z = 1 (Surprise)': 'Z = 1 (Surprise)',
+        'Z = 2 (Prototypes)': 'Z = 2 (Prototypes)',
+        'Z = 6 (Extension)': 'Z = 6 (Extension)',
+        'Z = 7 (Extension)': 'Z = 7 (Extension)',
+        'Type géométrique': 'Geometric type',
+        'Tous (Centre, Ax., Diag., Lat.)': 'All (Center, Ax., Diag., Lat.)',
+        'Centre': 'Center',
+        'Axiale': 'Axial',
+        'Diagonale': 'Diagonal',
+        'Laterale': 'Lateral',
+        'Régime E/I': 'E/I Regime',
+        'Tous les régimes': 'All regimes',
+        '−1.0 • Inhibition profonde': '−1.0 • Deep inhibition',
+        '−0.5 • Inhibition modérée': '−0.5 • Moderate inhibition',
+        '0.0 • Équilibre E/I': '0.0 • E/I Balance',
+        '+0.5 • Excitation soutenue': '+0.5 • Sustained excitation',
+        '+1.0 • Excitation maximale': '+1.0 • Maximal excitation',
+        'Z = 2 • Prototype canonique': 'Z = 2 • Canonical prototype',
+        '0.0 • Centre suspension': '0.0 • Suspension center',
+        '© 2024–2026 Manuel Cabelguen, Ph. D. • OPIC n° 1233199 (expression littéraire et graphique) • Annexe': '© 2024–2026 Manuel Cabelguen, Ph. D. • CIPO #1233199 (original literary & graphic expression) • Appendix'
     };
 
     // Scoped SVG-only dictionary (avoids altering French academic prose outside data-i18n-svg SVGs)
@@ -862,6 +1043,8 @@
         'Zoom avant sur la carte 3D': 'Zoom in on 3D map',
         'Zoom arrière sur la carte 3D': 'Zoom out on 3D map',
         'Réinitialiser la vue 3D': 'Reset 3D view',
+        'Isoler la strate sélectionnée': 'Isolate selected stratum',
+        'Réinitialiser la vue': 'Reset view',
         "Consulter l'article original (DOI)": 'View original paper (DOI)',
         "Copier l'entrée BibTeX": 'Copy BibTeX entry',
         'Copier la référence au format APA 7': 'Copy reference in APA 7 format',
@@ -878,7 +1061,16 @@
         '5. Corpus Bibliographique': '5. Bibliographic Corpus',
         "Vue d'Ensemble": 'Overview',
         'Plein écran 2D': '2D Fullscreen',
-        'Plein écran 3D': '3D Fullscreen'
+        'Plein écran 3D': '3D Fullscreen',
+        "Revenir à l'état repos sans corde": 'Return to rest state without chord',
+        'Zoom avant 2D': '2D Zoom in',
+        'Zoom arrière 2D': '2D Zoom out',
+        'Réinitialiser la vue 2D': 'Reset 2D view',
+        'Agrandir la vue 2D': 'Expand 2D view',
+        'Zoom avant 3D': '3D Zoom in',
+        'Zoom arrière 3D': '3D Zoom out',
+        'Réinitialiser la caméra 3D': 'Reset 3D camera',
+        'Agrandir la vue 3D': 'Expand 3D view'
     };
 
     const PLACEHOLDER_FR_EN = {
@@ -908,6 +1100,10 @@
         'Courbe de dissipation allostatique par paliers Z': 'Allostatic dissipation curve across Z strata',
         'Carte 2D D3 des 176 états affectifs Cartograffect': 'D3 2D map of the 176 Cartograffect affective states',
         'Carte 2D interactive Cartograffect (Z=0..5)': 'Interactive Cartograffect 2D map (Z=0..5)',
+        'Carte 3D interactive Cartograffect sur 5 couches (Z=0..5)': 'Interactive Cartograffect 3D map across 5 layers (Z=0..5)',
+        "Mode d'affichage de la carte": 'Map display mode',
+        'Contrôles de zoom de la carte 2D': '2D map zoom controls',
+        'Contrôles de la vue 3D': '3D view controls',
         'Sélecteur des couches Z': 'Z-layer selector',
         'Rechercher ou choisir un état affectif': 'Search or select an affective state',
         'Afficher la liste des états': 'Show states list',
@@ -920,6 +1116,8 @@
         'Zoom avant sur la carte 3D': 'Zoom in on 3D map',
         'Zoom arrière sur la carte 3D': 'Zoom out on 3D map',
         'Réinitialiser la vue 3D': 'Reset 3D view',
+        'Isoler la strate sélectionnée': 'Isolate selected stratum',
+        'Réinitialiser la vue': 'Reset view',
         'Zoom avant sur la pyramide 3D': 'Zoom in on 3D pyramid',
         'Zoom arrière sur la pyramide 3D': 'Zoom out on 3D pyramid',
         'Zoom avant sur la carte 2D': 'Zoom in on 2D map',
@@ -954,7 +1152,13 @@
         'Sélectionner Calme (+1, −1, 2)': 'Select Calm (+1, −1, 2)',
         'Figure 1 : Le Moteur prédictif canonique': 'Figure 1: The Canonical Predictive Engine',
         'Figure 2 : Schéma du Noyau affectif en coupe à la strate Z = 2': 'Figure 2: Cross-section of the Affective Core at stratum Z = 2',
-        'Figure 3 : Matrice affective en coupe à la strate Z = 2': 'Figure 3: Cross-section of the Affective Matrix at stratum Z = 2'
+        'Figure 3 : Matrice affective en coupe à la strate Z = 2': 'Figure 3: Cross-section of the Affective Matrix at stratum Z = 2',
+        'Disposition des vues': 'View layout',
+        'Strate 2D': '2D Stratum',
+        'Carte radiale 2D interactive sur couronne L1 pure': 'Interactive 2D radial map on pure L1 crown',
+        'Légende du gradient inhibiteur-excitateur': 'Inhibitory-excitatory gradient legend',
+        'Couleur 3D': '3D Color',
+        'Vue 3D interactive des couronnes L1 empilées': 'Interactive 3D view of stacked L1 crowns'
     };
 
     const ALT_FR_EN = {
@@ -964,28 +1168,47 @@
 
     const PAGE_TITLE_FR_EN = {
         'CARTOGRAFFECT | La Boussole Intérieure de nos Émotions': 'CARTOGRAFFECT | The Inner Compass of Our Emotions',
+        'CARTOGRAFFECT | Plateforme en cours de perfectionnement': 'CARTOGRAFFECT | Platform Under Enhancement',
         '1. Le Moteur Prédictif : Interfaces & Gradients A/C | CARTOGRAFFECT': '1. The Predictive Engine: Interfaces & A/C Gradients | CARTOGRAFFECT',
         '2. Le Noyau Affectif : Géométrie (X, Y, Z) & Norme L₁ | CARTOGRAFFECT': '2. The Affective Core: (X, Y, Z) Geometry & L₁ Norm | CARTOGRAFFECT',
         '3. La Matrice Affective : Valence Lexicographique & Prototypes Z=2 | CARTOGRAFFECT': '3. The Affective Matrix: Lexicographic Valence & Prototypes Z=2 | CARTOGRAFFECT',
         '4. La Taxonomie Affective : Les 176 États & Carte 2D/3D | CARTOGRAFFECT': '4. Affective Taxonomy: The 176 States & 2D/3D Map | CARTOGRAFFECT',
         '4. La Taxonomie Affective : Tableau 1b (5 Couches Z=0..5) & Carte 2D/3D | CARTOGRAFFECT': '4. Affective Taxonomy: Table 1b (5 Layers Z=0..5) & 2D/3D Map | CARTOGRAFFECT',
+        '4. La Taxonomie Affective : 5 Couches (Z=0..5) & Carte 2D/3D | CARTOGRAFFECT': '4. Affective Taxonomy: 5 Layers (Z=0..5) & 2D/3D Map | CARTOGRAFFECT',
+        'Redirection vers la Taxonomie Affective (5 Couches Z=0..5) | CARTOGRAFFECT': 'Redirecting to Affective Taxonomy (5 Layers Z=0..5) | CARTOGRAFFECT',
+        'Couronne L1 & Gradient Inhibiteur–Excitateur Lexicon176 | CARTOGRAFFECT': 'L1 Crown & Inhibitory–Excitatory Gradient Lexicon176 | CARTOGRAFFECT',
+        'Synthèses Scientifiques : Présentation & Planches | CARTOGRAFFECT': 'Scientific Syntheses: Presentation & Plates | CARTOGRAFFECT',
+        'Synthèses Scientifiques : Présentation Théorique & Planches Schématiques | CARTOGRAFFECT': 'Scientific Syntheses: Theoretical Presentation & Schematic Plates | CARTOGRAFFECT',
         "L'Article Théorique | Cartographie des affects : architecture hiérarchique fondée sur le traitement prédictif": 'Theoretical Paper | Affective Mapping: Hierarchical Architecture Grounded in Predictive Processing',
         'Modèles Théoriques : Affects, Émotions & Sentiments | CARTOGRAFFECT': 'Theoretical Models: Affects, Emotions & Feelings | CARTOGRAFFECT',
+        "Le Voyage affectif : vivez le circuit d'une émotion | CARTOGRAFFECT": 'The Affective Journey: Experience an Emotion Circuit | CARTOGRAFFECT',
         'Mentions Légales & Propriété Intellectuelle | Cartograffect': 'Legal Notice & Intellectual Property | Cartograffect',
         '404 - Coordonnées Introuvables | CARTOGRAFFECT': '404 - Coordinates Not Found | CARTOGRAFFECT'
     };
 
     const META_DESC_FR_EN = {
         "La dimension affective demandée n'existe pas ou s'est évanouie dans le néant.": 'The requested affective dimension does not exist or has faded into the void.',
+        "Article théorique fondateur CARTOGRAFFECT : architecture hiérarchique de l'expérience affective en traitement prédictif par Manuel Cabelguen, Ph. D.": 'Foundational CARTOGRAFFECT theoretical paper: hierarchical architecture of affective experience in predictive processing by Manuel Cabelguen, Ph. D.',
         "Publication théorique officielle : Cartographie des affects, une architecture hiérarchique de l'expérience affective fondée sur le traitement prédictif. Manuel Cabelguen, Ph. D.": 'Official theoretical paper: Cartographie des affects, a hierarchical architecture of affective experience grounded in predictive processing. Manuel Cabelguen, Ph. D.',
+        'Cartograffect : boussole des émotions et taxonomie interactive en 2D/3D (198 états, 5 couches Z=0..5) fondée sur le traitement prédictif.': 'Cartograffect: inner emotion compass and interactive 2D/3D taxonomy (198 states, 5 layers Z=0..5) grounded in predictive processing.',
         'Découvrez Cartograffect, la boussole intérieure de nos émotions. Une cartographie claire et interactive de nos 176 états affectifs fondée sur le traitement prédictif. Modèle scientifique par Manuel Cabelguen (Ph. D.).': 'Discover Cartograffect, the inner compass of our emotions. A clear, interactive mapping of our 176 affective states grounded in predictive processing. Scientific model by Manuel Cabelguen (Ph. D.).',
+        "Cartograffect : modélisation géométrique des affects humains. Plateforme temporairement en cours d'actualisation scientifique.": 'Cartograffect: geometric modeling of human affects. Platform temporarily undergoing scientific updates.',
+        "La Matrice Affective Cartograffect : valence lexicographique sur l'Axe X, 6 régimes énergétiques, 8 prototypes Z=2 et dissipation allostatique.": 'Cartograffect Affective Matrix: lexicographic valence on the X-axis, 6 energetic regimes, 8 Z=2 prototypes, and allostatic dissipation.',
         "Composante 3 de Cartograffect : la Matrice Affective (AffectiveMatrix.lean, Fig. 3). Primauté hédonique lexicographique de l'Axe X, 6 régimes énergétiques, 8 prototypes Z=2 (Joie, Tristesse, Peur, Courage, Désir, Colère, Calme, Dégoût) et dissipation allostatique.": 'Component 3 of Cartograffect: the Affective Matrix (AffectiveMatrix.lean, Fig. 3). Lexicographic hedonic primacy of the X-axis, 6 energetic regimes, 8 prototypes Z=2 (Joy, Sadness, Fear, Courage, Desire, Anger, Calm, Disgust) and allostatic dissipation.',
+        'Cadre juridique, dépôt OPIC 1233199 (expression littéraire et graphique) et licences GNU AGPLv3 (AGPL-3.0-or-later) et CC BY 4.0 de CARTOGRAFFECT.': 'Legal framework, CIPO 1233199 registration (literary and graphic expression), and GNU AGPLv3 and CC BY 4.0 licenses for CARTOGRAFFECT.',
         'Cadre juridique, propriété intellectuelle, certificat OPIC 1233199, licences GNU AGPLv3 (AGPL-3.0-or-later) et CC BY 4.0 pour le projet Cartograffect et ses outils computationnels.': 'Legal framework, intellectual property, CIPO certificate 1233199, GNU AGPLv3 and CC BY 4.0 licenses for the Cartograffect project and its computational tools.',
+        'Le Moteur prédictif Cartograffect : comment les Interfaces Perceptive, Subjective et Attentionnelle convertissent un écart en gradients A et C.': 'Cartograffect Predictive Engine: how the Perceptual, Subjective, and Attentional Interfaces convert prediction error into A and C gradients.',
         "Composante 1 de Cartograffect : le Moteur prédictif (PredictiveEngine.lean). Découvrez comment les Interfaces Perceptive, Subjective et Attentionnelle convertissent un écart de prédiction en gradients d'Attente (A) et de Contrôle (C) pondérés par la précision.": 'Component 1 of Cartograffect: the Predictive Engine (PredictiveEngine.lean). Discover how the Perceptive, Subjective, and Attentional Interfaces convert prediction error into precision-weighted Expectation (A) and Control (C) gradients.',
+        'Le Noyau affectif Cartograffect : géométrie pré-valencée (X, Y, Z), norme de Manhattan |X|+|Y|=2Z-2, couronnes et positions axiales ou diagonales.': 'Cartograffect Affective Core: pre-valenced (X, Y, Z) geometry, Manhattan norm |X|+|Y|=2Z-2, crowns, and axial or diagonal positions.',
         'Composante 2 de Cartograffect : le Noyau affectif (CoreAffect.lean). Espace de coordonnées (X, Y, Z) pré-valencé, loi des couronnes |X|+|Y|=2Z-2, positions axiales instables et attracteurs diagonaux.': 'Component 2 of Cartograffect: the Affective Core (CoreAffect.lean). Pre-valenced (X, Y, Z) coordinate space, crown law |X|+|Y|=2Z-2, unstable axial positions, and diagonal attractors.',
+        'Fondements conceptuels (affect, émotion, sentiment), modèles historiques comparés, algorithme et compendium formel Lean 4 CARTOGRAFFECT v3.0.0.': 'Conceptual foundations (affect, emotion, feeling), comparative historical models, algorithm, and Lean 4 formal compendium CARTOGRAFFECT v3.0.0.',
         'Modèles Théoriques et Fondements : distinction conceptuelle et computationnelle entre Affects, Émotions et Sentiments, modèles historiques comparés et Algorithme Cartograffect de Manuel Cabelguen (Ph. D.).': 'Theoretical Models & Foundations: conceptual and computational distinction between Affects, Emotions, and Feelings, comparative historical models, and the Cartograffect Algorithm by Manuel Cabelguen (Ph. D.).',
         'Composante 4 de Cartograffect : la Taxonomie Affective Hiérarchique (AffectiveTaxonomy.lean & Lexicon176.lean). Explorez en 2D (D3) et 3D (Three.js) les 176 états répartis sur 8 strates (Z=0..7), 9 groupes et 84 paires antagonistes.': 'Component 4 of Cartograffect: the Hierarchical Affective Taxonomy (AffectiveTaxonomy.lean & Lexicon176.lean). Explore in 2D (D3) and 3D (Three.js) the 176 states across 8 strata (Z=0..7), 9 groups, and 84 antagonist pairs.',
-        'Composante 4 de Cartograffect : le modèle normatif v3.0 à 5 couches (Z=0..5, Tableau 1b). Explorez en 2D et 3D les 198 états (Voie A) et 246 états (Voie B, anneaux iso-A) sur 8 paires conjuguées et 17 sous-secteurs.': 'Component 4 of Cartograffect: normative v3.0 5-layer model (Z=0..5, Table 1b). Explore 198 states (Path A) and 246 states (Path B, iso-A rings) across 8 conjugate pairs and 17 subsectors in 2D and 3D.'
+        'La Taxonomie Affective Cartograffect : explorez en 2D et 3D les 198 états sur 5 couches hiérarchiques (Z=0..5), 8 paires conjuguées et 17 sous-secteurs.': 'Cartograffect Affective Taxonomy: explore 198 states across 5 hierarchical layers (Z=0..5), 8 conjugate pairs, and 17 subsectors in 2D and 3D.',
+        'Composante 4 de Cartograffect : le modèle normatif v3.0 à 5 couches (Z=0..5, Tableau 1b). Explorez en 2D et 3D les 198 états (Voie A) et 246 états (Voie B, anneaux iso-A) sur 8 paires conjuguées et 17 sous-secteurs.': 'Component 4 of Cartograffect: normative v3.0 5-layer model (Z=0..5, Table 1b). Explore 198 states (Path A) and 246 states (Path B, iso-A rings) across 8 conjugate pairs and 17 subsectors in 2D and 3D.',
+        'Prévisualisation interactive 2D (D3.js) et 3D (Three.js) sur couronne L1 pure avec encodage couleur, taille et halo du gradient Inhibiteur vers Excitateur (100 % Lexicon176, CC-BY-4.0).': 'Interactive 2D (D3.js) and 3D (Three.js) preview on the pure L1 crown encoding the Inhibitory-to-Excitatory gradient by color, size, and halo (100% Lexicon176, CC-BY-4.0).',
+        "Synthèses structurées de l'architecture CARTOGRAFFECT v3.0.0 : présentation théorique en 8 planches et 4 planches schématiques annotées.": 'Structured syntheses of the CARTOGRAFFECT v3.0.0 architecture: 8-plate theoretical presentation and 4 annotated schematic plates.',
+        "En deux minutes, traversez le circuit d'une émotion : de la veille à la surprise, puis entre agir et ajuster vos attentes. Parcours Cartograffect.": 'In two minutes, travel through an emotion circuit: from wakefulness to surprise, then choosing between action and expectation revision. Cartograffect journey.'
     };
 
     function normSpace(s) {
@@ -1162,9 +1385,20 @@
         const isEn = lang === 'en';
         document.querySelectorAll('#langToggleBtn, [data-lang-toggle]').forEach(function (btn) {
             btn.setAttribute('aria-pressed', isEn ? 'true' : 'false');
-            const labelSpan = btn.querySelector('span:last-child') || btn.querySelector('span');
-            if (labelSpan) {
-                labelSpan.textContent = isEn ? 'EN (UI only) | FR' : 'FR | EN (UI only)';
+            btn.setAttribute('aria-label', isEn ? 'EN (UI only) | FR' : 'FR | EN (UI only)');
+            const fullSpan = btn.querySelector('.lang-label-full');
+            const shortSpan = btn.querySelector('.lang-label-short');
+            if (fullSpan) {
+                fullSpan.textContent = isEn ? 'EN (UI only) | FR' : 'FR | EN (UI only)';
+            }
+            if (shortSpan) {
+                shortSpan.textContent = isEn ? 'EN | FR' : 'FR | EN';
+            }
+            if (!fullSpan && !shortSpan) {
+                const labelSpan = btn.querySelector('span:last-child') || btn.querySelector('span');
+                if (labelSpan) {
+                    labelSpan.textContent = isEn ? 'EN (UI only) | FR' : 'FR | EN (UI only)';
+                }
             }
         });
     }
@@ -1182,8 +1416,9 @@
         const banner = document.createElement('div');
         banner.id = 'i18nEnNoticeBanner';
         banner.setAttribute('role', 'status');
+        const resumeHref = window.location.protocol === 'file:' ? 'article.html#resume' : '/article.html#resume';
         banner.className = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4';
-        banner.innerHTML = '<div class="rounded-xl bg-indigo-950/80 border border-indigo-500/40 px-4 py-2.5 text-xs text-indigo-100 flex flex-wrap items-center justify-between gap-2 shadow-md"><div><strong class="font-mono text-indigo-300 uppercase tracking-wider mr-1.5">EN (UI only)</strong> Navigation menus, buttons, and interactive simulator controls are displayed in English. The scientific body text on this page remains in French (v3.0.0 canonical edition) pending the full English translation for international submission.</div><a href="article.html#resume" class="shrink-0 font-mono text-[11px] text-sky-300 hover:underline">English Abstract &rarr;</a></div>';
+        banner.innerHTML = `<div class="rounded-xl bg-indigo-950/80 border border-indigo-500/40 px-4 py-2.5 text-xs text-indigo-100 flex flex-wrap items-center justify-between gap-2 shadow-md"><div><strong class="font-mono text-indigo-300 uppercase tracking-wider mr-1.5">EN (UI only)</strong> Navigation menus, buttons, and interactive simulator controls are displayed in English. The scientific body text on this page remains in French (v3.0.0 canonical edition) pending the full English translation for international submission.</div><a href="${resumeHref}" class="shrink-0 font-mono text-[11px] text-sky-300 hover:underline">English Abstract &rarr;</a></div>`;
         if (targetParent.firstChild) {
             targetParent.insertBefore(banner, targetParent.firstChild);
         } else {

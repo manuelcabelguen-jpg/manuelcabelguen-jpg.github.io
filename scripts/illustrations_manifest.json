@@ -1,7 +1,7 @@
 {
   "model": "gemini-nano-banana-3",
   "output_dir": "assets/illustrations",
-  "style_prefix": "Editorial scientific illustration in the poetic, refined visual style of Quanta Magazine and Nature feature covers. Deep midnight cosmic navy background (#070b14) fading seamlessly to pure #070b14 at all four outer edges so the artwork blends naturally into a dark web interface. Delicate luminous geometric hairlines, subtle translucent glass-like optical planes, soft atmospheric light gradients, fine nocturnal grain, museum-grade minimalist scientific aesthetic. STRICT RULES: ABSOLUTELY NO text, NO words, NO letters, NO numbers, NO mathematical symbols, NO typography, NO labels, NO signatures, NO watermarks, NO borders, NO UI chrome, NO frames, NO glowing wireframe cartoon brains, NO stock-art faces.",
+  "style_prefix": "Museum-grade editorial scientific illustration in the poetic, refined visual style of Nature, Quanta Magazine, Distill.pub, and Nadieh Bremer (Visual Cinnamon) data art. Pure archival white paper background (#FFFFFF) fading seamlessly to pure #FFFFFF at all four outer edges (except warm ivory #FAF8F4 for item 11). Ultra-fine deep midnight-ink hairlines (#162033), subtle geometric lattices, delicate mineral watercolor washes and frosted translucent optical glass planes in refined jewel tones (indigo #3730a3, cerulean #0284c7, emerald #059669, amber-ochre #d97706, crimson-terracotta #be123c, plum-magenta #9d174d). STRICT RULES: Pure white #FFFFFF background (no dark canvas, no glowing sci-fi neon on black), ABSOLUTELY NO text, NO words, NO letters, NO numbers, NO mathematical symbols, NO typography, NO labels, NO signatures, NO watermarks, NO outer borders, NO UI chrome, NO frames, NO generic wireframe cartoon brains.",
   "items": [
     {
       "id": "01-boussole-interieure",
@@ -12,8 +12,8 @@
       "accent": "indigo",
       "eyebrow": "Boussole intérieure",
       "caption": "Illustration conceptuelle : orientation affective autour d'une géométrie losange à deux axes orthogonaux.",
-      "alt": "Illustration éditoriale d'une boussole céleste en losange lumineux indigo, violet, bleu ciel et ambre sur fond nocturne",
-      "prompt": "A luminous celestial compass rose built from nested octahedral Manhattan diamond lattices floating in deep midnight navy space (#070b14). Two delicate orthogonal luminous axes intersect at a glowing radiant core, emitting fine spectral light filaments in indigo, soft violet, sky blue, and warm amber-gold. Translucent crystalline facets catch gentle directional light, conveying quiet orientation and poise within emotional space. Wide balanced horizontal composition with dark #070b14 breathing room around the perimeter."
+      "alt": "Illustration scientifique sur fond blanc d'une boussole architecturale en losanges de Manhattan imbriqués aux lavis indigo, céruléen, émeraude et ambre",
+      "prompt": "An architectural scientific compass rose composed of nested Manhattan L1 diamond lattices (rotated squares tilted at 45 degrees — strictly crisp geometric diamonds/rhombuses, NOT circles) floating gracefully over pure archival white paper (#FFFFFF). Two ultra-fine orthogonal axes in deep midnight ink (#162033) intersect at a delicate amber-indigo translucent optical prism core, radiating translucent frosted-glass facets and delicate mineral watercolor washes in deep indigo, cerulean blue, emerald, and warm amber-ochre. Wide balanced horizontal composition with generous pure #FFFFFF breathing room on all four outer edges."
     },
     {
       "id": "02-origines-spinoza-descartes",
@@ -24,8 +24,8 @@
       "accent": "amber",
       "eyebrow": "Origines philosophiques",
       "caption": "Illustration conceptuelle : de la géométrie naturelle des affects (Spinoza) à l'apaisement du corps (Descartes).",
-      "alt": "Illustration panoramique éditoriale reliant une lentille optique géométrique ambre et violette à des ondes concentriques apaisantes bleu ciel",
-      "prompt": "Wide panoramic editorial artwork seamlessly uniting two poetic scientific motifs across a deep #070b14 midnight canvas. On the left side, a finely ground crystalline optical lens refracts warm amber-gold and soft violet light into crisp, ordered geometric rays like classical optics and natural geometry. Toward the center, those luminous rays flow gracefully into the right side, where gentle concentric sky-blue ripples calm a swirling luminous wave into serene mirror-like stillness. Harmonious single continuous nocturnal composition fading softly to #070b14 on all edges."
+      "alt": "Illustration panoramique sur fond blanc reliant une lentille optique en laiton et cristal (Spinoza) à des ondes concentriques céruléennes apaisées (Descartes)",
+      "prompt": "Wide panoramic editorial artwork across a pure white #FFFFFF canvas uniting two poetic motifs. On the left side, a precision optical lens in brushed brass and engraved frosted crystal refracts crisp ochre-amber and plum-violet light rays along fine midnight-ink compass arcs (#162033). Flowing gracefully across the center toward the right side, those ordered geometric rays soften into serene concentric cerulean and verdigris-emerald mineral watercolor ripples calming into mirror-like stillness. Generous pure #FFFFFF white margins fading seamlessly to #FFFFFF at all four outer edges."
     },
     {
       "id": "03-cerveau-predictif-ecart",
@@ -36,8 +36,8 @@
       "accent": "purple",
       "eyebrow": "Écart de prédiction",
       "caption": "Illustration conceptuelle : rencontre entre attentes descendantes et signaux sensoriels, déclenchant l'étincelle de surprise.",
-      "alt": "Illustration éditoriale d'ondes descendantes violettes rencontrant un flux montant bleu ciel et produisant une étincelle dorée au centre",
-      "prompt": "Poetic scientific illustration on a deep #070b14 background showing smooth, rhythmic descending violet-indigo wave ribbons flowing from above to meet crisp ascending sky-blue sensory light streams rising from below. At the exact point of mismatch in the center, a radiant golden-rose spark blooms like a luminous ripple breaking stillness, immediately branching into two graceful luminous resolution pathways: one emerald-green arc curving outward and one warm amber-gold arc curving upward. Refined, airy, high-contrast nocturnal minimalism."
+      "alt": "Planche scientifique sur fond blanc d'ondes descendantes indigo rencontrant un flux sensoriel céruléen et produisant une interférence or-terracotta ramifiée en deux arcs de résolution",
+      "prompt": "Refined scientific diagram-as-art on pure archival white paper (#FFFFFF) showing smooth descending wave ribbons in deep indigo-violet flowing downward to meet crisp ascending sensory wave streams in cerulean blue rising from below. At the exact central point of mismatch, a radiant golden-ochre and terracotta-crimson interference bloom sparks like concentric ink ripples, branching into one clean emerald-green arc curving outward and one warm ochre-indigo arc curving upward. Ultra-fine #162033 ink hairlines and airy #FFFFFF margins."
     },
     {
       "id": "04-deux-leviers-xy",
@@ -48,8 +48,8 @@
       "accent": "sky",
       "eyebrow": "Deux leviers orthogonaux",
       "caption": "Illustration conceptuelle : croisement entre mobilisation motrice verticale (Y) et révisabilité des attentes horizontale (X).",
-      "alt": "Illustration éditoriale de deux axes lumineux orthogonaux formant quatre quadrants atmosphériques en violet, bleu ciel, émeraude et carmin",
-      "prompt": "Minimalist luminous editorial illustration on a deep #070b14 canvas depicting two graceful orthogonal axes of light intersecting at center. The vertical axis shows an upward kinetic beam of radiant violet energy rising toward the top contrasted with tranquil deep-indigo stillness settling below. The horizontal axis contrasts flexible translucent sky-blue and emerald crystal planes opening to let light pass on the right against firm dark-obsidian facets with subtle crimson-amber glowing edges holding steady on the left. Together they cast four distinct atmospheric nocturnal quadrants."
+      "alt": "Composition géométrique sur fond blanc de deux axes orthogonaux contrastant rubans ascendants indigo, strates ardoise, lamelles translucides céruléennes et blocs minéraux terracotta",
+      "prompt": "Minimalist geometric scientific composition on pure white paper (#FFFFFF) depicting two orthogonal axes of light and physical forces intersecting at a delicate luminous origin with fine #162033 ink hairlines. The vertical axis contrasts upward kinetic ribbons in rich indigo-violet ascending toward the top against calm horizontal slate-blue mineral strata settling below. The horizontal axis contrasts flexible translucent frosted-glass lamellae in cerulean and emerald opening on the right against dense, faceted terracotta-crimson and dark slate mineral blocks holding steady on the left."
     },
     {
       "id": "05-couronne-l1-manhattan",
@@ -60,8 +60,8 @@
       "accent": "emerald",
       "eyebrow": "Géométrie en losange L1",
       "caption": "Illustration conceptuelle : un budget attentionnel fini réparti le long d'un périmètre losange orthogonal.",
-      "alt": "Illustration éditoriale d'un losange lumineux émeraude et or suspendu au-dessus d'une grille orthogonale nocturne",
-      "prompt": "Refined scientific editorial artwork on deep #070b14 midnight space showing a luminous emerald-green and warm gold diamond perimeter (a rotated square, strictly a diamond shape and not a circle) hovering in gentle perspective above a subtle architectural orthogonal grid of faint indigo lines. A single concentrated stream of warm golden light of fixed volume glides cleanly along the straight faceted edge of the diamond, visually conveying a conserved finite budget shifting between two orthogonal directions. Crisp geometric poetry, translucent glows."
+      "alt": "Vue isométrique sur fond blanc d'un périmètre losange de Manhattan émeraude et or flottant au-dessus d'une grille cartésienne fine",
+      "prompt": "Architectural isometric view on pure archival white paper (#FFFFFF) of a luminous emerald-green and brushed brass-ochre Manhattan L1 diamond perimeter (strictly a rotated square diamond shape, NEVER a circle) hovering above a subtle, ultra-fine Cartesian orthogonal grid drawn in light slate-grey ink. A single fluid ribbon of conserved emerald-and-gold mineral ink glides cleanly along the straight faceted edges of the diamond, visibly thicker along one axis and tapering smoothly along the orthogonal axis."
     },
     {
       "id": "06-elevation-conscience-z",
@@ -72,8 +72,8 @@
       "accent": "pink",
       "eyebrow": "Élévation hiérarchique",
       "caption": "Illustration conceptuelle : déploiement vertical des strates, de l'éveil basal aux horizons réflexifs et durables.",
-      "alt": "Illustration panoramique éditoriale de couronnes losanges translucides s'élevant par paliers lumineux du socle vers un ciel nocturne étoilé",
-      "prompt": "Panoramic editorial scientific illustration on deep #070b14 space showing an ascending geometric progression of flat translucent glass-like rhombic diamond planes (rotated square platforms viewed in graceful 3D perspective, strictly flat geometric diamond perimeters, NEVER royal crowns or tiaras or spikes) rising in stepped tiers from lower-left toward upper-right. At the quiet lower-left base glows a single calm indigo ember; just above it pulses a crisp warm amber spark; successive rising flat diamond terraces expand progressively wider in luminous emerald, rose-pink, indigo, warm gold, and celestial cyan, linked by delicate vertical hairlines of light and dissolving softly into a serene starlit #070b14 expanse. Majestic, airy, poetic scientific art."
+      "alt": "Panoramique isométrique sur fond blanc de plateformes losanges translucides colorées s'élevant par paliers depuis un point basal indigo vers des strates supérieures élargies",
+      "prompt": "Wide panoramic isometric illustration on pure archival white paper (#FFFFFF) depicting an ascending inverted-cone progression of flat translucent frosted-glass and vellum rhombic diamond platforms rising in stepped tiers from lower-left toward upper-right. At the lower-left base sits a single crisp indigo dot, above it a warm amber-ochre spark; successive rising flat diamond terraces expand progressively wider in emerald, plum-rose, deep indigo, warm ochre, and cerulean, linked by delicate vertical plumb-lines in #162033 slate ink."
     },
     {
       "id": "07-moteur-predictif-hero",
@@ -84,8 +84,8 @@
       "accent": "purple",
       "eyebrow": "Composante 1 · Moteur",
       "caption": "Trois interfaces optiques en résonance canalisant l'écart de prédiction à travers un seuil d'hystérésis.",
-      "alt": "Illustration éditoriale de trois prismes optiques translucides violet, bleu ciel et émeraude reliés en boucle autour d'une impulsion ambre",
-      "prompt": "Poetic scientific illustration on a deep #070b14 background featuring three slender translucent glass-and-light optical prisms tinted in luminous violet, sky blue, and emerald, arranged in a balanced triangular feedback resonance. A focused pulse of warm amber light enters through a delicate glowing concentric threshold ring and circulates between the three prisms, refracting into clean, orderly directional filaments of light. Refined editorial aesthetic, soft volumetric glow, seamless #070b14 margins."
+      "alt": "Planche d'optique de précision sur fond blanc montrant trois lentilles courbes translucides violette, céruléenne et émeraude en boucle autour d'un anneau-seuil en laiton gravé",
+      "prompt": "Precision scientific optical illustration on pure archival white paper (#FFFFFF) featuring three slender, curved translucent frosted-glass architectural lenses tinted in deep violet, cerulean blue, and emerald, arranged in a balanced triangular feedback resonance loop around a finely engraved concentric brass threshold ring. A crisp amber-ochre light impulse enters through the concentric ring and circulates cleanly between the three interfaces, refracting into orderly #162033 ink-fine geometric rays."
     },
     {
       "id": "08-noyau-affectif-hero",
@@ -96,8 +96,8 @@
       "accent": "sky",
       "eyebrow": "Composante 2 · Noyau",
       "caption": "Empilement tridimensionnel de couronnes losanges pré-valencées en géométrie de Manhattan.",
-      "alt": "Illustration éditoriale d'un cône inversé en 3D composé de couronnes losanges translucides bleu ciel et indigo flottant dans l'espace nocturne",
-      "prompt": "Ethereal 3D isometric editorial scientific illustration on a deep #070b14 background depicting an inverted translucent crystal pyramid made of five stacked floating Manhattan diamond rings (strictly diamond squares, not circles) expanding gracefully upward from a luminous apex point. Crafted from gossamer sky-blue, cyan, and indigo glass-like light planes, intersected by ultra-fine luminous coordinate hairlines and subtle glowing star-like nodes along the diamond edges. Pure pre-valenced mathematical elegance."
+      "alt": "Illustration isométrique sur fond blanc d'un cône inversé pointe vers le bas composé de cinq cadres losanges translucides céruléen, cobalt et indigo",
+      "prompt": "Museum-grade 3D isometric editorial illustration on pure white paper (#FFFFFF) depicting an INVERTED PYRAMID / INVERTED CONE pointing downward (narrow apex point at the bottom, expanding progressively wider upward), built from five stacked floating Manhattan diamond frames hovering above a single basal focal point. Crafted from frosted translucent cerulean, cobalt, and deep indigo optical glass planes, intersected by ultra-fine #162033 coordinate hairlines and crisp nodal dots."
     },
     {
       "id": "09-matrice-affective-hero",
@@ -108,8 +108,8 @@
       "accent": "emerald",
       "eyebrow": "Composante 3 · Matrice",
       "caption": "Huit foyers prototypiques reliés par symétrie antagoniste et trajectoires graduelles de retour au repos.",
-      "alt": "Illustration éditoriale d'une couronne losange émeraude portant huit foyers lumineux colorés reliés par de fines cordes dorées vers un centre apaisé",
-      "prompt": "Luminous scientific editorial illustration on deep #070b14 midnight canvas showing a floating emerald-edged Manhattan diamond ring hosting eight distinct jewel-toned light blooms positioned symmetrically at its four corners and four midpoints (warm gold, deep sapphire blue, crimson, rose-magenta, turquoise, soft violet, burnt amber, and serene emerald). Ultra-fine golden antagonistic chords pass straight through a tranquil glowing central core, while delicate stepped cooling light arcs curve gently back toward the quiet center."
+      "alt": "Planche cartographique sur fond blanc d'un losange émeraude et ardoise portant huit nœuds gemmes reliés par de fines cordes en laiton vers un centre indigo",
+      "prompt": "Top-down cartographic editorial plate on pure archival white paper (#FFFFFF) showing an emerald-and-slate Manhattan diamond perimeter hosting eight jewel-toned translucent nodes arranged symmetrically at its four corners and four edge midpoints. Ultra-fine brushed-brass antagonistic chords connect opposite poles straight through a serene indigo central core node, while delicate stepped concentric contour arcs curve gently back toward the quiet center."
     },
     {
       "id": "10-taxonomie-affective-hero",
@@ -120,8 +120,8 @@
       "accent": "pink",
       "eyebrow": "Composante 4 · Taxonomie",
       "caption": "Atlas hiérarchique en cinq couches losanges concentriques structurées par symétries miroir.",
-      "alt": "Illustration éditoriale en vue oblique d'un atlas stellaire de cinq couches losanges concentriques rose, magenta, indigo et or",
-      "prompt": "Breathtaking oblique top-down editorial illustration on deep #070b14 space depicting a celestial atlas of five concentric luminous Manhattan diamond layers stacked gently in depth. Hundreds of delicate star-like nodes glow softly in rose-pink, magenta, violet, indigo, and cyan across the translucent faceted surfaces, connected by ultra-fine radial filaments and precise mirror-symmetric golden threads. Evokes an astronomical map of affective experience, airy and jewel-like."
+      "alt": "Atlas isométrique sur fond blanc d'un cône inversé de cinq terrasses losanges translucides concentriques élargies vers le haut et constellées de nœuds chromatiques",
+      "prompt": "Oblique isometric top-down cartographic atlas on pure white archival paper (#FFFFFF) depicting an INVERTED CONE / INVERTED STEPPED FUNNEL made of five concentric translucent frosted-glass Manhattan diamond terraces stacked in vertical depth (smallest at bottom, largest at top). Across the surfaces glow dozens of crisp jewel-toned chromatic data points connected by ultra-fine radial ink filaments and mirror-symmetric golden threads."
     },
     {
       "id": "11-voyage-seuil-eveil",
@@ -132,8 +132,56 @@
       "accent": "indigo",
       "eyebrow": "Seuil du voyage",
       "caption": "De la veille silencieuse à l'étincelle d'une première orientation affective.",
-      "alt": "Illustration panoramique nocturne d'un halo indigo apaisé traversé par un délicat fil de lumière ambre sur fond sombre",
-      "prompt": "Contemplative minimalist panoramic editorial illustration on deep #070b14 midnight space. At the center rests a serene, softly breathing indigo-and-violet luminous halo floating over a dark calm horizon; a single delicate thread of warm amber-gold light gently arcs across the stillness, hinting at the awakening of attention and the first ripple of a nascent emotion. Extremely understated, poetic, peaceful, fading cleanly to #070b14 at all edges."
+      "alt": "Illustration panoramique sur papier ivoire d'un halo aquarelle indigo concentrique traversé par un fil calligraphique ambre-doré",
+      "prompt": "Contemplative minimalist panoramic editorial artwork on warm off-white ivory paper (#FAF8F4). At the center rests a serene concentric watercolor-and-ink halo in soft indigo and pale lavender-violet hovering over a delicate minimalist horizon arc drawn in fine slate ink. A single graceful calligraphic thread of warm amber-gold sweeps delicately across the stillness from left to right."
+    },
+    {
+      "id": "12-planche-circuit-affectif",
+      "filename": "12-planche-circuit-affectif.jpg",
+      "page": "syntheses.html",
+      "aspect_ratio": "16:9",
+      "max_width": 1400,
+      "accent": "indigo",
+      "eyebrow": "Planche I · Circuit affectif",
+      "caption": "Chaîne fonctionnelle : du Point de Veille (Z=0) à la Surprise (Z=1), puis aux leviers (X, Y) et aux strates losanges Z=2..5.",
+      "alt": "Planche horizontale sur fond blanc illustrant le flux continu d'un point basal indigo vers une étincelle d'interférence ambre-terracotta, deux prismes orthogonaux et des terrasses losanges de Manhattan en élévation",
+      "prompt": "Museum-grade horizontal scientific flow illustration reading smoothly from left to right across pure archival white paper (#FFFFFF). On the far left, a serene small deep-indigo focal dot rests inside delicate concentric slate-ink hairline rings. Moving rightward along a fine #162033 ink trajectory, a radiant golden-amber and terracotta-crimson interference spark blooms cleanly at center-left. Further right, that spark splits into two crisp translucent optical glass prisms tilted orthogonally—one cerulean blue and one plum-violet—feeding upward on the far right into ascending stepped translucent Manhattan diamond platforms (strictly rotated square diamonds, never circles) tinted in emerald, cobalt, and deep indigo. Generous pure #FFFFFF white margins on all four edges."
+    },
+    {
+      "id": "13-planche-couronne-rolls",
+      "filename": "13-planche-couronne-rolls.jpg",
+      "page": "syntheses.html",
+      "aspect_ratio": "4:3",
+      "max_width": 1200,
+      "accent": "emerald",
+      "eyebrow": "Planche II · Couronne L1 & Rolls",
+      "caption": "Couronne losange L1 en quatre quadrants vitrés et huit nœuds gemmes reliés par cordes antagonistes.",
+      "alt": "Vue du dessus sur fond blanc d'un grand losange de Manhattan divisé en quatre quadrants translucides reliés par huit nœuds gemmes et des cordes en laiton brossé",
+      "prompt": "Top-down architectural cartographic plate on pure archival white paper (#FFFFFF) showing a large crisp Manhattan L1 diamond perimeter (strictly a rotated square diamond tilted 45 degrees, NEVER a circle) divided cleanly by two ultra-fine #162033 orthogonal axes into four translucent frosted-glass quadrants: crimson-terracotta at upper-left, plum-magenta at upper-right, warm amber-ochre at lower-left, and verdigris-emerald at lower-right. Eight faceted jewel-toned glass nodes sit symmetrically at the four sharp corners and four edge midpoints of the diamond, connected across a serene central indigo core by ultra-fine brushed-brass antagonistic chords. Pure #FFFFFF outer margins with zero text or numbers."
+    },
+    {
+      "id": "14-planche-dynamique-verticale",
+      "filename": "14-planche-dynamique-verticale.jpg",
+      "page": "syntheses.html",
+      "aspect_ratio": "16:9",
+      "max_width": 1400,
+      "accent": "sky",
+      "eyebrow": "Planche III · Dynamique verticale",
+      "caption": "Transitions pas-à-pas Z=0, 1, 2, court-circuit 2→0 et asymétrie Charge/Décharge sur les pôles axiaux.",
+      "alt": "Illustration isométrique sur fond blanc de trois plateformes losanges superposées reliées par des lignes verticales fines, une arche descendante directe céruléen-émeraude et une asymétrie lumineuse sur les pôles opposés",
+      "prompt": "Isometric optical architecture illustration on pure archival white paper (#FFFFFF) depicting three floating Manhattan L1 diamond platforms (strictly rotated square diamonds, never circles) stacked cleanly in vertical depth: a small calm indigo point platform at the bottom, a luminous golden-amber spark diamond in the middle, and a wider translucent frosted-glass crown diamond at the top. Ultra-fine #162033 vertical plumb lines connect the levels step by step, while a single graceful cerulean-and-emerald curved arc bypasses the middle level and sweeps smoothly from the top diamond directly down to the bottom point. On the upper diamond, two opposite axis poles emit delicate golden-terracotta instability ripples while the perpendicular opposite poles radiate serene emerald mineral watercolor washes."
+    },
+    {
+      "id": "15-planche-statut-epistemique",
+      "filename": "15-planche-statut-epistemique.jpg",
+      "page": "syntheses.html",
+      "aspect_ratio": "21:9",
+      "max_width": 1600,
+      "accent": "amber",
+      "eyebrow": "Planche IV · Statut épistémique",
+      "caption": "Trois strates de validation : cohérence formelle mécanisée, cadre théorique falsifiable et horizon empirique ouvert.",
+      "alt": "Triptyque panoramique éditorial sur fond blanc associant un treillis cristallin indigo à gauche, un astrolabe en laiton à cinq arcs au centre et un prisme de verre clair ouvert sur l'horizon à droite",
+      "prompt": "Wide panoramic editorial triptych artwork seamlessly unified across pure archival white paper (#FFFFFF) with generous #FFFFFF outer margins and zero dividing frame lines. On the left, an intricate crystalline architectural lattice of deep indigo frosted glass and razor-sharp #162033 geometric hairlines evokes formal mathematical structure. In the center, a refined precision astrolabe in brushed brass projects five delicate curved cerulean and warm amber-ochre orbital arcs representing theoretical predictions. On the right, an open luminous white horizon holds a clear, empty translucent optical glass prism waiting serenely to receive natural light."
     }
   ]
 }

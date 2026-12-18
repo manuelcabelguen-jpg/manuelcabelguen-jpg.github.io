@@ -80,7 +80,7 @@
      * Évalue l'état complet du Moteur Prédictif selon PredictiveEngine.lean & CoreAffect.lean
      * Supporte :
      *   - strictness Lean 4 (`projectToCoreAffect` + `remanence_preserves_state`)
-     *   - profondeur `persistenceDepth` (d = 0..5 -> Z = 2..7)
+     *   - profondeur `persistenceDepth` (d = 0..3 -> Z = 2..5)
      *   - extension pédagogique optionnelle `weightRatioA` (0..1) pour l'asymétrie (π_A, π_C)
      */
     CartograffectTheory.evaluateEngine = function (params) {
@@ -93,7 +93,7 @@
         const attente = params.attente || 'zero';
         const controle = params.controle || 'zero';
         const descendingSuspension = Boolean(params.descendingSuspension);
-        const persistenceDepth = Math.max(0, Math.min(5, Math.floor(Number(params.persistenceDepth || 0))));
+        const persistenceDepth = Math.max(0, Math.min(3, Math.floor(Number(params.persistenceDepth || 0))));
         const continuousAsymmetry = Boolean(params.continuousAsymmetry);
         const weightRatioA = params.weightRatioA !== undefined ? Math.max(0.05, Math.min(0.95, Number(params.weightRatioA))) : 0.5;
 
@@ -301,7 +301,7 @@
                 id: 'neutralBasal',
                 label: en ? 'Basal Regime / Central Suspension' : 'Régime Basal / Suspens Central',
                 color: 'slate',
-                hexColor: '#94a3b8',
+                hexColor: '#475569',
                 desc: en
                     ? 'No peripheral polarization (X=0, Y=0): homeostatic baseline or central suspension operator.'
                     : 'Aucune polarisation périphérique (X=0, Y=0) : maintien homéostatique ou opérateur de suspension.'
@@ -314,7 +314,7 @@
                     id: 'axialChargeUnstable',
                     label: en ? 'Pure Axial Charge Regime (Unstable under P2)' : 'Régime Axial de Charge (Instable sous P2)',
                     color: 'purple',
-                    hexColor: '#c084fc',
+                    hexColor: '#7c3aed',
                     desc: en
                         ? 'Option 3b asymmetry: axial negative Charge pole (Fear/Sadness) concentrates L₁ on one axis and exhibits non-zero P2 transition instability.'
                         : 'Asymétrie Option 3b : ce pôle axial négatif en Charge (Peur ou Tristesse) concentre tout le budget L₁ sur un axe et présente une instabilité sous P2 (χ > 0).'
@@ -324,7 +324,7 @@
                 id: 'axialDischargeStable',
                 label: en ? 'Pure Axial Discharge Regime (Direct Relaxation)' : 'Régime Axial de Décharge (Relaxation directe)',
                 color: 'sky',
-                hexColor: '#38bdf8',
+                hexColor: '#0284c7',
                 desc: en
                     ? 'Option 3b asymmetry: axial positive Discharge pole (Joy/Courage) relaxes directly toward Wake without spontaneous diagonal destabilization.'
                     : 'Asymétrie Option 3b : ce pôle axial positif en Décharge (Joie ou Courage) relaxe directement vers le Point de Veille sans déstabilisation diagonale spontanée.'
@@ -335,7 +335,7 @@
                 id: 'positiveSynergy',
                 label: en ? 'Positive Synergy (Congruence +X/+Y)' : 'Synergie Positive (Congruence +X/+Y)',
                 color: 'pink',
-                hexColor: '#f472b6',
+                hexColor: '#db2777',
                 desc: en
                     ? 'Dual epistemic and pragmatic discharge: revisable model and controllable situation.'
                     : 'Double décharge épistémique et pragmatique : modèle révisable et situation contrôlable.'
@@ -346,7 +346,7 @@
                 id: 'negativeSynergy',
                 label: en ? 'Negative Synergy (Congruence −X/−Y)' : 'Synergie Négative (Congruence −X/−Y)',
                 color: 'amber',
-                hexColor: '#fbbf24',
+                hexColor: '#b45309',
                 desc: en
                     ? 'Dual unresolved charge: non-revisable model and uncontrollable situation (withdrawal / rejection).'
                     : 'Double charge non résorbée : modèle non révisable et situation non contrôlable (repli / rejet).'
@@ -357,7 +357,7 @@
                 id: 'ergotropicCompensation',
                 label: en ? 'Ergotropic Compensation (−X / +Y)' : 'Compensation Ergotropique (−X / +Y)',
                 color: 'rose',
-                hexColor: '#fb7185',
+                hexColor: '#e11d48',
                 desc: en
                     ? 'Challenged model held non-revisable (−X), compensated by urgent motor mobilization (+Y).'
                     : 'Modèle mis en échec et tenu pour non révisable (−X), compensé par une mobilisation motrice d’urgence (+Y).'
@@ -367,7 +367,7 @@
             id: 'trophotropicRelease',
             label: en ? 'Trophotropic Release (+X / −Y)' : 'Relâchement Trophotropique (+X / −Y)',
             color: 'emerald',
-            hexColor: '#34d399',
+            hexColor: '#059669',
             desc: en
                 ? 'Uncontrollable situation (−Y) compensated by flexible internal model revision (+X) and effort release.'
                 : 'Situation non contrôlable (−Y) compensée par une révision souple du modèle interne (+X) et un apaisement de l’effort.'

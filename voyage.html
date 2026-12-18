@@ -4,10 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Guard de maintenance temporaire -->
     <title>Le Voyage affectif : vivez le circuit d'une émotion | CARTOGRAFFECT</title>
     <meta name="description"
-        content="En deux minutes, traversez vous-même le circuit d'une émotion : de la veille à la surprise, puis au choix entre agir et ajuster vos attentes. Une expérience interactive fondée sur le modèle Cartograffect.">
+        content="En deux minutes, traversez le circuit d'une émotion : de la veille à la surprise, puis entre agir et ajuster vos attentes. Parcours Cartograffect.">
     <link rel="canonical" href="https://www.cartograffect.com/voyage.html">
 
     <!-- Favicons -->
@@ -15,7 +14,7 @@
     <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#faf8f4">
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
@@ -39,7 +38,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <link rel="stylesheet" href="voyage.css?v=3.0.0-r8">
+    <link rel="stylesheet" href="voyage.css?v=3.4.0-light">
 </head>
 
 <body class="voyage">
@@ -52,8 +51,10 @@
             <span>CARTOGRAFFECT</span>
         </a>
         <div class="v-topbar__actions">
+            <a href="syntheses.html" class="v-nav-link v-nav-link--desktop">Synth&egrave;ses</a>
             <a href="moteur-predictif.html" class="v-nav-link v-nav-link--desktop">Le Modèle (1–4)</a>
-            <a href="taxonomie-affective.html" class="v-nav-link v-nav-link--desktop">Carte 176</a>
+            <a href="taxonomie-affective.html" class="v-nav-link v-nav-link--desktop">Carte 2D / 3D</a>
+            <a href="article.html" class="v-nav-link v-nav-link--desktop">L'Article</a>
             <a href="index.html" class="v-skip" id="skip-voyage"><span aria-hidden="true">&larr;</span> Accueil</a>
         </div>
     </header>
@@ -89,7 +90,7 @@
             </p>
             <figure class="v-seuil-visual">
                 <div class="v-seuil-visual__frame">
-                    <img src="assets/illustrations/11-voyage-seuil-eveil.jpg" width="1600" height="686" alt="Illustration panoramique nocturne d'un halo indigo apaisé traversé par un délicat fil de lumière ambre sur fond sombre" class="v-seuil-visual__img" loading="eager" fetchpriority="high" decoding="async">
+                    <img src="assets/illustrations/11-voyage-seuil-eveil.jpg?v=3.1" width="1600" height="686" alt="Illustration panoramique sur papier ivoire d'un halo aquarelle indigo concentrique traversé par un fil calligraphique ambre-doré" class="v-seuil-visual__img" loading="eager" fetchpriority="high" decoding="async">
                 </div>
                 <figcaption class="v-seuil-visual__caption">
                     De la veille silencieuse à l'étincelle d'une première orientation affective.
@@ -103,6 +104,9 @@
                 <li><span class="num" aria-hidden="true">3</span><span>Répondez spontanément à deux questions.</span>
                 </li>
             </ol>
+            <button type="button" id="btn-start" class="v-btn">Commencer le voyage <span
+                    aria-hidden="true">&rarr;</span></button>
+            <p class="note note--recall" id="seuil-recall" hidden></p>
             <p class="note">
                 Aucune donnée ne quitte votre navigateur&nbsp;: seul votre résultat final est gardé sur cet appareil,
                 pour vous le rappeler plus tard. Ce voyage illustre le modèle Cartograffect&nbsp;; ce n'est pas un test
@@ -118,9 +122,6 @@
                 L'expérience n'a pas pu se charger. Rechargez la page, ou <a
                     href="index.html#partie-moteur-predictif">découvrez le modèle expliqué pas à pas</a>.
             </p>
-            <button type="button" id="btn-start" class="v-btn">Commencer le voyage <span
-                    aria-hidden="true">&rarr;</span></button>
-            <p class="note note--recall" id="seuil-recall" hidden></p>
         </section>
 
         <!-- ===================================================== -->
@@ -140,8 +141,8 @@
                     jamais, précisément parce qu'il réussit. Quand la prédiction est juste, il n'y a rien à
                     signaler&nbsp;: pas d'alerte, pas d'émotion, simplement le fond tranquille de la vie qui continue.
                 </p>
-                <p id="veille-last" data-para="3" hidden><span>En ce moment même, il en va de même pour cette page. Un
-                        fond sombre, des lignes de texte, une lecture sans surprise. Votre regard descend d'une ligne à
+                <p id="veille-last" data-para="3" hidden><span>En ce moment même, il en va de même pour cette page. Une
+                        page claire, des lignes de texte, une lecture sans surprise. Votre regard descend d'une ligne à
                         l'autre à son rythme habituel. </span><span id="veille-cut-before">Rien ne mérite votre
                         atten</span><span id="veille-cut-after">tion. Vous pouvez continuer à lire tranquillement, rien
                         ne va changer.</span></p>
@@ -177,7 +178,7 @@
         <section id="scene-anticipation" class="scene scene--wide" aria-labelledby="anticip-title" hidden>
             <div class="split">
                 <div class="split__visual">
-                    <svg id="dia-anticip" class="diamond" viewBox="-170 -170 340 340" role="img"
+                    <svg id="dia-anticip" class="diamond" viewBox="-192 -180 384 360" role="img"
                         aria-labelledby="anticip-caption"></svg>
                     <p class="caption" id="anticip-caption">Votre point est au centre&nbsp;: l'Anticipation <span
                             class="coord">(X=0, Y=0, Z=2)</span>. Rien n'est encore engagé.</p>
@@ -246,7 +247,7 @@
         <section id="scene-resolution" class="scene scene--wide" aria-labelledby="resol-title" hidden>
             <div class="split">
                 <div class="split__visual">
-                    <svg id="dia-resol" class="diamond" viewBox="-170 -170 340 340" role="img"
+                    <svg id="dia-resol" class="diamond" viewBox="-192 -180 384 360" role="img"
                         aria-labelledby="resol-caption"></svg>
                     <p class="caption" id="resol-caption"></p>
                 </div>
@@ -288,16 +289,15 @@
             <div class="exits">
                 <a id="exit-map" class="exit exit--primary" href="taxonomie-affective.html">
                     <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20"
-                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                                 <circle cx="12" cy="12" r="10" />
                                 <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
                             </svg></span>
-                        <span><strong>Explorer la carte depuis ma position</strong><small>Les 176 états affectifs, en 2D
-                                et en 3D</small></span></span>
+                        <span><strong>Explorer la carte depuis ma position</strong><small>Carte interactive 2D / 3D · 5 couches (Z=0..5)</small></span></span>
                 </a>
                 <a id="exit-understand" class="exit" href="moteur-predictif.html">
                     <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20"
-                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                             </svg></span>
@@ -306,7 +306,7 @@
                 </a>
                 <button type="button" id="btn-replay" class="exit">
                     <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20"
-                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                                 <path d="M3 3v5h5" />
                             </svg></span>
@@ -316,7 +316,7 @@
             </div>
 
             <p class="disclaimer">
-                Ce voyage illustre le modèle Cartograffect&nbsp;; ce n'est pas un outil diagnostique.
+                Ce voyage illustre le modèle Cartograffect&nbsp;; ce n'est pas un outil diagnostique. &middot; <a href="mentions-legales.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Mentions légales</a>
             </p>
         </section>
 

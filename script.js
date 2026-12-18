@@ -3,177 +3,7 @@
  * Manuel Cabelguen, Ph. D. en psychologie, psychologue clinicien • OPIC n° 1233199
  */
 document.addEventListener("DOMContentLoaded", () => {
-    const titleScreen = document.getElementById('title-screen');
-    const mainContent = document.getElementById('main-content');
-    let hasTransitioned = false;
-    let safetyTimeout = null;
-
-    function runTitleAnimation(callback) {
-        const d3 = window.d3;
-        if (!d3) {
-            callback();
-            return;
-        }
-        const svg = d3.select("#title-animation");
-        if (!svg.node()) {
-            callback();
-            return;
-        }
-
-        // Clean previous elements if replaying
-        svg.selectAll("*").remove();
-
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        svg.attr("width", width).attr("height", height);
-
-        const textString = "CARTOGRAFFECT";
-        const fontSize = Math.min(width / 11, 100);
-
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        const context = canvas.getContext('2d');
-        context.font = `bold ${fontSize}px "DM Sans", "Inter", sans-serif`;
-        context.fillStyle = "white";
-        context.textAlign = "center";
-        context.textBaseline = "middle";
-        context.fillText(textString, width / 2, height / 2);
-
-        const imageData = context.getImageData(0, 0, width, height);
-        const data = imageData.data;
-        const points = [];
-        const step = 4;
-
-        for (let y = 0; y < height; y += step) {
-            for (let x = 0; x < width; x += step) {
-                const alpha = data[((y * width + x) * 4) + 3];
-                if (alpha > 128) {
-                    points.push({ x: x, y: y });
-                }
-            }
-        }
-
-        if (points.length === 0) {
-            callback();
-            return;
-        }
-
-        const sampleSize = Math.min(points.length, 2500);
-        const sampledPoints = d3.shuffle(points.slice()).slice(0, sampleSize);
-
-        // Clear any existing safety timeout
-        if (safetyTimeout) clearTimeout(safetyTimeout);
-        // Safety fallback timeout: max 4.5s so screen never freezes
-        safetyTimeout = setTimeout(() => {
-            callback();
-        }, 4500);
-
-        svg.selectAll("circle")
-            .data(sampledPoints)
-            .enter().append("circle")
-            .attr("cx", () => Math.random() * width)
-            .attr("cy", () => Math.random() * height)
-            .attr("r", 1.2)
-            .style("fill", "#f0abfc")
-            .style("opacity", 0)
-            .transition()
-            .duration(1000)
-            .style("opacity", 1)
-            .transition()
-            .duration(1000)
-            .delay((d, i) => i * 0.75)
-            .attr("cx", d => d.x)
-            .attr("cy", d => d.y)
-            .on("end", (d, i) => {
-                if (i === sampledPoints.length - 1) {
-                    if (safetyTimeout) clearTimeout(safetyTimeout);
-                    setTimeout(callback, 750); // Wait 0.75s after particles assemble
-                }
-            });
-    }
-
-    function runCartograffectLogoAnimation() {
-        if (window.CartograffectVisualizer) {
-            window.CartograffectVisualizer.init();
-        }
-    }
-
-    function transitionToMainContent(immediate = false) {
-        if (hasTransitioned) return;
-        hasTransitioned = true;
-        if (safetyTimeout) clearTimeout(safetyTimeout);
-
-        if (titleScreen) {
-            if (immediate) {
-                titleScreen.style.display = 'none';
-                titleScreen.classList.add('intro-hidden');
-            } else {
-                titleScreen.classList.add('intro-hidden');
-                setTimeout(() => {
-                    if (titleScreen) {
-                        titleScreen.style.display = 'none';
-                    }
-                }, 800);
-            }
-        }
-
-        if (mainContent) {
-            mainContent.classList.remove('hidden');
-            mainContent.classList.add('flex');
-            
-            if (immediate) {
-                mainContent.classList.add('visible');
-            } else {
-                requestAnimationFrame(() => {
-                    mainContent.classList.add('visible');
-                });
-            }
-        }
-
-        setTimeout(runCartograffectLogoAnimation, immediate ? 50 : 300);
-    }
-
-    // Keyboard shortcut to skip intro
-    window.addEventListener('keydown', (e) => {
-        if (!hasTransitioned && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            transitionToMainContent();
-        }
-    });
-
-    if (titleScreen) {
-        titleScreen.addEventListener('click', () => {
-            transitionToMainContent();
-        });
-    }
-
     const prefersReducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-    // Function to replay intro animation anytime
-    window.replayIntroAnimation = function() {
-        if (!titleScreen) return;
-        if (prefersReducedMotion()) {
-            transitionToMainContent(true);
-            return;
-        }
-        hasTransitioned = false;
-        titleScreen.style.display = 'flex';
-        requestAnimationFrame(() => {
-            titleScreen.classList.remove('intro-hidden');
-            titleScreen.classList.remove('hidden');
-        });
-        runTitleAnimation(transitionToMainContent);
-    };
-
-    // Clean up any old sessionStorage flag that was blocking the animation on reload
-    try {
-        sessionStorage.removeItem('cartograffect_intro_seen');
-    } catch(e) {}
-
-    // Fast-loading modern UX: Start immediately with the interactive main content
-    // Users or researchers can click 'Rejouer l\'intro' at any time to enjoy the particle animation.
-    transitionToMainContent(true);
 
     // ============================================================
     // Universal Sticky Tabs Navigation & Section Scrollspy
@@ -232,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Smooth click handler on in-page section links (e.g. section-nav-footer)
-        document.querySelectorAll('main a[href^="#"]').forEach(link => {
+        document.querySelectorAll('main a[href^="#"]:not(.sticky-tab-btn)').forEach(link => {
             link.addEventListener('click', (e) => {
                 scrollToAnchor(link.getAttribute('href'), e);
             });
@@ -313,5 +143,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     initSpotlights();
     window.initSpotlights = initSpotlights;
+
+    // ============================================================
+    // TOP EDITORIAL SCROLL PROGRESS BAR
+    // ============================================================
+    const scrollProgressBar = document.getElementById('scrollProgressBar');
+    if (scrollProgressBar) {
+        let ticking = false;
+        const updateProgress = () => {
+            ticking = false;
+            const doc = document.documentElement;
+            const maxScroll = doc.scrollHeight - window.innerHeight;
+            const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+            scrollProgressBar.style.transform = `scaleX(${ratio})`;
+        };
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateProgress);
+            }
+        }, { passive: true });
+        window.addEventListener('resize', updateProgress, { passive: true });
+        updateProgress();
+    }
 });
 

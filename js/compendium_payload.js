@@ -272,9 +272,10 @@
       resolveReady(activePayload);
       return Promise.resolve(activePayload);
     }
-    const base = (window.location && window.location.pathname && window.location.pathname.indexOf('/CARTOGRAFFECT/') !== -1)
+    const pathname = (window.location && window.location.pathname) ? window.location.pathname : '';
+    const base = (pathname.indexOf('/CARTOGRAFFECT/') !== -1)
       ? '/CARTOGRAFFECT/data/site-payload.json'
-      : './data/site-payload.json';
+      : '/data/site-payload.json';
     return fetch(base, { cache: 'no-cache' })
       .then(function (resp) {
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
@@ -283,8 +284,8 @@
       .then(function (remote) {
         activePayload = mergeDeep(JSON.parse(JSON.stringify(FALLBACK_PAYLOAD)), remote);
         hydrateDOM();
-        if (typeof document !== 'undefined') {
-          document.dispatchEvent(new CustomEvent('cartograffect:payload-ready', { detail: activePayload }));
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('cartograffect:payload-ready', { detail: activePayload }));
         }
         resolveReady(activePayload);
         return activePayload;

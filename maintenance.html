@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CARTOGRAFFECT | Plateforme en cours de perfectionnement</title>
-    <meta name="description" content="Cartograffect - Modélisation géométrique et computationnelle des affects humains. Plateforme temporairement en cours d'actualisation scientifique et clinique.">
+    <meta name="description" content="Cartograffect : modélisation géométrique des affects humains. Plateforme temporairement en cours d'actualisation scientifique.">
     <meta name="robots" content="noindex, nofollow">
     <link rel="canonical" href="https://www.cartograffect.com/maintenance.html">
 
@@ -12,7 +12,7 @@
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="alternate icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#ffffff">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,7 @@
 
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="assets/styles.min.css">
+    <link rel="stylesheet" href="style.css?v=3.4.0-light">
     <script>
         tailwind.config = {
             theme: {
@@ -77,41 +78,41 @@
         /* Halo lumineux d'arrière-plan */
         .cosmic-radial-bg {
             background: 
-                radial-gradient(circle at 50% 15%, rgba(139, 92, 246, 0.18) 0%, transparent 60%),
-                radial-gradient(circle at 15% 45%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
-                radial-gradient(circle at 85% 65%, rgba(245, 158, 11, 0.10) 0%, transparent 50%),
-                #070b14;
+                radial-gradient(circle at 50% 15%, rgba(99, 102, 241, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 15% 45%, rgba(14, 165, 233, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 85% 65%, rgba(245, 158, 11, 0.06) 0%, transparent 50%),
+                #f8f9fb;
         }
 
-        /* Glassmorphism haut de gamme */
+        /* Carte éditoriale claire */
         .glass-card {
-            background: rgba(14, 23, 38, 0.65);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
         .glass-card:hover {
-            border-color: rgba(168, 85, 247, 0.3);
-            box-shadow: 0 25px 50px -12px rgba(124, 58, 237, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border-color: rgba(67, 56, 202, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(67, 56, 202, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
         }
 
         /* Gradient de texte Cartograffect */
         .gradient-fire {
-            background: linear-gradient(135deg, #fb923c 0%, #f97316 45%, #ea580c 100%);
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 45%, #9a3412 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .gradient-cosmic {
-            background: linear-gradient(135deg, #c084fc 0%, #818cf8 50%, #38bdf8 100%);
+            background: linear-gradient(135deg, #7c3aed 0%, #4338ca 50%, #0369a1 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .gradient-gold {
-            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+            background: linear-gradient(135deg, #d97706 0%, #b45309 50%, #92400e 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -175,7 +176,7 @@
         <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
             <span class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
+                <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"/></svg>
                 <span><strong>Aperçu chercheur actif :</strong> Vous pouvez naviguer sur l'ensemble du site de travail en direct.</span>
             </span>
             <div class="flex items-center gap-2">
@@ -192,12 +193,12 @@
             <!-- Logo Cartograffect -->
             <a href="index.html" class="flex items-center gap-3.5 group">
                 <div class="relative w-12 h-12 flex items-center justify-center rounded-2xl bg-slate-900/90 border border-slate-700/60 shadow-lg shadow-purple-950/40 group-hover:border-purple-500/50 transition-all duration-300">
-                    <img src="assets/logo-icon.svg" alt="Cartograffect" class="w-8 h-8 object-contain transition-transform duration-500 group-hover:scale-110">
+                    <img src="assets/logo-icon.svg" width="32" height="32" alt="Cartograffect" class="w-8 h-8 object-contain transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 rounded-2xl bg-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity blur-md"></div>
                 </div>
                 <div class="flex flex-col">
                     <div class="font-heading font-black tracking-tight text-xl leading-none">
-                        <span class="text-white">CARTO</span><span class="gradient-fire">GRAFFECT</span><span class="text-xs text-purple-400 font-bold ml-0.5 align-super">&reg;</span>
+                        <span class="text-white">CARTO</span><span class="gradient-fire">GRAFFECT</span>
                     </div>
                     <span class="text-[10px] tracking-[0.2em] font-mono text-slate-400 uppercase mt-1">
                         Cartographie des Affects
@@ -219,7 +220,7 @@
         <!-- Animation géométrique de l'Astrolabe Octaédrique -->
         <div class="relative w-36 h-36 sm:w-44 sm:h-44 mb-8 flex items-center justify-center animate-float">
             <!-- Anneaux orbitaux concentriques rotatifs -->
-            <svg class="absolute inset-0 w-full h-full animate-spin-slow opacity-60" viewBox="0 0 200 200">
+            <svg class="absolute inset-0 w-full h-full animate-spin-slow opacity-60" viewBox="0 0 200 200" aria-hidden="true">
                 <circle cx="100" cy="100" r="92" fill="none" stroke="url(#astrolabeGrad1)" stroke-width="1.2" stroke-dasharray="6 8"/>
                 <circle cx="100" cy="100" r="76" fill="none" stroke="rgba(168, 85, 247, 0.3)" stroke-width="1" stroke-dasharray="3 6"/>
                 <defs>
@@ -231,7 +232,7 @@
                 </defs>
             </svg>
 
-            <svg class="absolute inset-0 w-full h-full animate-spin-reverse-slow opacity-40" viewBox="0 0 200 200">
+            <svg class="absolute inset-0 w-full h-full animate-spin-reverse-slow opacity-40" viewBox="0 0 200 200" aria-hidden="true">
                 <polygon points="100,18 182,100 100,182 18,100" fill="none" stroke="#818cf8" stroke-width="1" stroke-dasharray="4 6"/>
                 <polygon points="100,32 168,100 100,168 32,100" fill="none" stroke="#f43f5e" stroke-width="0.8" opacity="0.6"/>
             </svg>
@@ -241,7 +242,7 @@
 
             <!-- Cœur central : Octaèdre / Logo Emblème -->
             <div class="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-slate-900/90 border border-purple-500/40 shadow-2xl shadow-purple-950 flex items-center justify-center p-3">
-                <img src="assets/logo-icon.svg" alt="Astrolabe Cartograffect" class="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(168,85,247,0.6)]">
+                <img src="assets/logo-icon.svg" width="96" height="96" alt="Astrolabe Cartograffect" class="w-full h-full object-contain filter drop-shadow-[0_0_12px_rgba(168,85,247,0.6)]">
             </div>
         </div>
 
@@ -265,13 +266,13 @@
             <div class="glass-card rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-purple-900/40 border border-purple-500/30 flex items-center justify-center text-purple-300 mb-4 shadow-inner">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
                     </div>
                     <h2 class="font-heading font-bold text-white text-base sm:text-lg mb-2">
-                        Modèle Octaédrique Z=0 à Z=7
+                        Architecture à 5 Couches (Z=0..5)
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Formalisation des 8 opérateurs centraux et des 168 positions affectives selon la loi des couronnes de Manhattan (<code class="text-purple-300 font-mono text-[11px]">|X|+|Y| = 2Z - 2</code>).
+                        Formalisation des 6 opérateurs centraux et des 198 positions affectives selon la loi des couronnes de Manhattan (<code class="text-purple-300 font-mono text-[11px]">|X|+|Y| = 2Z - 2</code>).
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-purple-400">
@@ -284,13 +285,13 @@
             <div class="glass-card rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-indigo-900/40 border border-indigo-500/30 flex items-center justify-center text-indigo-300 mb-4 shadow-inner">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                     </div>
                     <h2 class="font-heading font-bold text-white text-base sm:text-lg mb-2">
                         Preuves Formelles Mécanisées
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Vérification formelle mécanisée V1 sous Lean 4.35.0 (8 modules normatifs, 148 théorèmes substantiels / 169 déclarations, 8 piliers, 0 sorry, Classical.choice ; 5 prouveurs v2.1 archivés) : norme L1, 84 paires antagonistes involutives et dissipation allostatique (Zenodo DOI: 10.5281/zenodo.23833938).
+                        Vérification formelle mécanisée V1 sous Lean 4.35.0 (8 modules normatifs, 148 théorèmes substantiels / 169 déclarations, 8 piliers, 0 sorry, Classical.choice ; 5 prouveurs v2.1 archivés) : norme L1, 96 paires antagonistes et dissipation allostatique (Zenodo DOI: 10.5281/zenodo.23833938).
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-rose-400">
@@ -303,13 +304,13 @@
             <div class="glass-card rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between">
                 <div>
                     <div class="w-10 h-10 rounded-xl bg-sky-900/40 border border-sky-500/30 flex items-center justify-center text-sky-300 mb-4 shadow-inner">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                     </div>
                     <h2 class="font-heading font-bold text-white text-base sm:text-lg mb-2">
                         Scholar Drive &amp; Prépublication
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                        Mise à disposition de la prépublication v3.0.0 (Zenodo DOI: 10.5281/zenodo.24022795), du modèle géométrique complet des 176 positions, des 5 prédictions falsifiables P1–P5 et du texte intégral.
+                        Mise à disposition de la prépublication v3.0.0 (Zenodo DOI: 10.5281/zenodo.24022795), du modèle géométrique complet des 198 positions, des 5 prédictions falsifiables P1–P5 et du texte intégral.
                     </p>
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-sky-400">
@@ -324,7 +325,7 @@
             <div class="absolute -right-16 -top-16 w-48 h-48 bg-purple-600/10 rounded-full blur-3xl pointer-events-none"></div>
 
             <h2 class="font-heading font-bold text-white text-lg sm:text-xl mb-2 flex items-center justify-center gap-2">
-                <svg class="w-5 h-5 text-indigo-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <svg class="w-5 h-5 text-indigo-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 <span>Échange scientifique &amp; Renseignements</span>
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 font-light leading-relaxed mb-6">
@@ -339,7 +340,7 @@
 
                 <button type="button" id="btnCopyEmail" class="w-full sm:w-auto px-4 py-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 font-mono text-xs transition-all flex items-center justify-center gap-2" title="Copier l'adresse courriel">
                     <span id="copyIcon" class="inline-flex items-center">
-                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                     </span>
                     <span id="copyText">manuelcabelguen@gmail.com</span>
                 </button>
@@ -372,7 +373,7 @@
                 <span class="text-slate-700">•</span>
                 <!-- Bouton d'accès réservé -->
                 <button type="button" id="btnOpenUnlockModal" class="flex items-center gap-1.5 text-slate-400 hover:text-purple-300 transition-colors font-mono cursor-pointer" title="Accès réservé pour prévisualiser les travaux en cours">
-                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                     <span class="underline decoration-dotted">Accès réservé</span>
                 </button>
             </div>
@@ -389,7 +390,7 @@
 
             <div class="text-center mb-6">
                 <div class="w-12 h-12 rounded-2xl bg-indigo-950/80 border border-indigo-500/40 text-indigo-300 flex items-center justify-center mx-auto mb-3 shadow-inner">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                 </div>
                 <h3 id="unlockModalTitle" class="font-heading font-bold text-white text-xl">Accès Réservé Chercheur</h3>
                 <p class="text-xs text-slate-400 mt-1 font-light">
@@ -411,7 +412,7 @@
                         required
                     >
                     <p id="unlockErrorMsg" class="hidden text-xs text-rose-400 mt-2 font-mono flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
                         <span>Clé incorrecte. Veuillez réessayer.</span>
                     </p>
                 </div>
@@ -460,7 +461,7 @@
                     vx: (Math.random() - 0.5) * 0.25,
                     vy: (Math.random() - 0.5) * 0.25,
                     alpha: Math.random() * 0.6 + 0.2,
-                    color: Math.random() > 0.6 ? '#c084fc' : (Math.random() > 0.5 ? '#38bdf8' : '#ffffff')
+                    color: Math.random() > 0.6 ? '#7c3aed' : (Math.random() > 0.5 ? '#0284c7' : '#4338ca')
                 });
             }
 

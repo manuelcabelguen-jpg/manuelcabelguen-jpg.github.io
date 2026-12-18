@@ -8,17 +8,30 @@
 
   // Helper icône SVG minimaliste selon type
   const ICONS = {
-    voyage: '<svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
-    engine: '<svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
-    core: '<svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><polygon points="12 2 22 12 12 22 2 12 12 2"/></svg>',
-    matrix: '<svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>',
-    taxonomy: '<svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-    article: '<svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
-    lean: '<svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
-    corpus: '<svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
-    home: '<svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
-    concept: '<svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>'
+    voyage: '<svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    engine: '<svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+    core: '<svg class="w-4 h-4 text-sky-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 22 12 12 22 2 12 12 2"/></svg>',
+    matrix: '<svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>',
+    taxonomy: '<svg class="w-4 h-4 text-rose-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    article: '<svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+    lean: '<svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+    corpus: '<svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+    home: '<svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    concept: '<svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>'
   };
+
+  const EXCLUDED_LEGACY_STATES = new Set([
+    'consternation', 'aplomb', 'retrait', 'rejet', 'invulnérabilité',
+    'engagement', 'intolérance', 'vulnérabilité', 'désengagement', 'tolérance'
+  ]);
+
+  function resolveUrl(u) {
+    if (!u || /^https?:\/\//i.test(u) || u.startsWith('/')) return u;
+    if (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:') {
+      return u;
+    }
+    return '/' + u.replace(/^\.\//, '');
+  }
 
   function isEn() {
     return Boolean(typeof window !== 'undefined' && window.CartograffectI18n && window.CartograffectI18n.getLang() === 'en');
@@ -30,23 +43,28 @@
     const P = (typeof window !== 'undefined' && window.CartograffectPayload) ? window.CartograffectPayload : null;
     const tag = P ? P.get('release.tag', 'v3.0.0') : 'v3.0.0';
     const theorems = P ? P.get('strate_0_core.theorems_substantial', 148) : 148;
-    const proversCount = P ? P.get('strate_0_core.provers_count', 6) : 6;
-    const leanModulesCount = P ? P.get('strate_0_core.lean_modules_count', 10) : 10;
-    const statesCount = P ? P.get('strate_0_core.states_count', 176) : 176;
+    const proversCount = P ? P.get('strate_0_core.provers_count', 1) : 1;
+    const leanModulesCount = P ? P.get('strate_0_core.lean_modules_count', 8) : 8;
+    const proverLabelFr = Number(proversCount) > 1 ? 'Prouveurs' : 'Prouveur';
+    const proverLabelEn = Number(proversCount) > 1 ? 'Provers' : 'Prover';
     const codeDoi = P ? P.get('identifiers.zenodo_code_doi', '10.5281/zenodo.23833938') : '10.5281/zenodo.23833938';
     const cipo = P ? P.get('identifiers.cipo_registration', '1233199') : '1233199';
 
     return [
-      // Expérience immersive
+      // Expérience immersive & Synthèses scientifiques
       { id: 'voyage', title: en ? "The Affective Journey — Live an Emotion's Circuit (2 min)" : "Le Voyage Affectif — Vivre le Circuit d'une Émotion (2 min)", category: en ? 'Experience' : 'Expérience', filterKey: 'Expérience', url: 'voyage.html', icon: ICONS.voyage, badge: en ? 'Interactive' : 'Interactif' },
+      { id: 'syntheses', title: en ? 'Scientific Syntheses — 8-Plate Presentation & Schematic Plates' : 'Synthèses Scientifiques — Présentation (8 planches) & Planches Schématiques', category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'syntheses.html', icon: ICONS.concept, badge: en ? 'Synthesis' : 'Synthèses' },
+      { id: 'syn-deck', title: en ? 'Theoretical Presentation — 8 Formal Plates' : 'Présentation théorique — 8 Planches formelles', category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'syntheses.html#presentation', icon: ICONS.article, badge: '8 pl.' },
+      { id: 'syn-info', title: en ? 'Schematic Plates — Circuit, L₁ & Rolls, Vertical Dynamics & V1/V2/V3' : 'Planches schématiques — Circuit, L₁ & Rolls, Dynamique verticale & V1/V2/V3', category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'syntheses.html#planches', icon: ICONS.matrix, badge: '4 pl.' },
 
       // Territoires & Navigation principale
       { id: 'comp1', title: en ? '1. The Predictive Engine — Perceptual, Subjective, Attentional Interfaces & A/C Gradients' : '1. Le Moteur Prédictif — Interfaces Perceptive, Subjective, Attentionnelle & Gradients A/C', category: en ? 'Model' : 'Modèle', filterKey: 'Modèle', url: 'moteur-predictif.html', icon: ICONS.engine, badge: en ? 'Level 1' : 'Niveau 1' },
       { id: 'comp2', title: en ? '2. The Affective Core — (X, Y, Z) Space, L₁ Norm & Central Operators' : '2. Le Noyau Affectif — Espace (X, Y, Z), Norme L₁ & Opérateurs Centraux', category: en ? 'Model' : 'Modèle', filterKey: 'Modèle', url: 'noyau-affectif.html', icon: ICONS.core, badge: en ? 'Level 2' : 'Niveau 2' },
       { id: 'comp3', title: en ? '3. The Affective Matrix — Lexicographic Valence, Z=2 Prototypes & Dissipation' : '3. La Matrice Affective — Valence Lexicographique, Prototypes Z=2 & Dissipation', category: en ? 'Model' : 'Modèle', filterKey: 'Modèle', url: 'matrice-affective.html', icon: ICONS.matrix, badge: en ? 'Level 3' : 'Niveau 3' },
-      { id: 't1', title: en ? `4. Affective Taxonomy — Interactive 2D/3D Map of ${statesCount} States (Z=0 to Z=7)` : `4. La Taxonomie Affective — Carte Interactive 2D/3D des ${statesCount} États (Z=0 à Z=7)`, category: 'Exploration', filterKey: 'Exploration', url: 'taxonomie-affective.html', icon: ICONS.taxonomy, badge: en ? 'Level 4' : 'Niveau 4' },
+      { id: 't1', title: en ? '4. Affective Taxonomy — 5 Layers (Z=0..5, 2D / 3D Map)' : '4. La Taxonomie Affective — 5 couches (Z=0..5, Carte 2D / 3D)', category: 'Exploration', filterKey: 'Exploration', url: 'taxonomie-affective.html', icon: ICONS.taxonomy, badge: en ? 'Level 4' : 'Niveau 4' },
+      { id: 't1-3d', title: en ? '3D Pyramidal View — 5 Layers (Z=0..5)' : 'Vue 3D Pyramidale — 5 couches (Z=0..5)', category: 'Exploration', filterKey: 'Exploration', url: 'taxonomie-affective.html?view=3d', icon: ICONS.taxonomy, badge: '3D' },
       { id: 't4', title: en ? `Theoretical Paper — Full Monograph ${tag} (Dr. M. Cabelguen)` : `Article Théorique — Monographie Intégrale ${tag} (Dr M. Cabelguen)`, category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'article.html', icon: ICONS.article, badge: `${en ? 'CIPO' : 'OPIC'} ${cipo}` },
-      { id: 'lean4', title: en ? `Formal Verification (${proversCount} Provers) — ${theorems} Theorems, ${leanModulesCount} .lean Modules & 0 Sorry (DOI: ${codeDoi})` : `Vérification Formelle (${proversCount} Prouveurs) — ${theorems} Théorèmes, ${leanModulesCount} Modules .lean & 0 Sorry (DOI: ${codeDoi})`, category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: `https://doi.org/${codeDoi}`, icon: ICONS.lean, badge: en ? 'Formal' : 'Formel' },
+      { id: 'lean4', title: en ? `Formal Verification (${proversCount} ${proverLabelEn}) — ${theorems} Theorems, ${leanModulesCount} .lean Modules & 0 Sorry (DOI: ${codeDoi})` : `Vérification Formelle (${proversCount} ${proverLabelFr}) — ${theorems} Théorèmes, ${leanModulesCount} Modules .lean & 0 Sorry (DOI: ${codeDoi})`, category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: `https://doi.org/${codeDoi}`, icon: ICONS.lean, badge: en ? 'Formal' : 'Formel' },
       { id: 't5', title: en ? 'Corpus & Proofs — Historical Models & Formal Verification' : 'Corpus & Preuves — Modèles Historiques & Vérification Formelle', category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'scholar_drive.html', icon: ICONS.corpus, badge: 'Corpus' },
       { id: 't6', title: en ? 'Home — Cartograffect Overview' : "Accueil — Vue d'ensemble de Cartograffect", category: 'Navigation', filterKey: 'Navigation', url: 'index.html', icon: ICONS.home, badge: en ? 'Home' : 'Accueil' },
 
@@ -57,8 +75,6 @@
       { id: 'z3', title: en ? 'Stratum Z = 3 — Reactive Emotions (|X|+|Y|=4, 16 affects)' : 'Strate Z = 3 — Émotions Réactives (|X|+|Y|=4, 16 affects)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-3', icon: 'Z3', badge: 'Émoi' },
       { id: 'z4', title: en ? 'Stratum Z = 4 — Reflexive & Relational Feelings (|X|+|Y|=6)' : 'Strate Z = 4 — Sentiments Réflexifs & Relationnels (|X|+|Y|=6)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-4', icon: 'Z4', badge: 'Réserve' },
       { id: 'z5', title: en ? 'Stratum Z = 5 — Enduring Dispositions & Moods (|X|+|Y|=8)' : 'Strate Z = 5 — Orientations Durables & Humeurs (|X|+|Y|=8)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-5', icon: 'Z5', badge: 'Recul' },
-      { id: 'z6', title: en ? 'Stratum Z = 6 — Affective Identities (|X|+|Y|=10, Saisissement)' : 'Strate Z = 6 — Identités Affectives (|X|+|Y|=10, Saisissement)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-6', icon: 'Z6', badge: 'Saisissement' },
-      { id: 'z7', title: en ? 'Stratum Z = 7 — Transcendental Feelings (|X|+|Y|=12, Suspension)' : 'Strate Z = 7 — Sentiments Transcendantaux (|X|+|Y|=12, Suspension)', category: en ? 'Stratum Z' : 'Strate Z', filterKey: 'Strate Z', url: 'taxonomie-affective.html#strate-7', icon: 'Z7', badge: 'Suspension' },
 
       // Prototypes Axiaux et Diagonaux Clés
       { id: 'p_joie', title: en ? 'Joie (Joy) — X0 / Y+2 / Z2 (Drive / Mobilization Y+)' : 'Joie — X0 / Y+2 / Z2 (Élan / Mobilisation Y+)', category: en ? 'Key Affect' : 'Affect Clé', filterKey: 'Affect', url: 'taxonomie-affective.html?id=Joie', icon: 'Y+', badge: 'Axial' },
@@ -80,13 +96,32 @@
 
   let searchableItems = buildDefaultIndex();
 
-  // Si cartograffect_model.js expose ses 176 émotions, enrichissement dynamique complet
+  // Enrichissement dynamique avec les 198 états 5 couches (ou repli modèle Z<=5 sans reliquats)
   function refreshModelData() {
     const baseIndex = buildDefaultIndex();
-    if (window.CartograffectModel && Array.isArray(window.CartograffectModel.emotions)) {
+    const baseNames = new Set(['joie', 'tristesse', 'courage', 'peur', 'désir', 'colère', 'calme', 'dégoût']);
+    if (window.CartograffectTableau1b && typeof window.CartograffectTableau1b.buildDataset === 'function') {
+      const ds = window.CartograffectTableau1b.buildDataset('A');
+      const items1b = (ds && Array.isArray(ds.nodes) ? ds.nodes : [])
+        .filter(n => n && n.label && !baseNames.has(String(n.label).trim().toLowerCase()))
+        .map(n => ({
+          id: `t1b-${n.id}`,
+          title: `${n.label} — X${n.xFrac}/Y${n.yFrac}/Z${n.z} (↔ ${n.partnerLabel})`,
+          category: `Affect • Z=${n.z}`,
+          filterKey: 'Affect',
+          url: `taxonomie-affective.html?id=${encodeURIComponent(n.label)}`,
+          icon: n.kind === 'CENTRE' ? 'C' : (n.kind === 'CANON86' ? '●' : (n.kind === 'DYAD_T' ? '◆' : '■')),
+          badge: `Z=${n.z}`
+        }));
+      searchableItems = [...baseIndex, ...items1b];
+    } else if (window.CartograffectModel && Array.isArray(window.CartograffectModel.emotions)) {
       const existingIds = new Set(baseIndex.map(i => i.id));
       const emotionsFormatted = window.CartograffectModel.emotions
-        .filter(e => !existingIds.has(`emo-${e.name}`))
+        .filter(e => {
+          if (!e || !e.name || e.z > 5) return false;
+          const lname = String(e.name).trim().toLowerCase();
+          return !existingIds.has(`emo-${e.name}`) && !baseNames.has(lname) && !EXCLUDED_LEGACY_STATES.has(lname);
+        })
         .map(e => ({
           id: `emo-${e.id !== undefined ? e.id : e.name}`,
           title: `${e.name} — ${e.code || `X${e.x}/Y${e.y}/Z${e.z}`} (${e.desc || 'Affect'})`,
@@ -112,8 +147,8 @@
           
           <!-- Barre de saisie -->
           <div class="flex items-center px-4 py-3.5 border-b border-slate-800/80 bg-slate-900/50">
-            <svg class="w-4 h-4 text-indigo-400 mr-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="cmd-input" type="text" aria-label="Rechercher un affect, une strate ou un concept" placeholder="Rechercher un affect, une strate Z, un concept (ex: Colère, Z=3, Friston, L1)..." 
+            <svg class="w-4 h-4 text-indigo-400 mr-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="cmd-input" type="text" role="combobox" aria-expanded="true" aria-controls="cmd-results" aria-autocomplete="list" aria-label="Rechercher un affect, une strate ou un concept" placeholder="Rechercher un affect, une strate Z, un concept (ex: Colère, Z=3, Friston, L1)..." 
                    autocomplete="off" spellcheck="false"
                    class="w-full bg-transparent text-white placeholder-slate-400 text-sm focus:outline-none font-sans">
             <div class="flex items-center gap-1.5 ml-2">
@@ -261,18 +296,20 @@
     function renderResults() {
       const en = isEn();
       if (currentMatches.length === 0) {
+        input.removeAttribute('aria-activedescendant');
         resultsList.innerHTML = `
           <li class="px-4 py-8 text-center text-sm text-slate-400 flex flex-col items-center gap-2">
-            <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <span>${en ? 'No matching results in the CARTOGRAFFECT model.' : 'Aucun résultat correspondant dans le modèle CARTOGRAFFECT.'}</span>
           </li>`;
         return;
       }
 
+      input.setAttribute('aria-activedescendant', `cmd-opt-${activeIndex}`);
       resultsList.innerHTML = currentMatches.map((item, index) => {
         const isSelected = index === activeIndex;
         return `
-          <li data-index="${index}" role="option" aria-selected="${isSelected}" class="cmd-item flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer text-sm transition-all ${
+          <li id="cmd-opt-${index}" data-index="${index}" role="option" aria-selected="${isSelected}" class="cmd-item flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer text-sm transition-all ${
             isSelected ? 'bg-indigo-600/20 border border-indigo-500/40 text-white' : 'text-slate-200 hover:bg-slate-800/60 hover:text-white border border-transparent'
           }">
             <div class="flex items-center space-x-3 overflow-hidden">
@@ -297,7 +334,7 @@
       const item = currentMatches[index];
       if (item && item.url) {
         closePalette();
-        window.location.href = item.url;
+        window.location.href = resolveUrl(item.url);
       }
     }
 
@@ -344,6 +381,9 @@
             ensureVisible(activeIndex);
           }
         } else if (e.key === 'Enter') {
+          if (document.activeElement && document.activeElement.classList.contains('cmd-filter-pill')) {
+            return;
+          }
           e.preventDefault();
           selectItem(activeIndex);
         }

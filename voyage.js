@@ -296,7 +296,9 @@
         var done = false;
         var downPos = null;
         // Consigne affichée d'emblée : on mesure la réaction, pas le temps de deviner quoi faire
-        $('#surprise-hint').hidden = false;
+        var hintEl = $('#surprise-hint');
+    hintEl.hidden = false;
+    hintEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
 
         function cleanup() {
             window.removeEventListener('pointerdown', onDown, true);
@@ -405,10 +407,10 @@
 
         // Libellés des leviers
         var t;
-        t = svgEl('text', { x: 0, y: -158, 'text-anchor': 'middle', 'class': 'dia-axis-label dia-axis-label--y' }, svg); t.textContent = 'AGIR ↑';
-        t = svgEl('text', { x: 0, y: 166, 'text-anchor': 'middle', 'class': 'dia-axis-label dia-axis-label--y' }, svg); t.textContent = 'LAISSER ↓';
-        t = svgEl('text', { x: 166, y: -8, 'text-anchor': 'end', 'class': 'dia-axis-label dia-axis-label--x' }, svg); t.textContent = 'AJUSTER →';
-        t = svgEl('text', { x: -166, y: -8, 'text-anchor': 'start', 'class': 'dia-axis-label dia-axis-label--x' }, svg); t.textContent = '← TENIR';
+        t = svgEl('text', { x: 0, y: -164, 'text-anchor': 'middle', 'class': 'dia-axis-label dia-axis-label--y' }, svg); t.textContent = 'AGIR ↑';
+        t = svgEl('text', { x: 0, y: 170, 'text-anchor': 'middle', 'class': 'dia-axis-label dia-axis-label--y' }, svg); t.textContent = 'LAISSER ↓';
+        t = svgEl('text', { x: 184, y: 20, 'text-anchor': 'end', 'class': 'dia-axis-label dia-axis-label--x' }, svg); t.textContent = 'AJUSTER →';
+        t = svgEl('text', { x: -184, y: 20, 'text-anchor': 'start', 'class': 'dia-axis-label dia-axis-label--x' }, svg); t.textContent = '← TENIR';
 
         // Ligne d'inversion centrale
         if (opts.focus && opts.opposite) {
@@ -712,17 +714,20 @@
         clear(svg);
         svg.classList.remove('is-revealed', 'is-labelled');
 
-        for (var z = 2; z <= 7; z++) {
+        for (var z = 2; z <= 5; z++) {
             var r = (2 * z - 2) * MAP;
-            svgEl('polygon', {
+            var ring = svgEl('polygon', {
                 points: '0,' + (-r) + ' ' + r + ',0 0,' + r + ' ' + (-r) + ',0',
                 'class': 'map-ring' + (z === 2 ? ' map-ring--you' : '')
             }, svg);
+            if (z > 2) {
+                ring.style.transitionDelay = reduceMotion ? '0s' : ((z - 2) * 0.22 + 0.15) + 's';
+            }
         }
         svgEl('circle', { cx: 0, cy: 0, r: 5, 'class': 'map-dot map-dot--op' }, svg);
 
         M.emotions.forEach(function (e) {
-            if (e.z < 2 || e.type === 'operator') return;
+            if (e.z < 2 || e.z > 5 || e.type === 'operator') return;
             var dot = svgEl('circle', { cx: e.x * MAP, cy: -e.y * MAP, r: 4.2, fill: colorOf(e), 'class': 'map-dot' }, svg);
             dot.style.transitionDelay = reduceMotion ? '0s' : ((e.z - 2) * 0.32 + 0.4) + 's';
             var title = svgEl('title', null, dot);
@@ -747,11 +752,11 @@
         }
 
         $('#map-caption').textContent = typo('Votre point ' + fmtAxisCoord(res.x, res.y, res.z) +
-            ' sur la carte complète : 168 émotions réparties sur six couronnes (Z = 2 à 7), ' +
-            'autour de l\'axe des 8 opérateurs centraux, soit 176 positions en tout. ' +
+            ' sur la carte complète : 80 émotions périphériques réparties sur quatre couronnes (Z = 2 à 5), ' +
+            'autour de l\'axe des 6 opérateurs centraux, soit 86 positions de périmètre. ' +
             'Chaque losange est un niveau plus profond : plus l\'horizon s\'élargit, plus les nuances se multiplient.');
 
-        var from = 68, to = 272;
+        var from = 68, to = 196;
         if (reduceMotion) {
             setViewBox(svg, to);
             svg.classList.add('is-revealed', 'is-labelled');
@@ -761,10 +766,10 @@
         mapRevealTimer = setTimeout(function () {
             mapRevealTimer = null;
             svg.classList.add('is-revealed');
-            animate(2600, function (k) { setViewBox(svg, from + (to - from) * k); }, function () {
+            animate(1800, function (k) { setViewBox(svg, from + (to - from) * k); }, function () {
                 svg.classList.add('is-labelled');
             });
-        }, 500);
+        }, 250);
     }
 
     function setViewBox(svg, half) {

@@ -283,7 +283,7 @@
             code: 'A1',
             block: 'Bloc A',
             symmetry: 'INVERSION_CENTRALE',
-            color: '#38bdf8',
+            color: '#0284c7',
             label_fr: 'A1 — Axe Attente (±X, 0)',
             label_en: 'A1 — Expectation Axis (±X, 0)',
             short_fr: 'A1 · Axe ±X',
@@ -293,7 +293,7 @@
             code: 'A2',
             block: 'Bloc A',
             symmetry: 'INVERSION_CENTRALE',
-            color: '#a855f7',
+            color: '#7c3aed',
             label_fr: 'A2 — Axe Contrôle (0, ±Y)',
             label_en: 'A2 — Control Axis (0, ±Y)',
             short_fr: 'A2 · Axe ±Y',
@@ -303,7 +303,7 @@
             code: 'D1',
             block: 'Bloc A',
             symmetry: 'INVERSION_CENTRALE',
-            color: '#10b981',
+            color: '#059669',
             label_fr: 'D1 — Diagonale Q1↔Q3 (Rew+ ↔ Pun+)',
             label_en: 'D1 — Diagonal Q1↔Q3 (Rew+ ↔ Pun+)',
             short_fr: 'D1 · Diag. Q1/Q3',
@@ -313,7 +313,7 @@
             code: 'D2',
             block: 'Bloc A',
             symmetry: 'INVERSION_CENTRALE',
-            color: '#f59e0b',
+            color: '#d97706',
             label_fr: 'D2 — Diagonale Q2↔Q4 (Rew− ↔ Pun−)',
             label_en: 'D2 — Diagonal Q2↔Q4 (Rew− ↔ Pun−)',
             short_fr: 'D2 · Diag. Q2/Q4',
@@ -323,7 +323,7 @@
             code: 'L1',
             block: 'Bloc B',
             symmetry: 'ECHANGE_CONTRALATERAL',
-            color: '#06b6d4',
+            color: '#0891b2',
             label_fr: 'L1 — Q1 dom.+X ↔ Q3 dom.−Y',
             label_en: 'L1 — Q1 dom.+X ↔ Q3 dom.−Y',
             short_fr: 'L1 · Q1+X / Q3−Y',
@@ -333,7 +333,7 @@
             code: 'L2',
             block: 'Bloc B',
             symmetry: 'ECHANGE_CONTRALATERAL',
-            color: '#14b8a6',
+            color: '#0f766e',
             label_fr: 'L2 — Q1 dom.+Y ↔ Q3 dom.−X',
             label_en: 'L2 — Q1 dom.+Y ↔ Q3 dom.−X',
             short_fr: 'L2 · Q1+Y / Q3−X',
@@ -343,7 +343,7 @@
             code: 'L3',
             block: 'Bloc B',
             symmetry: 'ECHANGE_CONTRALATERAL',
-            color: '#f43f5e',
+            color: '#e11d48',
             label_fr: 'L3 — Q2 dom.+Y ↔ Q4 dom.+X',
             label_en: 'L3 — Q2 dom.+Y ↔ Q4 dom.+X',
             short_fr: 'L3 · Q2+Y / Q4+X',
@@ -353,7 +353,7 @@
             code: 'L4',
             block: 'Bloc B',
             symmetry: 'ECHANGE_CONTRALATERAL',
-            color: '#ec4899',
+            color: '#db2777',
             label_fr: 'L4 — Q2 dom.−X ↔ Q4 dom.−Y',
             label_en: 'L4 — Q2 dom.−X ↔ Q4 dom.−Y',
             short_fr: 'L4 · Q2−X / Q4−Y',
@@ -363,7 +363,7 @@
             code: 'C',
             block: 'Centre',
             symmetry: 'AUTO_DUAL',
-            color: '#94a3b8',
+            color: '#475569',
             label_fr: 'C — 17ᵉ Opérateurs Centraux (0, 0, Z)',
             label_en: 'C — 17th Central Operators (0, 0, Z)',
             short_fr: 'Centres (0,0,Z)',
@@ -372,15 +372,15 @@
     };
 
     const SECTOR_COLORS = {
-        'Contrôle +': '#38bdf8',
-        'Contrôle −': '#6366f1',
-        'Attente +': '#10b981',
-        'Attente −': '#a855f7',
-        'Synergie +': '#ec4899',
-        'Synergie −': '#94a3b8',
-        'Affrontement': '#f43f5e',
-        'Accommodation': '#06b6d4',
-        'Opérateur central': '#c084fc'
+        'Contrôle +': '#0284c7',
+        'Contrôle −': '#4338ca',
+        'Attente +': '#059669',
+        'Attente −': '#7c3aed',
+        'Synergie +': '#db2777',
+        'Synergie −': '#475569',
+        'Affrontement': '#e11d48',
+        'Accommodation': '#0891b2',
+        'Opérateur central': '#6d28d9'
     };
 
     const SECTOR_ORDER = [
@@ -579,15 +579,15 @@
     }
 
     function getControlRegime(x, y, en) {
-        if (x === 0 && y === 0) return { label: en ? 'Basal / Central Suspension' : 'Régime basal / Suspens central', color: '#94a3b8' };
-        if (y > 0 && x < 0) return { label: en ? 'Ergotropic confrontation (−X, +Y)' : 'Affrontement ergotropique (−X, +Y)', color: '#fb7185' };
-        if (y > 0 && x > 0) return { label: en ? 'Positive approach synergy (+X, +Y)' : 'Synergie d’approche (+X, +Y)', color: '#f472b6' };
-        if (y > 0 && x === 0) return { label: en ? 'Axial discharge · Action (+Y)' : 'Décharge axiale · Action (+Y)', color: '#38bdf8' };
-        if (y < 0 && x > 0) return { label: en ? 'Trophotropic accommodation (+X, −Y)' : 'Accommodation trophotropique (+X, −Y)', color: '#34d399' };
-        if (y < 0 && x < 0) return { label: en ? 'Aversive low-control charge (−X, −Y)' : 'Charge aversive faible prise (−X, −Y)', color: '#fbbf24' };
-        if (y < 0 && x === 0) return { label: en ? 'Axial charge · Withdrawal (−Y · P2)' : 'Charge axiale · Repli (−Y · P2)', color: '#c084fc' };
-        if (x > 0) return { label: en ? 'Epistemic opening (+X, Y=0)' : 'Ouverture épistémique (+X, Y=0)', color: '#38bdf8' };
-        return { label: en ? 'Epistemic inhibition (−X, Y=0 · P2)' : 'Inhibition / menace (−X, Y=0 · P2)', color: '#c084fc' };
+        if (x === 0 && y === 0) return { label: en ? 'Basal / Central Suspension' : 'Régime basal / Suspens central', color: '#475569' };
+        if (y > 0 && x < 0) return { label: en ? 'Ergotropic confrontation (−X, +Y)' : 'Affrontement ergotropique (−X, +Y)', color: '#e11d48' };
+        if (y > 0 && x > 0) return { label: en ? 'Positive approach synergy (+X, +Y)' : 'Synergie d’approche (+X, +Y)', color: '#db2777' };
+        if (y > 0 && x === 0) return { label: en ? 'Axial discharge · Action (+Y)' : 'Décharge axiale · Action (+Y)', color: '#0284c7' };
+        if (y < 0 && x > 0) return { label: en ? 'Trophotropic accommodation (+X, −Y)' : 'Accommodation trophotropique (+X, −Y)', color: '#059669' };
+        if (y < 0 && x < 0) return { label: en ? 'Aversive low-control charge (−X, −Y)' : 'Charge aversive faible prise (−X, −Y)', color: '#b45309' };
+        if (y < 0 && x === 0) return { label: en ? 'Axial charge · Withdrawal (−Y · P2)' : 'Charge axiale · Repli (−Y · P2)', color: '#7c3aed' };
+        if (x > 0) return { label: en ? 'Epistemic opening (+X, Y=0)' : 'Ouverture épistémique (+X, Y=0)', color: '#0284c7' };
+        return { label: en ? 'Epistemic inhibition (−X, Y=0 · P2)' : 'Inhibition / menace (−X, Y=0 · P2)', color: '#7c3aed' };
     }
 
     function getClinicalReading(node, en) {
