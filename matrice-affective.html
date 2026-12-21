@@ -40,6 +40,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="if(typeof katex!=='undefined'&&typeof renderMathInElement==='function'){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
     <link rel="stylesheet" href="assets/styles.min.css">
     <link rel="stylesheet" href="style.css?v=3.4.0-light">
+    <link rel="stylesheet" href="css/editorial-sober.css?v=3.9.0">
     <style>
         .matrix-node {
             cursor: pointer;
@@ -69,7 +70,7 @@
         }
     </style>
 </head>
-<body class="bg-cosmic-900 text-slate-200 min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
+<body class="editorial-sober bg-cosmic-900 text-slate-200 min-h-screen flex flex-col selection:bg-emerald-600 selection:text-white">
     <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
     <!-- Unified Navigation Header -->
     <header class="sticky top-0 z-50 w-full backdrop-blur-xl border-b border-white/[0.08] bg-[#070b14]/90">
@@ -192,73 +193,69 @@
     <main id="contenu-principal" class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-12 pb-20">
 
         <!-- 4-Step Architectural Stepper -->
-        <nav aria-label="Les 4 composantes emboîtées de Cartograffect" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-            <a href="moteur-predictif.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-purple-500/40 transition-all flex items-center gap-2.5 sm:gap-3">
-                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-800 text-purple-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">1</span>
+        <nav aria-label="Les 4 composantes emboîtées de Cartograffect" class="model-stepper grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <a href="moteur-predictif.html" class="p-3 rounded-xl flex items-center gap-2.5 sm:gap-3">
+                <span class="model-step-num w-7 h-7 sm:w-8 sm:h-8 font-mono font-bold text-xs flex items-center justify-center shrink-0">1</span>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-200 leading-tight">Moteur Prédictif</div>
-                    <div class="text-[10px] text-slate-400 font-mono leading-tight mt-0.5">Interfaces &amp; Gradients A/C</div>
+                    <div class="text-xs font-bold leading-tight" style="color:#151b26">Moteur Prédictif</div>
+                    <div class="text-[10px] text-slate-500 font-mono leading-tight mt-0.5">Interfaces &amp; Gradients A/C</div>
                 </div>
             </a>
-            <a href="noyau-affectif.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-sky-500/40 transition-all flex items-center gap-2.5 sm:gap-3">
-                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-800 text-sky-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
+            <a href="noyau-affectif.html" class="p-3 rounded-xl flex items-center gap-2.5 sm:gap-3">
+                <span class="model-step-num w-7 h-7 sm:w-8 sm:h-8 font-mono font-bold text-xs flex items-center justify-center shrink-0">2</span>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-200 leading-tight">Noyau Affectif</div>
-                    <div class="text-[10px] text-slate-400 font-mono leading-tight mt-0.5">Espace (X,Y,Z) &amp; L₁</div>
+                    <div class="text-xs font-bold leading-tight" style="color:#151b26">Noyau Affectif</div>
+                    <div class="text-[10px] text-slate-500 font-mono leading-tight mt-0.5">Espace (X,Y,Z) &amp; L₁</div>
                 </div>
             </a>
-            <a href="matrice-affective.html" class="p-3 rounded-2xl bg-emerald-950/60 border-2 border-emerald-500/70 shadow-lg shadow-emerald-950/40 flex items-center gap-2.5 sm:gap-3">
-                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">3</span>
+            <a href="matrice-affective.html" class="is-current-step p-3 rounded-xl flex items-center gap-2.5 sm:gap-3">
+                <span class="model-step-num w-7 h-7 sm:w-8 sm:h-8 font-mono font-bold text-xs flex items-center justify-center shrink-0">3</span>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold text-white leading-tight">Matrice Affective</div>
-                    <div class="text-[10px] text-emerald-300 font-mono leading-tight mt-0.5">Valence &amp; Prototypes Z=2</div>
+                    <div class="text-xs font-bold leading-tight" style="color:#151b26">Matrice Affective</div>
+                    <div class="text-[10px] font-mono leading-tight mt-0.5" style="color:#2b3a67">Valence &amp; Prototypes Z=2</div>
                 </div>
             </a>
-            <a href="taxonomie-affective.html" class="p-3 rounded-2xl bg-slate-900/70 hover:bg-slate-800/80 border border-slate-800 hover:border-pink-500/40 transition-all flex items-center gap-2.5 sm:gap-3">
-                <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-slate-800 text-pink-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">4</span>
+            <a href="taxonomie-affective.html" class="p-3 rounded-xl flex items-center gap-2.5 sm:gap-3">
+                <span class="model-step-num w-7 h-7 sm:w-8 sm:h-8 font-mono font-bold text-xs flex items-center justify-center shrink-0">4</span>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold text-slate-200 leading-tight">Taxonomie Affective</div>
-                    <div class="text-[10px] text-slate-400 font-mono leading-tight mt-0.5">5 couches (Z=0..5) &middot; 2D/3D</div>
+                    <div class="text-xs font-bold leading-tight" style="color:#151b26">Taxonomie Affective</div>
+                    <div class="text-[10px] text-slate-500 font-mono leading-tight mt-0.5">5 couches (Z=0..5) &middot; 2D/3D</div>
                 </div>
             </a>
         </nav>
 
         <!-- Hero Section -->
-        <section class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-950/50 via-cosmic-850 to-cosmic-900 border border-emerald-500/25 p-6 sm:p-10 shadow-2xl">
+        <section class="model-hero-panel p-6 sm:p-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 <div class="lg:col-span-7 space-y-4">
-                    <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono">
-                        <span>COMPOSANTE 3 / 4</span>
-                        <span class="text-emerald-500">&bull;</span>
-                        <span>AffectiveMatrix.lean</span>
-                        <span class="text-emerald-500">&bull;</span>
-                        <span>Article §6 &amp; Fig. 3</span>
-                    </div>
-                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
-                        3. La Matrice Affective : Valence, Régimes Énergétiques &amp; Prototypes Z=2
+                    <span class="editorial-kicker editorial-kicker--accent">
+                        Composante 3 / 4 &bull; AffectiveMatrix.lean &bull; Article §6 &amp; Fig. 3
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                        La Matrice Affective&nbsp;: Valence, Régimes Énergétiques &amp; Prototypes Z=2
                     </h1>
-                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                        C'est ici que la géométrie pré-valencée du <a href="noyau-affectif.html" class="text-sky-300 underline decoration-sky-500/40 hover:text-white">Noyau Affectif</a> s'incarne en vécu subjectif structuré. En intégrant le signe de l'<strong>Attente (Axe X)</strong>, le régime du <strong>Contrôle (Axe Y)</strong> et une cause inférée, la Matrice dérive la <strong>loi de primauté hédonique lexicographique</strong>, découple la <strong>valence</strong> du <strong>régime énergétique</strong>, engendre les <strong>8 prototypes d'émotions primaires (Z=2)</strong> et gouverne leur <strong>dissipation allostatique</strong> vers le repos.
+                    <p class="text-base sm:text-lg leading-relaxed">
+                        C'est ici que la géométrie pré-valencée du <a href="noyau-affectif.html" class="underline font-medium">Noyau Affectif</a> s'incarne en vécu subjectif structuré. En intégrant le signe de l'<strong>Attente (Axe X)</strong>, le régime du <strong>Contrôle (Axe Y)</strong> et une cause inférée, la Matrice dérive la <strong>loi de primauté hédonique lexicographique</strong>, découple la <strong>valence</strong> du <strong>régime énergétique</strong>, engendre les <strong>8 prototypes d'émotions primaires (Z=2)</strong> et gouverne leur <strong>dissipation allostatique</strong> vers le repos.
                     </p>
                     <div class="flex flex-wrap gap-3 pt-2">
-                        <a href="#lab-matrice-z2" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/25 transition-all">
+                        <a href="#lab-matrice-z2" class="ed-btn-primary">
                             Explorer la Figure 3 (Z=2) ↓
                         </a>
-                        <a href="#lab-dissipation" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold transition-all">
+                        <a href="#lab-dissipation" class="ed-btn-secondary">
                             Simuler la Dissipation Allostatique ↓
                         </a>
-                        <a href="taxonomie-affective.html" class="px-4 py-2 rounded-xl bg-pink-950/60 hover:bg-pink-900/70 text-pink-200 border border-pink-500/40 text-xs sm:text-sm font-semibold transition-all">
+                        <a href="taxonomie-affective.html" class="ed-btn-secondary">
                             Niveau 4 : Taxonomie (5 Couches &middot; Carte 2D/3D) &rarr;
                         </a>
                     </div>
                 </div>
                 <div class="lg:col-span-5">
-                    <figure class="editorial-visual editorial-visual--hero editorial-visual--emerald">
-                        <div class="editorial-visual__frame">
-                            <img src="assets/illustrations/09-matrice-affective-hero.jpg?v=3.1" width="1200" height="900" alt="Planche cartographique sur fond blanc d'un losange émeraude et ardoise portant huit nœuds gemmes reliés par de fines cordes en laiton vers un centre indigo" class="editorial-visual__img" loading="eager" fetchpriority="high" decoding="async">
+                    <figure class="editorial-plate editorial-plate--hero">
+                        <div class="editorial-plate__frame">
+                            <img src="assets/illustrations/09-matrice-affective-hero.jpg?v=3.1" width="1200" height="900" alt="Planche cartographique sur fond blanc d'un losange émeraude et ardoise portant huit nœuds gemmes reliés par de fines cordes en laiton vers un centre indigo" class="editorial-plate__img" loading="eager" fetchpriority="high" decoding="async">
                         </div>
-                        <figcaption class="editorial-visual__caption">
-                            <span class="editorial-visual__tag">Composante 3 &middot; Matrice</span>
+                        <figcaption class="editorial-plate__caption">
+                            <span class="editorial-plate__tag">Composante 3 &middot; Matrice</span>
                             <span>Huit foyers prototypiques reliés par symétrie antagoniste et trajectoires graduelles de retour au repos.</span>
                         </figcaption>
                     </figure>
@@ -626,9 +623,9 @@
                 </article>
 
                 <article class="rounded-3xl bg-cosmic-850 border border-slate-800 p-6 space-y-3">
-                    <div class="text-xs font-mono text-purple-400">STATUT DE L'ACTIVATION (CANAL AUTONOME A &ge; 0)</div>
+                    <div class="text-xs font-mono text-purple-400">STATUT DE L'ACTIVATION (MOBILISATION ALLOSTATIQUE TRANSVERSALE)</div>
                     <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Dans ce modèle, l'<strong>éveil physiologique / mobilisation allostatique</strong> n'est pas dérivé algébriquement de <span role="math" aria-label="Y">$Y$</span> : il siège dans un <strong>canal autonome non négatif <span role="math" aria-label="A supérieur ou égal à 0">$A \ge 0$</span></strong> découplé de la contrôlabilité instrumentale stricte <span role="math" aria-label="Y appartenant à l'intervalle fermé moins un à un">$Y \in [-1, 1]$</span>. Les quadrants mixtes <span role="math" aria-label="moins X, plus Y">$(-X, +Y)$</span> (Colère) et <span role="math" aria-label="plus X, moins Y">$(+X, -Y)$</span> (Calme) forment des groupes diagonaux distincts, sans rattachement hédonique croisé à la Joie ou à la Tristesse.
+                        Dans ce modèle, l'Axe <span role="math" aria-label="Y">$Y$</span> code exclusivement la <strong>contrôlabilité instrumentale perçue</strong> (affrontement agentique en $+Y$ ; limite objective d'action ou retrait en $-Y$), tandis que l'<strong>activation vécue</strong> qualifie de manière transversale l'<strong>amplitude de mobilisation allostatique</strong> de la trajectoire (résultant de la vitesse de transition et de la précision sur les écarts ascendants), sans constituer une coordonnée spatiale ni un canal formel supplémentaire. Les quadrants mixtes <span role="math" aria-label="moins X, plus Y">$(-X, +Y)$</span> (Colère) et <span role="math" aria-label="plus X, moins Y">$(+X, -Y)$</span> (Calme) forment des groupes diagonaux distincts, sans rattachement hédonique croisé à la Joie ou à la Tristesse.
                     </p>
                 </article>
             </div>
@@ -647,6 +644,16 @@
                 <p class="text-sm text-slate-300 leading-relaxed">
                     Démontrée formellement en Lean 4 (<code>x_positive_determines_positive_valence</code> et <code>x_negative_determines_negative_valence</code>), cette loi explique pourquoi une émotion à contrôle actif comme la <strong>Colère (−1,+1,2)</strong> demeure hédoniquement négative (car <span role="math" aria-label="X égal moins un">$X = -1$</span>), tandis que <strong>Joie (0,+2,2)</strong> et <strong>Tristesse (0,−2,2)</strong> tranchant sur un <span role="math" aria-label="X">$X$</span> équilibré (<span role="math" aria-label="X égal zéro">$X=0$</span>) tirent leur valence de la décharge (<span role="math" aria-label="Y positif">$Y>0$</span>) ou de la charge (<span role="math" aria-label="Y négatif">$Y&lt;0$</span>). La valence hédonique et le régime énergétique sont ainsi <strong>rigoureusement découplés</strong> :
                 </p>
+
+                <figure class="editorial-plate ed-plate-spacer">
+                    <div class="editorial-plate__frame">
+                        <img src="assets/illustrations/13-planche-couronne-rolls.jpg" width="1200" height="900" alt="Planche schématique de la couronne losange Z=2 en bijection avec les quatre quadrants de renforçateurs d'Edmund Rolls" class="editorial-plate__img" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption class="editorial-plate__caption">
+                        <span class="editorial-plate__tag">Couronne Z=2 &amp; Rolls (2014)</span>
+                        <span>Bijection entre les huit prototypes de la premi&egrave;re couronne L&#8321; et la matrice des renfor&ccedil;ateurs d'Edmund Rolls.</span>
+                    </figcaption>
+                </figure>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
                     <div class="p-4 rounded-2xl bg-slate-900/90 border border-purple-500/30 space-y-1">
@@ -712,11 +719,11 @@
         </section>
 
         <!-- Bottom Progression Footer -->
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-800">
-            <a href="noyau-affectif.html" class="px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-200">
+            <a href="noyau-affectif.html" class="ed-btn-secondary">
                 &larr; Niveau 2 : Le Noyau Affectif
             </a>
-            <a href="taxonomie-affective.html" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white text-xs sm:text-sm font-bold shadow-lg transition-all">
+            <a href="taxonomie-affective.html" class="ed-btn-primary">
                 Niveau 4 : La Taxonomie Affective (5 Couches &amp; Carte 2D/3D) &rarr;
             </a>
         </div>

@@ -1,6 +1,6 @@
 /**
  * CARTOGRAFFECT — Tableau 1b Normatif v3.0 (5 couches Z=0..5)
- * Voie A (198 états : 6 centres + 192 périphériques) ⊂ Voie B (246 états : +48 dyadiques radiales iso-A)
+ * Voie A (198 états : 6 centres + 192 périphériques) ⊂ Voie B (246 états : +48 dyadiques radiales intérieures)
  * SPDX-License-Identifier: AGPL-3.0-or-later AND CC-BY-4.0
  */
 (function (root) {
@@ -137,7 +137,7 @@
         [5, -15,2, 1,2, 'Véhémence', 'Aménité', 'DYAD_T', 'L4', '1/2']
     ];
 
-    // Extension Voie B (+24 paires radiales aux anneaux iso-A [1/4] = 0.25 et [3/4] = 0.75 sur Bloc A, Z = 3..5)
+    // Extension Voie B (+24 paires radiales aux anneaux radiaux [1/4] = 0.25 et [3/4] = 0.75 sur Bloc A, Z = 3..5)
     const RAW_PAIRS_B_EXTRA = [
         // --- Z = 3 (Bloc A : 1/4 et 3/4) ---
         [3, 1,1, 0,1, 'Sensibilité', 'Hésitation', 'DYAD_R', 'A1', '1/4'],
@@ -239,8 +239,8 @@
             register_en: 'Reactive emotions',
             object_fr: 'Cause inférée et situation immédiate',
             object_en: 'Inferred cause and immediate situation',
-            desc_fr: "Surface pleine |X| + |Y| ≤ 4 autour d'Émoi (0, 0, 3) : 16 rayons directionnels, anneaux iso-A et dyadiques tangentielles.",
-            desc_en: 'Filled surface |X| + |Y| ≤ 4 around Stir (0, 0, 3): 16 directional rays, iso-A rings, and tangential dyadics.'
+            desc_fr: "Surface pleine |X| + |Y| ≤ 4 autour d'Émoi (0, 0, 3) : 16 rayons directionnels, anneaux radiaux intérieurs et dyadiques tangentielles.",
+            desc_en: 'Filled surface |X| + |Y| ≤ 4 around Stir (0, 0, 3): 16 directional rays, inner radial rings, and tangential dyadics.'
         },
         {
             z: 4,
@@ -499,8 +499,8 @@
             btn_en: 'Interior Serenity (1A)',
             title_fr: 'Option 1A — Surface intérieure (Sérénité) & Dissipation 5 → 0',
             title_en: 'Option 1A — Interior Surface (Serenity) & 5 → 0 Dissipation',
-            badge_fr: 'Découplage Y / canal autonome A',
-            badge_en: 'Decoupled Y / autonomous channel A',
+            badge_fr: 'Axe Y instrumental & mobilisation transversale',
+            badge_en: 'Instrumental Y & transversal mobilization',
             text_fr: 'Progression dans le secteur Q1/L2 (Désir Z=2 → Allégresse Z=3 → Exaltation Z=4) puis repli interne sur la coupe Z=4 vers Sérénité (+3/4, +21/4, 4, anneau ¾) et Sécurité (+3/2, +13/2, 5, anneau ½) avant la dissipation 5→4→3→2→0.',
             text_en: 'Ascent along Q1/L2 (Desire Z=2 → Cheerfulness Z=3 → Exaltation Z=4), interior shift at Z=4 to Serenity (+3/4, +21/4, 4) and Safety (+3/2, +13/2, 5), then 5→4→3→2→0 dissipation.',
             steps: ['Point de Veille', 'Surprise', 'Désir', 'Allégresse', 'Exaltation', 'Sérénité', 'Sécurité', 'Recul', 'Réserve', 'Émoi', 'Anticipation', 'Point de Veille']

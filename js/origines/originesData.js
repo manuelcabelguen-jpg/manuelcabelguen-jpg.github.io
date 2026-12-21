@@ -453,13 +453,31 @@
     ];
 
     /**
-     * Références bibliographiques exactes.
+     * Références bibliographiques exactes (parcours complet en 8 paliers).
      */
     const REFERENCES = [
+        {
+            key: 'Barrett (2017)',
+            citation: 'Barrett, L. F. (2017). How Emotions Are Made: The Secret Life of the Brain. Boston : Houghton Mifflin Harcourt.',
+            note: 'Approche constructionniste : rôle des concepts, du contexte socioculturel et de la prédiction dans la différenciation des émotions.',
+            authorId: 'friston'
+        },
+        {
+            key: 'Clark (2013)',
+            citation: 'Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. Behavioral and Brain Sciences, 36(3), 181–204.',
+            note: 'Synthèse du paradigme du cerveau prédictif liant perception, action et réduction continue des erreurs de prédiction.',
+            authorId: 'friston'
+        },
         {
             key: 'Damasio (1994)',
             citation: 'Damasio, A. R. (1994). Descartes’ Error: Emotion, Reason, and the Human Brain. New York : G. P. Putnam’s Sons. (Trad. fr. L’Erreur de Descartes : la raison des émotions, Paris, Odile Jacob, 1995.)',
             note: 'Montre que le raisonnement lucide et la décision dépendent des signaux homéostatiques et des marqueurs somatiques.',
+            authorId: 'damasio'
+        },
+        {
+            key: 'Darwin (1872)',
+            citation: 'Darwin, C. (1872). The Expression of the Emotions in Man and Animals. London : John Murray.',
+            note: 'Fonde l’étude évolutive de la continuité expressive et adaptative des émotions entre l’animal et l’humain.',
             authorId: 'damasio'
         },
         {
@@ -469,16 +487,64 @@
             authorId: 'descartes'
         },
         {
+            key: 'Ekman (1992)',
+            citation: 'Ekman, P. (1992). An argument for basic emotions. Cognition and Emotion, 6(3–4), 169–200.',
+            note: 'Définit l’approche évolutive et discrète des familles d’émotions de base universelles.',
+            authorId: 'damasio'
+        },
+        {
             key: 'Friston (2010)',
             citation: 'Friston, K. (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience, 11(2), 127–138.',
             note: 'Formule la dynamique commune liant perception, action et maintien de l’intégrité biologique par minimisation des écarts de prédiction.',
             authorId: 'friston'
         },
         {
+            key: 'Hippocrate (Ve–IVe s. av. J.-C.)',
+            citation: 'Corpus hippocratique (Ve–IVe siècle av. J.-C.). De la nature de l’homme (trad. J. Jouanna). Paris : Les Belles Lettres.',
+            note: 'Premier ancrage physiologique : attribue les dispositions affectives et le tempérament à l’équilibre interne du corps plutôt qu’aux dieux.',
+            authorId: 'spinoza'
+        },
+        {
             key: 'Kambouchner (2010, 2018)',
             citation: 'Kambouchner, D. (2010). Émotions et raison chez Descartes : l’erreur de Damasio. In S. Roux (dir.), Les Émotions. Paris : Vrin. — & Kambouchner, D. (2018). Oublier Descartes ? Les Passions de l’âme et les théories modernes des émotions. Acta Universitatis Carolinae — Philologica, 2018(3), 11–22.',
             note: 'Réhabilite la psychologie cartésienne de l’incarnation contre le stéréotype d’un dualisme désincarné.',
             authorId: 'kambouchner'
+        },
+        {
+            key: 'Panksepp (1998)',
+            citation: 'Panksepp, J. (1998). Affective Neuroscience: The Foundations of Human and Animal Emotions. New York : Oxford University Press.',
+            note: 'Identifie les circuits affectifs sous-corticaux primaires partagés chez les mammifères (exploration, peur, rage, panique, jeu, soin).',
+            authorId: 'damasio'
+        },
+        {
+            key: 'Platon (IVe s. av. J.-C.)',
+            citation: 'Platon (IVe siècle av. J.-C.). La République (Livre IV, 436a–444e) & Phèdre (246a–254e).',
+            note: 'Modélise le conflit intérieur et la régulation des passions via la tripartition de l’âme : raison (logos), ardeur (thymos) et appétits (épithymia).',
+            authorId: 'descartes'
+        },
+        {
+            key: 'Rolls (2014)',
+            citation: 'Rolls, E. T. (2014). Emotion and Decision-Making Explained. Oxford : Oxford University Press.',
+            note: 'Définit rigoureusement les émotions comme des états déclenchés par la présentation, le maintien ou l’omission de récompenses et de punitions.',
+            authorId: 'friston'
+        },
+        {
+            key: 'Rothbaum, Weisz & Snyder (1982)',
+            citation: 'Rothbaum, F., Weisz, J. R., & Snyder, S. S. (1982). Changing the world and changing the self: A two-process model of perceived control. Journal of Personality and Social Psychology, 42(1), 5–37.',
+            note: 'Distingue contrôle primaire (modifier le monde extérieur) et contrôle secondaire (ajuster ses attentes internes pour s’accorder au réel).',
+            authorId: 'spinoza'
+        },
+        {
+            key: 'Russell (1980)',
+            citation: 'Russell, J. A. (1980). A circumplex model of affect. Journal of Personality and Social Psychology, 39(6), 1161–1178.',
+            note: 'Représente les états affectifs dans un espace continu bidimensionnel structuré par la valence et l’activation.',
+            authorId: 'damasio'
+        },
+        {
+            key: 'Scherer (2009)',
+            citation: 'Scherer, K. R. (2009). The dynamic architecture of emotion: Evidence for the component process model. Cognition and Emotion, 23(7), 1307–1351.',
+            note: 'Modélise l’émotion comme processus dynamique d’évaluation cognitive (appraisal) de la situation.',
+            authorId: 'descartes'
         },
         {
             key: 'Spinoza (1677)',

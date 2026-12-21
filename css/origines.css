@@ -12,31 +12,34 @@ body {
     overflow-x: clip !important;
 }
 
-#ancres-epistemologiques.orig-section {
-    --orig-terra: #c2410c;
-    --orig-terra-ink: #9a3412;
-    --orig-terra-bg: #fff7ed;
-    --orig-terra-border: #fed7aa;
-    --orig-indigo: #4338ca;
-    --orig-indigo-ink: #312e81;
-    --orig-indigo-bg: #eef2ff;
-    --orig-indigo-border: #c7d2fe;
-    --orig-emerald: #047857;
-    --orig-emerald-ink: #065f46;
-    --orig-emerald-bg: #ecfdf5;
-    --orig-emerald-border: #a7f3d0;
-    --orig-ink: #0f172a;
+#ancres-epistemologiques.orig-section,
+.orig-vars {
+    --orig-terra: #8c4a27;
+    --orig-terra-ink: #723b1e;
+    --orig-terra-bg: #faf3ec;
+    --orig-terra-border: #e6d5c5;
+    --orig-indigo: #2b3a67;
+    --orig-indigo-ink: #1e294b;
+    --orig-indigo-bg: #eef1f7;
+    --orig-indigo-border: #d0d7e6;
+    --orig-emerald: #1f6f54;
+    --orig-emerald-ink: #185742;
+    --orig-emerald-bg: #eef6f2;
+    --orig-emerald-border: #c5ded2;
+    --orig-ink: #151b26;
     --orig-body: #334155;
-    --orig-muted: #475569;
+    --orig-muted: #5c6675;
     --orig-surface: #ffffff;
-    --orig-subtle: #f8fafc;
-    --orig-border: #e2e8f0;
+    --orig-subtle: #faf9f6;
+    --orig-border: #e5e2dc;
+    color: var(--orig-body);
+}
 
+#ancres-epistemologiques.orig-section {
     justify-content: flex-start;
     min-height: auto;
-    padding-top: 3rem;
-    padding-bottom: 4rem;
-    color: var(--orig-body);
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
 }
 
 .orig-shell {
@@ -409,9 +412,9 @@ body {
 
 .orig-card-heading {
     margin: 0.2rem 0 0;
-    font-family: 'Outfit', 'Inter', sans-serif;
-    font-size: 1.12rem;
-    font-weight: 800;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.22rem;
+    font-weight: 600;
     line-height: 1.3;
     color: var(--orig-ink);
 }
@@ -421,13 +424,13 @@ body {
     margin: 0;
     background: var(--orig-surface);
     border: 1px solid var(--orig-border);
-    border-radius: 1.1rem;
+    border-radius: 0.85rem;
     overflow: hidden;
-    box-shadow: 0 14px 32px -22px rgba(15, 23, 42, 0.16);
+    box-shadow: none;
 }
 
-.orig-figure--terra { border-color: var(--orig-terra-border); }
-.orig-figure--indigo { border-color: var(--orig-indigo-border); }
+.orig-figure--terra { border-color: var(--orig-border); }
+.orig-figure--indigo { border-color: var(--orig-border); }
 
 .orig-figure__frame {
     width: 100%;
@@ -444,23 +447,26 @@ body {
 }
 
 .orig-figure__caption {
-    padding: 0.75rem 1rem;
-    background: var(--orig-subtle);
-    border-top: 1px solid var(--orig-border);
+    padding: 0.7rem 1.05rem;
+    background: #fdfcfb;
+    border-top: 1px solid #f0ede7;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0.3rem 0.65rem;
-    font-size: 0.78rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.86rem;
     line-height: 1.5;
-    color: var(--orig-body);
+    color: var(--orig-muted);
 }
 
 .orig-figure__tag {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.67rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-style: normal;
+    font-size: 0.66rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--orig-indigo);
 }
@@ -1732,10 +1738,11 @@ body {
 
 /* Encadré phare sur l'Admiration */
 .orig-admiration-spotlight {
-    background: linear-gradient(135deg, #eef2ff 0%, #ffffff 55%, #ecfdf5 100%);
-    border: 1.5px solid var(--orig-indigo-border);
-    border-radius: 1.1rem;
-    padding: 1.35rem;
+    background: #f5f3ee;
+    border: 1px solid var(--orig-border);
+    border-left: 3px solid var(--orig-indigo);
+    border-radius: 0.85rem;
+    padding: 1.4rem 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.85rem;
@@ -1749,9 +1756,9 @@ body {
 
 .orig-admiration-spotlight__title {
     margin: 0;
-    font-family: 'Outfit', 'Inter', sans-serif;
-    font-size: 1.22rem;
-    font-weight: 800;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
     color: var(--orig-ink);
 }
 
@@ -2164,6 +2171,311 @@ body {
     color: var(--orig-muted);
 }
 
+/* ---- Styles éditoriaux statiques sobres (Paliers 2, 3 & 7) ---- */
+.orig-stone-editorial,
+.orig-coffee-editorial {
+    background: var(--orig-surface);
+    border: 1px solid var(--orig-border);
+    border-radius: 0.85rem;
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.orig-stone-grid-static {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .orig-stone-grid-static {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.orig-stone-card {
+    background: var(--orig-subtle);
+    border: 1px solid var(--orig-border);
+    border-radius: 0.75rem;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.orig-stone-card__num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--orig-indigo);
+}
+
+.orig-stone-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.14rem;
+    font-weight: 600;
+    color: var(--orig-ink);
+}
+
+.orig-stone-card__sub {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--orig-terra-ink);
+}
+
+.orig-stone-card__summary {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: var(--orig-body);
+}
+
+.orig-stone-card__notes {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--orig-border);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--orig-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.orig-stone-card__notes p { margin: 0; }
+.orig-stone-card__notes strong { color: var(--orig-ink); }
+
+.orig-genealogy-static {
+    background: #f5f3ee;
+    border: 1px solid var(--orig-border);
+    border-radius: 0.75rem;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.orig-genealogy-static__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+}
+
+@media (min-width: 900px) {
+    .orig-genealogy-static__list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+.orig-genealogy-static__item {
+    background: #ffffff;
+    border: 1px solid var(--orig-border);
+    border-radius: 0.6rem;
+    padding: 0.7rem 0.8rem;
+}
+
+.orig-genealogy-static__label {
+    display: block;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: var(--orig-ink);
+    margin-bottom: 0.25rem;
+}
+
+.orig-genealogy-static__caption {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.45;
+    color: var(--orig-muted);
+}
+
+.orig-coffee-editorial__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
+    align-items: start;
+}
+
+@media (min-width: 900px) {
+    .orig-coffee-editorial__top {
+        grid-template-columns: 0.95fr 1.15fr;
+    }
+}
+
+.orig-coffee-steps-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.orig-coffee-step-item {
+    background: var(--orig-subtle);
+    border: 1px solid var(--orig-border);
+    border-radius: 0.7rem;
+    padding: 0.85rem 1rem;
+}
+
+.orig-coffee-step-item__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.orig-coffee-step-item__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.04rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.orig-coffee-step-item__flow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--orig-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.orig-coffee-step-item__quote {
+    margin: 0 0 0.25rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    color: var(--orig-terra-ink);
+}
+
+.orig-coffee-step-item__text {
+    margin: 0;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    color: var(--orig-body);
+}
+
+.orig-coffee-ways-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.95rem;
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--orig-border);
+}
+
+@media (min-width: 768px) {
+    .orig-coffee-ways-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.orig-coffee-way-card {
+    background: #faf9f6;
+    border: 1px solid var(--orig-border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.orig-coffee-way-card--active { border-top: 2.5px solid var(--orig-indigo); }
+.orig-coffee-way-card--perceptive { border-top: 2.5px solid var(--orig-emerald); }
+
+.orig-coffee-way-card__kicker {
+    font-size: 0.69rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--orig-muted);
+}
+
+.orig-coffee-way-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--orig-ink);
+}
+
+.orig-coffee-way-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--orig-body);
+}
+
+.orig-bayesian-static-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .orig-bayesian-static-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.orig-bayesian-static-card {
+    background: var(--orig-subtle);
+    border: 1px solid var(--orig-border);
+    border-top: 2.5px solid var(--orig-indigo);
+    border-radius: 0.75rem;
+    padding: 1.15rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.orig-bayesian-static-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--orig-border);
+}
+
+.orig-bayesian-static-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--orig-ink);
+}
+
+.orig-bayesian-static-card__ref {
+    font-size: 0.72rem;
+    color: var(--orig-muted);
+}
+
+.orig-bayesian-static-card__tag {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--orig-indigo);
+}
+
+.orig-bayesian-static-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.58;
+    color: var(--orig-body);
+}
+
 /* ---- Pied de navigation discret vers la suite ---- */
 .orig-footer-nav-link {
     display: inline-flex;
@@ -2195,7 +2507,8 @@ body {
 }
 
 /* ---- Accessibilité & Reduced Motion ---- */
-.orig-section :focus-visible {
+.orig-section :focus-visible,
+.orig-vars :focus-visible {
     outline: 2.5px solid var(--orig-indigo);
     outline-offset: 2px;
 }

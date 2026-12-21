@@ -507,7 +507,7 @@
             ctx.fill();
             ctx.restore();
 
-            // Concentric L1 diamonds (Z=2..5 in Total; iso-A rings 1/4..1 when Z=3..5; R=2 when Z=1..2)
+            // Concentric L1 diamonds (Z=2..5 in Total; radial rings 1/4..1 when Z=3..5; R=2 when Z=1..2)
             const isSingleHighZ = STATE.layer !== 'all' && Number(STATE.layer) >= 3;
             const radii = STATE.layer === 'all'
                 ? [2, 4, 6, 8]
@@ -1432,7 +1432,7 @@
                 ctx.lineWidth = isActiveLayer ? 1.65 : 1.0;
                 ctx.stroke();
 
-                // Inner A = 0.50 iso-activation diamond
+                // Inner 0.50 R radial diamond
                 if (isActiveLayer) {
                     const inner = [
                         project3DPoint(0, rz * 0.5, z, W, H),

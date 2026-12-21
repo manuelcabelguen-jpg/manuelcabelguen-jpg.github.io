@@ -182,6 +182,78 @@
       "caption": "Trois strates de validation : cohérence formelle mécanisée, cadre théorique falsifiable et horizon empirique ouvert.",
       "alt": "Triptyque panoramique éditorial sur fond blanc associant un treillis cristallin indigo à gauche, un astrolabe en laiton à cinq arcs au centre et un prisme de verre clair ouvert sur l'horizon à droite",
       "prompt": "Wide panoramic editorial triptych artwork seamlessly unified across pure archival white paper (#FFFFFF) with generous #FFFFFF outer margins and zero dividing frame lines. On the left, an intricate crystalline architectural lattice of deep indigo frosted glass and razor-sharp #162033 geometric hairlines evokes formal mathematical structure. In the center, a refined precision astrolabe in brushed brass projects five delicate curved cerulean and warm amber-ochre orbital arcs representing theoretical predictions. On the right, an open luminous white horizon holds a clear, empty translucent optical glass prism waiting serenely to receive natural light."
+    },
+    {
+      "id": "16-experience-vecue-quotidien",
+      "filename": "16-experience-vecue-quotidien.jpg",
+      "page": "index.html",
+      "aspect_ratio": "16:9",
+      "max_width": 1400,
+      "accent": "indigo",
+      "eyebrow": "Palier 1 · Expérience vécue",
+      "caption": "Quatre moments familiers sur une même ligne d’horizon : le sursaut, l’élan, l’apaisement sous la pluie et la tasse du matin.",
+      "alt": "Illustration éditoriale sur fond blanc reliant quatre scènes sur une fine ligne d'encre : une onde de sursaut ocre-indigo, un oiseau en plein élan, des gouttes de pluie apaisées en cercles céruléens et une tasse en porcelaine fumante",
+      "prompt": "Wide 16:9 editorial scientific illustration on pure white archival paper (#FFFFFF) connecting four quiet bodily micro-moments along a single delicate midnight-ink horizon line: an acoustic startle ripple, an ascending bird in amber-gold and indigo ink, serene cerulean raindrops settling into calm ripples, and a minimalist porcelain teacup with a warm curl of steam."
+    },
+    {
+      "id": "17-racines-antiquite-hippocrate-platon",
+      "filename": "17-racines-antiquite-hippocrate-platon.jpg",
+      "page": "index.html",
+      "aspect_ratio": "16:9",
+      "max_width": 1400,
+      "accent": "amber",
+      "eyebrow": "Palier 2 · Antiquité",
+      "caption": "Des humeurs corporelles d’Hippocrate à l’attelage intérieur de Platon : la vie affective devient équilibre naturel et composition de forces.",
+      "alt": "Planche éditoriale sur fond blanc unissant à gauche une balance antique en laiton portant quatre gouttes minérales d'aquarelle et à droite la silhouette géométrique d'un attelage ailé aux trois rênes équilibrées",
+      "prompt": "Wide 16:9 editorial scientific illustration on pure white paper (#FFFFFF) uniting an antique brass balance beam supporting four fluid mineral watercolor droplets on the left with a clean architectural linework silhouette of a winged classical chariot with three balanced reins on the right, linked by fine midnight-ink compass arcs."
+    },
+    {
+      "id": "18-continuite-vivant-mammiferes",
+      "filename": "18-continuite-vivant-mammiferes.jpg",
+      "page": "index.html",
+      "aspect_ratio": "16:9",
+      "max_width": 1400,
+      "accent": "terra",
+      "eyebrow": "Palier 3 · Continuité du vivant",
+      "caption": "Bien avant le langage humain, un même fil affectif traverse la sentience animale et l’expérience humaine.",
+      "alt": "Illustration naturaliste à l'encre fine et à l'aquarelle sur fond blanc reliant de profil un renard attentif, un oiseau en vol et un visage humain par une même onde lumineuse ocre et indigo",
+      "prompt": "Wide 16:9 minimalist midnight-ink and mineral-watercolor illustration on pure white paper (#FFFFFF) linking three side-profile silhouettes—an attentive fox, a gliding bird, and a serene human profile—through one continuous flowing wave of warm terracotta-ochre and soft indigo."
+    },
+    {
+      "id": "19-quatre-traditions-emotions",
+      "filename": "19-quatre-traditions-emotions.jpg",
+      "page": "index.html",
+      "aspect_ratio": "16:9",
+      "max_width": 1400,
+      "accent": "sky",
+      "eyebrow": "Palier 4 · Quatre traditions scientifiques",
+      "caption": "Approches évolutive, dimensionnelle, d’évaluation cognitive et constructionniste : quatre instruments complémentaires autour d’un foyer encore morcelé.",
+      "alt": "Planche éditoriale sur fond blanc disposant quatre motifs autour d'une lueur ambre centrale : une ramification organique ocre, un disque aquarelle continu céruléen-indigo, des prismes facettés et des rubans entrelacés",
+      "prompt": "Wide 16:9 editorial scientific illustration on pure white paper (#FFFFFF) depicting four distinct motifs arranged around a pale amber central glow linked by dotted midnight-ink arcs: branching terracotta-ochre descent lines, a circular cerulean-indigo-rose watercolor disk, faceted frosted-glass prisms, and woven indigo-emerald calligraphic ribbons."
+    },
+    {
+      "id": "20-concret-vers-abstrait-sentiments",
+      "filename": "20-concret-vers-abstrait-sentiments.jpg",
+      "page": "index.html",
+      "aspect_ratio": "16:9",
+      "max_width": 1400,
+      "accent": "indigo",
+      "eyebrow": "Palier 5 · Concret vers l’abstrait",
+      "caption": "Du signal viscéral immédiat au déploiement réflexif à travers le temps, la mémoire et les valeurs durables.",
+      "alt": "Illustration ascendante sur fond blanc partant en bas à gauche d'une onde viscérale terracotta dense et traversant des plans de verre translucides bleu-indigo vers un horizon calme d'arcs et d'étoiles fines",
+      "prompt": "Wide 16:9 editorial scientific illustration on pure white paper (#FFFFFF) rising diagonally from a tight lower-left cluster of terracotta-ochre visceral ripples through translucent layered cerulean and indigo optical glass planes into an upper-right calm horizon of fine ink compass arcs and pale-gold starlike pinpoints."
+    },
+    {
+      "id": "21-deux-ponts-rothbaum-rolls",
+      "filename": "21-deux-ponts-rothbaum-rolls.jpg",
+      "page": "index.html",
+      "aspect_ratio": "16:9",
+      "max_width": 1400,
+      "accent": "emerald",
+      "eyebrow": "Palier 6 · Deux ponts fonctionnels",
+      "caption": "Agir sur le monde extérieur ou s’ajuster intérieurement : deux arches symétriques autour des quatre contingences de récompense et de punition.",
+      "alt": "Illustration architecturale sur fond blanc de deux arches symétriques convergeant vers un prisme cristallin central au-dessus de quatre nœuds minéraux indigo, émeraude, ocre et terracotta",
+      "prompt": "Wide 16:9 architectural-scientific illustration on pure white paper (#FFFFFF) showing two symmetrical complementary arches converging toward a central frosted-crystal prism above four balanced mineral nodes along fine midnight-ink arcs."
     }
   ]
 }

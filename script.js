@@ -31,8 +31,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        if (!sections.length || (!tabs.length && !dots.length)) return;
-
         function scrollToAnchor(targetId, event) {
             if (!targetId || targetId.length < 2 || !targetId.startsWith('#')) return;
             let targetEl = null;
@@ -44,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!targetEl) return;
 
             event.preventDefault();
-            const headerOffset = 150;
+            const headerOffset = document.getElementById('stickySummaryNav') ? 150 : 88;
             const elementPosition = targetEl.getBoundingClientRect().top;
             const offsetPosition = Math.max(0, elementPosition + window.pageYOffset - headerOffset);
             window.scrollTo({
@@ -54,17 +52,19 @@ document.addEventListener("DOMContentLoaded", () => {
             history.pushState(null, null, targetId);
         }
 
+        // Smooth click handler on in-page section links (always active, even without sticky tabs)
+        document.querySelectorAll('main a[href^="#"]:not(.sticky-tab-btn)').forEach(link => {
+            link.addEventListener('click', (e) => {
+                scrollToAnchor(link.getAttribute('href'), e);
+            });
+        });
+
+        if (!sections.length || (!tabs.length && !dots.length)) return;
+
         // Smooth click handler on tabs
         tabs.forEach(tab => {
             tab.addEventListener('click', (e) => {
                 scrollToAnchor(tab.getAttribute('href'), e);
-            });
-        });
-
-        // Smooth click handler on in-page section links (e.g. section-nav-footer)
-        document.querySelectorAll('main a[href^="#"]:not(.sticky-tab-btn)').forEach(link => {
-            link.addEventListener('click', (e) => {
-                scrollToAnchor(link.getAttribute('href'), e);
             });
         });
 

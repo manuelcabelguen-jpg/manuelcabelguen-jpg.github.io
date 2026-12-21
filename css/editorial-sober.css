@@ -1,0 +1,361 @@
+/* ==========================================================================
+   CARTOGRAFFECT — Charte éditoriale sobre & papier d'archive
+   Partagée entre index.html et les sous-pages du Modèle
+   (moteur-predictif.html, noyau-affectif.html, matrice-affective.html).
+   ========================================================================== */
+
+body.editorial-sober,
+body.editorial-sober.bg-cosmic-900 {
+    --ed-paper: #faf9f6;
+    --ed-surface: #ffffff;
+    --ed-surface-tint: #f5f3ee;
+    --ed-border: #e5e2dc;
+    --ed-border-strong: #d4cfc6;
+    --ed-ink: #151b26;
+    --ed-body: #334155;
+    --ed-muted: #5c6675;
+    --ed-accent: #2b3a67;
+    --ed-accent-hover: #1e294b;
+    --ed-accent-soft: #eef1f7;
+    --ed-warm: #8c4a27;
+    --ed-warm-soft: #faf3ec;
+    --ed-emerald: #1f6f54;
+    --ed-emerald-soft: #eef6f2;
+    background-color: var(--ed-paper);
+    color: var(--ed-body);
+}
+
+/* Header & Footer apaisés */
+body.editorial-sober > div > header,
+body.editorial-sober > header {
+    background-color: rgba(250, 249, 246, 0.94);
+    border-bottom-color: var(--ed-border);
+}
+
+body.editorial-sober footer.bg-cosmic-950 {
+    background-color: #f3f1ec;
+    border-top-color: var(--ed-border);
+}
+
+/* Bouton langue sobre sans mention "(UI only)" visible */
+body.editorial-sober header .lang-label-full {
+    display: none !important;
+}
+
+body.editorial-sober header .lang-label-short {
+    display: inline !important;
+}
+
+/* Typographie éditoriale des titres */
+body.editorial-sober .ed-serif-title,
+body.editorial-sober #hero-resume h1,
+body.editorial-sober .palier-title,
+body.editorial-sober .model-hero-panel h1 {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ed-ink);
+    line-height: 1.16;
+}
+
+body.editorial-sober .editorial-kicker {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ed-muted);
+}
+
+body.editorial-sober .editorial-kicker--accent {
+    color: var(--ed-accent);
+}
+
+body.editorial-sober .editorial-kicker--warm {
+    color: var(--ed-warm);
+}
+
+/* Planches illustratives sur fond blanc pur */
+.editorial-plate {
+    margin: 0;
+    background-color: #ffffff;
+    border: 1px solid var(--ed-border);
+    border-radius: 0.85rem;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.editorial-plate__frame {
+    width: 100%;
+    background-color: #ffffff;
+    padding: 0.5rem 0.5rem 0.25rem;
+    overflow: hidden;
+}
+
+.editorial-plate__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+.editorial-plate--panoramic .editorial-plate__img {
+    max-height: 360px;
+}
+
+.editorial-plate--hero .editorial-plate__img {
+    max-height: 410px;
+}
+
+.editorial-plate__caption {
+    padding: 0.7rem 1.05rem;
+    border-top: 1px solid #f0ede7;
+    background-color: #fdfcfb;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ed-muted);
+}
+
+.editorial-plate__tag {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-style: normal;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ed-accent);
+    margin-right: 0.5rem;
+}
+
+/* Harmonisation des anciens blocs .editorial-visual en charte sobre */
+body.editorial-sober .editorial-visual {
+    border: 1px solid var(--ed-border);
+    border-radius: 0.85rem;
+    box-shadow: none;
+    background-color: #ffffff;
+}
+
+body.editorial-sober .editorial-visual:hover {
+    border-color: var(--ed-border-strong);
+    box-shadow: none;
+}
+
+body.editorial-sober .editorial-visual:hover .editorial-visual__img {
+    transform: none;
+}
+
+body.editorial-sober .editorial-visual__caption {
+    padding: 0.7rem 1.05rem;
+    background-color: #fdfcfb;
+    border-top-color: #f0ede7;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.86rem;
+    color: var(--ed-muted);
+}
+
+body.editorial-sober .editorial-visual__tag {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-style: normal;
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    color: var(--ed-accent);
+}
+
+/* Boutons sobres */
+.ed-btn-primary,
+.ed-btn-primary:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff !important;
+    background-color: var(--ed-accent);
+    border: 1px solid var(--ed-accent);
+    text-decoration: none;
+    box-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ed-btn-primary * {
+    color: #ffffff !important;
+}
+
+.ed-btn-primary:hover {
+    background-color: var(--ed-accent-hover);
+    border-color: var(--ed-accent-hover);
+    color: #ffffff !important;
+}
+
+.ed-btn-secondary,
+.ed-btn-secondary:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.75rem 1.2rem;
+    border-radius: 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ed-ink);
+    background-color: var(--ed-surface);
+    border: 1px solid var(--ed-border-strong);
+    text-decoration: none;
+    box-shadow: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ed-btn-secondary:hover {
+    background-color: var(--ed-surface-tint);
+    border-color: var(--ed-accent);
+    color: var(--ed-accent);
+}
+
+/* ==========================================================================
+   Allègement des sous-pages du Modèle (Moteur, Noyau, Matrice)
+   ========================================================================== */
+body.editorial-sober .model-stepper a {
+    background: var(--ed-surface) !important;
+    border: 1px solid var(--ed-border) !important;
+    border-radius: 0.75rem;
+    box-shadow: none !important;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+body.editorial-sober .model-stepper a:hover {
+    border-color: var(--ed-border-strong) !important;
+    background: var(--ed-surface-tint) !important;
+}
+
+body.editorial-sober .model-stepper a.is-current-step {
+    background: var(--ed-accent-soft) !important;
+    border: 1.5px solid var(--ed-accent) !important;
+}
+
+body.editorial-sober .model-stepper .model-step-num {
+    background: var(--ed-surface-tint);
+    border: 1px solid var(--ed-border);
+    color: var(--ed-muted);
+    border-radius: 0.5rem;
+}
+
+body.editorial-sober .model-stepper a.is-current-step .model-step-num {
+    background: var(--ed-accent);
+    border-color: var(--ed-accent);
+    color: #ffffff;
+}
+
+body.editorial-sober .model-hero-panel {
+    background: var(--ed-surface) !important;
+    background-image: none !important;
+    border: 1px solid var(--ed-border) !important;
+    border-radius: 1.15rem;
+    box-shadow: 0 4px 18px -14px rgba(15, 23, 42, 0.10) !important;
+}
+
+body.editorial-sober .model-note-box {
+    background-color: var(--ed-surface-tint) !important;
+    border: 1px solid var(--ed-border) !important;
+    border-left: 3px solid var(--ed-accent) !important;
+    box-shadow: none !important;
+}
+
+/* Adoucissement des ombres et bordures criardes sur les panneaux éditoriaux des sous-pages */
+body.editorial-sober main .shadow-2xl,
+body.editorial-sober main .shadow-xl,
+body.editorial-sober main .shadow-lg {
+    box-shadow: 0 4px 18px -14px rgba(15, 23, 42, 0.10);
+}
+
+body.editorial-sober main .border-slate-800,
+body.editorial-sober main .border-slate-750,
+body.editorial-sober main .border-slate-700\/70 {
+    border-color: var(--ed-border);
+}
+
+/* Utilitaires éditoriaux autonomes (hors bundle Tailwind précompilé) */
+.ed-paper-box {
+    background-color: var(--ed-paper);
+    border: 1px solid var(--ed-border);
+    border-radius: 0.65rem;
+}
+
+.ed-tinted-box {
+    background-color: var(--ed-surface-tint);
+    border: 1px solid var(--ed-border);
+    border-radius: 0.65rem;
+}
+
+.ed-white-box {
+    background-color: var(--ed-surface);
+    border: 1px solid var(--ed-border);
+    border-radius: 0.65rem;
+}
+
+.ed-pill {
+    background-color: var(--ed-paper);
+    border: 1px solid var(--ed-border-strong);
+    border-radius: 0.4rem;
+    padding: 0.15rem 0.55rem;
+}
+
+.ed-pill--white {
+    background-color: var(--ed-surface);
+    border: 1px solid var(--ed-border-strong);
+    border-radius: 0.4rem;
+    padding: 0.12rem 0.5rem;
+}
+
+.ed-rule-b {
+    border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-rule-t {
+    border-top: 1px solid var(--ed-border);
+}
+
+.ed-table-head {
+    border-bottom: 1.5px solid var(--ed-border-strong);
+}
+
+.ed-table-row {
+    border-bottom: 1px solid var(--ed-border);
+}
+
+.ed-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ed-plate-spacer {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+body.editorial-sober .border-slate-200 {
+    border-color: var(--ed-border);
+}
+
+body.editorial-sober .border-slate-300 {
+    border-color: var(--ed-border-strong);
+}
+
+body.editorial-sober .bg-white {
+    background-color: var(--ed-surface);
+}
+
+/* Préservation de l'accessibilité en mode réduit d'animations */
+@media (prefers-reduced-motion: reduce) {
+    .ed-btn-primary,
+    .ed-btn-secondary {
+        transition: none !important;
+    }
+}

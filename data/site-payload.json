@@ -12,8 +12,8 @@
       },
       {
         "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Option 1A (Strict Instrumental Controllability `Y` & Autonomous Activation Channel `A >= 0`)",
-        "summary": "redefined `Y` strictly as perceived instrumental controllability, externalized physiological arousal / allostatic mobilization into an independent non-negative channel `A >= 0`, removed `computeActivation(p.y)` from `Cartograffect/AffectiveMatrix.lean`, refactored `isCoherentTerminalState` / `end_to_end_coherence` in `Cartograffect/AffectiveTaxonomy.lean`, and restored semantic symmetry on `Y-` (accommodation under objective action limits in `(X > 0, Y < 0)`; aversive low-control states relocated to `Y < 0` with elevated `A`)."
+        "title": "Option 1A (Strict Instrumental Controllability `Y` & Transversal Allostatic Mobilization)",
+        "summary": "redefined `Y` strictly as perceived instrumental controllability, reframed lived activation as a transversal allostatic mobilization amplitude of the trajectory (arising from transition speed and precision on ascending errors) without adding a spatial coordinate or formal channel, removed `computeActivation(p.y)` from `Cartograffect/AffectiveMatrix.lean`, refactored `isCoherentTerminalState` / `end_to_end_coherence` in `Cartograffect/AffectiveTaxonomy.lean`, and restored semantic symmetry on `Y-` (accommodation under objective action limits in `(X > 0, Y < 0)`; aversive low-control states relocated to `Y < 0` with high allostatic mobilization)."
       },
       {
         "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
@@ -103,7 +103,7 @@
       {
         "section": "Changed (Phase 3)",
         "title": "Pre-Release v3.0.0 Consolidation (Filled-Surface Geometry, Rolls Bijection & 17-Subsector Taxonomy)",
-        "summary": "standardized the planar filled-surface geometry $|x| + |y| \\le R(Z)$ with capacity boundary at $A = 1$, finalized the Rolls (2014) $2 \\times 2$ bijection (`Rew+`, `Rew−`, `Pun+`, `Pun−`) and **Calme** prototype bounded strictly to $Z = 2$, and restructured Table 1b in `docs/01-Article_Cartograffect.md` into **17 functional subsectors** (fixed center `(0, 0, Z)` plus 8 conjugate antagonist pairs `A1, A2, D1, D2` and `L1, L2, L3, L4` matching Lean 4 `FunctionalSubsector` and `contralateral_swaps_amplitudes`), aligned with `DECISIONS_V3.md`, `README.md`, `FORMAL_AUDIT_PACK.md`, `VALIDATION.md`, and `docs/CONVERGENCE_MATRIX.md`."
+        "summary": "standardized the planar filled-surface geometry $|x| + |y| \\le R(Z)$ with capacity boundary $|x| + |y| = R(Z)$, finalized the Rolls (2014) $2 \\times 2$ bijection (`Rew+`, `Rew−`, `Pun+`, `Pun−`) and **Calme** prototype bounded strictly to $Z = 2$, and restructured Table 1b in `docs/01-Article_Cartograffect.md` into **17 functional subsectors** (fixed center `(0, 0, Z)` plus 8 conjugate antagonist pairs `A1, A2, D1, D2` and `L1, L2, L3, L4` matching Lean 4 `FunctionalSubsector` and `contralateral_swaps_amplitudes`), aligned with `DECISIONS_V3.md`, `README.md`, `FORMAL_AUDIT_PACK.md`, `VALIDATION.md`, and `docs/CONVERGENCE_MATRIX.md`."
       }
     ]
   },

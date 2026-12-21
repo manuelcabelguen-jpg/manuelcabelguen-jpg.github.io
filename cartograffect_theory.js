@@ -6,7 +6,7 @@
  * prouveur de référence unique Lean 4.35.0 ; 5 archives historiques v2.1 figées hors cœur actif)
  * et ses 8 modules normatifs .lean + extension PredictiveEngineCanonical.lean (16+5=21) :
  *   1. PredictiveEngine.lean         (Priors, erreur de prédiction, mise à jour causale, précision)
- *   2. CoreAffect.lean               (Contrôlabilité instrumentale stricte Y, canal autonome A>=0, budget L1)
+ *   2. CoreAffect.lean               (Contrôlabilité instrumentale stricte Y, mobilisation allostatique transversale, budget L1)
  *   3. AffectiveMatrix.lean          (Couronnes fermées Z >= 2, norme L1, symétrie par morceaux)
  *   4. AffectiveTaxonomy.lean        (9 groupes fonctionnels Option 1A, 17 sous-secteurs, dissipation Option 2a)
  *   5. AffectiveDynamics.lean        (Asymétrie Charge/Décharge Option 3b, P2 restreint aux pôles négatifs)

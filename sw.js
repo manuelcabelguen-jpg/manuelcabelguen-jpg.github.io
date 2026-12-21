@@ -1,10 +1,10 @@
 /**
  * CARTOGRAFFECT — Service Worker (PWA & Offline Scientific Archive)
- * Version: v3.4.0-light
+ * Version: v3.9.0-editorial
  * License: AGPL-3.0-or-later
  */
 
-const CACHE_NAME = 'cartograffect-v3.6.0-light';
+const CACHE_NAME = 'cartograffect-v3.9.0-editorial';
 
 const PRECACHE_ASSETS = [
   './',
@@ -18,8 +18,10 @@ const PRECACHE_ASSETS = [
   './voyage.html',
   './assets/styles.min.css',
   './style.css',
+  './css/editorial-sober.css',
   './css/syntheses.css',
   './css/origines.css',
+  './css/parcours.css',
   './script.js',
   './js/origines/originesData.js',
   './js/origines/AuthorPortraitCard.js',
@@ -27,6 +29,7 @@ const PRECACHE_ASSETS = [
   './js/origines/CoffeeLoopSimulator.js',
   './js/origines/CartesianBayesianCards.js',
   './js/origines/OriginsSection.js',
+  './js/parcours.js',
   './js/syntheses.js',
   './js/compendium_payload.js',
   './js/i18n.js',

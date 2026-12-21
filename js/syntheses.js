@@ -107,7 +107,7 @@
         color: '#db2777',
         svgX: 48, svgY: -48,
         rolls: en ? 'Approach synergy (+X/+Y)' : 'Synergie d’approche (+X/+Y)',
-        axisReading: en ? 'Flexible means (+X) coupled with instrumental action (+Y); A >= 0 autonomous arousal.' : 'Souplesse cognitive (+X) couplée à une action engagée (+Y) ; mobilisation autonome A ≥ 0.',
+        axisReading: en ? 'Flexible means (+X) coupled with instrumental action (+Y); transversal allostatic mobilization.' : 'Souplesse cognitive (+X) couplée à une action engagée (+Y) ; mobilisation allostatique transversale.',
         antagonist: en ? 'Disgust (Dégoût) (-1, -1, 2) via (-sgn(X)|Y|, -sgn(Y)|X|, Z)' : 'Dégoût (−1, −1, 2) par (−sgn(X)|Y|, −sgn(Y)|X|, Z)',
         polarDynamics: en ? 'Diagonal equilibrium on the L₁ ring (|X| + |Y| = 2).' : 'Équilibre diagonal sur la couronne L₁ (|X| + |Y| = 2).'
       },
@@ -120,7 +120,7 @@
         color: '#be123c',
         svgX: -48, svgY: -48,
         rolls: en ? 'Ergotropic compensation (−X/+Y)' : 'Compensation ergotropique (−X/+Y)',
-        axisReading: en ? 'Expectation held firm (-X) while acting to bend the world (+Y), plus elevated A.' : 'Exigence maintenue (−X) avec action de force pour modifier la situation (+Y) et canal A élevé.',
+        axisReading: en ? 'Expectation held firm (-X) while acting to bend the world (+Y), with high allostatic mobilization.' : 'Exigence maintenue (−X) avec action de force pour modifier la situation (+Y) à forte mobilisation allostatique.',
         antagonist: en ? 'Calm (Calme) (+1, -1, 2) via (-sgn(X)|Y|, -sgn(Y)|X|, Z)' : 'Calme (+1, −1, 2) par (−sgn(X)|Y|, −sgn(Y)|X|, Z)',
         polarDynamics: en ? 'Ergotropic pole opposite Calm across central inversion.' : 'Pôle ergotropique opposé au Calme par inversion centrale.'
       },
@@ -135,7 +135,7 @@
         rolls: en ? 'Trophotropic accommodation (+X/−Y)' : 'Accommodation trophotropique (+X/−Y)',
         axisReading: en ? 'Objective action limit recognized (-Y) + peaceful expectation revision (+X), bounded to Z = 2.' : 'Limite d’action reconnue (−Y) et révision sereine des attentes (+X), bornée à Z = 2.',
         antagonist: en ? 'Anger (Colère) (-1, +1, 2) via (-sgn(X)|Y|, -sgn(Y)|X|, Z)' : 'Colère (−1, +1, 2) par (−sgn(X)|Y|, −sgn(Y)|X|, Z)',
-        polarDynamics: en ? 'Symmetry restored on Y− via decoupling from autonomous arousal A.' : 'Symétrie restaurée sur Y− grâce au découplage d’avec le canal autonome A.'
+        polarDynamics: en ? 'Symmetry restored on Y− by separating instrumental controllability Y from transversal allostatic mobilization.' : 'Symétrie restaurée sur Y− en dissociant la contrôlabilité instrumentale Y de la mobilisation allostatique transversale.'
       },
       {
         id: 'Degout',
@@ -255,17 +255,17 @@
         },
         {
           num: '04',
-          kicker: 'Planche 04 · Axes Y, X & canal A',
-          title: 'Contrôlabilité instrumentale Y, révisabilité X et canal autonome A ≥ 0',
+          kicker: 'Planche 04 · Axes Y, X & mobilisation',
+          title: 'Contrôlabilité instrumentale Y, révisabilité X et mobilisation transversale',
           lead: 'La v3.0 sépare strictement l’évaluation instrumentale du monde de la mobilisation physiologique afin de restaurer la symétrie sémantique sur Y−.',
           points: [
             'Axe X (Révisabilité épistémique) : Ajuster les attentes (+X, valence favorable) vs Tenir les exigences (−X, valence aversive).',
             'Axe Y (Contrôlabilité instrumentale stricte) : Agir sur la situation (+Y) vs Accommoder sous limite objective (−Y).',
-            'Canal A ≥ 0 (Activation autonome) : externalisé hors de Y pour éviter de confondre faible contrôle et simple torpeur.'
+            'Activation vécue (mobilisation allostatique transversale) : qualifie l’amplitude de mobilisation de la trajectoire (vitesse de transition et précision sur les écarts ascendants), sans constituer une coordonnée spatiale ni un canal formel supplémentaire.'
           ],
           img: 'assets/illustrations/04-deux-leviers-xy.jpg?v=3.1',
           caption: 'Figure schématique · Croisement orthogonal de la contrôlabilité Y et de la révisabilité X.',
-          notes: 'Point clé : le découplage entre contrôlabilité instrumentale Y et éveil physiologique A ≥ 0 est prouvé dans Lean 4 (AffectiveMatrix.lean).'
+          notes: 'Point clé : l’Axe Y code exclusivement la contrôlabilité instrumentale perçue (affrontement agentique en +Y ; limite objective ou retrait en −Y), distincte de la mobilisation allostatique transversale.'
         },
         {
           num: '05',
@@ -372,17 +372,17 @@
       },
       {
         num: '04',
-        kicker: 'Plate 04 · Axes Y, X & Channel A',
-        title: 'Instrumental Controllability Y, Revisability X, and Autonomous Channel A ≥ 0',
+        kicker: 'Plate 04 · Axes Y, X & Mobilization',
+        title: 'Instrumental Controllability Y, Revisability X, and Transversal Mobilization',
         lead: 'v3.0 decouples perceived instrumental control from physiological arousal, restoring semantic symmetry on Y−.',
         points: [
           'X Axis (Epistemic revisability): Adjust expectations (+X) vs Hold expectations firm (−X).',
           'Y Axis (Strict instrumental controllability): Act (+Y) vs Accommodate under objective limits (−Y).',
-          'Autonomous channel A ≥ 0: externalized from Y so low-control states retain full arousal freedom.'
+          'Lived activation (transversal allostatic mobilization): qualifies the trajectory’s mobilization amplitude (arising from transition speed and precision on ascending errors), without forming an extra spatial coordinate or formal channel.'
         ],
         img: 'assets/illustrations/04-deux-leviers-xy.jpg?v=3.1',
         caption: 'Schematic figure · Orthogonal intersection of instrumental controllability Y and expectation flexibility X.',
-        notes: 'Explain the decoupling between instrumental control Y and physiological arousal A ≥ 0 verified in AffectiveMatrix.lean.'
+        notes: 'Explain the distinction between strict instrumental controllability Y and transversal allostatic mobilization.'
       },
       {
         num: '05',
@@ -491,10 +491,10 @@
             id: 'h3',
             btn: en ? '03 · Axes X & Y' : '03 · Axes X & Y',
             kicker: en ? 'Z = 2 · Anticipation & Orthogonal Axes' : 'Z = 2 · Anticipation & Axes orthogonaux',
-            title: en ? 'Anticipation (0,0,2) — Orthogonal Arbitration (X, Y) & Channel A ≥ 0' : 'Anticipation (0,0,2) — Arbitrage (X, Y) et canal autonome A ≥ 0',
+            title: en ? 'Anticipation (0,0,2) — Orthogonal Arbitration (X, Y) & Transversal Mobilization' : 'Anticipation (0,0,2) — Arbitrage (X, Y) et mobilisation transversale',
             desc: en
-              ? 'Attention bifurcates across X (Adjust +X vs Hold −X expectations) and Y (Act +Y vs Accommodate −Y), while physiological arousal A varies independently.'
-              : 'L’évaluation arbitre entre X (Ajuster +X vs Tenir −X) et Y (Agir +Y vs Laisser −Y), avec un budget L₁ |X|+|Y|=2Z−2 et un canal d’éveil A ≥ 0 autonome.',
+              ? 'Attention bifurcates across X (Adjust +X vs Hold −X expectations) and Y (Act +Y vs Accommodate −Y), while lived activation transversally qualifies allostatic mobilization without forming an extra coordinate or channel.'
+              : 'L’évaluation arbitre entre X (Ajuster +X vs Tenir −X) et Y (Agir +Y vs Laisser −Y), avec un budget L₁ |X|+|Y|=2Z−2, tandis que l’activation vécue qualifie transversalement l’amplitude de mobilisation allostatique sans constituer de canal supplémentaire.',
             link: 'noyau-affectif.html',
             linkLabel: en ? 'Open Affective Core (X,Y,Z) →' : 'Ouvrir le Noyau Affectif (X,Y,Z) →'
           },
@@ -836,7 +836,7 @@
               </div>
               <h4 class="syn-detail-panel__title">${escHtml(activeProto.name)}</h4>
               <p class="syn-detail-panel__desc"><strong>Rolls (2014) :</strong> ${escHtml(activeProto.rolls)}</p>
-              <p class="syn-detail-panel__desc" style="margin-top:0.35rem;"><strong>${en ? 'Y / A Decoupling:' : 'Arbitrage Y / A :'}</strong> ${escHtml(activeProto.axisReading)}</p>
+              <p class="syn-detail-panel__desc" style="margin-top:0.35rem;"><strong>${en ? 'Axes (X, Y) & Mobilization:' : 'Axes (X, Y) & Mobilisation :'}</strong> ${escHtml(activeProto.axisReading)}</p>
               <p class="syn-detail-panel__desc" style="margin-top:0.35rem;"><strong>${en ? 'Piecewise Antagonist:' : 'Antagoniste par morceaux :'}</strong> ${escHtml(activeProto.antagonist)}</p>
               <p class="syn-detail-panel__desc" style="margin-top:0.35rem;"><strong>${en ? 'Polar Dynamics:' : 'Dynamique polaire :'}</strong> ${escHtml(activeProto.polarDynamics)}</p>
             </div>

@@ -1,0 +1,1552 @@
+/* ==========================================================================
+   CARTOGRAFFECT — Parcours éditorial sobre en 8 paliers (index.html)
+   Charte papier d'archive (#faf9f6 / #ffffff), lecture calme et illustrée,
+   sans artifices visuels ni widgets intrusifs.
+   ========================================================================== */
+
+/* ---- Hero épuré : accroche expérientielle & planche boussole ---- */
+#hero-resume.hero-editorial-band.page-section {
+    min-height: auto;
+    justify-content: flex-start;
+    background-image: none;
+    padding-top: 2.5rem;
+    padding-bottom: 2.25rem;
+}
+
+#hero-resume .grid > * {
+    min-width: 0;
+}
+
+.hero-lead {
+    margin: 0.9rem 0 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(1.06rem, 1.45vw, 1.22rem);
+    line-height: 1.65;
+    color: #334155;
+    font-weight: 400;
+    max-width: 40rem;
+}
+
+.hero-byline {
+    margin: 0.85rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #5c6675;
+    max-width: 100%;
+}
+
+.hero-byline__author {
+    color: #151b26;
+    font-weight: 700;
+}
+
+.hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 0.35rem;
+}
+
+@media (max-width: 480px) {
+    .hero-cta-row .ed-btn-primary,
+    .hero-cta-row .ed-btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+.hero-research-line {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #5c6675;
+}
+
+.hero-research-line__label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #5c6675;
+}
+
+.hero-research-line__link {
+    color: #2b3a67;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(43, 58, 103, 0.28);
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.hero-research-line__link:hover {
+    color: #151b26;
+    border-bottom-color: #151b26;
+}
+
+.hero-research-line__sep {
+    color: #94a3b8;
+}
+
+/* ---- Sommaire éditorial statique (remplace les tuiles KPI & la barre sticky) ---- */
+.editorial-toc-wrap {
+    padding: 0.25rem 0 2rem;
+}
+
+.editorial-toc {
+    border-top: 1px solid #e5e2dc;
+    border-bottom: 1px solid #e5e2dc;
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.editorial-toc__heading {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5c6675;
+}
+
+.editorial-toc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 1rem;
+}
+
+@media (min-width: 768px) {
+    .editorial-toc__list {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+.editorial-toc__link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: #334155;
+    text-decoration: none;
+    padding: 0.2rem 0;
+    transition: color 0.15s ease;
+}
+
+.editorial-toc__link:hover {
+    color: #2b3a67;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.editorial-toc__num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    color: #8c4a27;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.editorial-toc__link--muted {
+    color: #5c6675;
+}
+
+/* ---- Structure générique d'un palier sobre ---- */
+.palier-section.page-section {
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+    border-top: 1px solid #e5e2dc;
+}
+
+.palier-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.palier-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 52rem;
+}
+
+.palier-step-label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2b3a67;
+}
+
+.palier-title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    color: #151b26;
+}
+
+.palier-lead {
+    margin: 0.15rem 0 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(1.06rem, 1.38vw, 1.2rem);
+    line-height: 1.68;
+    color: #334155;
+}
+
+.palier-kicker {
+    display: inline-block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #5c6675;
+}
+
+.palier-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.4rem 1.5rem;
+    box-shadow: none;
+}
+
+.palier-card--tinted {
+    background: #f5f3ee;
+    border-color: #dcd7ce;
+}
+
+.palier-card__title {
+    margin: 0.25rem 0 0.55rem;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.22rem;
+    font-weight: 600;
+    color: #151b26;
+    line-height: 1.28;
+}
+
+.palier-card__text {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.68;
+    color: #334155;
+}
+
+/* ---- Palier 1 : Question naïve & 4 scènes familières ---- */
+.p1-question-banner {
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #8c4a27;
+    border-radius: 0.85rem;
+    padding: 1.4rem 1.55rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .p1-question-banner {
+        grid-template-columns: 1.1fr 1.15fr;
+    }
+}
+
+.p1-question-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.p1-question-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.72rem 0.9rem;
+    border-radius: 0.65rem;
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #334155;
+}
+
+.p1-question-item__num {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #8c4a27;
+    flex-shrink: 0;
+    min-width: 1.1rem;
+}
+
+.p1-scenes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+@media (min-width: 768px) {
+    .p1-scenes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p1-scene-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.35rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.p1-scene-card__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #f0ede7;
+}
+
+.p1-scene-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.p1-scene-card__kicker {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8c4a27;
+}
+
+.p1-scene-card__prose {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.02rem;
+    line-height: 1.58;
+    color: #151b26;
+}
+
+.p1-scene-card__notes {
+    margin: 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid #f0ede7;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.84rem;
+    line-height: 1.52;
+    color: #475569;
+}
+
+.p1-scene-card__notes p {
+    margin: 0;
+}
+
+.p1-scene-card__notes strong {
+    color: #151b26;
+    font-weight: 600;
+}
+
+.p1-voyage-note {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.05rem 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    font-size: 0.88rem;
+    color: #334155;
+}
+
+/* ---- Palier 2 : Racines antiques & charnière XVIIe ---- */
+.p2-timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .p2-timeline {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.p2-era-node {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-top: 2.5px solid #8c4a27;
+    border-radius: 0.75rem;
+    padding: 0.85rem 1rem;
+}
+
+.p2-era-node--modern {
+    border-top-color: #2b3a67;
+}
+
+.p2-era-node__date {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #8c4a27;
+}
+
+.p2-era-node--modern .p2-era-node__date {
+    color: #2b3a67;
+}
+
+.p2-era-node__name {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #151b26;
+    margin: 0.2rem 0;
+}
+
+.p2-era-node__idea {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #475569;
+}
+
+.p2-antiquity-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+    .p2-antiquity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p2-thinker-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.p2-thinker-card__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f0ede7;
+}
+
+.p2-humors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+
+.p2-humor-chip {
+    background: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #334155;
+}
+
+.p2-humor-chip strong {
+    display: block;
+    color: #151b26;
+    font-size: 0.8rem;
+    margin-bottom: 0.1rem;
+}
+
+.p2-plato-triad {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+}
+
+@media (min-width: 540px) {
+    .p2-plato-triad {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.p2-triad-part {
+    background: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.6rem;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.78rem;
+    line-height: 1.42;
+    color: #334155;
+}
+
+.p2-triad-part strong {
+    display: block;
+    color: #151b26;
+    margin-bottom: 0.15rem;
+}
+
+.p2-triad-part span {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.78rem;
+    color: #2b3a67;
+}
+
+.p2-transition-banner {
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.1rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.p2-transition-banner p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #334155;
+}
+
+/* ---- Palier 3 : L'affect, signal brut du vivant ---- */
+.p3-intro-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .p3-intro-grid {
+        grid-template-columns: 1fr 1.05fr;
+    }
+}
+
+.p3-pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+    .p3-pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p3-pillar-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.p3-damasio-head {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    min-width: 0;
+}
+
+.p3-damasio-portrait {
+    width: 4.1rem;
+    height: 5.2rem;
+    object-fit: cover;
+    object-position: 50% 15%;
+    border-radius: 0.5rem;
+    border: 1px solid #d4cfc6;
+    flex-shrink: 0;
+    display: block;
+}
+
+.p3-panksepp-list {
+    margin: 0.25rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid #f0ede7;
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+.p3-panksepp-list strong {
+    color: #151b26;
+}
+
+/* ---- Palier 4 : Grands modèles scientifiques ---- */
+.p4-models-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+@media (min-width: 768px) {
+    .p4-models-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p4-model-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-top: 2.5px solid #2b3a67;
+    border-radius: 0.85rem;
+    padding: 1.35rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.p4-model-card__authors {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #5c6675;
+}
+
+.p4-model-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.18rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.p4-model-card__postulate {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: #334155;
+}
+
+.p4-model-notes {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f0ede7;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.83rem;
+    line-height: 1.52;
+    color: #475569;
+}
+
+.p4-model-notes p {
+    margin: 0;
+}
+
+.p4-model-notes strong {
+    color: #151b26;
+    font-weight: 600;
+}
+
+.p4-fragmentation-box {
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #2b3a67;
+    border-radius: 0.85rem;
+    padding: 1.25rem 1.45rem;
+}
+
+.p4-fragmentation-box p {
+    margin: 0.3rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #334155;
+}
+
+/* ---- Palier 5 : Des émotions aux sentiments (du concret à l'abstrait) ---- */
+.p5-ascent-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 768px) {
+    .p5-ascent-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p5-degree-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.35rem 1.45rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.p5-degree-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #f0ede7;
+}
+
+.p5-degree-card__lvl {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2b3a67;
+}
+
+.p5-degree-card__horizon {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    color: #5c6675;
+}
+
+.p5-degree-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.p5-degree-card__threads {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.86rem;
+    line-height: 1.56;
+    color: #334155;
+}
+
+.p5-degree-card__threads p {
+    margin: 0;
+}
+
+.p5-degree-card__threads strong {
+    color: #151b26;
+}
+
+.p5-degree-card__note {
+    margin: 0.25rem 0 0;
+    padding-top: 0.55rem;
+    border-top: 1px solid #f0ede7;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #5c6675;
+}
+
+.p5-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+@media (min-width: 768px) {
+    .p5-compare-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p5-compare-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.3rem 1.4rem;
+}
+
+.p5-compare-card--concrete {
+    border-left: 3px solid #8c4a27;
+}
+
+.p5-compare-card--abstract {
+    border-left: 3px solid #2b3a67;
+}
+
+.p5-compare-list {
+    margin: 0.65rem 0 0;
+    padding-left: 1.15rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #334155;
+}
+
+/* ---- Palier 6 : Deux ponts décisifs (Rothbaum & Rolls) ---- */
+.p6-bridges-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .p6-bridges-grid {
+        grid-template-columns: 0.95fr 1.15fr;
+    }
+}
+
+.p6-bridge-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.4rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.p6-rothbaum-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+@media (min-width: 540px) {
+    .p6-rothbaum-split {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p6-control-box {
+    border-radius: 0.7rem;
+    padding: 0.95rem 1rem;
+    background: #faf9f6;
+    border: 1px solid #e5e2dc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.p6-control-box--primary {
+    border-top: 2.5px solid #2b3a67;
+}
+
+.p6-control-box--secondary {
+    border-top: 2.5px solid #1f6f54;
+}
+
+.p6-control-box__tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5c6675;
+}
+
+.p6-control-box h4 {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.p6-control-box p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.58;
+    color: #334155;
+}
+
+.p6-prep-note {
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #1f6f54;
+    border-radius: 0.65rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.85rem;
+    line-height: 1.58;
+    color: #334155;
+}
+
+.p6-rolls-static-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+}
+
+@media (min-width: 640px) {
+    .p6-rolls-static-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p6-rolls-static-card {
+    background: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.7rem;
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.p6-rolls-static-card__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+}
+
+.p6-rolls-static-card__code {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #2b3a67;
+    background: #ffffff;
+    border: 1px solid #d4cfc6;
+    padding: 0.1rem 0.42rem;
+    border-radius: 0.35rem;
+    flex-shrink: 0;
+}
+
+.p6-rolls-static-card__title {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #151b26;
+    line-height: 1.3;
+}
+
+.p6-rolls-static-card p {
+    margin: 0;
+    font-size: 0.81rem;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.p6-rolls-static-card strong {
+    color: #151b26;
+}
+
+.p6-planches-link {
+    margin-top: 0.25rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid #f0ede7;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+    color: #5c6675;
+}
+
+/* ---- Palier 7 : Convergence prédictive ---- */
+.p7-convergence-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+}
+
+@media (min-width: 768px) {
+    .p7-convergence-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.p7-link-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.8rem;
+    padding: 1rem 1.15rem;
+}
+
+.p7-link-card__kicker {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2b3a67;
+    margin-bottom: 0.3rem;
+}
+
+.p7-link-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.58;
+    color: #334155;
+}
+
+/* ---- Palier 8 : Synthèse géométrique CARTOGRAFFECT ---- */
+.p8-mapping-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+}
+
+@media (min-width: 768px) {
+    .p8-mapping-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.p8-map-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-top: 2.5px solid #2b3a67;
+    border-radius: 0.85rem;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.p8-map-card__from {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #5c6675;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+}
+
+.p8-map-card__to {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.p8-map-card__desc {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.58;
+    color: #334155;
+}
+
+.p8-subblock {
+    padding-top: 2.25rem;
+    border-top: 1px solid #e5e2dc;
+    scroll-margin-top: 5.5rem;
+}
+
+.p8-formula-box {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.1rem 1.25rem;
+    text-align: center;
+}
+
+.p8-formula-box__eqs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem 1.1rem;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    font-weight: 700;
+    color: #151b26;
+}
+
+.p8-formula-box__sub {
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+    color: #5c6675;
+}
+
+.parcours-closing-section {
+    position: relative;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    scroll-margin-top: 5.5rem;
+    border-top: 1px solid #e5e2dc;
+}
+
+/* ---- Tiroir d'annexes techniques (replié dans #statut-epistemique) ---- */
+.editorial-appendix-drawer {
+    background: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+
+.editorial-appendix-drawer > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.9rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.editorial-appendix-drawer > summary::-webkit-details-marker {
+    display: none;
+}
+
+.editorial-appendix-drawer > summary:hover {
+    background: #f5f3ee;
+}
+
+.editorial-appendix-drawer__chevron {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: #5c6675;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.editorial-appendix-drawer[open] .editorial-appendix-drawer__chevron {
+    transform: rotate(180deg);
+}
+
+.editorial-appendix-drawer__body {
+    padding: 1rem 1.15rem 1.15rem;
+    border-top: 1px solid #e5e2dc;
+    background: #ffffff;
+}
+
+/* ---- Navigation inter-paliers discrète ---- */
+.section-nav-footer {
+    margin-top: 2.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e2dc;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    color: #5c6675;
+}
+
+.section-nav-footer a {
+    color: #2b3a67;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.section-nav-footer a:hover {
+    color: #151b26;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Prévention stricte des débordements horizontaux sur mobile (390px) */
+.palier-stack > *,
+.p1-scenes-grid > *,
+.p2-antiquity-grid > *,
+.p3-intro-grid > *,
+.p3-pillars-grid > *,
+.p4-models-grid > *,
+.p5-ascent-grid > *,
+.p5-compare-grid > *,
+.p6-bridges-grid > *,
+.p6-rolls-static-grid > *,
+.p7-convergence-strip > *,
+.p8-mapping-grid > *,
+.palier-section .grid > *,
+#statut-epistemique .grid > * {
+    min-width: 0;
+}
+
+/* ---- Introduction éditoriale : Histoire et essor de l'affectivisme ---- */
+.cg-hist-section {
+    --cg-hist-bg: #faf9f6;
+    --cg-hist-surface: #ffffff;
+    --cg-hist-text: #151b26;
+    --cg-hist-muted: #5c6675;
+    --cg-hist-accent: #2b3a67;
+    --cg-hist-accent-soft: #eef1f7;
+    --cg-hist-border: #e5e2dc;
+    --cg-hist-font-serif: 'Newsreader', Georgia, "Times New Roman", serif;
+    --cg-hist-font-sans: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cg-hist-section,
+.cg-hist-section.page-section {
+    min-height: auto;
+    justify-content: flex-start;
+    scroll-margin-top: 5.5rem;
+    background-color: var(--cg-hist-bg);
+    color: var(--cg-hist-text);
+    font-family: var(--cg-hist-font-sans);
+    line-height: 1.75;
+    padding: 2.5rem 1.25rem;
+    border-top: 1px solid #e5e2dc;
+}
+
+.cg-hist-container {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.cg-hist-header {
+    text-align: center;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.cg-hist-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cg-hist-accent);
+    margin-bottom: 0.65rem;
+}
+
+.cg-hist-title {
+    font-family: var(--cg-hist-font-serif);
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 1.1rem 0;
+    color: var(--cg-hist-text);
+}
+
+.cg-hist-lead {
+    font-family: var(--cg-hist-font-serif);
+    font-size: clamp(1.06rem, 1.8vw, 1.25rem);
+    font-style: italic;
+    color: var(--cg-hist-muted);
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.cg-hist-timeline {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cg-hist-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 1.15rem;
+    width: 1.5px;
+    background: var(--cg-hist-border);
+}
+
+.cg-hist-step {
+    position: relative;
+    padding-left: 3.4rem;
+    padding-bottom: 2.35rem;
+}
+
+.cg-hist-step:last-child {
+    padding-bottom: 0;
+}
+
+.cg-hist-marker {
+    position: absolute;
+    left: 0;
+    top: 0.15rem;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--cg-hist-surface);
+    border: 1.5px solid var(--cg-hist-accent);
+    color: var(--cg-hist-accent);
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.cg-hist-card {
+    background: var(--cg-hist-surface);
+    border: 1px solid var(--cg-hist-border);
+    border-radius: 0.85rem;
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    box-shadow: none;
+}
+
+.cg-hist-card--highlight {
+    background: var(--cg-hist-accent-soft);
+    border-color: #cbd5e1;
+}
+
+.cg-hist-era {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cg-hist-accent);
+    margin-bottom: 0.35rem;
+}
+
+.cg-hist-step-title {
+    font-family: var(--cg-hist-font-serif);
+    font-size: clamp(1.25rem, 2.3vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 0.9rem 0;
+    color: var(--cg-hist-text);
+}
+
+.cg-hist-card p { margin: 0 0 0.95rem 0; }
+.cg-hist-card p:last-child { margin-bottom: 0; }
+.cg-hist-card strong { font-weight: 700; color: var(--cg-hist-text); }
+.cg-hist-card em { font-style: italic; }
+
+.cg-hist-list {
+    list-style-type: disc;
+    margin: 0.75rem 0 1rem 0;
+    padding-left: 1.35rem;
+}
+
+.cg-hist-list li { margin-bottom: 0.6rem; }
+.cg-hist-list li:last-child { margin-bottom: 0; }
+
+.cg-hist-formula {
+    font-family: var(--cg-hist-font-serif);
+    font-style: italic;
+    background: rgba(43, 58, 103, 0.08);
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.cg-hist-cta,
+.cg-hist-cta:visited {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.7rem 1.3rem;
+    background: var(--cg-hist-accent);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    border-radius: 0.6rem;
+    transition: opacity 0.2s ease;
+}
+
+.cg-hist-cta:hover { color: #ffffff; opacity: 0.9; }
+
+.cg-hist-refs {
+    margin-top: 2.5rem;
+    background: var(--cg-hist-surface);
+    border: 1px solid var(--cg-hist-border);
+    border-radius: 0.75rem;
+    padding: 1rem 1.35rem;
+}
+
+.cg-hist-refs summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--cg-hist-accent);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cg-hist-refs summary::-webkit-details-marker { display: none; }
+.cg-hist-refs summary::after { content: "+"; font-size: 1.25rem; line-height: 1; }
+.cg-hist-refs[open] summary::after { content: "−"; }
+
+.cg-hist-ref-list {
+    margin: 1.15rem 0 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.87rem;
+    line-height: 1.6;
+    color: var(--cg-hist-muted);
+}
+
+.cg-hist-ref-list li {
+    padding-left: 1.5rem;
+    text-indent: -1.5rem;
+    margin-bottom: 0.6rem;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .cg-hist-timeline::before { left: 0.9rem; }
+    .cg-hist-step { padding-left: 2.6rem; padding-bottom: 1.85rem; }
+    .cg-hist-marker { width: 1.8rem; height: 1.8rem; font-size: 0.78rem; }
+}
+
+/* Tiroir épistémologique repliable (#histoire-affectivisme-drawer) */
+.cg-hist-section--collapsible,
+.cg-hist-section--collapsible.page-section {
+    padding: 2rem 1.25rem;
+}
+
+.cg-hist-drawer {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid var(--cg-hist-accent);
+    border-radius: 0.85rem;
+    box-shadow: none;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.cg-hist-drawer[open] {
+    border-color: #cbd5e1;
+}
+
+.cg-hist-drawer > summary.cg-hist-drawer__summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.15rem 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    background: #ffffff;
+    transition: background-color 0.18s ease;
+}
+
+.cg-hist-drawer > summary.cg-hist-drawer__summary::-webkit-details-marker {
+    display: none;
+}
+
+.cg-hist-drawer > summary.cg-hist-drawer__summary:hover {
+    background: #faf9f6;
+}
+
+.cg-hist-drawer__summary-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.cg-hist-drawer__eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--cg-hist-accent);
+}
+
+.cg-hist-drawer__title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(1.08rem, 2vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.28;
+    color: #151b26;
+}
+
+.cg-hist-drawer__sub {
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: #5c6675;
+}
+
+.cg-hist-drawer__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+}
+
+.cg-hist-drawer__badge {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--cg-hist-accent);
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-radius: 9999px;
+    padding: 0.25rem 0.65rem;
+    white-space: nowrap;
+}
+
+.cg-hist-drawer__chevron {
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--cg-hist-accent);
+    transition: transform 0.22s ease;
+    flex-shrink: 0;
+}
+
+.cg-hist-drawer[open] > summary .cg-hist-drawer__chevron {
+    transform: rotate(180deg);
+}
+
+.cg-hist-drawer__body {
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border-top: 1px solid #e5e2dc;
+    background: var(--cg-hist-bg);
+}
+
+@media (max-width: 600px) {
+    .cg-hist-drawer > summary.cg-hist-drawer__summary {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 1.05rem;
+    }
+    .cg-hist-drawer__toggle {
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 0.4rem;
+        border-top: 1px solid #f0ede7;
+    }
+}
+
+@media print {
+    .hero-cta-row,
+    .cg-hist-card,
+    .p1-scene-card,
+    .p4-model-card,
+    .p5-degree-card {
+        break-inside: avoid;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cg-hist-drawer__chevron,
+    .editorial-appendix-drawer__chevron,
+    .cg-hist-cta {
+        transition: none !important;
+    }
+}
