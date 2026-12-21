@@ -28,7 +28,7 @@
 
         // --- Z = 3 (R = 4 : 8 canon. + 4 rad. [1/2] + 8 tang. [1/2]) ---
         [3, 4,1, 0,1, 'Curiosité', 'Crainte', 'CANON86', 'A1', 'canon'],
-        [3, 2,1, 0,1, 'Excitation', 'Appréhension', 'DYAD_R', 'A1', '1/2'],
+        [3, 2,1, 0,1, 'Audace', 'Appréhension', 'DYAD_R', 'A1', '1/2'],
         [3, 0,1, 4,1, 'Enthousiasme', 'Ennui', 'CANON86', 'A2', 'canon'],
         [3, 0,1, 2,1, 'Plaisir', 'Déplaisir', 'DYAD_R', 'A2', '1/2'],
         [3, 2,1, 2,1, 'Attrait', 'Répulsion', 'CANON86', 'D1', 'canon'],
@@ -256,8 +256,8 @@
             register_en: 'Reflexive feelings',
             object_fr: 'Modèle de soi et relation à autrui',
             object_en: 'Self-model and relation to others',
-            desc_fr: 'Surface pleine |X| + |Y| ≤ 6 autour de Réserve (0, 0, 4) — coupe de référence de la Figure 4.',
-            desc_en: 'Filled surface |X| + |Y| ≤ 6 around Reserve (0, 0, 4) — Figure 4 reference cross-section.'
+            desc_fr: "Surface pleine |X| + |Y| ≤ 6 autour de Réserve (0, 0, 4) — strate réflexive de référence (coupe Z = 4 ; la Figure 4 de l'article présente la projection canonique Z = 0..5 à 86 entrées).",
+            desc_en: 'Filled surface |X| + |Y| ≤ 6 around Reserve (0, 0, 4) — reference reflexive stratum (Z = 4 cross-section; Figure 4 in the paper presents the 86-entry canonical Z = 0..5 projection).'
         },
         {
             z: 5,
@@ -273,8 +273,8 @@
             register_en: 'Dispositions / moods',
             object_fr: 'Prévisibilité globale du monde',
             object_en: 'Global predictability of the world',
-            desc_fr: 'Surface pleine |X| + |Y| ≤ 8 autour de Recul (0, 0, 5) : hyperparamètres lents des schémas affectifs durables.',
-            desc_en: 'Filled surface |X| + |Y| ≤ 8 around Stepping back (0, 0, 5): slow hyperparameters of enduring affective priors.'
+            desc_fr: 'Surface pleine |X| + |Y| ≤ 8 autour de Recul (0, 0, 5) : hyperparamètres lents des schémas affectifs durables. 73 états en version étendue (comme Z = 4 : 1 + 24 + 48) : 1 opérateur + 32 canoniques entiers sur R = 8 + 40 positions dyadiques/radiales retenues sans redondance (32 tangentielles [½] + 8 radiales [½]).',
+            desc_en: 'Filled surface |X| + |Y| ≤ 8 around Stepping back (0, 0, 5): slow hyperparameters of enduring affective priors. 73 states in extended mode (matching Z = 4: 1 + 24 + 48): 1 operator + 32 integer canonicals on R = 8 + 40 non-redundant dyadic/radial positions (32 tangential [½] + 8 radial [½]).'
         }
     ];
 
@@ -489,8 +489,8 @@
             title_en: 'Prediction P2 (Option 3b) — Fear Shift vs Relaxation',
             badge_fr: 'Asymétrie Charge / Décharge (Z=2)',
             badge_en: 'Charge / Discharge Asymmetry (Z=2)',
-            text_fr: 'En Z = 2, Peur (−2,0,2) en Charge négative présente une instabilité axiale (χ > 0) et bascule vers Colère (−1,+1,2) puis Calme (+1,−1,2), avant le court-circuit unique 2 → 0 vers le Point de Veille (0,0,0).',
-            text_en: 'At Z = 2, negative-Charge Fear (−2,0,2) exhibits axial instability (χ > 0) shifting to Anger (−1,+1,2) and Calm (+1,−1,2), prior to the unique 2 → 0 shortcut to Wake Point (0,0,0).',
+            text_fr: "En Z = 2, Peur (−2,0,2) en Charge négative présente une instabilité axiale (indice d'asymétrie de transition χ > 0) et bascule vers Colère (−1,+1,2) puis Calme (+1,−1,2), avant le court-circuit unique 2 → 0 vers le Point de Veille (0,0,0).",
+            text_en: 'At Z = 2, negative-Charge Fear (−2,0,2) exhibits axial instability (transition asymmetry index χ > 0) shifting to Anger (−1,+1,2) and Calm (+1,−1,2), prior to the unique 2 → 0 shortcut to Wake Point (0,0,0).',
             steps: ['Point de Veille', 'Surprise', 'Peur', 'Colère', 'Calme', 'Point de Veille']
         },
         serenite: {

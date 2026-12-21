@@ -48,7 +48,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"
         onload="if(typeof katex!=='undefined'&&typeof renderMathInElement==='function'){renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});}"></script>
     <link rel="stylesheet" href="assets/styles.min.css">
-    <link rel="stylesheet" href="style.css?v=3.4.0-light">
+    <link rel="stylesheet" href="style.css?v=3.5.0-light">
     <style>
         .tooltip-2d {
             position: fixed;
@@ -367,15 +367,24 @@
             <!-- Single Top Control Bar: Layer Tabs + View Mode + State Search/Selector -->
             <div id="mapTopBar"
                 class="w-full px-4 sm:px-6 py-3 border-b border-slate-800/90 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3">
-                <div id="layerPillsBar" class="flex flex-wrap items-center gap-1.5" role="tablist"
-                    aria-label="Sélecteur des couches Z">
-                    <button type="button" class="layer-tab-btn active" data-z="all" role="tab"
-                        aria-selected="true">Total</button>
-                    <button type="button" class="layer-tab-btn" data-z="1" role="tab" aria-selected="false">Z=1</button>
-                    <button type="button" class="layer-tab-btn" data-z="2" role="tab" aria-selected="false">Z=2</button>
-                    <button type="button" class="layer-tab-btn" data-z="3" role="tab" aria-selected="false">Z=3</button>
-                    <button type="button" class="layer-tab-btn" data-z="4" role="tab" aria-selected="false">Z=4</button>
-                    <button type="button" class="layer-tab-btn" data-z="5" role="tab" aria-selected="false">Z=5</button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="layerPillsBar" class="flex flex-wrap items-center gap-1.5" role="tablist"
+                        aria-label="Sélecteur des couches Z">
+                        <button type="button" class="layer-tab-btn active" data-z="all" role="tab"
+                            aria-selected="true">Total</button>
+                        <button type="button" class="layer-tab-btn" data-z="1" role="tab" aria-selected="false">Z=1</button>
+                        <button type="button" class="layer-tab-btn" data-z="2" role="tab" aria-selected="false">Z=2</button>
+                        <button type="button" class="layer-tab-btn" data-z="3" role="tab" aria-selected="false">Z=3</button>
+                        <button type="button" class="layer-tab-btn" data-z="4" role="tab" aria-selected="false">Z=4</button>
+                        <button type="button" class="layer-tab-btn" data-z="5" role="tab" aria-selected="false">Z=5</button>
+                    </div>
+                    <div id="densityModeBar" class="view-mode-group density-mode-group" role="group"
+                        aria-label="Densité de la carte">
+                        <button type="button" class="density-mode-btn active" data-density="canon86"
+                            aria-pressed="true">Canoniques (86)</button>
+                        <button type="button" class="density-mode-btn" data-density="extended198"
+                            aria-pressed="false">Étendu (198)</button>
+                    </div>
                 </div>
 
                 <div id="viewModeBar" class="view-mode-group" role="group" aria-label="Mode d'affichage de la carte">
@@ -408,11 +417,41 @@
             <div id="mapViewsGrid" class="map-views-grid">
                 <div id="chart-2d" class="map-2d-stage cursor-grab active:cursor-grabbing">
                     <div class="map-zoom-controls" role="group" aria-label="Contrôles de zoom de la carte 2D">
+                        <span id="zoomLevel2dBadge" class="map-zoom-level" aria-live="polite" title="Niveau de zoom 2D">100%</span>
                         <button id="zoomIn2dBtn" type="button" class="map-zoom-btn" title="Zoom avant">+</button>
                         <button id="zoomOut2dBtn" type="button" class="map-zoom-btn" title="Zoom arrière">&minus;</button>
                         <button id="zoomReset2dBtn" type="button" class="map-zoom-btn" title="Réinitialiser la vue">Réinit.</button>
                     </div>
                     <canvas id="canvas2d" aria-label="Carte 2D interactive Cartograffect (Z=0..5)"></canvas>
+                    <div id="mapLegend2d" class="map-legend-2d" aria-label="Légende de la carte 2D">
+                        <button id="mapLegend2dToggle" type="button" class="map-legend-2d__toggle"
+                            aria-expanded="true" aria-controls="mapLegend2dBody">
+                            <span class="map-legend-2d__title">Légende</span>
+                            <svg class="map-legend-2d__chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd"
+                                    d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <div id="mapLegend2dBody" class="map-legend-2d__body">
+                            <div class="map-legend-2d__section">
+                                <div class="map-legend-2d__kicker">Formes</div>
+                                <ul class="map-legend-2d__list">
+                                    <li><span class="map-legend-shape" aria-hidden="true">●</span><span>Canoniques entières (86)</span></li>
+                                    <li><span class="map-legend-shape" aria-hidden="true">◆</span><span>Dyadiques tangentielles</span></li>
+                                    <li><span class="map-legend-shape" aria-hidden="true">■</span><span>Radiales [½] (198)</span></li>
+                                </ul>
+                            </div>
+                            <div class="map-legend-2d__section">
+                                <div class="map-legend-2d__kicker">Couleurs</div>
+                                <ul class="map-legend-2d__list">
+                                    <li><span class="map-legend-swatch map-legend-swatch--teal" aria-hidden="true"></span><span>Bleu-sarcelle = liaison Q1 ↔ Q3 (congruence / controlatérales X·Y &gt; 0)</span></li>
+                                    <li><span class="map-legend-swatch map-legend-swatch--coral" aria-hidden="true"></span><span>Rouge-corail = liaison Q2 ↔ Q4 (compensation / controlatérales X·Y &lt; 0)</span></li>
+                                    <li><span class="map-legend-swatch map-legend-swatch--violet" aria-hidden="true"></span><span>Violet / Bleu = Axiales &amp; Opérateurs centraux</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="chart-3d" class="map-3d-stage hidden cursor-grab active:cursor-grabbing">
@@ -445,6 +484,12 @@
                     <span id="barOppositeDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
                     <span id="barOppositeText">Calme (+1, −1, Z=2)</span>
                 </button>
+                <span id="barTrajectoryChip"
+                    class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-950/70 border border-amber-500/40 text-amber-200 text-[11px] font-mono">
+                    <span id="barTrajectoryText"></span>
+                    <button id="barTrajectoryResetBtn" type="button" class="ml-1 underline font-semibold cursor-pointer"
+                        title="Réinitialiser la trajectoire">Réinit.</button>
+                </span>
             </div>
         </section>
 
@@ -525,6 +570,21 @@
                                 (−1,−7,5)</strong> : la même polarité négative envahit des couches temporelles de plus
                             en plus profondes.
                         </p>
+                        <div class="trajectory-actions pt-2 flex flex-wrap items-center gap-2" role="group"
+                            aria-label="Animations de trajectoires cliniques sur la carte 2D/3D">
+                            <button id="btnAnimSlowEscalation" type="button" class="trajectory-btn trajectory-btn--escalation">
+                                <span aria-hidden="true">▶</span>
+                                <span>Animer l'escalade lente (café gâté → Désespoir)</span>
+                            </button>
+                            <button id="btnAnimTraumaticBreach" type="button" class="trajectory-btn trajectory-btn--breach">
+                                <span aria-hidden="true">⚡</span>
+                                <span>Animer l'effraction traumatique</span>
+                            </button>
+                            <button id="btnResetTrajectory" type="button" class="trajectory-btn trajectory-btn--reset" disabled>
+                                <span aria-hidden="true">↺</span>
+                                <span>Réinitialiser la trajectoire</span>
+                            </button>
+                        </div>
                     </article>
 
                     <article class="rounded-3xl bg-cosmic-850 border border-pink-500/25 p-6 space-y-3">
@@ -596,7 +656,7 @@
                                 Instabilité des Axiales en Charge</div>
                             <p class="text-slate-300 leading-relaxed">En $Z=2$, les pôles axiaux négatifs en Charge
                                 (<em>Peur</em>, <em>Tristesse</em>) présentent une instabilité de transition vers les
-                                diagonales ($\chi > 0$), contrairement aux pôles positifs en Décharge (<em>Courage</em>,
+                                diagonales (indice d'asymétrie de transition $\chi > 0$), contrairement aux pôles positifs en Décharge (<em>Courage</em>,
                                 <em>Joie</em>).</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
@@ -767,11 +827,11 @@
             });
         }
     </script>
-    <script defer src="js/tableau1b_data.js?v=3.4.0"></script>
-    <script defer src="js/taxonomy_unified_explorer.js?v=3.4.0"></script>
+    <script defer src="js/tableau1b_data.js?v=3.5.0"></script>
+    <script defer src="js/taxonomy_unified_explorer.js?v=3.5.0"></script>
     <script src="js/compendium_payload.js"></script>
     <script src="command_palette.js"></script>
-    <script src="js/i18n.js?v=3.4.0"></script>
+    <script src="js/i18n.js?v=3.5.0"></script>
 </body>
 
 </html>

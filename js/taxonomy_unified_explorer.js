@@ -42,6 +42,7 @@
 
         const STATE = {
             layer: 'all', // 'all' (Total) | '1' | '2' | '3' | '4' | '5'
+            density: 'canon86', // 'canon86' | 'extended198'
             viewMode: '2d', // '2d' | '3d' | 'split'
             hoveredId: null,
             hoveredIds: [],
@@ -53,8 +54,62 @@
             raf3dId: null,
             lastAutoTs: 0,
             dropdownOpen: false,
-            dropdownActiveIdx: -1
+            dropdownActiveIdx: -1,
+            trajectory: {
+                active: false,
+                id: null,
+                stepIdx: -1,
+                segmentProgress: 1,
+                steps: [],
+                nodeIds: [],
+                color: '#be185d',
+                timerId: null,
+                rafId: null
+            }
         };
+
+        const CLINICAL_TRAJECTORIES = {
+            slow_escalation: {
+                id: 'slow_escalation',
+                title_fr: 'Escalade lente',
+                title_en: 'Slow escalation',
+                color: '#d97706',
+                stepMs: 1350,
+                steps: [
+                    { label: 'Surprise', from: null },
+                    { label: 'Dégoût', from: 'Surprise' },
+                    { label: 'Écœurement', from: 'Dégoût' },
+                    { label: 'Honte', from: 'Écœurement' },
+                    { label: 'Désespoir', from: 'Honte' }
+                ]
+            },
+            traumatic_breach: {
+                id: 'traumatic_breach',
+                title_fr: 'Effraction traumatique',
+                title_en: 'Traumatic breach',
+                color: '#e11d48',
+                stepMs: 900,
+                steps: [
+                    { label: 'Surprise', from: null },
+                    { label: 'Effroi', from: 'Surprise' },
+                    { label: 'Tourment', from: 'Effroi' },
+                    { label: 'Impuissance', from: 'Effroi', branch: true }
+                ]
+            }
+        };
+
+        function isCanonicalNode(n) {
+            return Boolean(n && (n.kind === 'CENTRE' || n.kind === 'CANON86'));
+        }
+
+        function isTrajectoryNode(n) {
+            return Boolean(n && STATE.trajectory.active && STATE.trajectory.nodeIds.includes(n.id));
+        }
+
+        function isVisibleInDensity(n) {
+            if (!n) return false;
+            return STATE.density === 'extended198' || isCanonicalNode(n) || isTrajectoryNode(n);
+        }
 
         function getNodeColor(n) {
             if (!n) return '#7c3aed';
@@ -68,7 +123,7 @@
         }
 
         function isVisibleInLayer(n) {
-            if (!n) return false;
+            if (!isVisibleInDensity(n)) return false;
             if (STATE.layer === 'all') return true;
             return String(n.z) === STATE.layer;
         }
@@ -130,15 +185,35 @@
                 btn.setAttribute('aria-selected', String(act));
             });
 
-            // Keep selected node inside visible layer when picking Z=1..5
-            if (STATE.layer !== 'all' && (!selectedNode || String(selectedNode.z) !== STATE.layer)) {
-                const atZ = dataset.nodes.filter((n) => String(n.z) === STATE.layer);
-                const pref = atZ.find((n) => n.kind !== 'CENTRE') || atZ[0];
+            // Keep selected node inside visible layer & density
+            if (!isVisibleInLayer(selectedNode)) {
+                const pool = dataset.nodes.filter(isVisibleInLayer);
+                const pref = pool.find((n) => n.kind !== 'CENTRE') || pool[0];
                 if (pref) selectedNode = pref;
             }
 
             updateBottomStatusBar();
             drawActiveViews();
+        }
+
+        function setDensityMode(mode, opts) {
+            const next = mode === 'extended198' ? 'extended198' : 'canon86';
+            STATE.density = next;
+            document.querySelectorAll('#densityModeBar .density-mode-btn').forEach((btn) => {
+                const act = btn.dataset.density === next;
+                btn.classList.toggle('active', act);
+                btn.setAttribute('aria-pressed', String(act));
+            });
+
+            if (next === 'canon86' && selectedNode && !isVisibleInDensity(selectedNode)) {
+                const fallback = (STATE.layer === 'all' ? findNodeByName('Colère') : null)
+                    || dataset.nodes.find((n) => isVisibleInLayer(n) && n.kind !== 'CENTRE')
+                    || dataset.nodes.find(isVisibleInLayer);
+                if (fallback) selectedNode = fallback;
+            }
+
+            updateBottomStatusBar();
+            if (!opts || !opts.skipRedraw) drawActiveViews();
         }
 
         function getFilteredSearchList(query) {
@@ -170,13 +245,14 @@
 
             const slice = items.slice(0, 198);
             slice.forEach((n, idx) => {
+                const glyph = (n.kind === 'CENTRE' || n.kind === 'CANON86') ? '●' : (n.kind === 'DYAD_T' ? '◆' : '■');
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.role = 'option';
                 btn.className = `state-search-option ${idx === STATE.dropdownActiveIdx ? 'active' : ''}`;
                 btn.innerHTML = `
                     <span class="inline-flex items-center gap-2 min-w-0">
-                        <span class="w-2 h-2 rounded-full shrink-0" style="background:${getNodeColor(n)}"></span>
+                        <span class="text-[10px] shrink-0" style="color:${getNodeColor(n)}" aria-hidden="true">${glyph}</span>
                         <span class="font-medium truncate">${n.label}</span>
                     </span>
                     <span class="text-[10px] font-mono text-slate-400 shrink-0">(${n.xFrac}, ${n.yFrac}, Z=${n.z}) ↔ ${n.partnerLabel}</span>
@@ -213,6 +289,36 @@
         }
 
         // ===================== BOTTOM SINGLE LINE =====================
+        function updateTrajectoryStatusChip() {
+            const chip = document.getElementById('barTrajectoryChip');
+            const textEl = document.getElementById('barTrajectoryText');
+            const resetBtn = document.getElementById('btnResetTrajectory');
+            const slowBtn = document.getElementById('btnAnimSlowEscalation');
+            const breachBtn = document.getElementById('btnAnimTraumaticBreach');
+
+            if (resetBtn) resetBtn.disabled = !STATE.trajectory.active;
+            if (slowBtn) slowBtn.classList.toggle('is-active', STATE.trajectory.active && STATE.trajectory.id === 'slow_escalation');
+            if (breachBtn) breachBtn.classList.toggle('is-active', STATE.trajectory.active && STATE.trajectory.id === 'traumatic_breach');
+
+            if (!chip || !textEl) return;
+            if (!STATE.trajectory.active || STATE.trajectory.stepIdx < 0) {
+                chip.classList.add('hidden');
+                textEl.textContent = '';
+                return;
+            }
+            const spec = CLINICAL_TRAJECTORIES[STATE.trajectory.id];
+            const en = isEn();
+            const title = spec ? (en ? spec.title_en : spec.title_fr) : '';
+            const cur = STATE.trajectory.steps[STATE.trajectory.stepIdx];
+            const total = STATE.trajectory.steps.length;
+            const stepWord = en ? 'Step' : 'Étape';
+            const n = cur ? cur.node : null;
+            textEl.textContent = n
+                ? `${title} · ${stepWord} ${STATE.trajectory.stepIdx + 1}/${total} : ${n.label} (${n.xFrac}, ${n.yFrac}, Z=${n.z})`
+                : `${title} · ${stepWord} ${STATE.trajectory.stepIdx + 1}/${total}`;
+            chip.classList.remove('hidden');
+        }
+
         function updateBottomStatusBar() {
             const selTextEl = document.getElementById('barSelectedText');
             const selDotEl = document.getElementById('barSelectedDot');
@@ -239,6 +345,7 @@
                     oppBtn.onclick = null;
                 }
             }
+            updateTrajectoryStatusChip();
         }
 
         // ===================== MARKER PRIMITIVE =====================
@@ -365,15 +472,27 @@
 
             // Reserve outer space so all external labels & axis titles fit cleanly around the outer diamond
             const isMobile = W < 640;
-            const padX = isMobile ? Math.max(54, W * 0.14) : Math.min(220, Math.max(175, W * 0.165));
+            const padX = isMobile ? Math.max(76, W * 0.20) : Math.min(220, Math.max(175, W * 0.165));
             const padY = isMobile ? Math.max(46, H * 0.09) : Math.min(54, Math.max(46, H * 0.068));
             const availR = Math.max(70, Math.min((W - padX * 2) * 0.5, (H - padY * 2) * 0.5));
             const baseScale = availR / maxR;
             const scale = baseScale * STATE.cam2d.zoom;
             const cx = W / 2 + STATE.cam2d.panX;
             const cy = H / 2 + STATE.cam2d.panY;
-            const to2D = (x, y) => [cx + x * scale, cy - y * scale];
+            // D4-invariant radial visual expansion of central core (Z=0..2) in Total mode (zero math coordinate mutation)
+            const mapVisualRadius = (r) => {
+                if (STATE.layer !== 'all' || r <= 0 || maxR <= 0) return r;
+                return maxR * Math.pow(r / maxR, 0.78);
+            };
+            const to2D = (x, y) => {
+                const r = Math.abs(x) + Math.abs(y);
+                if (STATE.layer !== 'all' || r === 0) return [cx + x * scale, cy - y * scale];
+                const factor = mapVisualRadius(r) / r;
+                return [cx + x * factor * scale, cy - y * factor * scale];
+            };
             const zBoost = Math.min(1.35, Math.pow(Math.max(1, STATE.cam2d.zoom), 0.3));
+            const zoomBadge = document.getElementById('zoomLevel2dBadge');
+            if (zoomBadge) zoomBadge.textContent = `${Math.round(STATE.cam2d.zoom * 100)}%`;
 
             // Uniform subtle paper tint inside the outer L1 diamond (NO quadrants)
             ctx.save();
@@ -470,6 +589,9 @@
                 ctx.restore();
             }
 
+            // Clinical trajectory animated arrows (§7.3)
+            drawTrajectoryOverlay2D(ctx, to2D);
+
             // Draw nodes
             STATE.screenPts2d = [];
             const drawOrder = [...visibleNodes].sort((a, b) => {
@@ -543,6 +665,7 @@
             const leftOuter = [];
             const ringCorridors = new Map();
             const fScale = isMobile ? 0.78 : 1.0;
+            const showSecondarySublabels = STATE.cam2d.zoom >= 1.30;
 
             for (const [, arr] of coordGroups) {
                 arr.sort((a, b) => a.z - b.z);
@@ -572,16 +695,19 @@
                             { text: `${arr[4].label} · ${arr[5].label}`, nodes: [arr[4], arr[5]] }
                         ]
                         : [{ text: rep.label, nodes: [rep] }];
-                    const fs = (arr.length > 1 ? 6.8 : 10.5) * fScale * zBoost;
+                    const fs = (arr.length > 1 ? 7.0 : 10.5) * fScale * zBoost;
                     placedLabels.push({
                         lines, arr, keyRole, keyNode, rep,
-                        sx, sy, tx: sx, ty: arr.length > 1 ? sy : sy + 16,
-                        align: 'center', fs, leader: false
+                        sx, sy, tx: sx, ty: arr.length > 1 ? sy + 24 : sy + 16,
+                        align: 'center', fs, leader: false, isCentralBlock: arr.length > 1
                     });
                     continue;
                 }
 
-                const lines = arr.map((a) => ({ text: a.label, nodes: [a] }));
+                const visibleLinesArr = (arr.length > 1 && !showSecondarySublabels && !keyRole)
+                    ? arr.filter((a, idx) => idx === 0 || isTrajectoryNode(a))
+                    : arr;
+                const lines = visibleLinesArr.map((a) => ({ text: a.label, nodes: [a] }));
                 const isOuter = Math.abs(l1 - maxR) < 0.05;
 
                 if (isOuter) {
@@ -661,16 +787,17 @@
                         } else {
                             placedLabels.push({
                                 lines, arr, keyRole, keyNode, rep,
-                                sx, sy, tx: sx, ty: sy + 16,
-                                align: 'center', fs: 7.2 * fScale * zBoost, leader: false
+                                sx, sy, tx: sx, ty: sy + (lines.length > 1 ? 18 : 15),
+                                align: 'center', fs: 7.4 * fScale * zBoost, leader: false
                             });
                         }
                     } else if (l1 === 2) {
                         const top = rep.y > 0;
+                        const offset = lines.length > 1 ? (top ? -16 : 17) : (top ? -12 : 13);
                         placedLabels.push({
                             lines, arr, keyRole, keyNode, rep,
-                            sx, sy, tx: sx, ty: sy + (top ? -3 : 8),
-                            align: 'center', fs: 7.3 * fScale * zBoost, leader: false
+                            sx, sy, tx: sx, ty: sy + offset,
+                            align: 'center', fs: 7.5 * fScale * zBoost, leader: false
                         });
                     } else if (l1 === 3) {
                         const top = rep.y > 0;
@@ -707,14 +834,16 @@
 
             resolve1D(rightOuter, outerMinGap, oMinY, oMaxY);
             resolve1D(leftOuter, outerMinGap, oMinY, oMaxY);
+            const outerOff = isMobile ? 12 : 22;
+            const outerMinOff = isMobile ? 10 : 18;
             for (const it of rightOuter) {
                 const contourX = cx + Math.max(0, maxR * scale - Math.abs(it.ty - cy));
-                it.tx = Math.max(it.sx + 18, contourX + 22);
+                it.tx = Math.max(it.sx + outerMinOff, contourX + outerOff);
                 placedLabels.push(it);
             }
             for (const it of leftOuter) {
                 const contourX = cx - Math.max(0, maxR * scale - Math.abs(it.ty - cy));
-                it.tx = Math.min(it.sx - 18, contourX - 22);
+                it.tx = Math.min(it.sx - outerMinOff, contourX - outerOff);
                 placedLabels.push(it);
             }
 
@@ -722,7 +851,7 @@
             for (const [k, items] of ringCorridors) {
                 const [l1Str, side, qy] = k.split('_');
                 const l1 = Number(l1Str);
-                const rPx = l1 * scale;
+                const rPx = mapVisualRadius(l1) * scale;
                 const minY = qy === 'T' ? cy - rPx + 10 : cy + 16;
                 const maxY = qy === 'T' ? cy - 26 : cy + rPx - 10;
                 const gap = l1 === 6
@@ -816,7 +945,7 @@
             // Draw all regular (non-highlighted) labels with crisp #ffffff halo
             for (const item of placedLabels) {
                 if (item.keyRole) continue;
-                const lineStep = item.fs * 1.08;
+                const lineStep = item.isCentralBlock ? item.fs * 1.28 : item.fs * 1.08;
                 const startY = item.ty - ((item.lines.length - 1) * lineStep) / 2;
                 item.lines.forEach((ln, idx) => {
                     const node = ln.nodes[0];
@@ -894,9 +1023,286 @@
             }
         }
 
+        // ===================== TRAJECTORY ANIMATION ENGINE (§7.3) =====================
+        function drawArrowHead(ctx, tipX, tipY, angle, size, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(tipX, tipY);
+            ctx.lineTo(tipX - size * Math.cos(angle - Math.PI / 6.5), tipY - size * Math.sin(angle - Math.PI / 6.5));
+            ctx.lineTo(tipX - size * Math.cos(angle + Math.PI / 6.5), tipY - size * Math.sin(angle + Math.PI / 6.5));
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawTrajectoryOverlay2D(ctx, to2D) {
+            const tr = STATE.trajectory;
+            if (!tr.active || tr.stepIdx < 0 || !tr.steps.length) return;
+            const en = isEn();
+            const activeSteps = tr.steps.slice(0, tr.stepIdx + 1);
+            const byLabelStep = new Map();
+            tr.steps.forEach((st, idx) => {
+                if (st.node) byLabelStep.set(st.label, { st, idx });
+            });
+
+            // Draw directed arrows up to current step
+            for (let i = 0; i < activeSteps.length; i++) {
+                const st = activeSteps[i];
+                if (!st.from || !st.node) continue;
+                const parentEntry = byLabelStep.get(st.from);
+                const fromNode = parentEntry ? parentEntry.st.node : null;
+                if (!fromNode) continue;
+                const [x1, y1] = to2D(fromNode.x, fromNode.y);
+                const [x2, y2] = to2D(st.node.x, st.node.y);
+                const prog = i === tr.stepIdx ? tr.segmentProgress : 1;
+                const dx = x2 - x1;
+                const dy = y2 - y1;
+                const len = Math.hypot(dx, dy);
+
+                if (len < 2) {
+                    // Co-located vertical escalation in 2D (e.g. Dégoût Z=2 -> Écœurement Z=3)
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(x2, y2, 11 + 5 * prog, 0, Math.PI * 2);
+                    ctx.strokeStyle = tr.color;
+                    ctx.lineWidth = 2.2;
+                    ctx.setLineDash([3, 3]);
+                    ctx.stroke();
+                    ctx.restore();
+                    drawHaloText(
+                        ctx,
+                        `↑ Z=${st.node.z}`,
+                        x2 + 16,
+                        y2 - 12,
+                        '700 9.5px "JetBrains Mono", monospace',
+                        tr.color,
+                        'left',
+                        'middle',
+                        4
+                    );
+                    continue;
+                }
+
+                const ux = dx / len;
+                const uy = dy / len;
+                const startX = x1 + ux * 9;
+                const startY = y1 + uy * 9;
+                const targetLen = Math.max(0, len - 18) * prog;
+                const endX = startX + ux * targetLen;
+                const endY = startY + uy * targetLen;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.strokeStyle = tr.color;
+                ctx.lineWidth = st.branch ? 2.4 : 2.8;
+                if (st.branch) ctx.setLineDash([6, 4]);
+                ctx.stroke();
+                ctx.restore();
+
+                if (prog > 0.18) {
+                    drawArrowHead(ctx, endX, endY, Math.atan2(dy, dx), 9, tr.color);
+                }
+            }
+
+            // Draw numbered step badges on visited trajectory nodes
+            for (let i = 0; i < activeSteps.length; i++) {
+                const st = activeSteps[i];
+                if (!st.node) continue;
+                const [sx, sy] = to2D(st.node.x, st.node.y);
+                const isCur = i === tr.stepIdx;
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(sx, sy, isCur ? 14 : 10, 0, Math.PI * 2);
+                ctx.strokeStyle = tr.color;
+                ctx.lineWidth = isCur ? 2.6 : 1.6;
+                ctx.stroke();
+                ctx.restore();
+
+                const bx = sx - 11;
+                const by = sy - 11 - (st.node.z === 3 && st.from === 'Dégoût' ? 10 : 0);
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(bx, by, 7.5, 0, Math.PI * 2);
+                ctx.fillStyle = tr.color;
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+                ctx.restore();
+                drawHaloText(ctx, String(i + 1), bx, by + 0.5, '700 8.5px "JetBrains Mono", monospace', '#ffffff', 'center', 'middle', 0);
+            }
+
+            const spec = CLINICAL_TRAJECTORIES[tr.id];
+            if (spec) {
+                const cur = activeSteps[activeSteps.length - 1];
+                const title = en ? spec.title_en : spec.title_fr;
+                const lbl = cur && cur.node
+                    ? `${title} · ${tr.stepIdx + 1}/${tr.steps.length} : ${cur.node.label} (Z=${cur.node.z})`
+                    : title;
+                drawHaloText(ctx, lbl, 14, 18, '700 11px "Inter", system-ui, sans-serif', tr.color, 'left', 'middle', 4);
+            }
+        }
+
+        function drawTrajectoryOverlay3D(ctx, W, H) {
+            const tr = STATE.trajectory;
+            if (!tr.active || tr.stepIdx < 0 || !tr.steps.length) return;
+            const activeSteps = tr.steps.slice(0, tr.stepIdx + 1);
+            const byLabelStep = new Map();
+            tr.steps.forEach((st, idx) => {
+                if (st.node) byLabelStep.set(st.label, { st, idx });
+            });
+
+            for (let i = 0; i < activeSteps.length; i++) {
+                const st = activeSteps[i];
+                if (!st.from || !st.node) continue;
+                const parentEntry = byLabelStep.get(st.from);
+                const fromNode = parentEntry ? parentEntry.st.node : null;
+                if (!fromNode) continue;
+                const p1 = project3DPoint(fromNode.x, fromNode.y, fromNode.z, W, H);
+                const p2 = project3DPoint(st.node.x, st.node.y, st.node.z, W, H);
+                const prog = i === tr.stepIdx ? tr.segmentProgress : 1;
+                const dx = p2.sx - p1.sx;
+                const dy = p2.sy - p1.sy;
+                const len = Math.hypot(dx, dy);
+                if (len < 2) continue;
+
+                const ux = dx / len;
+                const uy = dy / len;
+                const sx = p1.sx + ux * 7;
+                const sy = p1.sy + uy * 7;
+                const ex = sx + ux * Math.max(0, len - 14) * prog;
+                const ey = sy + uy * Math.max(0, len - 14) * prog;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(sx, sy);
+                ctx.lineTo(ex, ey);
+                ctx.strokeStyle = tr.color;
+                ctx.lineWidth = 2.6;
+                if (st.branch) ctx.setLineDash([5, 4]);
+                ctx.stroke();
+                ctx.restore();
+
+                if (prog > 0.18) {
+                    drawArrowHead(ctx, ex, ey, Math.atan2(dy, dx), 8.5, tr.color);
+                }
+            }
+        }
+
+        function stopTrajectoryTimers() {
+            if (STATE.trajectory.timerId !== null) {
+                clearTimeout(STATE.trajectory.timerId);
+                STATE.trajectory.timerId = null;
+            }
+            if (STATE.trajectory.rafId !== null) {
+                cancelAnimationFrame(STATE.trajectory.rafId);
+                STATE.trajectory.rafId = null;
+            }
+        }
+
+        function resetClinicalTrajectory() {
+            stopTrajectoryTimers();
+            STATE.trajectory.active = false;
+            STATE.trajectory.id = null;
+            STATE.trajectory.stepIdx = -1;
+            STATE.trajectory.segmentProgress = 1;
+            STATE.trajectory.steps = [];
+            STATE.trajectory.nodeIds = [];
+            if (STATE.density === 'canon86' && selectedNode && !isVisibleInDensity(selectedNode)) {
+                selectedNode = findNodeByName('Colère') || dataset.nodes[0];
+            }
+            updateBottomStatusBar();
+            drawActiveViews();
+        }
+
+        function startClinicalTrajectory(trajId) {
+            const spec = CLINICAL_TRAJECTORIES[trajId];
+            if (!spec) return;
+            stopTrajectoryTimers();
+
+            const steps = spec.steps.map((s) => ({
+                ...s,
+                node: findNodeByName(s.label)
+            })).filter((s) => Boolean(s.node));
+            if (!steps.length) return;
+
+            STATE.trajectory = {
+                active: true,
+                id: spec.id,
+                stepIdx: 0,
+                segmentProgress: 1,
+                steps,
+                nodeIds: steps.map((s) => s.node.id),
+                color: spec.color,
+                timerId: null,
+                rafId: null
+            };
+
+            STATE.layer = 'all';
+            STATE.cam2d = { zoom: 1.0, panX: 0, panY: 0 };
+            document.querySelectorAll('#layerPillsBar .layer-tab-btn').forEach((btn) => {
+                const act = btn.dataset.z === 'all';
+                btn.classList.toggle('active', act);
+                btn.setAttribute('aria-selected', String(act));
+            });
+
+            const mapEl = document.getElementById('carte-interactive');
+            if (mapEl) mapEl.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+
+            const reduced = prefersReducedMotion();
+            if (reduced) {
+                STATE.trajectory.stepIdx = steps.length - 1;
+                STATE.trajectory.segmentProgress = 1;
+                handleEmotionSelect(steps[steps.length - 1].node, { fromTrajectory: true });
+                return;
+            }
+
+            const runStep = (idx) => {
+                if (!STATE.trajectory.active || idx >= steps.length) return;
+                STATE.trajectory.stepIdx = idx;
+                STATE.trajectory.segmentProgress = idx === 0 ? 1 : 0;
+                handleEmotionSelect(steps[idx].node, { fromTrajectory: true });
+
+                if (idx > 0) {
+                    const animStart = performance.now();
+                    const animDur = 420;
+                    const tickAnim = (now) => {
+                        if (!STATE.trajectory.active || STATE.trajectory.stepIdx !== idx) return;
+                        const p = Math.min(1, (now - animStart) / animDur);
+                        STATE.trajectory.segmentProgress = 1 - Math.pow(1 - p, 2);
+                        drawActiveViews();
+                        if (p < 1) {
+                            STATE.trajectory.rafId = requestAnimationFrame(tickAnim);
+                        } else {
+                            STATE.trajectory.rafId = null;
+                        }
+                    };
+                    STATE.trajectory.rafId = requestAnimationFrame(tickAnim);
+                }
+
+                if (idx + 1 < steps.length) {
+                    STATE.trajectory.timerId = setTimeout(() => runStep(idx + 1), spec.stepMs);
+                } else {
+                    STATE.trajectory.timerId = null;
+                }
+            };
+
+            runStep(0);
+        }
+
         // ===================== SELECTION SYNC =====================
-        function handleEmotionSelect(em) {
+        function handleEmotionSelect(em, opts) {
             if (!em) return;
+            const fromTrajectory = Boolean(opts && opts.fromTrajectory);
+            if (!fromTrajectory && STATE.trajectory.timerId !== null) {
+                stopTrajectoryTimers();
+            }
+            if (!fromTrajectory && STATE.density === 'canon86' && !isCanonicalNode(em) && !isTrajectoryNode(em)) {
+                setDensityMode('extended198', { skipRedraw: true });
+            }
             selectedNode = em;
             const searchInput = document.getElementById('emotionSearchInput');
             if (searchInput && document.activeElement !== searchInput) {
@@ -1072,10 +1478,10 @@
 
             const sel = selectedNode;
             const ant = sel ? dataset.nodes[sel.partnerId] : null;
-            const visibleEntries = dataset.nodes.filter((n) => !isolated || n.z === activeZNum);
+            const visibleEntries = dataset.nodes.filter((n) => isVisibleInDensity(n) && (!isolated || n.z === activeZNum));
 
             // Connecting chord between selected state and its exact opposite
-            if (sel && ant && sel.kind !== 'CENTRE' && ant.id !== sel.id && (!isolated || sel.z === activeZNum)) {
+            if (sel && ant && sel.kind !== 'CENTRE' && ant.id !== sel.id && isVisibleInDensity(sel) && isVisibleInDensity(ant) && (!isolated || sel.z === activeZNum)) {
                 const pSel = project3DPoint(sel.x, sel.y, sel.z, W, H);
                 const pAnt = project3DPoint(ant.x, ant.y, ant.z, W, H);
                 ctx.save();
@@ -1088,6 +1494,9 @@
                 ctx.stroke();
                 ctx.restore();
             }
+
+            // Clinical trajectory overlay 3D (§7.3)
+            drawTrajectoryOverlay3D(ctx, W, H);
 
             // Project and depth-sort visible nodes (Painter's Algorithm)
             const projected = visibleEntries.map((n) => ({ n, ...project3DPoint(n.x, n.y, n.z, W, H) }));
@@ -1466,10 +1875,37 @@
             });
         }
 
-        // Layer buttons bindings
+        // Layer & density buttons bindings
         document.querySelectorAll('#layerPillsBar .layer-tab-btn').forEach((btn) => {
             btn.addEventListener('click', () => setLayerFilter(btn.dataset.z));
         });
+        document.querySelectorAll('#densityModeBar .density-mode-btn').forEach((btn) => {
+            btn.addEventListener('click', () => setDensityMode(btn.dataset.density));
+        });
+
+        // Collapsible 2D legend bindings
+        const legendBox = document.getElementById('mapLegend2d');
+        const legendToggleBtn = document.getElementById('mapLegend2dToggle');
+        if (legendBox && legendToggleBtn) {
+            if (window.innerWidth < 640) {
+                legendBox.classList.add('is-collapsed');
+                legendToggleBtn.setAttribute('aria-expanded', 'false');
+            }
+            ['mousedown', 'pointerdown', 'wheel', 'dblclick'].forEach((evtName) => {
+                legendBox.addEventListener(evtName, (e) => e.stopPropagation());
+            });
+            legendToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const collapsed = legendBox.classList.toggle('is-collapsed');
+                legendToggleBtn.setAttribute('aria-expanded', String(!collapsed));
+            });
+        }
+
+        // Clinical trajectory buttons (§7.3) & bottom bar reset
+        document.getElementById('btnAnimSlowEscalation')?.addEventListener('click', () => startClinicalTrajectory('slow_escalation'));
+        document.getElementById('btnAnimTraumaticBreach')?.addEventListener('click', () => startClinicalTrajectory('traumatic_breach'));
+        document.getElementById('btnResetTrajectory')?.addEventListener('click', resetClinicalTrajectory);
+        document.getElementById('barTrajectoryResetBtn')?.addEventListener('click', resetClinicalTrajectory);
 
         // Search & dropdown selector bindings
         const searchInput = document.getElementById('emotionSearchInput');

@@ -4,7 +4,7 @@
  * License: AGPL-3.0-or-later
  */
 
-const CACHE_NAME = 'cartograffect-v3.5.0-light';
+const CACHE_NAME = 'cartograffect-v3.6.0-light';
 
 const PRECACHE_ASSETS = [
   './',
