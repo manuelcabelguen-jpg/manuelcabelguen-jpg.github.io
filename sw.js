@@ -4,7 +4,7 @@
  * License: AGPL-3.0-or-later
  */
 
-const CACHE_NAME = 'cartograffect-v3.4.0-light';
+const CACHE_NAME = 'cartograffect-v3.5.0-light';
 
 const PRECACHE_ASSETS = [
   './',
@@ -19,7 +19,14 @@ const PRECACHE_ASSETS = [
   './assets/styles.min.css',
   './style.css',
   './css/syntheses.css',
+  './css/origines.css',
   './script.js',
+  './js/origines/originesData.js',
+  './js/origines/AuthorPortraitCard.js',
+  './js/origines/StoneThoughtExperiment.js',
+  './js/origines/CoffeeLoopSimulator.js',
+  './js/origines/CartesianBayesianCards.js',
+  './js/origines/OriginsSection.js',
   './js/syntheses.js',
   './js/compendium_payload.js',
   './js/i18n.js',
