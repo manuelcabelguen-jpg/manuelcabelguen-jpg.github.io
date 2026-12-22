@@ -289,10 +289,10 @@ root.SCIENTIFIC_CORPUS = [
         "title": "The Lean 4 theorem prover and programming language",
         "ref": "Dans A. Platzer & G. Sutcliffe (Éds.), Automated Deduction - CADE 28 (p. 625-635). Springer.",
         "doi": "https://doi.org/10.1007/978-3-030-79876-5_37",
-        "apport": "Présente l'assistant de preuve constructive Lean 4 utilisé dans l'annexe formelle ouverte sur GitHub pour vérifier mécaniquement la cohérence interne des axiomes.",
+        "apport": "Présente l'assistant de preuve Lean 4 utilisé dans l'annexe formelle ouverte sur GitHub pour vérifier mécaniquement la cohérence interne des axiomes.",
         "theme": "Inférence Active",
         "year": 2021,
-        "bibtex": "@inproceedings{demoura2021the,\n  author    = {de Moura, L., and Ullrich, S.},\n  title     = {The Lean 4 theorem prover and programming language},\n  booktitle = {Automated Deduction - CADE 28},\n  year      = {2021},\n  doi       = {10.1007/978-3-030-79876-5_37},\n  note      = {Fondement Cartograffect: Présente l'assistant de preuve constructive Lean 4 utilisé dans l'annexe formelle ouverte sur GitHub pour vérifier mécaniquement la cohérence interne des axiomes.}\n}"
+        "bibtex": "@inproceedings{demoura2021the,\n  author    = {de Moura, L., and Ullrich, S.},\n  title     = {The Lean 4 theorem prover and programming language},\n  booktitle = {Automated Deduction - CADE 28},\n  year      = {2021},\n  doi       = {10.1007/978-3-030-79876-5_37},\n  note      = {Fondement Cartograffect: Présente l'assistant de preuve Lean 4 utilisé dans l'annexe formelle ouverte sur GitHub pour vérifier mécaniquement la cohérence interne des axiomes.}\n}"
     },
     {
         "id": "dukes2021the",

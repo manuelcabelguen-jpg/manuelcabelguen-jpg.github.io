@@ -1,10 +1,16 @@
 /**
  * CARTOGRAFFECT : Service Worker (PWA & Offline Scientific Archive)
- * Version: v3.14.0-sober
+ * version_modele    : 3.0.0 (noyau théorique & compendium formel Lean 4 — data/site-payload.json)
+ * version_interface : 3.14.0-sober (release d'interface web & cache PWA, indépendante de version_modele)
  * License: AGPL-3.0-or-later
  */
 
-const CACHE_NAME = 'cartograffect-v3.14.0-sober';
+const SW_VERSION = Object.freeze({
+  version_modele: '3.0.0',
+  version_interface: '3.14.0-sober'
+});
+
+const CACHE_NAME = `cartograffect-v${SW_VERSION.version_interface}`;
 
 const PRECACHE_ASSETS = [
   './',
