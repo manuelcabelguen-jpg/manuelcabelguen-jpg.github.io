@@ -67,7 +67,7 @@
                                     <text x="306" y="102" font-size="16" font-weight="800" fill="#92400e" text-anchor="middle" class="svg-mono">Δ</text>
                                     <text x="306" y="132" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">03 · COLLISION</text>
                                     <text x="306" y="152" font-size="14" font-weight="700" fill="#151b26" text-anchor="middle" class="svg-serif">Écart de prédiction</text>
-                                    <text x="306" y="172" font-size="10.2" fill="#475569" text-anchor="middle">Surprise (Z = 1)</text>
+                                    <text x="306" y="172" font-size="10.2" fill="#475569" text-anchor="middle">Signal de surprise</text>
                                     <text x="306" y="187" font-size="10.2" fill="#475569" text-anchor="middle">Seuil de saillance franchi</text>
 
                                     <!-- Flèches bifurcation 3 -> 4a / 4b -->
@@ -76,26 +76,27 @@
 
                                     <!-- Bloc 4a : Inférence active -->
                                     <rect x="432" y="24" width="192" height="90" rx="10" fill="#eef1f7" stroke="#2b3a67" stroke-width="1.6"/>
-                                    <text x="444" y="44" font-size="9.8" font-weight="700" fill="#2b3a67">04A · INFÉRENCE ACTIVE (+Y)</text>
+                                    <text x="444" y="44" font-size="9.8" font-weight="700" fill="#2b3a67">04A · INFÉRENCE ACTIVE</text>
                                     <text x="444" y="65" font-size="13.5" font-weight="700" fill="#151b26" class="svg-serif">Ajouter du sucre</text>
                                     <text x="444" y="83" font-size="10.2" fill="#475569">Modifier le monde extérieur</text>
-                                    <text x="444" y="98" font-size="10.2" fill="#2b3a67" font-weight="600">Contrôle primaire → Axe Y</text>
+                                    <text x="444" y="98" font-size="10.2" fill="#2b3a67" font-weight="600">Voie du contrôle primaire</text>
 
                                     <!-- Bloc 4b : Inférence perceptive -->
                                     <rect x="432" y="144" width="192" height="90" rx="10" fill="#eef6f2" stroke="#1f6f54" stroke-width="1.6"/>
-                                    <text x="444" y="164" font-size="9.8" font-weight="700" fill="#1f6f54">04B · INFÉRENCE PERCEPTIVE (+X)</text>
+                                    <text x="444" y="164" font-size="9.8" font-weight="700" fill="#1f6f54">04B · INFÉRENCE PERCEPTIVE</text>
                                     <text x="444" y="185" font-size="13.5" font-weight="700" fill="#151b26" class="svg-serif">Réviser son attente</text>
                                     <text x="444" y="203" font-size="10.2" fill="#475569">Apprécier ou intégrer l’amertume</text>
-                                    <text x="444" y="218" font-size="10.2" fill="#1f6f54" font-weight="600">Contrôle secondaire → Axe X</text>
+                                    <text x="444" y="218" font-size="10.2" fill="#1f6f54" font-weight="600">Voie du contrôle secondaire</text>
 
                                     <!-- Retour à l'équilibre -->
-                                    <text x="320" y="254" font-size="10" fill="#64748b" text-anchor="middle" class="svg-mono">Résorption de l’écart → retour vers l’équilibre homéostatique (Z = 0)</text>
+                                    <text x="320" y="254" font-size="10" fill="#64748b" text-anchor="middle" class="svg-mono">Résorption de l’écart → retour vers l’équilibre homéostatique</text>
                                 </svg>
                             </div>
                         </div>
                         <figcaption class="editorial-figure__caption">
                             <span class="editorial-figure__title">Boucle prédictive élémentaire : l’écart gustatif du café amer</span>
-                            <span class="editorial-figure__epistemic">Visualise en 4 opérations discrètes comment un même écart ordinaire se résout par l’action sur le monde (Y) ou par la révision de l’attente interne (X).</span>
+                            <span class="editorial-figure__epistemic">Visualise en 4 opérations discrètes comment un même écart ordinaire se résout par l’action sur le monde ou par la révision de l’attente interne.</span>
+                            <span class="editorial-figure__credit"><a href="#palier-8-cartograffect">Poursuivre vers la synthèse géométrique (Palier 8) &rarr;</a></span>
                         </figcaption>
                     </figure>
 

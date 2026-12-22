@@ -1285,7 +1285,8 @@
         "Vérification Formelle": "Formal Verification",
         "Dépôt public": "Public repository",
         "Base historique des études transculturelles ultérieures (Ekman, 1972 ; FACS) ; sa limite est de figer des catégories discrètes sans décrire les transitions ni la profondeur conceptuelle.": "Historical foundation of later cross-cultural studies (Ekman, 1972; FACS); its limit is freezing discrete categories without capturing transitions or conceptual depth.",
-        "Visualise en 4 opérations discrètes comment un même écart ordinaire se résout par l'action sur le monde (Y) ou par la révision de l'attente interne (X).": "Illustrates in 4 discrete steps how a single everyday discrepancy resolves via action on the world (Y) or revision of internal expectation (X).",
+        "Visualise en 4 opérations discrètes comment un même écart ordinaire se résout par l'action sur le monde ou par la révision de l'attente interne.": "Illustrates in 4 discrete steps how a single everyday discrepancy resolves via action on the world or revision of internal expectation.",
+        "Poursuivre vers la synthèse géométrique (Palier 8) →": "Continue to the geometric synthesis (Step 8) →",
 
         // Fusion du parcours épistémologique & bibliographie unifiée APA 7 (v3.12.0)
         "Continuité du vivant & enjeu décisionnel": "Continuity of Life & Decision-Making Stakes",
@@ -1564,15 +1565,16 @@
         "reçue par les papilles": "received by taste buds",
         "03 · COLLISION": "03 · COLLISION",
         "Écart de prédiction": "Prediction error",
+        "Signal de surprise": "Surprise signal",
         "Seuil de saillance franchi": "Salience threshold crossed",
-        "04A · INFÉRENCE ACTIVE (+Y)": "04A · ACTIVE INFERENCE (+Y)",
+        "04A · INFÉRENCE ACTIVE": "04A · ACTIVE INFERENCE",
         "Ajouter du sucre": "Add sugar",
-        "Contrôle primaire → Axe Y": "Primary control → Y Axis",
-        "04B · INFÉRENCE PERCEPTIVE (+X)": "04B · PERCEPTUAL INFERENCE (+X)",
+        "Voie du contrôle primaire": "Primary control pathway",
+        "04B · INFÉRENCE PERCEPTIVE": "04B · PERCEPTUAL INFERENCE",
         "Réviser son attente": "Revise expectation",
         "Apprécier ou intégrer l'amertume": "Accept or integrate bitterness",
-        "Contrôle secondaire → Axe X": "Secondary control → X Axis",
-        "Résorption de l'écart → retour vers l'équilibre homéostatique (Z = 0)": "Error resolution → return to homeostatic baseline (Z = 0)",
+        "Voie du contrôle secondaire": "Secondary control pathway",
+        "Résorption de l'écart → retour vers l'équilibre homéostatique": "Error resolution → return to homeostatic baseline",
 
         // Sobriété fonctionnelle (v3.11.0)
         "5 prédictions falsifiables": "5 falsifiable predictions",
