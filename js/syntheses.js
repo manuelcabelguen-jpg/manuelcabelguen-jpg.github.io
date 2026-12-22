@@ -1,5 +1,5 @@
 /**
- * CARTOGRAFFECT — Moteur interactif des synthèses scientifiques (v3.0.0)
+ * CARTOGRAFFECT : Moteur interactif des synthèses scientifiques (v3.0.0)
  * Pilote :
  *   1. Présentation théorique (8 planches, vue grille, notes, boussole L1 Z=2 interactive, PDF/Print)
  *   2. 4 Planches schématiques annotées (filtres, repères cliquables, sélecteur Rolls/antagonistes, Lightbox)
@@ -165,7 +165,7 @@
         sum_1_title: '1. Présentation théorique (8 planches)',
         sum_1_sub: 'Exposé formel, couronne interactive Z=2 et export PDF',
         sum_2_title: '2. Planches schématiques (4 figures)',
-        sum_2_sub: 'Planches annotées du circuit, de la couronne L₁, de la dynamique verticale et du statut V1–V3',
+        sum_2_sub: 'Planches annotées du circuit, de la couronne L₁, de la dynamique verticale et du statut V1-V3',
         tab_deck: '1. Présentation (8 planches)',
         tab_info: '2. Planches schématiques (4)',
         view_all: 'Tout afficher',
@@ -189,7 +189,7 @@
       sum_1_title: '1. Theoretical Presentation (8 plates)',
       sum_1_sub: 'Formal exposition, interactive Z=2 crown, and printable PDF export',
       sum_2_title: '2. Schematic Plates (4 figures)',
-      sum_2_sub: 'Annotated plates covering the circuit, L₁ crown, vertical dynamics, and V1–V3 epistemic status',
+      sum_2_sub: 'Annotated plates covering the circuit, L₁ crown, vertical dynamics, and V1-V3 epistemic status',
       tab_deck: '1. Presentation (8 plates)',
       tab_info: '2. Schematic Plates (4)',
       view_all: 'Show all',
@@ -217,13 +217,13 @@
           title: 'CARTOGRAFFECT : architecture hiérarchique et dimensionnelle de l’expérience affective',
           lead: 'Modélisation formelle articulant écart de prédiction, allocation attentionnelle sous contrainte budgétaire et stratification hiérarchique des processus affectifs.',
           points: [
-            'Auteur : Manuel Cabelguen, Ph. D. (psychologue clinicien, chercheur indépendant, Québec) · Dépôt OPIC n° 1233199.',
-            `Noyau canonique : ${p.canonicalStates} états (Z ∈ {0, 1, 2}), profondeur continue Z ∈ [0, 5] et ${p.predictions} prédictions empiriques P1–P5.`,
+            'Auteur : Manuel Cabelguen, Ph. D. (psychologue clinicien, chercheur indépendant, Québec).',
+            `Noyau canonique : ${p.canonicalStates} états (Z ∈ {0, 1, 2}), profondeur continue Z ∈ [0, 5] et ${p.predictions} prédictions empiriques P1-P5.`,
             `Statut épistémique : cohérence formelle V1 vérifiée sous ${p.prover} ${p.proverVer} (${p.theorems} th., ${p.sorry} sorry), cadre théorique V2, sans donnée clinique à ce stade.`
           ],
-          img: 'assets/illustrations/01-boussole-interieure.jpg?v=3.1',
-          caption: 'Figure schématique · Boussole architecturale en losanges de Manhattan imbriqués.',
-          notes: 'Cette première planche pose le périmètre scientifique exact : Cartograffect est un cadre théorique formalisé et heuristique, non un outil diagnostique.'
+          img: 'assets/diagrams/boussole-interieure.svg',
+          caption: 'Figure schématique · Boussole vectorielle en losanges de Manhattan imbriqués (Z=2..5).',
+          notes: 'Cette première planche pose le périmètre scientifique : cadre théorique formalisé.'
         },
         {
           num: '02',
@@ -235,8 +235,8 @@
             'René Descartes (1649) : temporiser l’activation somatique afin d’orienter la réponse adaptative.',
             'Inférence active (Friston, 2010) : formulation variationnelle de la minimisation de l’énergie libre.'
           ],
-          img: 'assets/illustrations/02-origines-spinoza-descartes.jpg?v=3.1',
-          caption: 'Figure schématique · De l’optique géométrique des affects (Spinoza) à la régulation somatique (Descartes).',
+          img: 'assets/diagrams/origines-spinoza-descartes.svg',
+          caption: 'Filiation conceptuelle de Spinoza (1677) et Descartes (1649) vers l’inférence active (Friston, 2010).',
           notes: 'Souligner la continuité entre intuition philosophique classique et modélisation moderne par erreur de prédiction.'
         },
         {
@@ -249,8 +249,8 @@
             '2. Émotion (Z=2) : sélection d’une politique sur la couronne canonique au-delà d’un seuil d’hystérésis.',
             '3. Sentiment (Z=3..5) : intégration temporelle, métacognitive et relationnelle via les gradients A/C.'
           ],
-          img: 'assets/illustrations/07-moteur-predictif-hero.jpg?v=3.1',
-          caption: 'Figure schématique · Trois interfaces optiques couplées autour d’un anneau-seuil d’hystérésis.',
+          img: 'assets/diagrams/moteur-predictif-hero.svg',
+          caption: 'Trois interfaces fonctionnelles couplées autour d’un seuil d’hystérésis.',
           notes: 'Insister sur le seuil d’hystérésis : de micro-variations inférieures au seuil n’arrachent pas le système à la Veille (0,0,0).'
         },
         {
@@ -263,7 +263,7 @@
             'Axe Y (Contrôlabilité instrumentale stricte) : Agir sur la situation (+Y) vs Accommoder sous limite objective (−Y).',
             'Activation vécue (mobilisation allostatique transversale) : qualifie l’amplitude de mobilisation de la trajectoire (vitesse de transition et précision sur les écarts ascendants), sans constituer une coordonnée spatiale ni un canal formel supplémentaire.'
           ],
-          img: 'assets/illustrations/04-deux-leviers-xy.jpg?v=3.1',
+          img: 'assets/diagrams/deux-leviers-xy.svg',
           caption: 'Figure schématique · Croisement orthogonal de la contrôlabilité Y et de la révisabilité X.',
           notes: 'Point clé : l’Axe Y code exclusivement la contrôlabilité instrumentale perçue (affrontement agentique en +Y ; limite objective ou retrait en −Y), distincte de la mobilisation allostatique transversale.'
         },
@@ -291,36 +291,36 @@
             'Asymétrie Charge / Décharge (prédiction P2) : l’instabilité axiale χ > 0 ne s’applique qu’aux pôles de Charge négatifs (Peur, Tristesse).',
             'Les pôles de Décharge positifs (Joie, Courage) relaxent directement vers le Point de Veille (0,0,0).'
           ],
-          img: 'assets/illustrations/14-planche-dynamique-verticale.jpg',
+          img: 'assets/diagrams/planche-dynamique-verticale.svg',
           caption: 'Figure schématique · Trois paliers losanges, court-circuit 2→0 et asymétrie polaire.',
           notes: 'Expliquer pourquoi Peur et Tristesse peuvent bifurquer vers des états diagonaux (Colère/Dégoût) si la tension persiste.'
         },
         {
           num: '07',
-          kicker: 'Planche 07 · Taxonomie 5 Couches & Prédictions P1–P5',
-          title: 'Architecture à 5 couches (Z ∈ [0, 5]), 17 sous-secteurs et prédictions P1–P5',
+          kicker: 'Planche 07 · Taxonomie 5 Couches & Prédictions P1-P5',
+          title: 'Architecture à 5 couches (Z ∈ [0, 5]), 17 sous-secteurs et prédictions P1-P5',
           lead: 'L’architecture déploie le cœur canonique jusqu’à Z = 5 en 198 repères et formule cinq prédictions empiriques réfutables.',
           points: [
             'Fondation canonique : Z ∈ {0, 1, 2} (11 états) dans une profondeur continue Z ∈ [0, 5].',
             'Taxonomie à 5 couches : 6 opérateurs centraux et 96 paires antagonistes réparties sur 17 sous-secteurs fonctionnels.',
-            '5 prédictions durcies (P1–P5) : compromis budgétaire L₁ (P1), asymétrie χ (P2), hystérésis de veille (P3), temps de transition (P4), inversion antagoniste (P5).'
+            '5 prédictions durcies (P1-P5) : compromis budgétaire L₁ (P1), asymétrie χ (P2), hystérésis de veille (P3), temps de transition (P4), inversion antagoniste (P5).'
           ],
-          img: 'assets/illustrations/10-taxonomie-affective-hero.jpg?v=3.1',
+          img: 'assets/diagrams/taxonomie-affective-hero.svg',
           caption: 'Figure schématique · Cinq strates losanges concentriques en cône inversé.',
           notes: 'La taxonomie 5 couches s’explore directement en 2D et en 3D depuis l’onglet Taxonomie Affective.'
         },
         {
           num: '08',
-          kicker: 'Planche 08 · Audit formel, Licences & Horizon V3',
-          title: 'Vérification formelle sous Lean 4 (V1), licences et statut empirique (V3 = 0)',
-          lead: 'Chaque théorème du noyau est compilé sous assistant de preuve, auditable en accès libre, avec une séparation nette entre code et textes.',
+          kicker: 'Planche 08 · Audit formel & Horizon V3',
+          title: 'Vérification formelle sous Lean 4 (V1) et statut empirique (V3 = 0)',
+          lead: 'Chaque théorème du noyau est compilé sous assistant de preuve et auditable librement.',
           points: [
-            `V1 — Cohérence interne : ${p.modules} modules ${p.prover} (${p.proverVer}), ${p.theorems} théorèmes substantiels / ${p.declarations} déclarations, ${p.sorry} sorry, ${p.tests} tests Python.`,
-            'Licences séparées par type de fichier : code et preuves sous AGPL-3.0-or-later ; manuscrit, schémas et tables sous CC-BY-4.0.',
+            `V1 (Cohérence interne) : ${p.modules} modules ${p.prover} (${p.proverVer}), ${p.theorems} théorèmes substantiels / ${p.declarations} déclarations, ${p.sorry} sorry, ${p.tests} tests Python.`,
+            'Archives publiques reproductibles : GitHub (FORMAL_AUDIT_PACK.md), Zenodo et OSF.',
             'Transparence V3 = 0 : aucune donnée humaine recueillie à ce jour ; appel ouvert aux protocoles expérimentaux.'
           ],
-          img: 'assets/illustrations/15-planche-statut-epistemique.jpg',
-          caption: 'Figure schématique · Triptyque épistémique : treillis formel, astrolabe théorique, prisme empirique ouvert.',
+          img: 'assets/diagrams/planche-statut-epistemique.svg',
+          caption: 'Partition épistémique en trois registres : V1 (Lean 4), V2 (théorie & P1-P5), V3 (horizon empirique).',
           notes: 'Mentionner FORMAL_AUDIT_PACK.md et les DOI Zenodo (24022795 pour l’article, 23833938 pour le compendium formel).'
         }
       ];
@@ -334,13 +334,13 @@
         title: 'CARTOGRAFFECT: A Hierarchical and Dimensional Architecture of Affective Experience',
         lead: 'Formal modeling linking prediction error signals, attentional budget allocation, and gradual stratification of affective processes in a unified geometry.',
         points: [
-          'Author: Manuel Cabelguen, Ph.D. (clinical psychologist, independent researcher, Quebec) · CIPO #1233199.',
-          `Canonical core: ${p.canonicalStates} states (Z ∈ {0, 1, 2}), continuous depth Z ∈ [0, 5], and ${p.predictions} falsifiable predictions P1–P5.`,
+          'Author: Manuel Cabelguen, Ph.D. (clinical psychologist, independent researcher, Quebec).',
+          `Canonical core: ${p.canonicalStates} states (Z ∈ {0, 1, 2}), continuous depth Z ∈ [0, 5], and ${p.predictions} falsifiable predictions P1-P5.`,
           `Epistemic status: V1 formal consistency verified in ${p.prover} ${p.proverVer} (${p.theorems} th., ${p.sorry} sorry), V2 theoretical framework, zero clinical dataset yet.`
         ],
-        img: 'assets/illustrations/01-boussole-interieure.jpg?v=3.1',
-        caption: 'Schematic figure · Nested Manhattan diamond architectural compass.',
-        notes: 'Frame the scope upfront: Cartograffect is a formalized theoretical heuristic, not a diagnostic tool.'
+        img: 'assets/diagrams/boussole-interieure.svg',
+        caption: 'Schematic figure · Nested Manhattan diamond vector compass (Z=2..5).',
+        notes: 'Frame the scope upfront: a formalized theoretical architecture.'
       },
       {
         num: '02',
@@ -352,8 +352,8 @@
           'René Descartes (1649): regulate bodily arousal before motor execution to re-orient adaptive responses.',
           'Active Inference (Friston, 2010): variational minimization of free energy across hierarchical predictions.'
         ],
-        img: 'assets/illustrations/02-origines-spinoza-descartes.jpg?v=3.1',
-        caption: 'Schematic figure · From Spinoza’s optical lens to Descartes’ somatic regulation ripples.',
+        img: 'assets/diagrams/origines-spinoza-descartes.svg',
+        caption: 'Conceptual lineage from Spinoza (1677) and Descartes (1649) to Active Inference (Friston, 2010).',
         notes: 'Bridge classical philosophy of emotion with modern predictive-coding mechanics.'
       },
       {
@@ -366,8 +366,8 @@
           '2. Emotion (Z=2): fast policy choice on the canonical ring across a hysteresis threshold.',
           '3. Feeling (Z=3..5): reflective, relational, and trait-level integration via A/C gradients.'
         ],
-        img: 'assets/illustrations/07-moteur-predictif-hero.jpg?v=3.1',
-        caption: 'Schematic figure · Three coupled optical interfaces around a hysteresis threshold ring.',
+        img: 'assets/diagrams/moteur-predictif-hero.svg',
+        caption: 'Three coupled functional interfaces around a hysteresis threshold ring.',
         notes: 'Highlight the hysteresis ring: sub-threshold noise does not pull the agent out of Wake (0,0,0).'
       },
       {
@@ -380,7 +380,7 @@
           'Y Axis (Strict instrumental controllability): Act (+Y) vs Accommodate under objective limits (−Y).',
           'Lived activation (transversal allostatic mobilization): qualifies the trajectory’s mobilization amplitude (arising from transition speed and precision on ascending errors), without forming an extra spatial coordinate or formal channel.'
         ],
-        img: 'assets/illustrations/04-deux-leviers-xy.jpg?v=3.1',
+        img: 'assets/diagrams/deux-leviers-xy.svg',
         caption: 'Schematic figure · Orthogonal intersection of instrumental controllability Y and expectation flexibility X.',
         notes: 'Explain the distinction between strict instrumental controllability Y and transversal allostatic mobilization.'
       },
@@ -408,36 +408,36 @@
           'Charge/Discharge asymmetry (P2): axial instability (χ > 0) applies exclusively to negative Charge poles (Fear, Sadness).',
           'Positive Discharge poles (Joy, Courage) relax straight back toward Wake Point (0,0,0).'
         ],
-        img: 'assets/illustrations/14-planche-dynamique-verticale.jpg',
+        img: 'assets/diagrams/planche-dynamique-verticale.svg',
         caption: 'Schematic figure · Three stacked diamond tiers, 2→0 bypass arc, and polar asymmetry.',
         notes: 'Clarify why Fear and Sadness can destabilize diagonally while Joy and Courage settle smoothly.'
       },
       {
         num: '07',
-        kicker: 'Plate 07 · 5-Layer Taxonomy & Predictions P1–P5',
-        title: '5-Layer Taxonomy (Z ∈ [0, 5]), 17 Subsectors, and Predictions P1–P5',
+        kicker: 'Plate 07 · 5-Layer Taxonomy & Predictions P1-P5',
+        title: '5-Layer Taxonomy (Z ∈ [0, 5]), 17 Subsectors, and Predictions P1-P5',
         lead: 'The architecture deploys 198 states across 5 hierarchical layers while specifying five concrete predictions for empirical falsification.',
         points: [
           'Canonical core: Z ∈ {0, 1, 2} (11 states) inside continuous depth Z ∈ [0, 5].',
           '5-layer taxonomy: 6 central operators and 96 antagonist pairs across 17 functional subsectors.',
-          'Hardened predictions P1–P5: L₁ budget trade-off (P1), χ asymmetry (P2), wake hysteresis (P3), transition timings (P4), antagonist inversion (P5).'
+          'Hardened predictions P1-P5: L₁ budget trade-off (P1), χ asymmetry (P2), wake hysteresis (P3), transition timings (P4), antagonist inversion (P5).'
         ],
-        img: 'assets/illustrations/10-taxonomie-affective-hero.jpg?v=3.1',
+        img: 'assets/diagrams/taxonomie-affective-hero.svg',
         caption: 'Schematic figure · Five concentric Manhattan diamond terraces in inverted depth.',
         notes: 'Explore the 5-layer taxonomy in both 2D and 3D in the Affective Taxonomy view.'
       },
       {
         num: '08',
-        kicker: 'Plate 08 · Formal Verification, Licensing & V3 Horizon',
-        title: 'Formal Verification in Lean 4 (V1), Licensing, and Empirical Status (V3 = 0)',
-        lead: 'All core theorems compile cleanly in Lean 4 with zero sorry, accompanied by strict separation between code and scientific prose.',
+        kicker: 'Plate 08 · Formal Verification & V3 Horizon',
+        title: 'Formal Verification in Lean 4 (V1) and Empirical Status (V3 = 0)',
+        lead: 'All core theorems compile cleanly in Lean 4 with zero sorry and are openly auditable.',
         points: [
-          `V1 — Formal consistency: ${p.modules} ${p.prover} (${p.proverVer}) modules, ${p.theorems} substantial theorems / ${p.declarations} declarations, ${p.sorry} sorry, ${p.tests} Python tests.`,
-          'Separate licenses by file type: code & proofs under AGPL-3.0-or-later; manuscript, diagrams & tables under CC-BY-4.0.',
+          `V1 (Formal consistency): ${p.modules} ${p.prover} (${p.proverVer}) modules, ${p.theorems} substantial theorems / ${p.declarations} declarations, ${p.sorry} sorry, ${p.tests} Python tests.`,
+          'Reproducible public archives: GitHub (FORMAL_AUDIT_PACK.md), Zenodo, and OSF.',
           'V3 = 0 transparency: zero human or clinical data gathered yet; open invitation for experimental validation.'
         ],
-        img: 'assets/illustrations/15-planche-statut-epistemique.jpg',
-        caption: 'Schematic figure · Epistemic triptych: formal crystal lattice, theoretical astrolabe, open empirical prism.',
+        img: 'assets/diagrams/planche-statut-epistemique.svg',
+        caption: 'Three-register epistemic partition: V1 (Lean 4), V2 (theory & P1-P5), V3 (open empirical horizon).',
         notes: 'Point reviewers to FORMAL_AUDIT_PACK.md and Zenodo DOIs (24022795 paper, 23833938 formal compendium).'
       }
     ];
@@ -457,10 +457,10 @@
       plate1: {
         kicker: en ? 'Plate I · Affective Circuit (Z = 0..5)' : 'Planche I · Circuit affectif (Z = 0..5)',
         title: en ? 'Functional Chain: From Wake Point (Z = 0) to Differentiated Strata (Z = 2..5)' : 'Chaîne fonctionnelle : du Point de Veille (Z = 0) aux strates différenciées (Z = 2..5)',
-        img: 'assets/illustrations/12-planche-circuit-affectif.jpg',
+        img: 'assets/diagrams/planche-circuit-affectif.svg',
         alt: en
-          ? 'Horizontal schematic plate showing Wake point, interference spark, orthogonal X/Y prisms, and ascending Manhattan diamonds'
-          : 'Planche schématique horizontale montrant le point basal, l’étincelle d’interférence, deux prismes orthogonaux et des strates losanges en élévation',
+          ? 'Horizontal vector schematic showing Wake point (Z=0), prediction error mismatch (Z=1), orthogonal X/Y engine operators, ascending Manhattan diamonds (Z=2..5), and recursive feedback arc'
+          : 'Schéma vectoriel horizontal montrant le Point de Veille (Z=0), l’écart de prédiction (Z=1), les opérateurs orthogonaux X/Y, les strates losanges (Z=2..5) et la boucle récursive',
         caption: en
           ? 'Select each formal marker to inspect its functional role in the circuit.'
           : 'Sélectionnez chaque repère pour lire son rôle fonctionnel exact dans le circuit.',
@@ -469,7 +469,7 @@
             id: 'h1',
             btn: en ? '01 · Wake (0,0,0)' : '01 · Veille (0,0,0)',
             kicker: en ? 'Z = 0 · Basal Equilibrium' : 'Z = 0 · Attracteur basal',
-            title: en ? 'Point de Veille (0,0,0) — Basal Homeostatic Equilibrium' : 'Point de Veille (0,0,0) — Équilibre homéostatique basal',
+            title: en ? 'Point de Veille (0,0,0): Basal Homeostatic Equilibrium' : 'Point de Veille (0,0,0) : Équilibre homéostatique basal',
             desc: en
               ? 'Predictions align with interoceptive and external sensory signals below the hysteresis threshold. Energy stays minimal; no emotion is mobilized.'
               : 'Les prédictions correspondent aux signaux sensoriels en deçà du seuil d’hystérésis. Aucune émotion n’est déclenchée : le système reste au repos vigilant.',
@@ -480,7 +480,7 @@
             id: 'h2',
             btn: en ? '02 · Surprise (0,0,1)' : '02 · Surprise (0,0,1)',
             kicker: en ? 'Z = 1 · Prediction Mismatch' : 'Z = 1 · Écart de prédiction',
-            title: en ? 'Surprise (0,0,1) — Precision-Weighted Prediction Error Signal' : 'Surprise (0,0,1) — Signal d’écart de prédiction pondéré par la précision',
+            title: en ? 'Surprise (0,0,1): Precision-Weighted Prediction Error Signal' : 'Surprise (0,0,1) : Signal d’écart de prédiction pondéré par la précision',
             desc: en
               ? 'An unexpected event crosses the hysteresis ring. Precision-weighted error surges, interrupting automatic habits and mobilizing attention.'
               : 'Un imprévu franchit le seuil d’hystérésis. L’erreur de prédiction pondérée par sa précision interrompt le pilote automatique et mobilise l’attention.',
@@ -491,7 +491,7 @@
             id: 'h3',
             btn: en ? '03 · Axes X & Y' : '03 · Axes X & Y',
             kicker: en ? 'Z = 2 · Anticipation & Orthogonal Axes' : 'Z = 2 · Anticipation & Axes orthogonaux',
-            title: en ? 'Anticipation (0,0,2) — Orthogonal Arbitration (X, Y) & Transversal Mobilization' : 'Anticipation (0,0,2) — Arbitrage (X, Y) et mobilisation transversale',
+            title: en ? 'Anticipation (0,0,2): Orthogonal Arbitration (X, Y) & Transversal Mobilization' : 'Anticipation (0,0,2) : Arbitrage (X, Y) et mobilisation transversale',
             desc: en
               ? 'Attention bifurcates across X (Adjust +X vs Hold −X expectations) and Y (Act +Y vs Accommodate −Y), while lived activation transversally qualifies allostatic mobilization without forming an extra coordinate or channel.'
               : 'L’évaluation arbitre entre X (Ajuster +X vs Tenir −X) et Y (Agir +Y vs Laisser −Y), avec un budget L₁ |X|+|Y|=2Z−2, tandis que l’activation vécue qualifie transversalement l’amplitude de mobilisation allostatique sans constituer de canal supplémentaire.',
@@ -514,10 +514,10 @@
       plate2: {
         kicker: en ? 'Plate II · L₁ Crown & Rolls Bijection (2014)' : 'Planche II · Couronne L₁ & Bijection de Rolls (2014)',
         title: en ? 'Canonical Prototypes (Z = 2), Rolls Contingencies, and Piecewise Antagonist' : 'Prototypes canoniques (Z = 2), contingences de Rolls et antagoniste par morceaux',
-        img: 'assets/illustrations/13-planche-couronne-rolls.jpg',
+        img: 'assets/diagrams/planche-couronne-rolls.svg',
         alt: en
-          ? 'Top-down Manhattan diamond plate in four translucent quadrants with eight gem nodes and brass chords'
-          : 'Planche vue du dessus d’un losange de Manhattan en quatre quadrants translucides, huit nœuds gemmes et cordes en laiton',
+          ? 'Top-down vector schematic of the Z=2 Manhattan diamond partitioned into the four Rolls (2014) 2x2 reinforcement quadrants with eight prototype nodes'
+          : 'Schéma vectoriel vu du dessus de la couronne losange Z=2 partitionnée en quatre quadrants de renforçateurs de Rolls (2014) avec huit prototypes',
         caption: en
           ? 'Select any prototype below to inspect its X/Y/A reading, Rolls (2014) contingency, and piecewise antagonist.'
           : 'Sélectionnez un prototype ci-dessous pour afficher sa lecture X/Y/A, la contingence Rolls (2014) et son antagoniste.'
@@ -525,10 +525,10 @@
       plate3: {
         kicker: en ? 'Plate III · Vertical Dynamics & Asymmetry' : 'Planche III · Dynamique verticale & Asymétrie',
         title: en ? 'Vertical Transitions ΔZ ∈ {−1, 0, +1}, 2 → 0 Shortcut, and Axial Instability χ' : 'Transitions verticales ΔZ ∈ {−1, 0, +1}, court-circuit 2 → 0 et instabilité axiale χ',
-        img: 'assets/illustrations/14-planche-dynamique-verticale.jpg',
+        img: 'assets/diagrams/planche-dynamique-verticale.svg',
         alt: en
-          ? 'Isometric optical diamonds showing vertical stepwise lines, 2-to-0 bypass arc, and polar asymmetry'
-          : 'Losanges optiques isométriques montrant les lignes pas-à-pas, le court-circuit 2→0 et l’asymétrie polaire',
+          ? 'Isometric vector schematic showing stepwise vertical transitions, 2-to-0 bypass arc, and polar asymmetry chi > 0 on Charge poles'
+          : 'Schéma vectoriel isométrique montrant les transitions pas-à-pas, le court-circuit 2→0 et l’asymétrie polaire χ > 0 sur les pôles de Charge',
         rows: en
           ? [
               ['Stepwise Transitions', 'Unit steps ΔZ ∈ {−1, 0, +1} plus single downward shortcut 2 → 0 bypassing Surprise (Z=1).'],
@@ -546,22 +546,22 @@
       plate4: {
         kicker: en ? 'Plate IV · Epistemic Status (V1 / V2 / V3)' : 'Planche IV · Statut épistémique (V1 / V2 / V3)',
         title: en ? 'Epistemic Partition: Formal Consistency V1, Theoretical Framework V2, and Corroboration V3' : 'Partition épistémique : cohérence formelle V1, cadre théorique V2 et corroboration V3',
-        img: 'assets/illustrations/15-planche-statut-epistemique.jpg',
+        img: 'assets/diagrams/planche-statut-epistemique.svg',
         alt: en
-          ? 'Panoramic triptych uniting indigo crystal lattice, brass astrolabe, and clear open glass prism'
-          : 'Triptyque panoramique unissant treillis cristallin indigo, astrolabe en laiton et prisme clair ouvert',
+          ? 'Three-panel vector triptych presenting V1 formal Lean 4 consistency, V2 theoretical framework P1-P5, and V3 open empirical horizon'
+          : 'Triptyque vectoriel présentant V1 cohérence formelle Lean 4, V2 cadre théorique P1-P5 et V3 horizon empirique ouvert',
         v1Title: `${p.theorems} ${en ? 'theorems' : 'théorèmes'} (${p.prover})`,
         v1Text: en
           ? `${p.modules} normative modules (${p.prover} ${p.proverVer}, ${p.declarations} exported declarations, ${p.pillars} pillar theorems, ${p.sorry} sorry) + ${p.tests} Python unit tests. Guarantees internal consistency only.`
           : `${p.modules} modules normatifs (${p.prover} ${p.proverVer}, ${p.declarations} déclarations exportées, ${p.pillars} théorèmes piliers, ${p.sorry} sorry) + ${p.tests} tests unitaires Python. Garantit uniquement la cohérence interne.`,
-        v2Title: `${p.predictions} ${en ? 'predictions P1–P5' : 'prédictions P1–P5'}`,
+        v2Title: `${p.predictions} ${en ? 'predictions P1-P5' : 'prédictions P1-P5'}`,
         v2Text: en
           ? `Architectural model ${p.tag} (${p.canonicalStates} canonical states across Z ∈ [0, 5]) with 5 falsifiable hypotheses ready for behavioral & psychophysiological testing.`
           : `Modèle théorique ${p.tag} (${p.canonicalStates} états canoniques dans Z ∈ [0, 5]) accompagné de 5 prédictions falsifiables prêtes pour des protocoles expérimentaux.`,
         v3Title: 'V3 = 0',
         v3Text: en
-          ? '0 human or clinical dataset collected at this stage. Strictly heuristic & non-diagnostic. Code licensed AGPL-3.0-or-later; texts & plates CC-BY-4.0.'
-          : '0 donnée humaine ou clinique recueillie à ce stade. Modèle heuristique et non diagnostique. Code sous AGPL-3.0-or-later ; textes et schémas sous CC-BY-4.0.'
+          ? '0 human dataset collected at this stage: experimental protocols ahead.'
+          : '0 donnée humaine recueillie à ce stade : protocoles expérimentaux à conduire.'
       }
     };
   }
@@ -686,7 +686,7 @@
         gridEl.hidden = false;
         gridEl.innerHTML = slides.map((s, idx) => `
           <button type="button" class="syn-thumb-card ${idx === state.slideIdx ? 'is-active' : ''}" data-slide-jump="${idx}">
-            <img src="${escHtml(s.img || 'assets/illustrations/05-couronne-l1-manhattan.jpg?v=3.1')}" alt="${escHtml(s.title)}" loading="lazy">
+            <img src="${escHtml(s.img || 'assets/diagrams/planche-couronne-rolls.svg')}" alt="${escHtml(s.title)}" loading="lazy">
             <span class="syn-thumb-card__num">${escHtml(s.num)} / 0${slides.length}</span>
             <span class="syn-thumb-card__title">${escHtml(s.title)}</span>
           </button>`).join('');

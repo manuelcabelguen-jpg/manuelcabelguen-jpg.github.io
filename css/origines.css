@@ -1,6 +1,6 @@
 /* ==========================================================================
    Section « Les Origines : Pourquoi nos émotions ne sont pas des anomalies »
-   Charte diurne scientifique contemporaine — flux ascendant (terracotta)
+   Charte diurne scientifique contemporaine : flux ascendant (terracotta)
    vs flux descendant (indigo) & équilibre adaptatif (émeraude).
    ========================================================================== */
 
@@ -487,25 +487,47 @@ body {
     aspect-ratio: 1 / 1;
     border-radius: 9999px;
     overflow: hidden;
-    background: #f7f5f0;
-    border: 2px solid var(--orig-border);
-    box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #faf9f6;
+    border: 1.5px solid #d4cfc6;
+    box-shadow: inset 0 0 0 2px #ffffff;
 }
 
-.orig-accent--bottom-up .orig-medallion__frame { border-color: var(--orig-terra-border); }
-.orig-accent--top-down .orig-medallion__frame { border-color: var(--orig-indigo-border); }
-
-.orig-medallion--sm .orig-medallion__frame { width: 54px; height: 54px; }
-.orig-medallion--md .orig-medallion__frame { width: 66px; height: 66px; }
-.orig-medallion--lg .orig-medallion__frame { width: 78px; height: 78px; }
-
-.orig-medallion__img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 18%;
+.orig-medallion__monogram {
+    color: var(--orig-ink);
 }
+
+.orig-accent--bottom-up .orig-medallion__frame,
+.orig-accent--bottom-up .orig-medallion__monogram {
+    background: var(--orig-terra-bg);
+    border-color: var(--orig-terra-border);
+    color: var(--orig-terra);
+}
+
+.orig-accent--top-down .orig-medallion__frame,
+.orig-accent--top-down .orig-medallion__monogram {
+    background: var(--orig-indigo-bg);
+    border-color: var(--orig-indigo-border);
+    color: var(--orig-indigo);
+}
+
+.orig-medallion--sm .orig-medallion__frame { width: 46px; height: 46px; }
+.orig-medallion--md .orig-medallion__frame { width: 56px; height: 56px; }
+.orig-medallion--lg .orig-medallion__frame { width: 66px; height: 66px; }
+
+.orig-medallion__initials {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    user-select: none;
+}
+
+.orig-medallion--sm .orig-medallion__initials { font-size: 0.95rem; }
+.orig-medallion--md .orig-medallion__initials { font-size: 1.15rem; }
+.orig-medallion--lg .orig-medallion__initials { font-size: 1.35rem; }
 
 .orig-medallion__name {
     font-family: 'Outfit', 'Inter', sans-serif;
@@ -1997,7 +2019,7 @@ body {
     color: var(--orig-body);
 }
 
-/* ---- Accordéon Références & Galerie des penseurs ---- */
+/* ---- Accordéon Bibliographie unifiée (APA 7) ---- */
 .orig-accordion {
     background: var(--orig-surface);
     border: 1px solid var(--orig-border);
@@ -2039,90 +2061,11 @@ body {
 }
 
 .orig-accordion__content {
-    padding: 1.25rem;
+    padding: 1rem 1.25rem 1.25rem;
     border-top: 1px solid var(--orig-border);
     display: flex;
     flex-direction: column;
-    gap: 1.4rem;
-}
-
-.orig-gallery-title {
-    margin: 0 0 0.85rem;
-    font-family: 'Outfit', 'Inter', sans-serif;
-    font-size: 0.96rem;
-    font-weight: 800;
-    color: var(--orig-ink);
-}
-
-.orig-thinkers-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.8rem;
-}
-
-@media (min-width: 640px) {
-    .orig-thinkers-gallery {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 1120px) {
-    .orig-thinkers-gallery {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-}
-
-.orig-author-card {
-    background: var(--orig-subtle);
-    border: 1px solid var(--orig-border);
-    border-radius: 0.85rem;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-}
-
-.orig-author-card__media {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    background: #f7f5f0;
-    overflow: hidden;
-    border-bottom: 1px solid var(--orig-border);
-}
-
-.orig-author-card__img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 15%;
-}
-
-.orig-author-card__content {
-    padding: 0.68rem 0.72rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-}
-
-.orig-author-card__meta {
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.64rem;
-    color: var(--orig-muted);
-}
-
-.orig-author-card__name {
-    margin: 0;
-    font-family: 'Outfit', 'Inter', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 800;
-    color: var(--orig-ink);
-}
-
-.orig-author-card__role {
-    margin: 0.12rem 0 0;
-    font-size: 0.73rem;
-    line-height: 1.4;
-    color: var(--orig-body);
+    gap: 0.5rem;
 }
 
 .orig-ref-list {
@@ -2131,41 +2074,53 @@ body {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
 }
 
 .orig-ref-item {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem 1rem;
-    padding: 0.75rem 0.9rem;
-    border-radius: 0.75rem;
-    background: var(--orig-subtle);
-    border: 1px solid var(--orig-border);
+    gap: 0.2rem 1rem;
+    padding: 0.68rem 0;
+    border-bottom: 1px solid #ece8e0;
+}
+
+.orig-ref-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
 @media (min-width: 640px) {
     .orig-ref-item {
-        grid-template-columns: 185px minmax(0, 1fr);
+        grid-template-columns: 195px minmax(0, 1fr);
     }
 }
 
 .orig-ref-item__key {
     font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     font-weight: 700;
     color: var(--orig-indigo-ink);
+    padding-top: 0.08rem;
+}
+
+.orig-ref-item__body {
+    min-width: 0;
 }
 
 .orig-ref-item__cite {
     margin: 0;
-    font-size: 0.83rem;
-    line-height: 1.5;
+    font-size: 0.84rem;
+    line-height: 1.55;
     color: var(--orig-ink);
+    overflow-wrap: anywhere;
+}
+
+.orig-ref-item__cite em {
+    font-style: italic;
 }
 
 .orig-ref-item__note {
-    margin: 0.25rem 0 0;
+    margin: 0.22rem 0 0;
     font-size: 0.77rem;
     line-height: 1.45;
     color: var(--orig-muted);

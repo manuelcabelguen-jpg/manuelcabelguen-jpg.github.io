@@ -2,7 +2,7 @@
  * CARTOGRAFFECT - Modèle Géométrique Officiel (Annexe exploratoire 176 états, parité 176/176 avec Cartograffect/Lexicon176.lean)
  * SPDX-License-Identifier: AGPL-3.0-or-later
  * Manuel Cabelguen, Ph. D. en psychologie, psychologue clinicien • OPIC n° 1233199 (expression littéraire et graphique)
- * Compendium v3.0.0 — Noyau formel vérifié V1 sous Lean 4.35.0 (8 modules normatifs, 148 théorèmes substantiels / 169 déclarations, 0 sorry)
+ * Compendium v3.0.0 : Noyau formel vérifié V1 sous Lean 4.35.0 (8 modules normatifs, 148 théorèmes substantiels / 169 déclarations, 0 sorry)
  * Discrétisation canonique : Z ∈ {0, 1, 2} (11 états) ; profondeur continue : Z ∈ [0, 5] ; pavage 176 (Z=0..7) = annexe exploratoire.
  * Arbitrage Option 1A : groupes fonctionnels neutres (sans rattachement de (-X, +Y) à Joie ni de (+X, -Y) à Tristesse).
  */

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Couronne canonique Z=2 en norme L1 avec huit prototypes, cordes antagonistes et trajectoires de dissipation">
+  <defs>
+    <marker id="mat-ret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 1.5 2 L 8 5 L 1.5 8 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="600" fill="#ffffff"/>
+
+  <text x="400" y="38" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.09em">AFFECTIVE MATRIX &#183; CROWN Z = 2 &#183; |X| + |Y| = 2</text>
+
+  <g transform="translate(400, 292)">
+    <!-- Subtle inner Cartesian grid -->
+    <g stroke="#ece8e0" stroke-width="0.9">
+      <line x1="-170" y1="-170" x2="-170" y2="170"/>
+      <line x1="-85" y1="-170" x2="-85" y2="170"/>
+      <line x1="85" y1="-170" x2="85" y2="170"/>
+      <line x1="170" y1="-170" x2="170" y2="170"/>
+      <line x1="-170" y1="-170" x2="170" y2="-170"/>
+      <line x1="-170" y1="-85" x2="170" y2="-85"/>
+      <line x1="-170" y1="85" x2="170" y2="85"/>
+      <line x1="-170" y1="170" x2="170" y2="170"/>
+    </g>
+
+    <!-- Soft quadrant tints inside diamond (r=170 -> 1 unit = 85px) -->
+    <polygon points="0,-170 170,0 0,0" fill="#eef1f7" fill-opacity="0.7"/>
+    <polygon points="0,-170 -170,0 0,0" fill="#faf3ec" fill-opacity="0.7"/>
+    <polygon points="0,170 170,0 0,0" fill="#eef6f2" fill-opacity="0.7"/>
+    <polygon points="0,170 -170,0 0,0" fill="#f5f3ee" fill-opacity="0.85"/>
+
+    <!-- Curved dissipation trajectories returning toward (0,0,0) -->
+    <g fill="none" stroke="#64748b" stroke-opacity="0.5" stroke-width="1.2" marker-end="url(#mat-ret)">
+      <path d="M 10 -150 Q 34 -96 14 -38"/>
+      <path d="M -10 150 Q -34 96 -14 38"/>
+      <path d="M 150 10 Q 96 34 38 14"/>
+      <path d="M -150 -10 Q -96 -34 -38 -14"/>
+    </g>
+
+    <!-- Main L1 diamond perimeter -->
+    <polygon points="0,-170 170,0 0,170 -170,0" fill="none" stroke="#1f6f54" stroke-width="2.3"/>
+
+    <!-- Primary axes -->
+    <line x1="-206" y1="0" x2="206" y2="0" stroke="#475569" stroke-width="1.3"/>
+    <line x1="0" y1="-202" x2="0" y2="202" stroke="#475569" stroke-width="1.3"/>
+
+    <!-- 4 dashed antagonistic inversion chords through center (f² = id) -->
+    <g stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="4 4">
+      <line x1="-85" y1="-85" x2="85" y2="85"/>
+      <line x1="85" y1="-85" x2="-85" y2="85"/>
+    </g>
+
+    <!-- Axis end labels -->
+    <g font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#475569">
+      <text x="214" y="4" text-anchor="start">+X</text>
+      <text x="-214" y="4" text-anchor="end">&#8722;X</text>
+      <text x="0" y="-212" text-anchor="middle">+Y</text>
+      <text x="0" y="220" text-anchor="middle">&#8722;Y</text>
+    </g>
+
+    <!-- 4 Axial prototype nodes -->
+    <!-- Joie (0,+2) -->
+    <circle cx="0" cy="-170" r="10.5" fill="#d97706" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="16" y="-175" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Joie</text>
+    <text x="16" y="-160" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#64748b">(0, +2)</text>
+
+    <!-- Courage (+2,0) -->
+    <circle cx="170" cy="0" r="10.5" fill="#0e7490" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="184" y="-26" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e7490">Courage</text>
+    <text x="184" y="-11" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#64748b">(+2, 0)</text>
+
+    <!-- Tristesse (0,-2) -->
+    <circle cx="0" cy="170" r="10.5" fill="#2563eb" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="16" y="168" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">Tristesse</text>
+    <text x="16" y="183" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#64748b">(0, &#8722;2)</text>
+
+    <!-- Peur (-2,0) -->
+    <circle cx="-170" cy="0" r="10.5" fill="#6d28d9" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="-184" y="-26" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9" text-anchor="end">Peur</text>
+    <text x="-184" y="-11" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#64748b" text-anchor="end">(&#8722;2, 0)</text>
+
+    <!-- 4 Diagonal prototype nodes -->
+    <!-- Colère (-1,+1) -->
+    <circle cx="-85" cy="-85" r="9.5" fill="#8c4a27" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="-102" y="-92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#8c4a27" text-anchor="end">Col&#232;re</text>
+    <text x="-102" y="-77" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#64748b" text-anchor="end">(&#8722;1, +1)</text>
+
+    <!-- Désir (+1,+1) -->
+    <circle cx="85" cy="-85" r="9.5" fill="#2b3a67" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="102" y="-92" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#2b3a67" text-anchor="start">D&#233;sir</text>
+    <text x="102" y="-77" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#64748b" text-anchor="start">(+1, +1)</text>
+
+    <!-- Dégoût (-1,-1) -->
+    <circle cx="-85" cy="85" r="9.5" fill="#b45309" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="-102" y="84" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#b45309" text-anchor="end">D&#233;go&#251;t</text>
+    <text x="-102" y="99" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#64748b" text-anchor="end">(&#8722;1, &#8722;1)</text>
+
+    <!-- Calme (+1,-1) -->
+    <circle cx="85" cy="85" r="9.5" fill="#1f6f54" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="102" y="84" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1f6f54" text-anchor="start">Calme</text>
+    <text x="102" y="99" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#64748b" text-anchor="start">(+1, &#8722;1)</text>
+
+    <!-- Central core pill (0,0,2) -->
+    <rect x="-46" y="-14" width="92" height="28" rx="14" fill="#2b3a67" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="0" y="4" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">(0, 0, 2)</text>
+  </g>
+
+  <!-- Footer rule bar -->
+  <rect x="86" y="534" width="628" height="42" rx="7" fill="#faf9f6" stroke="#e5e2dc" stroke-width="1.2"/>
+  <text x="400" y="559" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">f&#178; = id   &#183;   XY = 0 : (&#8722;X, &#8722;Y)   &#183;   XY &#8800; 0 : (&#8722;sgn(X)|Y|, &#8722;sgn(Y)|X|)   &#183;   &#8594; (0,0,0)</text>
+</svg>

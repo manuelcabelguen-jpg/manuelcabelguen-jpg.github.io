@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CARTOGRAFFECT — Reproducible Editorial Illustration Generator (Nano Banana 3).
+CARTOGRAFFECT: Reproducible Editorial Illustration Generator (Nano Banana 3).
 
 Generates web-optimized progressive JPEG editorial illustrations from
 scripts/illustrations_manifest.json using the Google Gen AI SDK

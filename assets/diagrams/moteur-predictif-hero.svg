@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Schéma du Moteur prédictif : trois interfaces couplées autour du seuil d’hystérésis">
+  <defs>
+    <marker id="m-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2b3a67"/>
+    </marker>
+    <marker id="m-arr-cer" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0e7490"/>
+    </marker>
+    <marker id="m-arr-em" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1f6f54"/>
+    </marker>
+    <marker id="m-arr-ter" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#8c4a27"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="600" fill="#ffffff"/>
+
+  <!-- Subtle architectural header bar -->
+  <text x="400" y="38" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.09em">PREDICTIVE ENGINE &#183; Z = 0 &#8594; Z = 1 &#8594; (A, C, &#960;)</text>
+
+  <!-- Subtle coupling triangle circle guide -->
+  <circle cx="400" cy="302" r="176" fill="none" stroke="#ece8e0" stroke-width="1.3" stroke-dasharray="5 5"/>
+
+  <!-- Coupling arcs between the 3 interfaces (clockwise loop) -->
+  <!-- Top (Subjective A) -> Bottom-Right (Attention π) -->
+  <path d="M 510 176 A 176 176 0 0 1 564 362" fill="none" stroke="#2b3a67" stroke-width="2" marker-end="url(#m-arr-ind)"/>
+  <!-- Bottom-Right (Attention π) -> Bottom-Left (Perceptive C) -->
+  <path d="M 492 456 A 176 176 0 0 1 308 456" fill="none" stroke="#1f6f54" stroke-width="2" marker-end="url(#m-arr-em)"/>
+  <!-- Bottom-Left (Perceptive C) -> Top (Subjective A) -->
+  <path d="M 236 362 A 176 176 0 0 1 290 176" fill="none" stroke="#0e7490" stroke-width="2" marker-end="url(#m-arr-cer)"/>
+
+  <!-- Radial spokes from central threshold ring to interfaces -->
+  <g stroke="#d4cfc6" stroke-width="1.4" stroke-dasharray="3 3">
+    <line x1="400" y1="228" x2="400" y2="162"/>
+    <line x1="336" y1="339" x2="274" y2="380"/>
+    <line x1="464" y1="339" x2="526" y2="380"/>
+  </g>
+
+  <!-- Incoming prediction error signal ε = s - μ -->
+  <path d="M 60 220 C 145 220, 210 278, 314 295" fill="none" stroke="#8c4a27" stroke-width="2.2" marker-end="url(#m-arr-ter)"/>
+  <rect x="44" y="176" width="136" height="44" rx="7" fill="#faf3ec" stroke="#d9b9a3" stroke-width="1.3"/>
+  <text x="112" y="195" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#8c4a27" text-anchor="middle">INPUT SIGNAL</text>
+  <text x="112" y="211" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#151b26" text-anchor="middle">&#949; = s &#8722; &#956;</text>
+
+  <!-- Outgoing gradient vector to Core (X, Y) -->
+  <path d="M 482 302 C 562 302, 594 220, 622 220" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#m-arr-ind)"/>
+  <rect x="626" y="192" width="132" height="56" rx="7" fill="#faf9f6" stroke="#d4cfc6" stroke-width="1.3"/>
+  <text x="692" y="213" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#2b3a67" text-anchor="middle">OUTPUT &#8594; CORE</text>
+  <text x="692" y="233" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#151b26" text-anchor="middle">(X, Y, Z)</text>
+
+  <!-- Central hysteresis threshold ring -->
+  <g transform="translate(400, 302)">
+    <circle r="78" fill="#faf9f6" stroke="#d4cfc6" stroke-width="1.2"/>
+    <circle r="66" fill="#faf3ec" stroke="#8c4a27" stroke-width="2" stroke-dasharray="7 4"/>
+    <circle r="50" fill="#ffffff" stroke="#8c4a27" stroke-width="1.3"/>
+    <text x="0" y="-12" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#8c4a27" text-anchor="middle">THRESHOLD</text>
+    <text x="0" y="9" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#151b26" text-anchor="middle">|&#949;| &gt; &#952;</text>
+    <text x="0" y="28" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="middle">Z=0 &#8594; Z=1</text>
+  </g>
+
+  <!-- Interface 1 (Top): Subjective (A) -->
+  <g transform="translate(400, 114)">
+    <rect x="-126" y="-44" width="252" height="88" rx="10" fill="#eef1f7" stroke="#2b3a67" stroke-width="1.6"/>
+    <rect x="-126" y="-44" width="252" height="24" rx="8" fill="#2b3a67"/>
+    <rect x="-126" y="-30" width="252" height="10" fill="#2b3a67"/>
+    <text x="0" y="-28" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.06em">SUBJECTIVE &#183; GRADIENT A</text>
+    <text x="0" y="2" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#151b26" text-anchor="middle">Interface Subjective (A)</text>
+    <text x="0" y="24" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#2b3a67" text-anchor="middle">X &#8592; revisability (+ / &#8722; / 0)</text>
+  </g>
+
+  <!-- Interface 2 (Bottom-Left): Perceptive (C) -->
+  <g transform="translate(208, 428)">
+    <rect x="-126" y="-44" width="252" height="88" rx="10" fill="#f0f9ff" stroke="#0e7490" stroke-width="1.6"/>
+    <rect x="-126" y="-44" width="252" height="24" rx="8" fill="#0e7490"/>
+    <rect x="-126" y="-30" width="252" height="10" fill="#0e7490"/>
+    <text x="0" y="-28" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.06em">PERCEPTIVE &#183; GRADIENT C</text>
+    <text x="0" y="2" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#151b26" text-anchor="middle">Interface Perceptive (C)</text>
+    <text x="0" y="24" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#0e7490" text-anchor="middle">Y &#8592; control (+ / &#8722; / 0)</text>
+  </g>
+
+  <!-- Interface 3 (Bottom-Right): Attentionnelle (π) -->
+  <g transform="translate(592, 428)">
+    <rect x="-126" y="-44" width="252" height="88" rx="10" fill="#eef6f2" stroke="#1f6f54" stroke-width="1.6"/>
+    <rect x="-126" y="-44" width="252" height="24" rx="8" fill="#1f6f54"/>
+    <rect x="-126" y="-30" width="252" height="10" fill="#1f6f54"/>
+    <text x="0" y="-28" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.06em">ATTENTIONAL &#183; PRECISION &#960;</text>
+    <text x="0" y="2" font-family="Georgia, 'Times New Roman', serif" font-size="16" font-weight="700" fill="#151b26" text-anchor="middle">Interface Attentionnelle (&#960;)</text>
+    <text x="0" y="24" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#1f6f54" text-anchor="middle">&#960; weighting &#183; depth Z</text>
+  </g>
+
+  <!-- Sign convention legend bar -->
+  <g transform="translate(128, 528)">
+    <rect width="544" height="44" rx="8" fill="#faf9f6" stroke="#e5e2dc" stroke-width="1.2"/>
+    <text x="272" y="26" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#334155" text-anchor="middle">
+      <tspan font-weight="700" fill="#1f6f54">(+)</tspan> discharge    &#183;    <tspan font-weight="700" fill="#8c4a27">(&#8722;)</tspan> charge    &#183;    <tspan font-weight="700" fill="#64748b">(0)</tspan> sub-threshold (pre-valence)
+    </text>
+  </g>
+</svg>

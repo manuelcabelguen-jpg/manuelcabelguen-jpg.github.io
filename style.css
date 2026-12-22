@@ -1,5 +1,5 @@
 /* ============================================================
-   Cartograffect v3.1 – Light Scientific Editorial Design System
+   Cartograffect v3.1 : Light Scientific Editorial Design System
    ============================================================ */
 :root {
     --cg-surface: #ffffff;
@@ -1311,7 +1311,7 @@ header.site-header {
 }
 
 /* ============================================================
-   Unified Taxonomy Explorer (taxonomie-affective.html — Tableau 1b v3.0)
+   Unified Taxonomy Explorer (taxonomie-affective.html : Tableau 1b v3.0)
    ============================================================ */
 .no-scrollbar::-webkit-scrollbar {
     display: none;

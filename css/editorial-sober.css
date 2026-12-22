@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CARTOGRAFFECT — Charte éditoriale sobre & papier d'archive
+   CARTOGRAFFECT : Charte éditoriale sobre & papier d'archive
    Partagée entre index.html et les sous-pages du Modèle
    (moteur-predictif.html, noyau-affectif.html, matrice-affective.html).
    ========================================================================== */
@@ -350,6 +350,363 @@ body.editorial-sober .border-slate-300 {
 
 body.editorial-sober .bg-white {
     background-color: var(--ed-surface);
+}
+
+/* ==========================================================================
+   Système unifié de figures muséales, documentaires et scientifiques
+   (<figure class="editorial-figure">)
+   ========================================================================== */
+.editorial-figure {
+    margin: 0;
+    background-color: #ffffff;
+    border: 1px solid var(--ed-border);
+    border-radius: 0.85rem;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+.editorial-figure__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.85rem;
+    padding: 0.55rem 1rem;
+    background-color: #f8f6f2;
+    border-bottom: 1px solid #ece8e0;
+}
+
+.editorial-figure__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    color: #334155;
+}
+
+.editorial-figure__badge::before {
+    content: '';
+    width: 0.44rem;
+    height: 0.44rem;
+    border-radius: 9999px;
+    background-color: #2b3a67;
+    flex-shrink: 0;
+}
+
+.editorial-figure--art .editorial-figure__badge::before {
+    background-color: #8c4a27;
+}
+
+.editorial-figure--history .editorial-figure__badge::before {
+    background-color: #475569;
+}
+
+.editorial-figure--empirical .editorial-figure__badge::before {
+    background-color: #0e7490;
+}
+
+.editorial-figure--schema .editorial-figure__badge::before {
+    background-color: #2b3a67;
+}
+
+.editorial-figure--formal .editorial-figure__badge::before {
+    background-color: #1f6f54;
+}
+
+.editorial-figure__meta {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.67rem;
+    color: #64748b;
+    letter-spacing: 0.02em;
+}
+
+.editorial-figure__body {
+    padding: 0.85rem 1rem;
+    background-color: #ffffff;
+}
+
+.editorial-figure__body--flush {
+    padding: 0.75rem;
+}
+
+.editorial-figure__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 0.35rem;
+    background-color: #ffffff;
+}
+
+.editorial-figure__img--tall {
+    max-height: 540px;
+}
+
+/* Galerie muséale 3×3 (Palier 1 : 9 postures affectives : 8 prototypes Z=2 + Veille Z=0 au centre) */
+.editorial-gallery-4 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+    .editorial-gallery-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.editorial-gallery-9 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+}
+
+@media (min-width: 540px) {
+    .editorial-gallery-9 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) {
+    .editorial-gallery-9 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.9rem;
+    }
+}
+
+.editorial-art-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.55rem;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.editorial-art-card--center {
+    border-color: #cbd5e1;
+    border-top: 2.5px solid var(--ed-accent);
+}
+
+.editorial-art-card__mat {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    background-color: #f0ede7;
+    overflow: hidden;
+}
+
+.editorial-art-card__mat img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.editorial-art-img--top {
+    object-position: center top;
+}
+
+.editorial-art-img--p12 {
+    object-position: center 12%;
+}
+
+.editorial-art-img--p15 {
+    object-position: center 15%;
+}
+
+.editorial-art-img--p22 {
+    object-position: center 22%;
+}
+
+.editorial-art-img--p24 {
+    object-position: center 24%;
+}
+
+.editorial-art-img--p38 {
+    object-position: center 38%;
+}
+
+.editorial-art-img--p56 {
+    object-position: center 56%;
+}
+
+.editorial-art-card__label {
+    padding: 0.55rem 0.65rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    border-top: 1px solid #ece8e0;
+    flex-grow: 1;
+}
+
+.editorial-art-card--center .editorial-art-card__label {
+    background-color: var(--ed-accent-soft);
+}
+
+.editorial-art-card__reg {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8c4a27;
+}
+
+.editorial-art-card--center .editorial-art-card__reg {
+    color: var(--ed-accent);
+}
+
+.editorial-art-card__title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #151b26;
+}
+
+.editorial-art-card__meta {
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: #64748b;
+}
+
+/* Diptyque documentaire 2 panneaux (Paliers 2, 3, 4) */
+.editorial-diptych {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+    .editorial-diptych {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.editorial-diptych__panel {
+    display: flex;
+    flex-direction: column;
+    background-color: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.55rem;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.editorial-diptych__mat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    padding: 0.45rem;
+    background-color: #f4f1ea;
+    overflow: hidden;
+}
+
+.editorial-diptych__mat--light {
+    background-color: #ffffff;
+}
+
+.editorial-diptych__mat img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.editorial-diptych__note {
+    padding: 0.5rem 0.7rem;
+    border-top: 1px solid #ece8e0;
+    font-size: 0.76rem;
+    line-height: 1.38;
+    color: #334155;
+    background-color: #ffffff;
+}
+
+.editorial-diptych__note strong {
+    display: block;
+    color: #151b26;
+    font-size: 0.78rem;
+}
+
+/* Scène vectorielle SVG responsive */
+.editorial-svg-stage {
+    width: 100%;
+    padding: 0.35rem 0.1rem;
+    background-color: #ffffff;
+    overflow: hidden;
+}
+
+.editorial-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    margin: 0 auto;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.editorial-svg .svg-serif {
+    font-family: 'Newsreader', Georgia, serif;
+}
+
+.editorial-svg .svg-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Légende épistémologique en 3 niveaux */
+.editorial-figure__caption {
+    padding: 0.8rem 1.05rem 0.9rem;
+    border-top: 1px solid #ece8e0;
+    background-color: #fdfcfb;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.editorial-figure__title {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #151b26;
+    line-height: 1.35;
+}
+
+.editorial-figure__epistemic {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #334155;
+}
+
+.editorial-figure__credit {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    color: #64748b;
+    padding-top: 0.25rem;
+    border-top: 1px dashed #e5e2dc;
+}
+
+.editorial-figure__credit a {
+    color: #2b3a67;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.editorial-figure__credit a:hover {
+    color: #151b26;
 }
 
 /* Préservation de l'accessibilité en mode réduit d'animations */

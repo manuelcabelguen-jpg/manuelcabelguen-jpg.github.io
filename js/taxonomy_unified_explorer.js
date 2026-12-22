@@ -1,5 +1,5 @@
 /**
- * CARTOGRAFFECT — Explorateur Unifié 2D & 3D à 5 Couches (Z=0..5)
+ * CARTOGRAFFECT : Explorateur Unifié 2D & 3D à 5 Couches (Z=0..5)
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * Fonctionnalités :

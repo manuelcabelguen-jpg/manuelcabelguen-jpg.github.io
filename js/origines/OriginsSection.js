@@ -1,12 +1,12 @@
 // @ts-check
 /**
- * OriginsSection — Orchestrateur modulaire des composants pédagogiques
+ * OriginsSection : Orchestrateur modulaire des composants pédagogiques
  * répartis sur le parcours éditorial de index.html :
  * - Palier 2 (#origDialogueFoundationsMount) : Spinoza & Descartes (vue en miroir, Kambouchner, Admiration)
  * - Palier 3 (#origStoneMount) : De la pierre au sujet + frise généalogique + conatus
  * - Palier 7 (#origComparatorMount, #origCoffeeMount, #origPredictiveBridgeMount) :
  *   Comparateur des 2 flux, épreuve du café matinal, pont à 3 niveaux et passions bayésiennes
- * - Pied de parcours (#origReferencesMount) : Accordéon des 16 références & galerie des penseurs
+ * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (71 références, APA 7)
  */
 (function (global) {
     'use strict';
@@ -82,38 +82,34 @@
     }
 
     /**
-     * Monte l'accordéon des références bibliographiques et la galerie des 5 penseurs.
+     * Monte l'accordéon de la bibliographie unifiée au format APA 7 (sans galerie de portraits redondante).
      * @param {HTMLElement | null} rootEl
      */
     function mountReferencesAccordion(rootEl) {
         if (!rootEl) return;
         const comps = global.OriginesComponents;
-        const { REFERENCES, AUTHORS } = comps.DATA;
-        const { escapeHtml, renderThinkersGallery } = comps.AuthorPortraitCard;
+        const { REFERENCES } = comps.DATA;
+        const { escapeHtml } = comps.AuthorPortraitCard;
 
         rootEl.innerHTML = `
             <details class="orig-accordion" id="origReferencesAccordion">
                 <summary class="orig-accordion__summary">
                     <div>
-                        <span class="orig-kicker orig-kicker--neutral">Appareil critique &amp; galerie</span>
-                        <h3 class="orig-accordion__title">Références bibliographiques du parcours &amp; Galerie des penseurs (${REFERENCES.length} sources clés)</h3>
+                        <span class="orig-kicker orig-kicker--neutral">Appareil critique &middot; Format APA 7</span>
+                        <h3 class="orig-accordion__title">Références bibliographiques du parcours (${REFERENCES.length} références, APA 7)</h3>
                     </div>
                     <span class="orig-accordion__chevron" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
                     </span>
                 </summary>
                 <div class="orig-accordion__content">
-                    <div class="orig-gallery-wrap">
-                        <h4 class="orig-gallery-title">Galerie des cinq penseurs et chercheurs illustrés</h4>
-                        ${renderThinkersGallery(AUTHORS, ['descartes', 'spinoza', 'damasio', 'friston', 'kambouchner'])}
-                    </div>
                     <ol class="orig-ref-list">
                         ${REFERENCES.map((ref) => `
                             <li class="orig-ref-item">
                                 <div class="orig-ref-item__key">${escapeHtml(ref.key)}</div>
                                 <div class="orig-ref-item__body">
-                                    <p class="orig-ref-item__cite">${escapeHtml(ref.citation)}</p>
-                                    <p class="orig-ref-item__note">${escapeHtml(ref.note)}</p>
+                                    <p class="orig-ref-item__cite">${ref.citationHtml}</p>
+                                    ${ref.note ? `<p class="orig-ref-item__note">${escapeHtml(ref.note)}</p>` : ''}
                                 </div>
                             </li>
                         `).join('')}

@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * CartesianBayesianCards — Composants philosophiques (Palier 2) et passerelle prédictive (Palier 7)
+ * CartesianBayesianCards : Composants philosophiques (Palier 2) et passerelle prédictive (Palier 7)
  * Présentation éditoriale calme et directement lisible.
  */
 (function (global) {
@@ -44,7 +44,7 @@
                             </p>
                             <blockquote class="orig-quote orig-quote--terra">
                                 « Par affect, j’entends les affections du corps par lesquelles la puissance d’agir de ce corps même est augmentée ou diminuée, secondée ou réduite, et en même temps les idées de ces affections. »
-                                <cite>— Baruch Spinoza, <em>Éthique</em> (1677), Partie III, Définition 3</cite>
+                                <cite>Baruch Spinoza, <em>Éthique</em> (1677), Partie III, Définition 3</cite>
                             </blockquote>
                         </div>
                     </article>
@@ -64,11 +64,11 @@
                                 Loin de réduire l’humain à un pur intellect flottant hors du corps, le dernier grand traité de Descartes, <em>Les Passions de l’âme</em> (1649), explore minutieusement <strong>l’union substantielle</strong> entre les mouvements physiologiques et les pensées de l’âme. Les passions y jouent un rôle vital d’orientation : elles disposent le corps et l’esprit à vouloir ce que la nature juge utile à notre conservation.
                             </p>
                             <p>
-                                Descartes décrit ainsi avec précision la mécanique fine par laquelle l’attention, la suspension du jugement et l’habitude permettent à la conscience réflexive de dialoguer avec l’alarme corporelle sans jamais la nier ni la condamner comme une faute.
+                                Il distingue rigoureusement les passions reçues par l’intermédiaire du corps des «&nbsp;émotions intellectuelles&nbsp;» propres à l’âme, et décrit la mécanique fine par laquelle l’attention, la suspension du jugement et l’habitude permettent à la conscience réflexive de dialoguer avec l’alarme corporelle sans jamais la condamner comme une faute.
                             </p>
                             <blockquote class="orig-quote orig-quote--indigo">
                                 « Car nous voyons qu’elles sont toutes bonnes de leur nature, et que nous n’avons rien à éviter que leurs mauvais usages ou leurs excès. »
-                                <cite>— René Descartes, <em>Les Passions de l’âme</em> (1649), Art. 211</cite>
+                                <cite>René Descartes, <em>Les Passions de l’âme</em> (1649), Art. 211</cite>
                             </blockquote>
                         </div>
                     </article>
@@ -86,7 +86,7 @@
                         <span class="orig-kicker orig-kicker--indigo">Nuance historique indispensable · Kambouchner (2010, 2018)</span>
                         <h5 class="orig-nuance-box__title">Corriger le contresens sur « l’erreur de Descartes »</h5>
                         <p>
-                            En opposant à juste titre la raison incarnée à une cognition désincarnée, Damasio (1994) a popularisé l’expression « l’erreur de Descartes ». Comme l’ont solidement montré les travaux de <strong>Denis Kambouchner (2010, 2018)</strong>, ce reproche vise davantage un cliché scolaire ultérieur que le Descartes des <em>Passions de l’âme</em> (1649). Loin d’opposer une raison froide à des émotions nuisibles, Descartes fait précisément des passions les gardiennes corporelles de notre survie et le terreau même de l’attention lucide.
+                            En opposant à juste titre la raison incarnée à une cognition désincarnée, Damasio (1994) a popularisé l’expression « l’erreur de Descartes », avant de reconnaître explicitement dans le monisme spinoziste et le <em>conatus</em> l’intuition neurobiologique moderne de l’homéostasie et de la distinction entre émotions corporelles et sentiments conscients (Damasio, 2003). Comme l’ont solidement montré les travaux de <strong>Denis Kambouchner (2010, 2018)</strong>, la critique adressée à Descartes vise toutefois davantage un cliché scolaire ultérieur que le texte des <em>Passions de l’âme</em> (1649), où les passions demeurent les gardiennes corporelles de notre survie et le terreau même de l’attention lucide.
                         </p>
                     </div>
                 </aside>

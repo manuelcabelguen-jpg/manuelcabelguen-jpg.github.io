@@ -2,3 +2,5 @@ node_modules/
 
 __pycache__/
 *.pyc
+
+_archive_banana/

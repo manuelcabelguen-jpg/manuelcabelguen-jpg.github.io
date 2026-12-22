@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CARTOGRAFFECT — Phase 4 Payload Synchronization & Go/No-Go Validator (schema 2.0, v3.0.0).
+CARTOGRAFFECT : Phase 4 Payload Synchronization & Go/No-Go Validator (schema 2.0, v3.0.0).
 
 Single Source of Truth: data/site-payload.json exported from CARTOGRAFFECT commit ca62e90.
 Usage:

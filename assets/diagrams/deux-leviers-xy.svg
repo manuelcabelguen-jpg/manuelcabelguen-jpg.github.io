@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Plan orthogonal (X, Y) en géométrie L1 avec mobilisation allostatique transversale découplée">
+  <rect width="800" height="450" fill="#ffffff"/>
+
+  <!-- Left panel: exact orthogonal plane (X, Y) with L1 diamond -->
+  <g transform="translate(260, 225)">
+    <!-- Quadrant fills clipped inside outer square [-150..150] -->
+    <!-- Q2 (-X, +Y) -->
+    <rect x="-150" y="-150" width="150" height="150" fill="#faf3ec" fill-opacity="0.72"/>
+    <!-- Q1 (+X, +Y) -->
+    <rect x="0" y="-150" width="150" height="150" fill="#eef1f7" fill-opacity="0.72"/>
+    <!-- Q4 (-X, -Y) -->
+    <rect x="-150" y="0" width="150" height="150" fill="#f5f3ee" fill-opacity="0.88"/>
+    <!-- Q3 (+X, -Y) -->
+    <rect x="0" y="0" width="150" height="150" fill="#eef6f2" fill-opacity="0.75"/>
+
+    <!-- Fine Cartesian grid -->
+    <g stroke="#e5e2dc" stroke-width="0.9">
+      <line x1="-150" y1="-150" x2="-150" y2="150"/>
+      <line x1="-100" y1="-150" x2="-100" y2="150"/>
+      <line x1="-50" y1="-150" x2="-50" y2="150"/>
+      <line x1="50" y1="-150" x2="50" y2="150"/>
+      <line x1="100" y1="-150" x2="100" y2="150"/>
+      <line x1="150" y1="-150" x2="150" y2="150"/>
+      <line x1="-150" y1="-150" x2="150" y2="-150"/>
+      <line x1="-150" y1="-100" x2="150" y2="-100"/>
+      <line x1="-150" y1="-50" x2="150" y2="-50"/>
+      <line x1="-150" y1="50" x2="150" y2="50"/>
+      <line x1="-150" y1="100" x2="150" y2="100"/>
+      <line x1="-150" y1="150" x2="150" y2="150"/>
+    </g>
+
+    <!-- L1 Manhattan diamond overlay (R=2) -->
+    <polygon points="0,-100 100,0 0,100 -100,0" fill="#ffffff" fill-opacity="0.45" stroke="#1f6f54" stroke-width="2.1"/>
+
+    <!-- Orthogonal Axes -->
+    <line x1="-172" y1="0" x2="172" y2="0" stroke="#151b26" stroke-width="1.6"/>
+    <line x1="0" y1="-172" x2="0" y2="172" stroke="#151b26" stroke-width="1.6"/>
+    <!-- Arrowheads -->
+    <polygon points="0,-178 -4.5,-166 4.5,-166" fill="#151b26"/>
+    <polygon points="0,178 -4.5,166 4.5,166" fill="#151b26"/>
+    <polygon points="178,0 166,-4.5 166,4.5" fill="#151b26"/>
+    <polygon points="-178,0 -166,-4.5 -166,4.5" fill="#151b26"/>
+
+    <!-- Quadrant labels -->
+    <g font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">
+      <text x="-82" y="-116" fill="#8c4a27">Q2 (&#8722;X, +Y)</text>
+      <text x="82" y="-116" fill="#2b3a67">Q1 (+X, +Y)</text>
+      <text x="-82" y="128" fill="#b45309">Q4 (&#8722;X, &#8722;Y)</text>
+      <text x="82" y="128" fill="#1f6f54">Q3 (+X, &#8722;Y)</text>
+    </g>
+
+    <!-- Diagonal nodes on L1 diamond -->
+    <circle cx="-50" cy="-50" r="6" fill="#8c4a27" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="50" cy="-50" r="6" fill="#2b3a67" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="-50" cy="50" r="6" fill="#b45309" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="50" cy="50" r="6" fill="#1f6f54" stroke="#ffffff" stroke-width="1.8"/>
+
+    <!-- Axial nodes on L1 diamond -->
+    <circle cx="0" cy="-100" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="100" cy="0" r="6" fill="#0e7490" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="0" cy="100" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="-100" cy="0" r="6" fill="#6d28d9" stroke="#ffffff" stroke-width="1.8"/>
+
+    <!-- Origin -->
+    <circle cx="0" cy="0" r="5" fill="#151b26" stroke="#ffffff" stroke-width="1.8"/>
+
+    <!-- Axis end labels -->
+    <g font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#151b26">
+      <text x="0" y="-188" text-anchor="middle">+Y (Act)</text>
+      <text x="0" y="198" text-anchor="middle">&#8722;Y (Accommodate)</text>
+      <text x="186" y="4" text-anchor="start">+X</text>
+      <text x="-186" y="4" text-anchor="end">&#8722;X</text>
+    </g>
+    <g font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">
+      <text x="186" y="18" text-anchor="start">Adjust</text>
+      <text x="-186" y="18" text-anchor="end">Hold</text>
+    </g>
+  </g>
+
+  <!-- Right side architectural notation card -->
+  <g transform="translate(508, 60)">
+    <rect width="260" height="330" rx="10" fill="#faf9f6" stroke="#e5e2dc" stroke-width="1.3"/>
+    <rect width="260" height="34" rx="10" fill="#2b3a67"/>
+    <rect y="22" width="260" height="12" fill="#2b3a67"/>
+    <text x="130" y="22" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.06em">OPTION 1A &#183; AXES (X, Y)</text>
+
+    <!-- Budget rule -->
+    <rect x="18" y="54" width="224" height="58" rx="7" fill="#ffffff" stroke="#d4cfc6" stroke-width="1.1"/>
+    <text x="32" y="75" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#1f6f54">BUDGET L&#8321;</text>
+    <text x="32" y="96" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="13.5" font-weight="700" fill="#151b26">|X| + |Y| = R(Z)</text>
+
+    <!-- X axis summary -->
+    <rect x="18" y="128" width="224" height="54" rx="7" fill="#eef1f7" stroke="#c3cde0" stroke-width="1"/>
+    <text x="32" y="149" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#2b3a67">X &#183; Epistemic (A)</text>
+    <text x="32" y="168" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">+X adjust  |  &#8722;X hold priors</text>
+
+    <!-- Y axis summary -->
+    <rect x="18" y="196" width="224" height="54" rx="7" fill="#eef6f2" stroke="#b7dccd" stroke-width="1"/>
+    <text x="32" y="217" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f6f54">Y &#183; Instrumental (C)</text>
+    <text x="32" y="236" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" fill="#334155">+Y action  |  &#8722;Y objective limit</text>
+
+    <!-- Transversal mobilization note (decoupled from Y, NOT an axis) -->
+    <line x1="18" y1="266" x2="242" y2="266" stroke="#d4cfc6" stroke-width="1" stroke-dasharray="3 3"/>
+    <rect x="18" y="278" width="224" height="38" rx="6" fill="#faf3ec" stroke="#e6d5c5" stroke-width="1"/>
+    <text x="130" y="295" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#8c4a27" text-anchor="middle">ACTIVATION &#8800; Y</text>
+    <text x="130" y="309" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="9.8" fill="#64748b" text-anchor="middle">Transversal mobilization (non-axial)</text>
+  </g>
+</svg>

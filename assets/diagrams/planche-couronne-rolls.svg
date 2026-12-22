@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Couronne L1 Z=2 et bijection exacte 2x2 avec les contingences de renforcement de Rolls (2014)">
+  <rect width="800" height="600" fill="#ffffff"/>
+
+  <text x="400" y="36" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.09em">CROWN Z = 2 &#183; ROLLS (2014) 2&#215;2 BIJECTION &#183; |X| + |Y| = 2</text>
+
+  <g transform="translate(400, 286)">
+    <!-- 4 exact Rolls 2x2 quadrant triangles inside L1 diamond (r=178, unit=89px) -->
+    <!-- Q1 (+X, +Y): Rew+ (Desir) -->
+    <polygon points="0,-178 178,0 0,0" fill="#eef1f7"/>
+    <!-- Q2 (-X, +Y): Pun+ (Colere) -->
+    <polygon points="0,-178 -178,0 0,0" fill="#faf3ec"/>
+    <!-- Q3 (+X, -Y): Pun- (Calme) -->
+    <polygon points="0,178 178,0 0,0" fill="#eef6f2"/>
+    <!-- Q4 (-X, -Y): Rew- (Degout) -->
+    <polygon points="0,178 -178,0 0,0" fill="#fef3c7" fill-opacity="0.55"/>
+
+    <!-- Quadrant outer badges -->
+    <g font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace">
+      <!-- Q2 Pun+ -->
+      <rect x="-256" y="-142" width="112" height="44" rx="7" fill="#faf3ec" stroke="#d9b9a3" stroke-width="1.2"/>
+      <text x="-200" y="-123" font-size="12" font-weight="700" fill="#8c4a27" text-anchor="middle">Pun+</text>
+      <text x="-200" y="-107" font-size="9.5" fill="#64748b" text-anchor="middle">Q2 (&#8722;X, +Y)</text>
+
+      <!-- Q1 Rew+ -->
+      <rect x="144" y="-142" width="112" height="44" rx="7" fill="#eef1f7" stroke="#c3cde0" stroke-width="1.2"/>
+      <text x="200" y="-123" font-size="12" font-weight="700" fill="#2b3a67" text-anchor="middle">Rew+</text>
+      <text x="200" y="-107" font-size="9.5" fill="#64748b" text-anchor="middle">Q1 (+X, +Y)</text>
+
+      <!-- Q4 Rew- -->
+      <rect x="-256" y="98" width="112" height="44" rx="7" fill="#fef3c7" fill-opacity="0.7" stroke="#e2c985" stroke-width="1.2"/>
+      <text x="-200" y="117" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">Rew&#8722;</text>
+      <text x="-200" y="133" font-size="9.5" fill="#64748b" text-anchor="middle">Q4 (&#8722;X, &#8722;Y)</text>
+
+      <!-- Q3 Pun- -->
+      <rect x="144" y="98" width="112" height="44" rx="7" fill="#eef6f2" stroke="#b7dccd" stroke-width="1.2"/>
+      <text x="200" y="117" font-size="12" font-weight="700" fill="#1f6f54" text-anchor="middle">Pun&#8722;</text>
+      <text x="200" y="133" font-size="9.5" fill="#64748b" text-anchor="middle">Q3 (+X, &#8722;Y)</text>
+    </g>
+
+    <!-- Main diamond perimeter -->
+    <polygon points="0,-178 178,0 0,178 -178,0" fill="none" stroke="#1f6f54" stroke-width="2.3"/>
+
+    <!-- Orthogonal axes -->
+    <line x1="-210" y1="0" x2="210" y2="0" stroke="#334155" stroke-width="1.4"/>
+    <line x1="0" y1="-206" x2="0" y2="206" stroke="#334155" stroke-width="1.4"/>
+
+    <!-- Antagonistic inversion chords across origin -->
+    <g stroke="#64748b" stroke-opacity="0.55" stroke-width="1.15" stroke-dasharray="4 4">
+      <line x1="-89" y1="-89" x2="89" y2="89"/>
+      <line x1="89" y1="-89" x2="-89" y2="89"/>
+    </g>
+
+    <!-- Axis end labels -->
+    <g font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#334155">
+      <text x="218" y="4" text-anchor="start">+X</text>
+      <text x="-218" y="4" text-anchor="end">&#8722;X</text>
+      <text x="0" y="-214" text-anchor="middle">+Y</text>
+      <text x="0" y="222" text-anchor="middle">&#8722;Y</text>
+    </g>
+
+    <!-- 4 Axial nodes -->
+    <circle cx="0" cy="-178" r="10.5" fill="#d97706" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="16" y="-179" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">Joie</text>
+    <text x="16" y="-164" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#64748b">(0, +2)</text>
+
+    <circle cx="178" cy="0" r="10.5" fill="#0e7490" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="192" y="-26" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0e7490">Courage</text>
+    <text x="192" y="-11" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#64748b">(+2, 0)</text>
+
+    <circle cx="0" cy="178" r="10.5" fill="#2563eb" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="16" y="177" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">Tristesse</text>
+    <text x="16" y="192" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#64748b">(0, &#8722;2)</text>
+
+    <circle cx="-178" cy="0" r="10.5" fill="#6d28d9" stroke="#ffffff" stroke-width="2.4"/>
+    <text x="-192" y="-26" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6d28d9" text-anchor="end">Peur</text>
+    <text x="-192" y="-11" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#64748b" text-anchor="end">(&#8722;2, 0)</text>
+
+    <!-- 4 Diagonal nodes -->
+    <circle cx="-89" cy="-89" r="9.5" fill="#8c4a27" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="-72" y="-82" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#8c4a27">Col&#232;re</text>
+    <text x="-72" y="-69" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9" fill="#64748b">(&#8722;1,+1)</text>
+
+    <circle cx="89" cy="-89" r="9.5" fill="#2b3a67" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="72" y="-82" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2b3a67" text-anchor="end">D&#233;sir</text>
+    <text x="72" y="-69" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9" fill="#64748b" text-anchor="end">(+1,+1)</text>
+
+    <circle cx="-89" cy="89" r="9.5" fill="#b45309" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="-72" y="88" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#b45309">D&#233;go&#251;t</text>
+    <text x="-72" y="101" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9" fill="#64748b">(&#8722;1,&#8722;1)</text>
+
+    <circle cx="89" cy="89" r="9.5" fill="#1f6f54" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="72" y="88" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1f6f54" text-anchor="end">Calme</text>
+    <text x="72" y="101" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9" fill="#64748b" text-anchor="end">(+1,&#8722;1)</text>
+
+    <!-- Central core pill -->
+    <rect x="-46" y="-13" width="92" height="26" rx="13" fill="#2b3a67" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="0" y="4" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">(0, 0, 2)</text>
+  </g>
+
+  <!-- Antagonist piecewise exact formula bar -->
+  <rect x="64" y="532" width="672" height="44" rx="7" fill="#faf9f6" stroke="#e5e2dc" stroke-width="1.2"/>
+  <text x="400" y="558" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">XY = 0 : (&#8722;X, &#8722;Y)    &#183;    XY &#8800; 0 : (&#8722;sgn(X)|Y|, &#8722;sgn(Y)|X|)    &#183;    Rolls 2&#215;2</text>
+</svg>

@@ -1,5 +1,5 @@
 /**
- * CARTOGRAFFECT — Le Voyage affectif
+ * CARTOGRAFFECT : Le Voyage affectif
  * Manuel Cabelguen, Ph. D. en psychologie, psychologue clinicien • OPIC n° 1233199
  *
  * Le visiteur traverse lui-même le circuit d'une émotion :
@@ -348,7 +348,7 @@
                 afterBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
                 $('#btn-to-anticipation').focus({ preventScroll: true });
             }
-            // Si la réaction est une touche (Espace, Entrée…), attendre qu'elle soit relâchée
+            // Si la réaction est une touche (Espace, Entrée...), attendre qu'elle soit relâchée
             // avant de donner le focus au bouton, sinon le relâchement l'activerait aussitôt.
             if (kind === 'keydown') {
                 window.addEventListener('keyup', function onUpKey() {
@@ -370,9 +370,9 @@
 
     function activationOf(sec) {
         if (sec == null) return { label: 'non mesurée', text: '' };
-        if (sec < 1.5) return { label: 'vive', text: 'une activation vive — votre système s\'est mobilisé presque immédiatement.' };
-        if (sec < 3.5) return { label: 'modérée', text: 'une activation modérée — le temps de saisir ce qui se passait.' };
-        return { label: 'posée', text: 'une activation posée — vous avez pris le temps de laisser l\'écart se déposer.' };
+        if (sec < 1.5) return { label: 'vive', text: 'une activation vive : votre système s\'est mobilisé presque immédiatement.' };
+        if (sec < 3.5) return { label: 'modérée', text: 'une activation modérée : le temps de saisir ce qui se passait.' };
+        return { label: 'posée', text: 'une activation posée : vous avez pris le temps de laisser l\'écart se déposer.' };
     }
 
     function readingOf(wpm) {
@@ -531,7 +531,7 @@
         var cap = $('#anticip-caption');
         var coordHtml = '<span class="coord">' + fmtAxisCoord(p.x, p.y, 2) + '</span>';
         if (state.x == null) {
-            cap.innerHTML = coordHtml + ' &mdash; Premier levier choisi. Répondez à la seconde question pour répartir votre budget d\'attention sur la couronne (|X|\u00a0+\u00a0|Y|\u00a0=\u00a02).';
+            cap.innerHTML = coordHtml + ' : Premier levier choisi. Répondez à la seconde question pour répartir votre budget d\'attention sur la couronne (|X|\u00a0+\u00a0|Y|\u00a0=\u00a02).';
         } else if (p.x === 0 && p.y === 0) {
             cap.innerHTML = 'Votre point reste au centre&nbsp;: l\'Anticipation ' + coordHtml + '.';
         } else {
@@ -627,7 +627,7 @@
 
     /** Leviers d'abord (langage du visiteur), coordonnées ensuite. */
     function codeLine(e) {
-        return 'Agir ' + fmtSigned(e.y) + ' · Ajuster ' + fmtSigned(e.x) + '   —   ' + fmtAxisCoord(e.x, e.y, e.z);
+        return 'Agir ' + fmtSigned(e.y) + ' · Ajuster ' + fmtSigned(e.x) + ' · ' + fmtAxisCoord(e.x, e.y, e.z);
     }
 
     function addStep(list, cls, ms, title, text) {
@@ -800,7 +800,7 @@
             if (!em) return;
             clear(el);
             el.appendChild(document.createTextNode(
-                typo('Dernier passage enregistré sur cet appareil : ' + em.name + ' ' + fmtAxisCoord(em.x, em.y, em.z) + ' — ')
+                typo('Dernier passage enregistré sur cet appareil : ' + em.name + ' ' + fmtAxisCoord(em.x, em.y, em.z) + ' : ')
             ));
             var a = document.createElement('a');
             a.href = 'taxonomie-affective.html?id=' + encodeURIComponent(em.name);

@@ -1,5 +1,5 @@
 /**
- * CARTOGRAFFECT — Tableau 1b Normatif v3.0 (5 couches Z=0..5)
+ * CARTOGRAFFECT : Tableau 1b Normatif v3.0 (5 couches Z=0..5)
  * Voie A (198 états : 6 centres + 192 périphériques) ⊂ Voie B (246 états : +48 dyadiques radiales intérieures)
  * SPDX-License-Identifier: AGPL-3.0-or-later AND CC-BY-4.0
  */
@@ -256,8 +256,8 @@
             register_en: 'Reflexive feelings',
             object_fr: 'Modèle de soi et relation à autrui',
             object_en: 'Self-model and relation to others',
-            desc_fr: "Surface pleine |X| + |Y| ≤ 6 autour de Réserve (0, 0, 4) — strate réflexive de référence (coupe Z = 4 ; la Figure 4 de l'article présente la projection canonique Z = 0..5 à 86 entrées).",
-            desc_en: 'Filled surface |X| + |Y| ≤ 6 around Reserve (0, 0, 4) — reference reflexive stratum (Z = 4 cross-section; Figure 4 in the paper presents the 86-entry canonical Z = 0..5 projection).'
+            desc_fr: "Surface pleine |X| + |Y| ≤ 6 autour de Réserve (0, 0, 4), strate réflexive de référence (coupe Z = 4 ; la Figure 4 de l'article présente la projection canonique Z = 0..5 à 86 entrées).",
+            desc_en: 'Filled surface |X| + |Y| ≤ 6 around Reserve (0, 0, 4), reference reflexive stratum (Z = 4 cross-section; Figure 4 in the paper presents the 86-entry canonical Z = 0..5 projection).'
         },
         {
             z: 5,
@@ -284,8 +284,8 @@
             block: 'Bloc A',
             symmetry: 'INVERSION_CENTRALE',
             color: '#0284c7',
-            label_fr: 'A1 — Axe Attente (±X, 0)',
-            label_en: 'A1 — Expectation Axis (±X, 0)',
+            label_fr: 'A1 : Axe Attente (±X, 0)',
+            label_en: 'A1: Expectation Axis (±X, 0)',
             short_fr: 'A1 · Axe ±X',
             short_en: 'A1 · Axis ±X'
         },
@@ -294,8 +294,8 @@
             block: 'Bloc A',
             symmetry: 'INVERSION_CENTRALE',
             color: '#7c3aed',
-            label_fr: 'A2 — Axe Contrôle (0, ±Y)',
-            label_en: 'A2 — Control Axis (0, ±Y)',
+            label_fr: 'A2 : Axe Contrôle (0, ±Y)',
+            label_en: 'A2: Control Axis (0, ±Y)',
             short_fr: 'A2 · Axe ±Y',
             short_en: 'A2 · Axis ±Y'
         },
@@ -304,8 +304,8 @@
             block: 'Bloc A',
             symmetry: 'INVERSION_CENTRALE',
             color: '#059669',
-            label_fr: 'D1 — Diagonale Q1↔Q3 (Rew+ ↔ Pun+)',
-            label_en: 'D1 — Diagonal Q1↔Q3 (Rew+ ↔ Pun+)',
+            label_fr: 'D1 : Diagonale Q1↔Q3 (Rew+ ↔ Pun+)',
+            label_en: 'D1: Diagonal Q1↔Q3 (Rew+ ↔ Pun+)',
             short_fr: 'D1 · Diag. Q1/Q3',
             short_en: 'D1 · Diag. Q1/Q3'
         },
@@ -314,8 +314,8 @@
             block: 'Bloc A',
             symmetry: 'INVERSION_CENTRALE',
             color: '#d97706',
-            label_fr: 'D2 — Diagonale Q2↔Q4 (Rew− ↔ Pun−)',
-            label_en: 'D2 — Diagonal Q2↔Q4 (Rew− ↔ Pun−)',
+            label_fr: 'D2 : Diagonale Q2↔Q4 (Rew− ↔ Pun−)',
+            label_en: 'D2: Diagonal Q2↔Q4 (Rew− ↔ Pun−)',
             short_fr: 'D2 · Diag. Q2/Q4',
             short_en: 'D2 · Diag. Q2/Q4'
         },
@@ -324,8 +324,8 @@
             block: 'Bloc B',
             symmetry: 'ECHANGE_CONTRALATERAL',
             color: '#0891b2',
-            label_fr: 'L1 — Q1 dom.+X ↔ Q3 dom.−Y',
-            label_en: 'L1 — Q1 dom.+X ↔ Q3 dom.−Y',
+            label_fr: 'L1 : Q1 dom.+X ↔ Q3 dom.−Y',
+            label_en: 'L1: Q1 dom.+X ↔ Q3 dom.−Y',
             short_fr: 'L1 · Q1+X / Q3−Y',
             short_en: 'L1 · Q1+X / Q3−Y'
         },
@@ -334,8 +334,8 @@
             block: 'Bloc B',
             symmetry: 'ECHANGE_CONTRALATERAL',
             color: '#0f766e',
-            label_fr: 'L2 — Q1 dom.+Y ↔ Q3 dom.−X',
-            label_en: 'L2 — Q1 dom.+Y ↔ Q3 dom.−X',
+            label_fr: 'L2 : Q1 dom.+Y ↔ Q3 dom.−X',
+            label_en: 'L2: Q1 dom.+Y ↔ Q3 dom.−X',
             short_fr: 'L2 · Q1+Y / Q3−X',
             short_en: 'L2 · Q1+Y / Q3−X'
         },
@@ -344,8 +344,8 @@
             block: 'Bloc B',
             symmetry: 'ECHANGE_CONTRALATERAL',
             color: '#e11d48',
-            label_fr: 'L3 — Q2 dom.+Y ↔ Q4 dom.+X',
-            label_en: 'L3 — Q2 dom.+Y ↔ Q4 dom.+X',
+            label_fr: 'L3 : Q2 dom.+Y ↔ Q4 dom.+X',
+            label_en: 'L3: Q2 dom.+Y ↔ Q4 dom.+X',
             short_fr: 'L3 · Q2+Y / Q4+X',
             short_en: 'L3 · Q2+Y / Q4+X'
         },
@@ -354,8 +354,8 @@
             block: 'Bloc B',
             symmetry: 'ECHANGE_CONTRALATERAL',
             color: '#db2777',
-            label_fr: 'L4 — Q2 dom.−X ↔ Q4 dom.−Y',
-            label_en: 'L4 — Q2 dom.−X ↔ Q4 dom.−Y',
+            label_fr: 'L4 : Q2 dom.−X ↔ Q4 dom.−Y',
+            label_en: 'L4: Q2 dom.−X ↔ Q4 dom.−Y',
             short_fr: 'L4 · Q2−X / Q4−Y',
             short_en: 'L4 · Q2−X / Q4−Y'
         },
@@ -364,8 +364,8 @@
             block: 'Centre',
             symmetry: 'AUTO_DUAL',
             color: '#475569',
-            label_fr: 'C — 17ᵉ Opérateurs Centraux (0, 0, Z)',
-            label_en: 'C — 17th Central Operators (0, 0, Z)',
+            label_fr: 'C : 17ᵉ Opérateurs Centraux (0, 0, Z)',
+            label_en: 'C: 17th Central Operators (0, 0, Z)',
             short_fr: 'Centres (0,0,Z)',
             short_en: 'Centers (0,0,Z)'
         }
@@ -461,8 +461,8 @@
             id: 'cafe',
             btn_fr: 'Café gâté (§7.3)',
             btn_en: 'Spoiled coffee (§7.3)',
-            title_fr: 'Exemple §7.3 — Du café gâté au Désespoir',
-            title_en: 'Section 7.3 — From Spoiled Coffee to Despair',
+            title_fr: 'Exemple §7.3 : Du café gâté au Désespoir',
+            title_en: 'Section 7.3: From Spoiled Coffee to Despair',
             badge_fr: 'Escalade verticale Z=0 → Z=5',
             badge_en: 'Vertical escalation Z=0 → Z=5',
             text_fr: "Un écart sensoriel immédiat produit Surprise (0,0,1) puis Dégoût (−1,−1,2). Si l'inférence s'impute à l'image de soi, la même polarité négative escalade via Écœurement (−1,−1,3) vers Honte (−2,−4,4) et Désespoir (−1,−7,5).",
@@ -473,8 +473,8 @@
             id: 'vignette',
             btn_fr: 'Vignette clinique',
             btn_en: 'Clinical vignette',
-            title_fr: 'Vignette clinique — Exaspération → Honte → Désespoir → Espoir',
-            title_en: 'Clinical Vignette — Exasperation → Shame → Despair → Hope',
+            title_fr: 'Vignette clinique : Exaspération → Honte → Désespoir → Espoir',
+            title_en: 'Clinical Vignette: Exasperation → Shame → Despair → Hope',
             badge_fr: 'Trajectoire & Leviers (+X vs +Y)',
             badge_en: 'Trajectory & Levers (+X vs +Y)',
             text_fr: "Une situation vécue comme injuste déclenche Surprise (Z=1), Colère (Z=2) puis Exaspération (−2,+2,3), bascule vers Honte (−2,−4,4) et Désespoir (−1,−7,5). Le levier épistémique (+X) réouvre vers Tranquillité (+2,−6,5) puis Espoir (+7,+1,5) avant le retour pas-à-pas (5→4→3→2→0) vers Point de Veille.",
@@ -485,8 +485,8 @@
             id: 'p2',
             btn_fr: 'Instabilité P2 (3b)',
             btn_en: 'P2 Instability (3b)',
-            title_fr: 'Prédiction P2 (Option 3b) — Bascule de la Peur vs Relaxation',
-            title_en: 'Prediction P2 (Option 3b) — Fear Shift vs Relaxation',
+            title_fr: 'Prédiction P2 (Option 3b) : Bascule de la Peur vs Relaxation',
+            title_en: 'Prediction P2 (Option 3b): Fear Shift vs Relaxation',
             badge_fr: 'Asymétrie Charge / Décharge (Z=2)',
             badge_en: 'Charge / Discharge Asymmetry (Z=2)',
             text_fr: "En Z = 2, Peur (−2,0,2) en Charge négative présente une instabilité axiale (indice d'asymétrie de transition χ > 0) et bascule vers Colère (−1,+1,2) puis Calme (+1,−1,2), avant le court-circuit unique 2 → 0 vers le Point de Veille (0,0,0).",
@@ -497,8 +497,8 @@
             id: 'serenite',
             btn_fr: 'Sérénité intérieure (1A)',
             btn_en: 'Interior Serenity (1A)',
-            title_fr: 'Option 1A — Surface intérieure (Sérénité) & Dissipation 5 → 0',
-            title_en: 'Option 1A — Interior Surface (Serenity) & 5 → 0 Dissipation',
+            title_fr: 'Option 1A : Surface intérieure (Sérénité) & Dissipation 5 → 0',
+            title_en: 'Option 1A: Interior Surface (Serenity) & 5 → 0 Dissipation',
             badge_fr: 'Axe Y instrumental & mobilisation transversale',
             badge_en: 'Instrumental Y & transversal mobilization',
             text_fr: 'Progression dans le secteur Q1/L2 (Désir Z=2 → Allégresse Z=3 → Exaltation Z=4) puis repli interne sur la coupe Z=4 vers Sérénité (+3/4, +21/4, 4, anneau ¾) et Sécurité (+3/2, +13/2, 5, anneau ½) avant la dissipation 5→4→3→2→0.',
@@ -637,7 +637,7 @@
         const stMeta = STRATA_META[node.z] || STRATA_META[0];
         const register = node.kind === 'CENTRE'
             ? (en ? `Central suspension operator (Z = ${node.z})` : `Opérateur central de suspension (Z = ${node.z})`)
-            : (en ? `${stMeta.register_en} — ${stMeta.object_en}` : `${stMeta.register_fr} — ${stMeta.object_fr}`);
+            : (en ? `${stMeta.register_en}: ${stMeta.object_en}` : `${stMeta.register_fr} : ${stMeta.object_fr}`);
 
         const status = node.z <= 2
             ? (en ? 'Normative Core (Lean 4 · Z=0..2)' : 'Cœur Normatif (Lean 4 · Z=0..2)')

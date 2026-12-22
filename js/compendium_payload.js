@@ -1,5 +1,5 @@
 /**
- * CARTOGRAFFECT — Shared Canonical Payload Loader & Fallback (schema 2.0)
+ * CARTOGRAFFECT : Shared Canonical Payload Loader & Fallback (schema 2.0)
  * Auto-synchronized from CARTOGRAFFECT data/site-payload.json (v3.0.0).
  * License: AGPL-3.0-or-later (code/scripts).
  */

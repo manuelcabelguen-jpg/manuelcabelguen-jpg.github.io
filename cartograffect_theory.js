@@ -1,5 +1,5 @@
 /**
- * CARTOGRAFFECT — Noyau Computationnel & Vérification Formelle v3.0.0 (Module JS)
+ * CARTOGRAFFECT : Noyau Computationnel & Vérification Formelle v3.0.0 (Module JS)
  * SPDX-License-Identifier: AGPL-3.0-or-later
  *
  * Aligné sur le noyau Strate 0 du compendium CARTOGRAFFECT (148 théorèmes substantiels / 169 déclarations, 0 sorry,
@@ -148,7 +148,7 @@
                     : 'Hystérésis (remanence_preserves_state) : l’écart (' + magnitude + ') est repassé sous le seuil sensoriel (' + sensoryThreshold + ') mais reste ≥ résorption (' + resorptionThreshold + '), maintenant l’état actif.';
             } else {
                 stage = 'remanence_neutral';
-                stageLabel = en ? 'Wake Point (0, 0, 0) — Hysteresis Zone' : 'Point de Veille (0, 0, 0) — Zone d’hystérésis';
+                stageLabel = en ? 'Wake Point (0, 0, 0): Hysteresis Zone' : 'Point de Veille (0, 0, 0) : Zone d’hystérésis';
                 stageDesc = en
                     ? 'Magnitude lies in the hysteresis window [' + resorptionThreshold + ', ' + sensoryThreshold + '[ while coupling is neutral (A0, C0): no peripheral state to sustain.'
                     : 'La magnitude est dans la fenêtre d’hystérésis [' + resorptionThreshold + ', ' + sensoryThreshold + '[ mais le couplage est neutre (A0, C0) : aucun état périphérique à maintenir.';

@@ -17,21 +17,8 @@
      * @property {string} name
      * @property {string} meta
      * @property {string} role
-     * @property {string} portrait
-     * @property {string} alt
+     * @property {string} initials
      * @property {OrigAccent} accent
-     */
-
-    /**
-     * @typedef {Object} VisualAsset
-     * @property {string} id
-     * @property {string} src
-     * @property {number} width
-     * @property {number} height
-     * @property {string} ratio
-     * @property {string} alt
-     * @property {string} eyebrow
-     * @property {string} caption
      */
 
     /** @type {Record<string, AuthorProfile>} */
@@ -39,19 +26,17 @@
         spinoza: {
             id: 'spinoza',
             name: 'Baruch Spinoza',
-            meta: '1632–1677 · Philosophie moderne',
+            meta: '1632-1677 · Philosophie moderne',
             role: 'Unité substance corps-esprit, conatus et naturalisation des affects (Éthique, 1677)',
-            portrait: 'assets/images/origines/portrait-spinoza.webp',
-            alt: 'Portrait éditorial monochrome chaleureux de Baruch Spinoza, cheveux longs ondulés et col blanc du XVIIe siècle',
+            initials: 'BS',
             accent: 'bottom-up'
         },
         descartes: {
             id: 'descartes',
             name: 'René Descartes',
-            meta: '1596–1650 · Philosophie & physiologie',
+            meta: '1596-1650 · Philosophie & physiologie',
             role: 'Union substantielle, mécanique attentionnelle et admiration primitive (Les Passions de l’âme, 1649)',
-            portrait: 'assets/images/origines/portrait-descartes.webp',
-            alt: 'Portrait éditorial monochrome chaleureux de René Descartes, chevelure sombre, moustache et col du XVIIe siècle',
+            initials: 'RD',
             accent: 'top-down'
         },
         friston: {
@@ -59,8 +44,7 @@
             name: 'Karl Friston',
             meta: 'Neurosciences computationnelles',
             role: 'Principe de l’énergie libre, traitement prédictif et inférence active (2010)',
-            portrait: 'assets/images/origines/portrait-friston.webp',
-            alt: 'Portrait éditorial monochrome sobre de Karl Friston, chercheur en neurosciences computationnelles',
+            initials: 'KF',
             accent: 'top-down'
         },
         damasio: {
@@ -68,8 +52,7 @@
             name: 'Antonio Damasio',
             meta: 'Neurologie & neurosciences affectives',
             role: 'Ancrage homéostatique, marqueurs somatiques et continuité corps-esprit (1994)',
-            portrait: 'assets/images/origines/portrait-damasio.webp',
-            alt: 'Portrait éditorial monochrome sobre d’Antonio Damasio, neurologue, portant de fines lunettes',
+            initials: 'AD',
             accent: 'bottom-up'
         },
         kambouchner: {
@@ -77,53 +60,8 @@
             name: 'Denis Kambouchner',
             meta: 'Philosophie · Spécialiste de Descartes',
             role: 'Réévaluation de l’union substantielle et nuance critique sur « l’erreur de Descartes » (2010, 2018)',
-            portrait: 'assets/images/origines/portrait-kambouchner.webp',
-            alt: 'Portrait éditorial monochrome sobre de Denis Kambouchner, philosophe spécialiste de Descartes',
+            initials: 'DK',
             accent: 'top-down'
-        }
-    };
-
-    /** @type {Record<string, VisualAsset>} */
-    const VISUALS = {
-        hero: {
-            id: 'hero',
-            src: 'assets/images/origines/hero-pierre-cafe-conscience.webp',
-            width: 1440,
-            height: 810,
-            ratio: '16 / 9',
-            eyebrow: 'Fil conducteur · De la pierre au sujet prédictif',
-            alt: 'Illustration éditoriale sur fond blanc reliant de gauche à droite une pierre en chute libre, une tasse de café fumante aux volutes terracotta et un entrelacs de courants ascendants terracotta et descendants indigo convergeant vers une figure géométrique d’équilibre',
-            caption: 'De l’inertie physique à la surprise sensorielle d’un café matinal, jusqu’à la boucle entre flux ascendant corporel et anticipation descendante.'
-        },
-        inertie: {
-            id: 'inertie',
-            src: 'assets/images/origines/inertie-a-la-vie.webp',
-            width: 1200,
-            height: 900,
-            ratio: '4 / 3',
-            eyebrow: 'Seuil du vivant · Continuité physique → biologique → réflexive',
-            alt: 'Illustration éditoriale en trois temps sur fond blanc : à gauche une pierre soumise à la gravité, au centre un bloc équipé de capteurs en laiton réagissant mécaniquement, à droite un organisme vivant auto-organisé parcouru de courants ocre et indigo',
-            caption: 'Trois régimes d’organisation : la chute purement mécanique, la réactivité de capteur sans enjeu vital, puis l’auto-préservation active du vivant.'
-        },
-        cafe: {
-            id: 'cafe',
-            src: 'assets/images/origines/epreuve-cafe-matinal.webp',
-            width: 1200,
-            height: 900,
-            ratio: '4 / 3',
-            eyebrow: 'Expérience du matin · Écart de prédiction',
-            alt: 'Illustration éditoriale sur fond blanc d’une tasse de café d’où s’élève une onde sensorielle vive ocre-terracotta percutant un voile descendant indigo, produisant une interférence qui se divise en deux arcs de résolution émeraude et indigo',
-            caption: 'Le choc d’une amertume inattendue contre l’attente mentale d’un café sucré engendre un écart de prédiction que deux voies complémentaires peuvent résorber.'
-        },
-        dialogue: {
-            id: 'dialogue',
-            src: 'assets/images/origines/dialogue-spinoza-descartes.webp',
-            width: 1440,
-            height: 810,
-            ratio: '16 / 9',
-            eyebrow: 'Convergence philosophique · XVIIe siècle & neurosciences',
-            alt: 'Illustration symbolique en miroir sur fond blanc montrant à gauche des filaments organiques et pulsations chaudes ocre-terracotta autour d’un cristal unifié, et à droite des lentilles optiques en laiton et faisceaux indigo convergeant vers un œil géométrique, s’engrenant harmonieusement au centre',
-            caption: 'Deux regards qui s’emboîtent : l’élan vital corporel cherchant à persévérer dans son être et la précision optique d’une attention mise en éveil.'
         }
     };
 
@@ -132,7 +70,7 @@
         { id: 'origines-inertie-vie', shortLabel: '1. Inertie → Vie', title: '1. De l’inertie à la vie' },
         { id: 'origines-double-dynamique', shortLabel: '2. Double dynamique', title: '2. La double dynamique' },
         { id: 'origines-spinoza-descartes', shortLabel: '3. Spinoza & Descartes', title: '3. Spinoza et Descartes' },
-        { id: 'origines-references', shortLabel: 'Références', title: 'Références & Penseurs' }
+        { id: 'origines-references', shortLabel: 'Références', title: 'Références bibliographiques' }
     ];
 
     /**
@@ -143,7 +81,7 @@
             index: 0,
             badge: 'Palier 1 · Inertie physique',
             title: 'La pierre inerte',
-            subtitle: 'Chute libre, choc mécanique, transfert d’énergie — aucune expérience intérieure',
+            subtitle: 'Chute libre, choc mécanique, transfert d’énergie : aucune expérience intérieure',
             summary: 'Une pierre qui tombe obéit intégralement aux lois de la gravitation et de la mécanique. Lorsqu’elle heurte le sol, de l’énergie cinétique est dissipée sous forme de chaleur et de vibration, mais personne n’est « là » pour éprouver ce choc.',
             mechanism: 'Subit les forces extérieures sans référence à soi ni frontière active.',
             relationToExistence: 'Nulle : sa fragmentation ou sa conservation ne lui importent en rien.',
@@ -164,7 +102,7 @@
             badge: 'Palier 2 · Réactivité câblée',
             title: 'La pierre équipée de capteurs',
             subtitle: 'Réaction automatisée externe, mais aucun souci de sa propre existence',
-            summary: 'Ajoutons à cette pierre un accéléromètre, une cellule photoélectrique et un petit actionneur : elle peut désormais freiner ou bipper à l’approche d’un obstacle. Pourtant, ce déclenchement reste purement mécanique — le dispositif ignore s’il continue ou non d’exister.',
+            summary: 'Ajoutons à cette pierre un accéléromètre, une cellule photoélectrique et un petit actionneur : elle peut désormais freiner ou bipper à l’approche d’un obstacle. Pourtant, ce déclenchement reste purement mécanique : le dispositif ignore s’il continue ou non d’exister.',
             mechanism: 'Couplage entrée-sortie programmé de l’extérieur (stimulus → réponse mécanique).',
             relationToExistence: 'Indifférente : si sa batterie s’épuise, aucun enjeu biologique ne s’alarme.',
             accent: /** @type {OrigAccent} */ ('neutral'),
@@ -283,8 +221,8 @@
         {
             id: 'moteur',
             dimension: 'Moteur primordial',
-            bottomUp: 'La Surprise — le jaillissement d’un écart irréductible entre ce que le corps éprouve à l’instant présent et ce qui était attendu.',
-            topDown: 'L’Anticipation — la projection active d’un futur probable ou désiré qui oriente l’attention et prépare l’organisme à l’action.'
+            bottomUp: 'La Surprise : le jaillissement d’un écart irréductible entre ce que le corps éprouve à l’instant présent et ce qui était attendu.',
+            topDown: 'L’Anticipation : la projection active d’un futur probable ou désiré qui oriente l’attention et prépare l’organisme à l’action.'
         },
         {
             id: 'portee',
@@ -318,7 +256,7 @@
             flowTag: 'Flux ascendant (bottom-up)',
             flowAccent: /** @type {OrigAccent} */ ('bottom-up'),
             headline: 'Dès le contact avec la langue : une amertume sèche et inattendue.',
-            narrative: 'Quelqu’un a oublié le sucre — ou remplacé votre mélange habituel par un espresso très corsé. Un signal gustatif et viscéral puissant remonte à contre-courant de l’attente initiale.',
+            narrative: 'Quelqu’un a oublié le sucre, ou remplacé votre mélange habituel par un espresso très corsé. Un signal gustatif et viscéral puissant remonte à contre-courant de l’attente initiale.',
             tension: 84,
             budgetSpent: 48,
             predictiveState: 'Rupture sensorielle · Alerte immédiate',
@@ -382,7 +320,7 @@
     const THREE_LEVEL_BRIDGE = [
         {
             level: 'Niveau 1 · Métaphysique',
-            concept: 'Conatus — persévérer dans son être',
+            concept: 'Conatus : persévérer dans son être',
             authorId: 'spinoza',
             citation: 'Spinoza (1677)',
             description: 'Chaque être s’efforce autant qu’il est en lui de persévérer dans son être : les affects traduisent directement l’augmentation ou la diminution de cette puissance d’agir.',
@@ -444,120 +382,378 @@
             id: 'joie-tristesse',
             title: 'Joie / Tristesse',
             articles: 'Descartes · Art. 61, 91 & 92',
-            bayesianTag: 'Dynamique temporelle de la valence (taux de variation de l’écart)',
+            bayesianTag: 'Dynamique temporelle de la valence : vitesse de résolution de l’incertitude (Joffily & Coricelli, 2013 ; Van de Cruys, 2017)',
             accent: /** @type {OrigAccent} */ ('balance'),
             shortHint: 'Pente d’amélioration ou de dégradation de l’ajustement entre modèle et monde.',
             cartesianText: 'La joie naît lorsque l’âme jouit d’un bien qui renforce son état ; la tristesse marque l’épreuve d’un mal ou d’un défaut qui restreint sa puissance d’agir.',
-            predictiveReading: 'La valence affective ne mesure pas seulement l’erreur instantanée, mais son évolution dans le temps : lorsque les écarts de prédiction se résorbent plus vite que prévu, la pente est positive (joie) ; lorsqu’ils s’accumulent sans issue, elle devient négative (tristesse).'
+            predictiveReading: 'Sur le plan formel, Joffily et Coricelli (2013) puis Van de Cruys (2017) définissent la valence comme la vitesse de résolution de l’incertitude : elle ne mesure pas seulement l’erreur instantanée, mais son évolution dans le temps. Lorsque les écarts de prédiction se résorbent plus vite que prévu, la pente est positive (joie) ; lorsqu’ils s’accumulent sans issue, elle devient négative (tristesse).'
         }
     ];
 
     /**
-     * Références bibliographiques exactes (parcours complet en 8 paliers).
+     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (71 références, format APA 7).
      */
     const REFERENCES = [
         {
+            key: 'Adolphs & Anderson (2018)',
+            citationHtml: 'Adolphs, R., &amp; Anderson, D. J. (2018). <em>The neuroscience of emotion: A new synthesis</em>. Princeton University Press.',
+            note: 'Distingue rigoureusement les états émotionnels fonctionnels (partagés entre espèces) des sentiments subjectifs conscients.'
+        },
+        {
+            key: 'Aristote (IVe s. av. J.-C.)',
+            citationHtml: 'Aristote. (IV<sup>e</sup> siècle av. J.-C.). <em>Rhétorique</em> (Livre II, 1378a-1388b) &amp; <em>De l’âme</em> (<em>De Anima</em>, I, 1, 403a).',
+            note: 'Définit les passions comme des formes incarnées (logoi enhyloi) et propose dans la Rhétorique la première typologie cognitive et motrice (kinèsis) des affects.'
+        },
+        {
+            key: 'Arnold (1960)',
+            citationHtml: 'Arnold, M. B. (1960). <em>Emotion and personality</em>. Columbia University Press.',
+            note: ''
+        },
+        {
+            key: 'Barrett (2006)',
+            citationHtml: 'Barrett, L. F. (2006). Are emotions natural kinds? <em>Perspectives on Psychological Science</em>, <em>1</em>(1), 28-58.',
+            note: ''
+        },
+        {
             key: 'Barrett (2017)',
-            citation: 'Barrett, L. F. (2017). How Emotions Are Made: The Secret Life of the Brain. Boston : Houghton Mifflin Harcourt.',
-            note: 'Approche constructionniste : rôle des concepts, du contexte socioculturel et de la prédiction dans la différenciation des émotions.',
-            authorId: 'friston'
+            citationHtml: 'Barrett, L. F. (2017). <em>How emotions are made: The secret life of the brain</em>. Houghton Mifflin Harcourt.',
+            note: 'Approche constructionniste : rôle des concepts, du contexte socioculturel et de la prédiction dans la différenciation des émotions.'
+        },
+        {
+            key: 'Barrett & Simmons (2015)',
+            citationHtml: 'Barrett, L. F., &amp; Simmons, W. K. (2015). Interoceptive predictions in the brain. <em>Nature Reviews Neuroscience</em>, <em>16</em>(7), 419-429.',
+            note: ''
+        },
+        {
+            key: 'Berridge & Robinson (2016)',
+            citationHtml: 'Berridge, K. C., &amp; Robinson, T. E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. <em>American Psychologist</em>, <em>71</em>(8), 670-679. https://doi.org/10.1037/amp0000059',
+            note: 'Dissocie empiriquement la saillance incitative motrice (wanting) du plaisir hédonique consommé (liking).'
+        },
+        {
+            key: 'Cabelguen (2026)',
+            citationHtml: 'Cabelguen, M. (2026). <em>Cartographie des affects : une architecture hiérarchique de l’expérience affective fondée sur le traitement prédictif</em> (Version 3.0.0) [Manuscrit théorique]. Zenodo. https://doi.org/10.5281/zenodo.24022795',
+            note: ''
+        },
+        {
+            key: 'Cannon (1927)',
+            citationHtml: 'Cannon, W. B. (1927). The James-Lange theory of emotions: A critical examination and an alternative theory. <em>The American Journal of Psychology</em>, <em>39</em>(1/4), 106-124.',
+            note: ''
+        },
+        {
+            key: 'Carver & Harmon-Jones (2009)',
+            citationHtml: 'Carver, C. S., &amp; Harmon-Jones, E. (2009). Anger is an approach-related affect: Evidence and implications. <em>Psychological Bulletin</em>, <em>135</em>(2), 183-204. https://doi.org/10.1037/a0013965',
+            note: 'Démontre que la colère relève d’une motivation d’approche malgré sa valence négative, invalidant la confusion peur/colère du circomplexe bidimensionnel.'
+        },
+        {
+            key: 'Carver & Scheier (1990)',
+            citationHtml: 'Carver, C. S., &amp; Scheier, M. F. (1990). Origins and functions of positive and negative affect: A control-process view. <em>Psychological Review</em>, <em>97</em>(1), 19-35. https://doi.org/10.1037/0033-295X.97.1.19',
+            note: 'Modèle cybernétique reliant la valence affective à la vitesse de réduction de l’écart par rapport à un but.'
         },
         {
             key: 'Clark (2013)',
-            citation: 'Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. Behavioral and Brain Sciences, 36(3), 181–204.',
-            note: 'Synthèse du paradigme du cerveau prédictif liant perception, action et réduction continue des erreurs de prédiction.',
-            authorId: 'friston'
+            citationHtml: 'Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. <em>Behavioral and Brain Sciences</em>, <em>36</em>(3), 181-204.',
+            note: 'Synthèse du paradigme du cerveau prédictif liant perception, action et réduction continue des erreurs de prédiction.'
+        },
+        {
+            key: 'Cowen & Keltner (2017)',
+            citationHtml: 'Cowen, A. S., &amp; Keltner, D. (2017). Self-report captures 27 distinct categories of emotion bridged by continuous gradients. <em>Proceedings of the National Academy of Sciences</em>, <em>114</em>(38), E7900-E7909. https://doi.org/10.1073/pnas.1702247114',
+            note: 'Cartographie empiriquement 27 variétés d’émotions reliées par des gradients continus plutôt que par des frontières discrètes étanches.'
+        },
+        {
+            key: 'Craig (2002)',
+            citationHtml: 'Craig, A. D. (2002). How do you feel? Interoception: The sense of the physiological condition of the body. <em>Nature Reviews Neuroscience</em>, <em>3</em>(8), 655-666. https://doi.org/10.1038/nrn894',
+            note: 'Décrit les bases neuroanatomiques de l’intéroception comme sens de l’état physiologique global du corps.'
         },
         {
             key: 'Damasio (1994)',
-            citation: 'Damasio, A. R. (1994). Descartes’ Error: Emotion, Reason, and the Human Brain. New York : G. P. Putnam’s Sons. (Trad. fr. L’Erreur de Descartes : la raison des émotions, Paris, Odile Jacob, 1995.)',
-            note: 'Montre que le raisonnement lucide et la décision dépendent des signaux homéostatiques et des marqueurs somatiques.',
-            authorId: 'damasio'
+            citationHtml: 'Damasio, A. R. (1994). <em>Descartes’ Error: Emotion, Reason, and the Human Brain</em>. G. P. Putnam’s Sons. (Trad. fr. <em>L’Erreur de Descartes : la raison des émotions</em>, Odile Jacob, 1995.)',
+            note: 'Montre que le raisonnement lucide et la décision dépendent des signaux homéostatiques et des marqueurs somatiques.'
+        },
+        {
+            key: 'Damasio (1999)',
+            citationHtml: 'Damasio, A. R. (1999). <em>The feeling of what happens: Body and emotion in the making of consciousness</em>. Harcourt Brace.',
+            note: ''
+        },
+        {
+            key: 'Damasio (2003)',
+            citationHtml: 'Damasio, A. R. (2003). <em>Looking for Spinoza: Joy, sorrow, and the feeling brain</em>. Harcourt. (Trad. fr. <em>Spinoza avait raison : joie et tristesse, le cerveau des émotions</em>, Odile Jacob, 2003.)',
+            note: 'Relie le monisme spinoziste et le conatus aux bases neurobiologiques de l’homéostasie, des émotions corporelles et des sentiments.'
         },
         {
             key: 'Darwin (1872)',
-            citation: 'Darwin, C. (1872). The Expression of the Emotions in Man and Animals. London : John Murray.',
-            note: 'Fonde l’étude évolutive de la continuité expressive et adaptative des émotions entre l’animal et l’humain.',
-            authorId: 'damasio'
+            citationHtml: 'Darwin, C. (1872). <em>The Expression of the Emotions in Man and Animals</em>. John Murray.',
+            note: 'Fonde l’étude évolutive de la continuité expressive et adaptative des émotions entre l’animal et l’humain.'
         },
         {
             key: 'Descartes (1649)',
-            citation: 'Descartes, R. (1649). Les Passions de l’âme. Paris : Henry Le Gras.',
-            note: 'Analyse l’union substantielle de l’âme et du corps, le rôle protecteur des passions et le statut inaugural de l’admiration (art. 53, 70 et 71).',
-            authorId: 'descartes'
+            citationHtml: 'Descartes, R. (1649). <em>Les Passions de l’âme</em>. Henry Le Gras.',
+            note: 'Analyse l’union substantielle de l’âme et du corps, le rôle protecteur des passions et le statut inaugural de l’admiration (art. 53, 70 et 71).'
+        },
+        {
+            key: 'Duchenne de Boulogne (1862)',
+            citationHtml: 'Duchenne de Boulogne, G.-B. (1862). <em>Mécanisme de la physionomie humaine</em>. Renouard.',
+            note: 'Premières planches photographiques électro-physiologiques des muscles faciaux, source historique reprise par Darwin (1872).'
+        },
+        {
+            key: 'Dukes et al. (2021)',
+            citationHtml: 'Dukes, D., Abrams, K., Adolphs, R., Ahmed, M. E., Beatty, A., Berridge, K. C., Broomhall, S., Brosch, T., Campos, J. J., Clay, Z., Clément, F., Cunningham, W. A., Damasio, A., Damasio, H., D’Arms, J., Davidson, J. W., de Gelder, B., Deonna, J., de Sousa, R., … Sander, D. (2021). The rise of affectivism. <em>Nature Human Behaviour</em>, <em>5</em>(7), 816-820.',
+            note: ''
+        },
+        {
+            key: 'Dukes & Sander (2024)',
+            citationHtml: 'Dukes, D., &amp; Sander, D. (2024). Affectivisme et éléphant émotionnel : comment une approche componentielle peut réconcilier des théories opposées pour servir l’avenir des sciences affectives.<!-- TODO: compléter revue/éditeur/DOI -->',
+            note: ''
+        },
+        {
+            key: 'Ekman (1972)',
+            citationHtml: 'Ekman, P. (1972). Universals and cultural differences in facial expressions of emotion. In J. Cole (Ed.), <em>Nebraska Symposium on Motivation</em> (Vol. 19, pp. 207-283). University of Nebraska Press.',
+            note: ''
         },
         {
             key: 'Ekman (1992)',
-            citation: 'Ekman, P. (1992). An argument for basic emotions. Cognition and Emotion, 6(3–4), 169–200.',
-            note: 'Définit l’approche évolutive et discrète des familles d’émotions de base universelles.',
-            authorId: 'damasio'
+            citationHtml: 'Ekman, P. (1992). An argument for basic emotions. <em>Cognition and Emotion</em>, <em>6</em>(3-4), 169-200.',
+            note: 'Définit l’approche évolutive et discrète des familles d’émotions de base universelles.'
+        },
+        {
+            key: 'Ekman & Ekman (2016)',
+            citationHtml: 'Ekman, P., &amp; Ekman, E. (2016). <em>The Atlas of Emotions</em>. https://atlasofemotions.org',
+            note: 'Cartographie lexicale par continents thématiques et intensités illustrant la diversité des organisations spatiales descriptives.'
+        },
+        {
+            key: 'Épictète (IIe s. apr. J.-C.)',
+            citationHtml: 'Épictète. (II<sup>e</sup> siècle apr. J.-C.). <em>Manuel</em> (<em>Enchiridion</em>, § 1 &amp; § 5).',
+            note: 'Fonde la distinction stoïcienne entre ce qui dépend de nous (jugements, attentes) et ce qui n’en dépend pas, matrice philosophique du contrôle secondaire.'
+        },
+        {
+            key: 'Fontaine et al. (2007)',
+            citationHtml: 'Fontaine, J. R. J., Scherer, K. R., Roesch, E. B., &amp; Ellsworth, P. C. (2007). The world of emotions is not two-dimensional. <em>Psychological Science</em>, <em>18</em>(12), 1050-1057. https://doi.org/10.1111/j.1467-9280.2007.02024.x',
+            note: 'Établit de manière interculturelle que l’espace affectif exige, au-delà de la valence et de l’activation, le contrôle/puissance et l’imprévisibilité.'
+        },
+        {
+            key: 'Frijda (1986)',
+            citationHtml: 'Frijda, N. H. (1986). <em>The emotions</em>. Cambridge University Press.',
+            note: ''
         },
         {
             key: 'Friston (2010)',
-            citation: 'Friston, K. (2010). The free-energy principle: a unified brain theory? Nature Reviews Neuroscience, 11(2), 127–138.',
-            note: 'Formule la dynamique commune liant perception, action et maintien de l’intégrité biologique par minimisation des écarts de prédiction.',
-            authorId: 'friston'
+            citationHtml: 'Friston, K. (2010). The free-energy principle: A unified brain theory? <em>Nature Reviews Neuroscience</em>, <em>11</em>(2), 127-138.',
+            note: 'Formule la dynamique commune liant perception, action et maintien de l’intégrité biologique par minimisation des écarts de prédiction.'
         },
         {
-            key: 'Hippocrate (Ve–IVe s. av. J.-C.)',
-            citation: 'Corpus hippocratique (Ve–IVe siècle av. J.-C.). De la nature de l’homme (trad. J. Jouanna). Paris : Les Belles Lettres.',
-            note: 'Premier ancrage physiologique : attribue les dispositions affectives et le tempérament à l’équilibre interne du corps plutôt qu’aux dieux.',
-            authorId: 'spinoza'
+            key: 'Gray & McNaughton (2000)',
+            citationHtml: 'Gray, J. A., &amp; McNaughton, N. (2000). <em>The neuropsychology of anxiety: An enquiry into the functions of the septo-hippocampal system</em> (2<sup>e</sup> éd.). Oxford University Press. https://doi.org/10.1093/acprof:oso/9780198522713.001.0001',
+            note: 'Formalise le système d’inhibition comportementale (BIS) face aux conflits d’approche-évitement et à la menace incertaine.'
         },
         {
-            key: 'Kambouchner (2010, 2018)',
-            citation: 'Kambouchner, D. (2010). Émotions et raison chez Descartes : l’erreur de Damasio. In S. Roux (dir.), Les Émotions. Paris : Vrin. — & Kambouchner, D. (2018). Oublier Descartes ? Les Passions de l’âme et les théories modernes des émotions. Acta Universitatis Carolinae — Philologica, 2018(3), 11–22.',
-            note: 'Réhabilite la psychologie cartésienne de l’incarnation contre le stéréotype d’un dualisme désincarné.',
-            authorId: 'kambouchner'
+            key: 'Gross (1998)',
+            citationHtml: 'Gross, J. J. (1998). The emerging field of emotion regulation: An integrative review. <em>Review of General Psychology</em>, <em>2</em>(3), 271-299. https://doi.org/10.1037/1089-2680.2.3.271',
+            note: 'Modèle processuel de la régulation émotionnelle articulant modification de la situation et réévaluation cognitive.'
+        },
+        {
+            key: 'Hesp et al. (2021)',
+            citationHtml: 'Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., &amp; Ramstead, M. J. D. (2021). Deeply felt affect: The emergence of valence in deep active inference. <em>Neural Computation</em>, <em>33</em>(2), 398-446.',
+            note: ''
+        },
+        {
+            key: 'Hippocrate (Ve-IVe s. av. J.-C.)',
+            citationHtml: 'Hippocrate [Corpus hippocratique]. (V<sup>e</sup>-IV<sup>e</sup> siècle av. J.-C.). <em>De la nature de l’homme</em> (J. Jouanna, trad.). Les Belles Lettres.',
+            note: 'Premier ancrage physiologique : attribue les dispositions affectives et le tempérament à l’équilibre interne du corps plutôt qu’aux dieux.'
+        },
+        {
+            key: 'Hume (1739-1740)',
+            citationHtml: 'Hume, D. (1739-1740). <em>A treatise of human nature</em> (Vols. 1-3, Livre II : <em>Of the Passions</em>). John Noon &amp; Thomas Longman.',
+            note: 'Établit le rôle moteur irréductible des passions dans la motivation et la décision face à une raison abstraite seule.'
+        },
+        {
+            key: 'Izard (1971)',
+            citationHtml: 'Izard, C. E. (1971). <em>The face of emotion</em>. Appleton-Century-Crofts.',
+            note: ''
+        },
+        {
+            key: 'James (1884)',
+            citationHtml: 'James, W. (1884). What is an emotion? <em>Mind</em>, <em>9</em>(34), 188-205.',
+            note: ''
+        },
+        {
+            key: 'Joffily & Coricelli (2013)',
+            citationHtml: 'Joffily, M., &amp; Coricelli, G. (2013). Emotional valence and the free-energy principle. <em>PLoS Computational Biology</em>, <em>9</em>(6), e1003094.',
+            note: ''
+        },
+        {
+            key: 'Kambouchner (2010)',
+            citationHtml: 'Kambouchner, D. (2010). Émotions et raison chez Descartes : l’erreur de Damasio. In S. Roux (dir.), <em>Les Émotions</em>. Vrin.',
+            note: 'Réhabilite la psychologie cartésienne de l’incarnation et nuance la critique adressée par Damasio.'
+        },
+        {
+            key: 'Kambouchner (2018)',
+            citationHtml: 'Kambouchner, D. (2018). Oublier Descartes ? <em>Les Passions de l’âme</em> et les théories modernes des émotions. <em>Acta Universitatis Carolinae, Philologica</em>, <em>2018</em>(3), 11-22.',
+            note: 'Confronte l’héritage des Passions de l’âme aux théories contemporaines de l’émotion contre le stéréotype d’un dualisme désincarné.'
+        },
+        {
+            key: 'Lange (1885)',
+            citationHtml: 'Lange, C. G. (1885). <em>Om Sindsbevaegelser: Et Psyko-Fysiologisk Studie</em>. Jacob Lunds.',
+            note: ''
+        },
+        {
+            key: 'Lazarus (1966)',
+            citationHtml: 'Lazarus, R. S. (1966). <em>Psychological stress and the coping process</em>. McGraw-Hill.',
+            note: ''
+        },
+        {
+            key: 'Lazarus (1982)',
+            citationHtml: 'Lazarus, R. S. (1982). Thoughts on the relations between emotion and cognition. <em>American Psychologist</em>, <em>37</em>(9), 1019-1024.',
+            note: ''
+        },
+        {
+            key: 'LeDoux (2012)',
+            citationHtml: 'LeDoux, J. (2012). Rethinking the emotional brain. <em>Neuron</em>, <em>73</em>(4), 653-676.',
+            note: ''
+        },
+        {
+            key: 'Lindquist (2013)',
+            citationHtml: 'Lindquist, K. A. (2013). Emotions emerge from more basic psychological ingredients: A modern psychological constructionist model. <em>Emotion Review</em>, <em>5</em>(4), 356-368.',
+            note: ''
+        },
+        {
+            key: 'Maturana & Varela (1980)',
+            citationHtml: 'Maturana, H. R., &amp; Varela, F. J. (1980). <em>Autopoiesis and cognition: The realization of the living</em>. D. Reidel Publishing Company. https://doi.org/10.1007/978-94-009-8947-4',
+            note: 'Introduit le concept d’autopoïèse définissant le vivant comme système auto-producteur maintenant activement sa propre frontière.'
+        },
+        {
+            key: 'Nummenmaa et al. (2014)',
+            citationHtml: 'Nummenmaa, L., Glerean, E., Hari, R., &amp; Hietanen, J. K. (2014). Bodily maps of emotions. <em>PNAS</em>, <em>111</em>(2), 646-651.',
+            note: 'Cartographie empirique des sensations corporelles topographiques associées aux émotions de base et complexes.'
+        },
+        {
+            key: 'Nummenmaa et al. (2018)',
+            citationHtml: 'Nummenmaa, L., Hari, R., Hietanen, J. K., &amp; Glerean, E. (2018). Maps of subjective feelings. <em>PNAS</em>, <em>115</em>(37), 9198-9203.',
+            note: 'Espace empirique de 100 sentiments subjectifs regroupés en 5 clusters (émotions positives/négatives, cognition, homéostasie, maladie).'
         },
         {
             key: 'Panksepp (1998)',
-            citation: 'Panksepp, J. (1998). Affective Neuroscience: The Foundations of Human and Animal Emotions. New York : Oxford University Press.',
-            note: 'Identifie les circuits affectifs sous-corticaux primaires partagés chez les mammifères (exploration, peur, rage, panique, jeu, soin).',
-            authorId: 'damasio'
+            citationHtml: 'Panksepp, J. (1998). <em>Affective Neuroscience: The Foundations of Human and Animal Emotions</em>. Oxford University Press.',
+            note: 'Identifie les circuits affectifs sous-corticaux primaires partagés chez les mammifères (exploration, peur, rage, panique, jeu, soin).'
+        },
+        {
+            key: 'Parr, Pezzulo, & Friston (2022)',
+            citationHtml: 'Parr, T., Pezzulo, G., &amp; Friston, K. J. (2022). <em>Active inference: The free energy principle in mind, brain, and behavior</em>. The MIT Press. https://doi.org/10.7551/mitpress/12441.001.0001',
+            note: 'Ouvrage de synthèse formalisant l’inférence active, la pondération par la précision et les politiques d’action épistémiques et pragmatiques.'
+        },
+        {
+            key: 'Pessoa (2008)',
+            citationHtml: 'Pessoa, L. (2008). On the relationship between emotion and cognition. <em>Nature Reviews Neuroscience</em>, <em>9</em>(2), 148-158. https://doi.org/10.1038/nrn2317',
+            note: 'Démontre l’intrication fonctionnelle des réseaux cérébraux émotionnels et cognitifs, dépassant le clivage affect vs cognition.'
         },
         {
             key: 'Platon (IVe s. av. J.-C.)',
-            citation: 'Platon (IVe siècle av. J.-C.). La République (Livre IV, 436a–444e) & Phèdre (246a–254e).',
-            note: 'Modélise le conflit intérieur et la régulation des passions via la tripartition de l’âme : raison (logos), ardeur (thymos) et appétits (épithymia).',
-            authorId: 'descartes'
+            citationHtml: 'Platon. (IV<sup>e</sup> siècle av. J.-C.). <em>La République</em> (Livre IV, 436a-444e) &amp; <em>Phèdre</em> (246a-254e).',
+            note: 'Modélise le conflit intérieur et la régulation des passions via la tripartition de l’âme : raison (logos), ardeur (thymos) et appétits (épithymia).'
+        },
+        {
+            key: 'Plutchik (1980)',
+            citationHtml: 'Plutchik, R. (1980). A general psychoevolutionary theory of emotion. In R. Plutchik &amp; H. Kellerman (Eds.), <em>Emotion: Theory, research, and experience</em> (Vol. 1, pp. 3-33). Academic Press.',
+            note: 'Roue psychoévolutionniste des 8 émotions opposées et gradients d’intensité, analysée de façon critique pour le statut de Surprise et Anticipation.'
         },
         {
             key: 'Rolls (2014)',
-            citation: 'Rolls, E. T. (2014). Emotion and Decision-Making Explained. Oxford : Oxford University Press.',
-            note: 'Définit rigoureusement les émotions comme des états déclenchés par la présentation, le maintien ou l’omission de récompenses et de punitions.',
-            authorId: 'friston'
+            citationHtml: 'Rolls, E. T. (2014). <em>Emotion and Decision-Making Explained</em>. Oxford University Press.',
+            note: 'Définit rigoureusement les émotions comme des états déclenchés par la présentation, le maintien ou l’omission de récompenses et de punitions.'
         },
         {
-            key: 'Rothbaum, Weisz & Snyder (1982)',
-            citation: 'Rothbaum, F., Weisz, J. R., & Snyder, S. S. (1982). Changing the world and changing the self: A two-process model of perceived control. Journal of Personality and Social Psychology, 42(1), 5–37.',
-            note: 'Distingue contrôle primaire (modifier le monde extérieur) et contrôle secondaire (ajuster ses attentes internes pour s’accorder au réel).',
-            authorId: 'spinoza'
+            key: 'Rothbaum, Weisz, & Snyder (1982)',
+            citationHtml: 'Rothbaum, F., Weisz, J. R., &amp; Snyder, S. S. (1982). Changing the world and changing the self: A two-process model of perceived control. <em>Journal of Personality and Social Psychology</em>, <em>42</em>(1), 5-37.',
+            note: 'Distingue contrôle primaire (modifier le monde extérieur) et contrôle secondaire (ajuster ses attentes internes pour s’accorder au réel).'
         },
         {
             key: 'Russell (1980)',
-            citation: 'Russell, J. A. (1980). A circumplex model of affect. Journal of Personality and Social Psychology, 39(6), 1161–1178.',
-            note: 'Représente les états affectifs dans un espace continu bidimensionnel structuré par la valence et l’activation.',
-            authorId: 'damasio'
+            citationHtml: 'Russell, J. A. (1980). A circumplex model of affect. <em>Journal of Personality and Social Psychology</em>, <em>39</em>(6), 1161-1178.',
+            note: 'Représente les états affectifs dans un espace continu bidimensionnel structuré par la valence et l’activation.'
+        },
+        {
+            key: 'Russell (2003)',
+            citationHtml: 'Russell, J. A. (2003). Core affect and the psychological construction of emotion. <em>Psychological Review</em>, <em>110</em>(1), 145-172.',
+            note: ''
+        },
+        {
+            key: 'Schachter & Singer (1962)',
+            citationHtml: 'Schachter, S., &amp; Singer, J. (1962). Cognitive, social, and physiological determinants of emotional state. <em>Psychological Review</em>, <em>69</em>(5), 379-399.',
+            note: ''
+        },
+        {
+            key: 'Scherer (1984)',
+            citationHtml: 'Scherer, K. R. (1984). On the nature and function of emotion: A component process approach. In K. R. Scherer &amp; P. Ekman (Eds.), <em>Approaches to emotion</em> (pp. 293-317). Lawrence Erlbaum Associates.',
+            note: ''
+        },
+        {
+            key: 'Scherer (2005)',
+            citationHtml: 'Scherer, K. R. (2005). What are emotions? And how can they be measured? <em>Social Science Information</em>, <em>44</em>(4), 695-729.',
+            note: 'Introduit la Geneva Emotion Wheel (GEW), roue lexicale radiale croisant valence et contrôle/puissance sur 20 familles.'
         },
         {
             key: 'Scherer (2009)',
-            citation: 'Scherer, K. R. (2009). The dynamic architecture of emotion: Evidence for the component process model. Cognition and Emotion, 23(7), 1307–1351.',
-            note: 'Modélise l’émotion comme processus dynamique d’évaluation cognitive (appraisal) de la situation.',
-            authorId: 'descartes'
+            citationHtml: 'Scherer, K. R. (2009). The dynamic architecture of emotion: Evidence for the component process model. <em>Cognition and Emotion</em>, <em>23</em>(7), 1307-1351.',
+            note: 'Modélise l’émotion comme processus dynamique d’évaluation cognitive (appraisal) de la situation.'
+        },
+        {
+            key: 'Scherer (2022)',
+            citationHtml: 'Scherer, K. R. (2022). Theory convergence in emotion science is timely and realistic. <em>Cognition and Emotion</em>, <em>36</em>(2), 154-170.',
+            note: ''
+        },
+        {
+            key: 'Seth (2013)',
+            citationHtml: 'Seth, A. K. (2013). Interoceptive inference, emotion, and the embodied self. <em>Trends in Cognitive Sciences</em>, <em>17</em>(11), 565-573.',
+            note: ''
+        },
+        {
+            key: 'Seth & Friston (2016)',
+            citationHtml: 'Seth, A. K., &amp; Friston, K. J. (2016). Active interoceptive inference and the emotional brain. <em>Philosophical Transactions of the Royal Society B: Biological Sciences</em>, <em>371</em>(1708), 20160007.',
+            note: ''
+        },
+        {
+            key: 'Smith et al. (2019)',
+            citationHtml: 'Smith, R., Parr, T., &amp; Friston, K. J. (2019). Simulating emotions: An active inference model of emotional state inference and emotion concept learning. <em>Frontiers in Psychology</em>, <em>10</em>, 2844.',
+            note: ''
         },
         {
             key: 'Spinoza (1677)',
-            citation: 'Spinoza, B. (1677). Éthique (Ethica, ordine geometrico demonstrata), Partie III : De l’origine et de la nature des affects. Amsterdam : Opera Posthuma.',
-            note: 'Fonde le concept de conatus et l’identité d’expression entre modification du corps et idée de l’esprit.',
-            authorId: 'spinoza'
+            citationHtml: 'Spinoza, B. (1677). <em>Éthique</em> (<em>Ethica, ordine geometrico demonstrata</em>), Partie III : De l’origine et de la nature des affects. Opera Posthuma.',
+            note: 'Fonde le concept de conatus et l’identité d’expression entre modification du corps et idée de l’esprit.'
+        },
+        {
+            key: 'Sterling (2012)',
+            citationHtml: 'Sterling, P. (2012). Allostasis: A model of predictive regulation. <em>Physiology &amp; Behavior</em>, <em>106</em>(1), 5-15. https://doi.org/10.1016/j.physbeh.2011.06.004',
+            note: 'Définit l’allostasie comme régulation physiologique prédictive anticipant les besoins vitaux avant la dérive homéostatique.'
+        },
+        {
+            key: 'Thompson (2007)',
+            citationHtml: 'Thompson, E. (2007). <em>Mind in life: Biology, phenomenology, and the sciences of mind</em>. Belknap Press of Harvard University Press.',
+            note: 'Développe la thèse de la continuité vie-esprit liant autopoïèse biologique, sensibilité incarnée et phénoménologie.'
+        },
+        {
+            key: 'Tomkins (1962)',
+            citationHtml: 'Tomkins, S. S. (1962). <em>Affect imagery consciousness: Vol. 1. The positive affects</em>. Springer.',
+            note: ''
+        },
+        {
+            key: 'Van de Cruys (2017)',
+            citationHtml: 'Van de Cruys, S. (2017). Affective value in the predictive mind. In T. K. Metzinger &amp; W. Wiese (Eds.), <em>Philosophy and predictive processing</em> (ch. 24). MIND Group. https://doi.org/10.15502/9783958573253',
+            note: 'Formule la valence affective comme dynamique temporelle du taux de réduction des erreurs de prédiction.'
+        },
+        {
+            key: 'Wundt (1897)',
+            citationHtml: 'Wundt, W. (1897). <em>Outlines of psychology</em>. Wilhelm Engelmann.',
+            note: ''
+        },
+        {
+            key: 'Zajonc (1984)',
+            citationHtml: 'Zajonc, R. B. (1984). On the primacy of affect. <em>American Psychologist</em>, <em>39</em>(2), 117-123.',
+            note: ''
         }
     ];
 
     global.OriginesComponents = global.OriginesComponents || {};
     global.OriginesComponents.DATA = {
         AUTHORS,
-        VISUALS,
         TOC_ITEMS,
         STONE_STAGES,
         GENEALOGY_STEPS,

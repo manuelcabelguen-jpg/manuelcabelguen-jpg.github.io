@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * StoneThoughtExperiment — Progression éditoriale sobre « De la pierre au sujet »
+ * StoneThoughtExperiment : Progression éditoriale sobre « De la pierre au sujet »
  * Quatre degrés vers la conscience, frise typographique de la généalogie continue
  * et encadré « Idée clé » sur le conatus (Spinoza, 1677).
  */
