@@ -814,6 +814,10 @@
         'Publications & Scholar Drive': 'Publications & Scholar Drive',
         'Consulter les Citations →': 'View Citations →',
         "Lire l'Article & Figures": 'Read Paper & Figures',
+        'PDF Prépublication clinique (v3.0.0 · Zenodo) ↓': 'Clinical Preprint PDF (v3.0.0 · Zenodo) ↓',
+        'Prépublication clinique PDF (v3.0.0 · Strate 3a / Zenodo) ↓': 'Clinical Preprint PDF (v3.0.0 · Stratum 3a / Zenodo) ↓',
+        'PDF Clinique (Strate 3a · Zenodo) ↓': 'Clinical PDF (Stratum 3a · Zenodo) ↓',
+        'PDF clinique (Strate 3a · Zenodo) ↓': 'Clinical PDF (Stratum 3a · Zenodo) ↓',
 
         // 404 Page
         'Dimension Affective Introuvable': 'Affective Dimension Not Found',
@@ -1597,6 +1601,10 @@
         "Copier l'entrée BibTeX": 'Copy BibTeX entry',
         'Copier la référence au format APA 7': 'Copy reference in APA 7 format',
         'Imprimer / Sauvegarder en PDF': 'Print / Save as PDF',
+        'Prépublication clinique principale (Strate 3a, identique au dépôt Zenodo 10.5281/zenodo.24022795)': 'Main clinical preprint (Stratum 3a, identical to Zenodo deposit 10.5281/zenodo.24022795)',
+        'Télécharger la prépublication clinique Strate 3a (PDF)': 'Download the Stratum 3a clinical preprint (PDF)',
+        'Article compagnon formel et méthodologique (Strate 3b — Lean 4 / équations)': 'Formal & methodological companion article (Stratum 3b — Lean 4 / equations)',
+        'Article compagnon formel et méthodologique (Strate 3b)': 'Formal & methodological companion article (Stratum 3b)',
         "Télécharger l'intégralité du corpus au format BibTeX": 'Download full corpus in BibTeX format',
         'Basculer la rotation automatique': 'Toggle automatic rotation',
         'Niveau de zoom 2D': '2D zoom level',

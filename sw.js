@@ -1,13 +1,13 @@
 /**
  * CARTOGRAFFECT : Service Worker (PWA & Offline Scientific Archive)
  * version_modele    : 3.0.0 (noyau théorique & compendium formel Lean 4 — data/site-payload.json)
- * version_interface : 3.14.0-sober (release d'interface web & cache PWA, indépendante de version_modele)
+ * version_interface : 3.14.1-sober (release d'interface web & cache PWA, indépendante de version_modele)
  * License: AGPL-3.0-or-later
  */
 
 const SW_VERSION = Object.freeze({
   version_modele: '3.0.0',
-  version_interface: '3.14.0-sober'
+  version_interface: '3.14.1-sober'
 });
 
 const CACHE_NAME = `cartograffect-v${SW_VERSION.version_interface}`;
@@ -87,7 +87,7 @@ self.addEventListener('fetch', (event) => {
 
   const isFreshAsset =
     req.mode === 'navigate' ||
-    /\.(?:html|js|css|json)$/i.test(url.pathname);
+    /\.(?:html|js|css|json|pdf)$/i.test(url.pathname);
 
   if (isFreshAsset) {
     event.respondWith(
