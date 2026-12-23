@@ -1,109 +1,34 @@
 {
   "schema_version": "2.0",
   "release": {
-    "version": "3.0.0",
-    "tag": "v3.0.0",
-    "date": "2026-11-26",
+    "version": "3.0.1",
+    "tag": "v3.0.1",
+    "date": "2026-12-23",
     "changelog_highlights": [
       {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "**Phase 0 — Locking of the 4 Irreversible v3.0 Arbitrations (`DECISIONS_V3.md`)*",
-        "summary": "**Phase 0 — Locking of the 4 Irreversible v3.0 Arbitrations (`DECISIONS_V3.md`)**:"
+        "section": "Changed & Aligned (Arbitrations N3 A1 + B1 + C1)",
+        "title": "Canonical Option A1 Port (`S6`)",
+        "summary": "ported `allostaticMobilization : Nat` (`allostaticMobilization_decoupled_from_core` / Python `mobilisation_allostatique`) from `feat/lexicon176-radial-surface` onto `main`, keeping transversal allostatic mobilization strictly decoupled from `(X, Y, Z)` without adding any spatial coordinate or external channel."
       },
       {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Option 1A (Strict Instrumental Controllability `Y` & Transversal Allostatic Mobilization — Option A1 v3.0.0)",
-        "summary": "redefined `Y` strictly as perceived instrumental controllability, reframed lived activation as a transversal allostatic mobilization amplitude (represented in v3.0.0 by the decoupled internal scalar parameter `allostaticMobilization : Nat` without adding a spatial coordinate or external channel; kinetic derivation from transition velocity and ascending error precision deferred to Option A2 in v3.1), removed `computeActivation(p.y)` from `Cartograffect/AffectiveMatrix.lean`, refactored `isCoherentTerminalState` / `end_to_end_coherence` in `Cartograffect/AffectiveTaxonomy.lean`, and restored semantic symmetry on `Y-` (accommodation under objective action limits in `(X > 0, Y < 0)`; aversive low-control states relocated to `Y < 0` with high allostatic mobilization)."
+        "section": "Changed & Aligned (Arbitrations N3 A1 + B1 + C1)",
+        "title": "Lineage `main` Preservation (Tableau 1b Explorer, Zero Third-Party Corpora)",
+        "summary": "preserved the clean `main` purge (`e824b4b`) together with the canonical interactive **Tableau 1b 2D/3D Explorer** (`exports/cartograffect_tableau1b_2d3d.html`, `exports/tableau1b_v3.json`, `110` landmarks across `Z = 0..5`, `17` subsectors, `8` conjugate pairs). Operational Base 86 / Normothymie work remains isolated on `feat/lexicon176-radial-surface` for a dedicated future release."
       },
       {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Option 2a (Strict Stepwise Vertical Dynamics)",
-        "summary": "unified vertical transitions under `ΔZ ∈ {-1, 0, +1}` with the sole downward short-circuit `2 → 0` bypassing `Surprise (Z = 1)`, removing direct multi-stratum jump projections from the manuscript, vector figures, Python engine, and `PredictiveEngineCanonical.lean`."
+        "section": "Changed & Aligned (Arbitrations N3 A1 + B1 + C1)",
+        "title": "S1–S12 Parity & `bec0dea` Editorial Integration",
+        "summary": "consolidated `S4-b2` taxonomy counts (`11 ⊂ 86 ⊂ 246` + `176` exploratory annex), `Rolls (2005, 2014, 2025)` (`S7`), and merged the substantive December 2026 manuscript refinements (`Dehaene, 2014`, `Lane & Smith, 2021`, `Stephan et al., 2016`, `Gross, 2015`, Lean 4 scope box, plastic wake-point tolerance radius, accommodative compatibility with viable priors) into `docs/01-Article_Cartograffect.md`."
       },
       {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Option 3b (Charge/Discharge Symmetry Breaking for P2)",
-        "summary": "restricted axial instability (`χ > 0`) exclusively to the two negative Charge poles (`Peur (-2,0,2)` and `Tristesse (0,-2,2)`), while positive Discharge poles (`Joie (0,2,2)` and `Courage (2,0,2)`) relax directly toward `Veille (0,0,0)` without spontaneous diagonal destabilization; removed `DepthTransitionKernel.antagonist_equivariant`."
+        "section": "Changed & Aligned (Arbitrations N3 A1 + B1 + C1)",
+        "title": "Workflow C (Dual-Register) & Zenodo v3.0.0 DOI Parity",
+        "summary": "updated all active references from archived v1.0.1 (`10.5281/zenodo.24022795`) to the permanent Concept DOI (`10.5281/zenodo.24022794`) and clinical preprint v3.0.0 version DOI (`10.5281/zenodo.25551357`), keeping the formal companion (`docs/01-Article_Cartograffect.md` / Zenodo code `10.5281/zenodo.23833938`) explicitly cross-linked."
       },
       {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Arbitration 4 (Publishable Scope `Z ∈ [0, 5]`, Canonical Discretization `Z ∈ {0, 1, 2}`)",
-        "summary": "bounded the normative discretization to `Z ∈ {0, 1, 2}` (11 canonical positions: `Point de Veille`, `Surprise`, `Anticipation`, and the 8 primary crown prototypes) and `Z = 2` Rolls (2014) reward/punishment bijection (`Rew+`, `Rew−`, `Pun+`, `Pun−`, `rolls_contingencies_z2_bound`, `z2_rolls_bijection_2x2`), separating `Cartograffect/Lexicon176.lean` and `docs/02-Inventaire_176.md` (`Z = 0..7`) strictly as exploratory annexes outside the normative core."
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "**Phase 1 — Probative Integrity Purges**:",
-        "summary": "**Phase 1 — Probative Integrity Purges**:"
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Removal of Synthetic GRID-24 / CPM-142 Artifacts & Hardcoded Statistical Constants",
-        "summary": "retired and archived `grid_cpm_integration.py`, `validate_grid_cartograffect_stats.py`, `build_full_cartograffect_dictionary.py`, `generate_publication_report.py`, and `SchererGRID.lean` (along with all hardcoded Python statistical scores certified by `decide`) into `archive/deprecated_synthetic_v2/`."
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Sanitization of GEW 3.0 / Plutchik Exploratory Benchmark",
-        "summary": "removed circular 2D refutation claims and hardcoded statistical scores from `extensions/lexicon/lean/EmotionWheelsChallenge.lean` (retaining 2 pure geometric invariants), removed hardcoded manual overrides in `extensions/lexicon/src/validate_emotion_wheels.py`, and reported hypotheses `H2` and `H4` strictly as non-corroborated without post-hoc reframing."
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Quarantine of Synthetic DSM-5 / HiTOP Simulations & Requalification of In-Silico Exp 1",
-        "summary": "isolated Experiments 4 and 5 (`04_dsm5_phenotyping.py`, `05_dsm5_full_nosology.py`, companion text) in `extensions/in_silico/exploratory_synthetic/` under explicit `SYNTHETIC EXPLORATORY ONLY — V3 = 0` banners, and requalified in-silico P1 as a numerical consistency check of the implemented budget projector `apply_budget_constraint`."
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Exact Piecewise Antagonist Formula",
-        "summary": "corrected the antagonist definition across code and documentation to `(-X, -Y, Z)` when `XY = 0` and `(-sgn(X)|Y|, -sgn(Y)|X|, Z)` when `XY ≠ 0`."
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "**Phase 2 — Single Reference Prover Lean 4 Core & Manuscript Realignment**:",
-        "summary": "**Phase 2 — Single Reference Prover Lean 4 Core & Manuscript Realignment**:"
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Lean 4 Normative Core (`Cartograffect/`, Lean `v4.35.0`, Lake `5.0.0`, `Init` only, `warningAsError := true`)",
-        "summary": "consolidated into **8 normative modules** certifying **148 substantial theorems** (**169 exported declarations**, **21 elementary/auxiliary lemmas**), highlighted by **8 pillar theorems** (`P1..P8`), with **0 `sorryAx`**, **0 `native_decide`**, **0 custom axioms**, and explicit axiomatic transparency on `Classical.choice` (removing the \"constructive\" epithet for classical theorems and retiring Martin-Löf intuitionistic claims from `docs/01-Article_Cartograffect.md`)."
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Dedicated Canonical Extension (`extensions/predictive_engine/PredictiveEngineCanonical.lean`)",
-        "summary": "realigned to v3.0.0 (**16 own theorems `C1..C16`** + **5 auxiliary lemmas `CE1..CE5`** = **21 exported declarations**, `0 sorryAx`, `0 native_decide`, zero import of `Lexicon176`)."
-      },
-      {
-        "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Audit Pack & Isomorphic Python Engine",
-        "summary": "published `FORMAL_AUDIT_PACK.md` (exhaustive deduplicated theorem inventory with raw `#print axioms` traces), updated `docs/01-Article_Cartograffect.md`, `docs/02-Inventaire_176.md`, vector figures (`moteur_predictif_canonique.html`, `moteur_predictif_article.svg`), and `python/cartograffect_predictive_engine.py` verified by **11 unit tests** (`python/test_predictive_engine.py`)."
-      },
-      {
-        "section": "Added (Phase 3 — Governance, CI, FAIR4RS & Licensing)",
-        "title": "Legacy Hybrid-Y Lexicon Archive Warning (`extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md`)",
-        "summary": "explicitly flags unmodified historical v2.1.0 tables (`CARTOGRAFFECT_Full_Dictionary_MultiStrata.tsv`, `nrc_llm_classified.tsv`, `nrc_candidates_filtered.tsv`) as exploratory archives generated under the deprecated v2 hybrid `Y` axis."
-      },
-      {
-        "section": "Added (Phase 3 — Governance, CI, FAIR4RS & Licensing)",
-        "title": "FAIR4RS Reproducibility & Data Provenance",
-        "summary": "pinned exact dependency versions (`==`) in `extensions/in_silico/pyproject.toml` and `extensions/in_silico/requirements.txt` with a reproducible lockfile, added `DATA_PROVENANCE.md` documenting canonical URLs, original licenses, and local SHA-256 verification instructions for non-redistributable third-party datasets (`NRC-VAD-Lexicon-v2.1.txt`, `DIMA_GROUPE_*.xlsx`, `FANCatdatabaseRevisee.xlsx`), and ensured graceful explicit `[SKIP]` behavior when raw third-party datasets are absent locally."
-      },
-      {
-        "section": "Added (Phase 3 — Governance, CI, FAIR4RS & Licensing)",
-        "title": "Physical License Separation (OSI Code / CC-BY-4.0 Texts & Tables)",
-        "summary": "added `LICENSE-CC-BY-4.0.md`, removed `LICENSE-CC-BY-NC-SA-4.0.md` and every `CC-BY-NC-SA-4.0` hybrid clause from source code and active v3.0.0 metadata; all source code and Lean 4 proofs are now licensed strictly under OSI-approved **GNU AGPLv3 (`AGPL-3.0-or-later`)** while manuscript, documentation, and taxonomic tables are licensed under **CC BY 4.0 (`CC-BY-4.0`)**."
-      },
-      {
-        "section": "Changed (Phase 3)",
-        "title": "CI Workflows Unified & Legacy Provers Archived (Principle of Economy)",
-        "summary": "updated `.github/workflows/lean.yml` to run both `lake build` and `lake env lean Cartograffect/AuditTests.lean`, aligned `.github/workflows/compendium-ci.yml` on the 11 Python unit tests and strict consistency checks, and switched legacy v2.1 secondary-prover workflows (`rocq-ci.yml`, `agda-ci.yml`, `dafny-ci.yml`, `smt-ci.yml`, `tla-ci.yml`) to manual `workflow_dispatch` only with prefix `[LEGACY v2.1 — ARCHIVED]` without modifying frozen secondary proof files."
-      },
-      {
-        "section": "Changed (Phase 3)",
-        "title": "Consistency Scripts, Metadata & Documentation Realigned",
-        "summary": "updated `scripts/sync_metadata.py`, `scripts/export_site_payload.py`, `scripts/check_consistency.py`, `scripts/test_check_consistency.py`, `.zenodo.json`, `CITATION.cff`, `manifest.json`, `NOTICE`, `README.md`, `VALIDATION.md`, `docs/CONVERGENCE_MATRIX.md`, `docs/02-Inventaire_176.md`, and all `EPISTEMIC_STATUS.md` files to v3.0.0 counters, AI transparency disclosures, Top 8 pillar theorem links (`FORMAL_AUDIT_PACK.md`), corrected invalid `gemini-3.8-flash` reference, and removed unregistered `®` symbols across active files (retaining CIPO / OPIC copyright registration No. `1233199`)."
-      },
-      {
-        "section": "Changed (Phase 3)",
-        "title": "Pre-Release v3.0.0 Consolidation (Filled-Surface Geometry, Rolls Bijection & 17-Subsector Taxonomy)",
-        "summary": "standardized the planar filled-surface geometry $|x| + |y| \\le R(Z)$ with capacity boundary $|x| + |y| = R(Z)$, finalized the Rolls (2014) $2 \\times 2$ bijection (`Rew+`, `Rew−`, `Pun+`, `Pun−`) and **Calme** prototype bounded strictly to $Z = 2$, and restructured Table 1b in `docs/01-Article_Cartograffect.md` into **17 functional subsectors** (fixed center `(0, 0, Z)` plus 8 conjugate antagonist pairs `A1, A2, D1, D2` and `L1, L2, L3, L4` matching Lean 4 `FunctionalSubsector` and `contralateral_swaps_amplitudes`), aligned with `DECISIONS_V3.md`, `README.md`, `FORMAL_AUDIT_PACK.md`, `VALIDATION.md`, and `docs/CONVERGENCE_MATRIX.md`."
+        "section": "Changed & Aligned (Arbitrations N3 A1 + B1 + C1)",
+        "title": "SemVer Decoupling (`B1`)",
+        "summary": "decoupled the software compendium patch version (`3.0.1`, `2026-12-23`) from the frozen clinical preprint version (`3.0.0`, `10.5281/zenodo.25551357`) across `sync_metadata.py`, `check_consistency.py`, `export_site_payload.py`, and `test_check_consistency.py`, preserving strict two-perimeter licensing on `main` (`AGPL-3.0-or-later` code/proofs, `CC-BY-4.0` texts/tables, zero NC clause)."
       }
     ]
   },
@@ -114,7 +39,7 @@
     "osf_url": "https://osf.io/z89sg",
     "cipo_registration": "1233199",
     "github_repo_url": "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT",
-    "github_release_url": "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/releases/tag/v3.0.0"
+    "github_release_url": "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/releases/tag/v3.0.1"
   },
   "strate_0_core": {
     "reference_prover": "Lean 4",
@@ -146,23 +71,24 @@
     },
     "python_unit_tests_count": 11,
     "manuscript_path": "docs/01-Article_Cartograffect.md",
+    "manuscript_version": "3.0.0",
     "inventory_annex_path": "docs/02-Inventaire_176.md",
     "continuous_depth_range": "Z in [0, 5]",
     "canonical_discretization": "Z in {0, 1, 2}",
     "canonical_states_count": 11,
     "predictions_count": 5,
     "editorial_workflow": "Workflow C (bi-registre)",
-    "register_role": "Strate 3b — Article compagnon formel (docs/01-Article_Cartograffect.md, Zenodo Code 10.5281/zenodo.23833938, miroir web article.html)",
+    "register_role": "Strate 3b — Article compagnon formel (Lean 4 / équations)",
     "clinical_preprint_strate_3a": {
-      "role": "Strate 3a — Article clinique principal (Zenodo Concept 10.5281/zenodo.24022794 · v3.0.0 : 10.5281/zenodo.25551357)",
+      "version": "3.0.0",
       "doi": "10.5281/zenodo.24022794",
-      "version_doi_v3": "10.5281/zenodo.25551357",
-      "math_density_cap_per_1000_words": 7.0
+      "version_doi": "10.5281/zenodo.25551357",
+      "repository": "Zenodo"
     },
     "rolls_references": [
       "Rolls (2005)",
       "Rolls (2014)",
-      "Rolls (2025) — DOI: 10.3390/brainsci15050507"
+      "Rolls (2025)"
     ],
     "author_affiliation": "Psychologue clinicien, chercheur indépendant en psychologie, Sainte-Agathe-des-Monts, Québec, Canada",
     "legacy_v2_1_archived_provers": [
@@ -207,18 +133,18 @@
       "sha256": "e318b1d02750b82c1d86859e7af1be81459c604099283d3b7c2a11af4987771a"
     }
   },
+  "tableau_1b_explorer": {
+    "status": "canonical_interactive_visualizer_v3",
+    "html_path": "exports/cartograffect_tableau1b_2d3d.html",
+    "json_path": "exports/tableau1b_v3.json",
+    "builder_script": "scripts/build_tableau1b_viewer.py",
+    "states_count": 110,
+    "subsectors_count": 17,
+    "conjugate_pairs_count": 8,
+    "strata_range": "Z in {0..5}",
+    "third_party_corpora": []
+  },
   "strate_1_extensions": {
-    "lexicon": {
-      "path": "extensions/lexicon",
-      "status": "exploratory_subordinate",
-      "epistemic_status_file": "extensions/lexicon/EPISTEMIC_STATUS.md",
-      "archive_warning_file": "extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md",
-      "data_provenance_file": "DATA_PROVENANCE.md",
-      "theorems_verified": 10,
-      "sorry_count": 0,
-      "lean_challenges_count": 3,
-      "summary": "Audit lexical et géométrique exploratoire de Strate 1 (3 modules actifs dans extensions/lexicon/lean/, 10/10 théorèmes géométriques Lean 4, 0 sorry, 0 constante statistique Python codée en dur ; banc GEW 3.0 / Plutchik sans surcharges manuelles avec H2 et H4 rapportées comme non corroborées ; tables TSV v2.1.0 signalées comme archive historique sous ancien axe Y hybride)."
-    },
     "in_silico": {
       "path": "extensions/in_silico",
       "status": "exploratory_subordinate",
@@ -235,59 +161,34 @@
       "quarantined_experiments_count": 2,
       "a4_sanctuaire_policy": "Respect absolu de l'arbitrage A4-Sanctuaire : aucune métrique quantitative in silico (PXP, min r) n'est injectée dans le corps théorique de l'article canonique ; Exp 4-5 DSM-5 / HiTOP isolées en quarantaine dans exploratory_synthetic/ (SYNTHETIC EXPLORATORY ONLY — V3 = 0).",
       "summary": "Banc compagnon de simulation Active Inference (Exp 1-3 : test de cohérence numérique du projecteur budgétaire P1, cohérence générative interne P2-P5 et identifiabilité bayésienne ; Exp 4-5 DSM-5 / HiTOP en quarantaine exploratory_synthetic/ — SYNTHETIC EXPLORATORY ONLY, V3 = 0), strictement subordonné à la Strate 0."
-    },
-    "base86_normothymie": {
-      "status": "active_post_v3_clinical_operationalization_V3_eq_0",
-      "epistemic_scope": "V3 = 0 (no human clinical data collected; heuristic non-diagnostic operationalization on L1 geometry Z in {0..5})",
-      "anchors_count": 86,
-      "strata_range": "Z in {0..5}",
-      "esm_protocol": "docs/protocole_esm_base86.md",
-      "esm_template": "data/templates/esm_normothymie_template.csv",
-      "metrics_module": "python/normothymie_metrics.py",
-      "export_metadata_config": "config/base86_export_metadata.json",
-      "mesh_config": "config/normothymic_mesh_k1.json",
-      "data_provenance_file": "DATA_PROVENANCE.md",
-      "key_tests": [
-        "tests/test_base86_clinique.py",
-        "tests/test_normothymic_mesh_k1.py",
-        "tests/test_normothymie_dynamics.py"
-      ],
-      "licensing_three_perimeters": {
-        "code_and_scripts": "AGPL-3.0-or-later (0 non-commercial clause)",
-        "protocols_and_templates": "CC-BY-4.0 (0 non-commercial clause)",
-        "third_party_derived_exports": "Non-commercial research and clinical scope strictly restricted to Base 86 derived exports incorporating NRC-VAD v2.1, FANCat, or DIMA; see licenses.base86_third_party_derived_exports_policy and DATA_PROVENANCE.md (0 NC in normative core, code, or Strate 1 web)."
-      },
-      "summary": "Chantier actif Base 86 / Normothymie (86 ancres L1 sur Z in {0..5}, V3 = 0 donnée humaine collectée) : protocole ESM pré-collecte, module d'indicateurs dynamiques normothymie_metrics.py et délimitation juridique S1 en 3 périmètres (0 clause NC dans le cœur normatif, le code et Strate 1 ; voir DATA_PROVENANCE.md)."
     }
   },
   "v3_locked_arbitrations": {
     "s1_licenses_three_perimeters": {
-      "own_texts_and_tables": "CC-BY-4.0 (0 NC)",
-      "code_scripts_and_lean4": "AGPL-3.0-or-later (0 NC)",
-      "base86_third_party_derived_exports": "Scoped exclusively to derived exports incorporating NRC-VAD v2.1, FANCat, or DIMA under upstream terms documented in DATA_PROVENANCE.md and licenses.base86_third_party_derived_exports_policy (0 NC in normative core, code, or Strate 1)."
+      "main_branch_policy": "Strict 2-perimeter separation on main: AGPL-3.0-or-later (code, scripts, Lean 4 proofs, Tableau 1b HTML) and CC-BY-4.0 (manuscript, docs, exports/tableau1b_v3.json); zero third-party corpora and zero non-commercial (NC) clause.",
+      "isolated_branch_note": "Operational Base 86 / Normothymie third-party-derived export scoping (S1 3-perimeter policy) remains isolated on branch feat/lexicon176-radial-surface and documented in DATA_PROVENANCE.md."
     },
     "s4_b2_taxonomy_counts": {
-      "active_chain": "11 ⊂ 86 ⊂ 246 (+ 176 exploratory annex outside normative core; 198 Voie A deprecated)",
-      "canonical_lean4_states": 11,
+      "canonical_foundation_states": 11,
       "canonical_integer_taxonomy_states": 86,
       "active_web_voie_b_states": 246,
-      "active_web_voie_b_pairs": 120,
-      "exploratory_annex_lexicon176_states": 176,
-      "deprecated_voie_a_states": 198
+      "exploratory_annex_states": 176,
+      "deprecated_voie_a_states": 198,
+      "inclusion_formula": "11 subset 86 subset 246 (+ 176 exploratory annex; 198 deprecated Voie A historical projection)"
     },
     "s6_allostatic_mobilization": {
-      "option": "Option A1 (v3.0.0)",
+      "option": "Option A1 (v3.0.x)",
       "lean_field": "allostaticMobilization : Nat",
       "python_field": "mobilisation_allostatique",
       "decoupled_from_xyz": true,
-      "kinetic_derivation_deferred": "Option A2 (v3.1)"
+      "kinetic_derivation_deferred_to": "Option A2 (v3.1)"
     },
     "s7_rolls_and_editorial": {
-      "rolls_citation": "Rolls, 2014, 2025 (with Rolls, 2005 in bibliography; DOI 2025: 10.3390/brainsci15050507)",
+      "rolls_citation": "Rolls, 2014, 2025",
+      "rolls_full_coverage": "Rolls (2005, 2014, 2025)",
       "editorial_workflow": "Workflow C (bi-registre)",
       "strate_3a_clinical_zenodo_doi": "10.5281/zenodo.24022794",
       "strate_3a_clinical_zenodo_v3_doi": "10.5281/zenodo.25551357",
-      "strate_3b_formal_companion_path": "docs/01-Article_Cartograffect.md",
       "strate_3b_formal_zenodo_code_doi": "10.5281/zenodo.23833938"
     }
   },
@@ -304,7 +205,6 @@
     "code_license": "GNU AGPLv3 (AGPL-3.0-or-later)",
     "docs_and_taxonomy_license": "Creative Commons Attribution 4.0 International (CC-BY-4.0)",
     "physical_separation_policy": "Strict physical separation by file type (no hybrid NC clause): all source code, scripts, and formal proofs are licensed solely under OSI-approved AGPL-3.0-or-later; all texts, manuscript (docs/), documentation, and taxonomic tables are licensed under CC-BY-4.0. Zero non-commercial (NC) restriction applies to any source code or v3.0.0 artifact.",
-    "three_perimeters_summary": "3-perimeter S1 separation: (1) CC-BY-4.0 for project-authored texts, manuscript, figures, and taxonomic tables (0 NC); (2) AGPL-3.0-or-later for source code, scripts, and Lean 4 proofs (0 NC); (3) Base 86 derived exports incorporating third-party corpora (NRC-VAD v2.1, FANCat, DIMA) are scoped under upstream non-commercial research/clinical terms documented in DATA_PROVENANCE.md (0 NC in normative core, code, or Strate 1 web).",
     "non_commercial_clauses_in_code": false
   }
 }

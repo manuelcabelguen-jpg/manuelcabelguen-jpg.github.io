@@ -6,8 +6,8 @@ authors:
   - family-names: Cabelguen
     given-names: Manuel
     affiliation: "Psychologue clinicien, chercheur indépendant en psychologie, Sainte-Agathe-des-Monts, Québec, Canada"
-version: 3.0.0
-date-released: "2026-11-26"
+version: 3.0.1
+date-released: "2026-12-23"
 doi: "10.5281/zenodo.24022794"
 url: "https://www.cartograffect.com/"
 repository-code: "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT"

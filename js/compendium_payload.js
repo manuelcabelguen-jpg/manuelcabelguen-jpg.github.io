@@ -10,9 +10,9 @@
   const FALLBACK_PAYLOAD = {
     "schema_version": "2.0",
     "release": {
-      "version": "3.0.0",
-      "tag": "v3.0.0",
-      "date": "2026-11-26",
+      "version": "3.0.1",
+      "tag": "v3.0.1",
+      "date": "2026-12-23",
       "changelog_highlights": []
     },
     "identifiers": {
@@ -22,7 +22,7 @@
       "osf_url": "https://osf.io/z89sg",
       "cipo_registration": "1233199",
       "github_repo_url": "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT",
-      "github_release_url": "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/releases/tag/v3.0.0"
+      "github_release_url": "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/releases/tag/v3.0.1"
     },
     "strate_0_core": {
       "reference_prover": "Lean 4",
@@ -54,23 +54,24 @@
       },
       "python_unit_tests_count": 11,
       "manuscript_path": "docs/01-Article_Cartograffect.md",
+      "manuscript_version": "3.0.0",
       "inventory_annex_path": "docs/02-Inventaire_176.md",
       "continuous_depth_range": "Z in [0, 5]",
       "canonical_discretization": "Z in {0, 1, 2}",
       "canonical_states_count": 11,
       "predictions_count": 5,
       "editorial_workflow": "Workflow C (bi-registre)",
-      "register_role": "Strate 3b — Article compagnon formel (docs/01-Article_Cartograffect.md, Zenodo Code 10.5281/zenodo.23833938, miroir web article.html)",
+      "register_role": "Strate 3b — Article compagnon formel (Lean 4 / équations)",
       "clinical_preprint_strate_3a": {
-        "role": "Strate 3a — Article clinique principal (Zenodo Concept 10.5281/zenodo.24022794 · v3.0.0 : 10.5281/zenodo.25551357)",
+        "version": "3.0.0",
         "doi": "10.5281/zenodo.24022794",
-        "version_doi_v3": "10.5281/zenodo.25551357",
-        "math_density_cap_per_1000_words": 7.0
+        "version_doi": "10.5281/zenodo.25551357",
+        "repository": "Zenodo"
       },
       "rolls_references": [
         "Rolls (2005)",
         "Rolls (2014)",
-        "Rolls (2025) — DOI: 10.3390/brainsci15050507"
+        "Rolls (2025)"
       ],
       "author_affiliation": "Psychologue clinicien, chercheur indépendant en psychologie, Sainte-Agathe-des-Monts, Québec, Canada",
       "legacy_v2_1_archived_provers": [
@@ -115,18 +116,18 @@
         "sha256": "e318b1d02750b82c1d86859e7af1be81459c604099283d3b7c2a11af4987771a"
       }
     },
+    "tableau_1b_explorer": {
+      "status": "canonical_interactive_visualizer_v3",
+      "html_path": "exports/cartograffect_tableau1b_2d3d.html",
+      "json_path": "exports/tableau1b_v3.json",
+      "builder_script": "scripts/build_tableau1b_viewer.py",
+      "states_count": 110,
+      "subsectors_count": 17,
+      "conjugate_pairs_count": 8,
+      "strata_range": "Z in {0..5}",
+      "third_party_corpora": []
+    },
     "strate_1_extensions": {
-      "lexicon": {
-        "path": "extensions/lexicon",
-        "status": "exploratory_subordinate",
-        "epistemic_status_file": "extensions/lexicon/EPISTEMIC_STATUS.md",
-        "archive_warning_file": "extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md",
-        "data_provenance_file": "DATA_PROVENANCE.md",
-        "theorems_verified": 10,
-        "sorry_count": 0,
-        "lean_challenges_count": 3,
-        "summary": "Audit lexical et géométrique exploratoire de Strate 1 (3 modules actifs dans extensions/lexicon/lean/, 10/10 théorèmes géométriques Lean 4, 0 sorry, 0 constante statistique Python codée en dur ; banc GEW 3.0 / Plutchik sans surcharges manuelles avec H2 et H4 rapportées comme non corroborées ; tables TSV v2.1.0 signalées comme archive historique sous ancien axe Y hybride)."
-      },
       "in_silico": {
         "path": "extensions/in_silico",
         "status": "exploratory_subordinate",
@@ -143,59 +144,34 @@
         "quarantined_experiments_count": 2,
         "a4_sanctuaire_policy": "Respect absolu de l'arbitrage A4-Sanctuaire : aucune métrique quantitative in silico (PXP, min r) n'est injectée dans le corps théorique de l'article canonique ; Exp 4-5 DSM-5 / HiTOP isolées en quarantaine dans exploratory_synthetic/ (SYNTHETIC EXPLORATORY ONLY — V3 = 0).",
         "summary": "Banc compagnon de simulation Active Inference (Exp 1-3 : test de cohérence numérique du projecteur budgétaire P1, cohérence générative interne P2-P5 et identifiabilité bayésienne ; Exp 4-5 DSM-5 / HiTOP en quarantaine exploratory_synthetic/ — SYNTHETIC EXPLORATORY ONLY, V3 = 0), strictement subordonné à la Strate 0."
-      },
-      "base86_normothymie": {
-        "status": "active_post_v3_clinical_operationalization_V3_eq_0",
-        "epistemic_scope": "V3 = 0 (no human clinical data collected; heuristic non-diagnostic operationalization on L1 geometry Z in {0..5})",
-        "anchors_count": 86,
-        "strata_range": "Z in {0..5}",
-        "esm_protocol": "docs/protocole_esm_base86.md",
-        "esm_template": "data/templates/esm_normothymie_template.csv",
-        "metrics_module": "python/normothymie_metrics.py",
-        "export_metadata_config": "config/base86_export_metadata.json",
-        "mesh_config": "config/normothymic_mesh_k1.json",
-        "data_provenance_file": "DATA_PROVENANCE.md",
-        "key_tests": [
-          "tests/test_base86_clinique.py",
-          "tests/test_normothymic_mesh_k1.py",
-          "tests/test_normothymie_dynamics.py"
-        ],
-        "licensing_three_perimeters": {
-          "code_and_scripts": "AGPL-3.0-or-later (0 non-commercial clause)",
-          "protocols_and_templates": "CC-BY-4.0 (0 non-commercial clause)",
-          "third_party_derived_exports": "Non-commercial research and clinical scope strictly restricted to Base 86 derived exports incorporating NRC-VAD v2.1, FANCat, or DIMA; see licenses.base86_third_party_derived_exports_policy and DATA_PROVENANCE.md (0 NC in normative core, code, or Strate 1 web)."
-        },
-        "summary": "Chantier actif Base 86 / Normothymie (86 ancres L1 sur Z in {0..5}, V3 = 0 donnée humaine collectée) : protocole ESM pré-collecte, module d'indicateurs dynamiques normothymie_metrics.py et délimitation juridique S1 en 3 périmètres (0 clause NC dans le cœur normatif, le code et Strate 1 ; voir DATA_PROVENANCE.md)."
       }
     },
     "v3_locked_arbitrations": {
       "s1_licenses_three_perimeters": {
-        "own_texts_and_tables": "CC-BY-4.0 (0 NC)",
-        "code_scripts_and_lean4": "AGPL-3.0-or-later (0 NC)",
-        "base86_third_party_derived_exports": "Scoped exclusively to derived exports incorporating NRC-VAD v2.1, FANCat, or DIMA under upstream terms documented in DATA_PROVENANCE.md and licenses.base86_third_party_derived_exports_policy (0 NC in normative core, code, or Strate 1)."
+        "main_branch_policy": "Strict 2-perimeter separation on main: AGPL-3.0-or-later (code, scripts, Lean 4 proofs, Tableau 1b HTML) and CC-BY-4.0 (manuscript, docs, exports/tableau1b_v3.json); zero third-party corpora and zero non-commercial (NC) clause.",
+        "isolated_branch_note": "Operational Base 86 / Normothymie third-party-derived export scoping (S1 3-perimeter policy) remains isolated on branch feat/lexicon176-radial-surface and documented in DATA_PROVENANCE.md."
       },
       "s4_b2_taxonomy_counts": {
-        "active_chain": "11 ⊂ 86 ⊂ 246 (+ 176 exploratory annex outside normative core; 198 Voie A deprecated)",
-        "canonical_lean4_states": 11,
+        "canonical_foundation_states": 11,
         "canonical_integer_taxonomy_states": 86,
         "active_web_voie_b_states": 246,
-        "active_web_voie_b_pairs": 120,
-        "exploratory_annex_lexicon176_states": 176,
-        "deprecated_voie_a_states": 198
+        "exploratory_annex_states": 176,
+        "deprecated_voie_a_states": 198,
+        "inclusion_formula": "11 subset 86 subset 246 (+ 176 exploratory annex; 198 deprecated Voie A historical projection)"
       },
       "s6_allostatic_mobilization": {
-        "option": "Option A1 (v3.0.0)",
+        "option": "Option A1 (v3.0.x)",
         "lean_field": "allostaticMobilization : Nat",
         "python_field": "mobilisation_allostatique",
         "decoupled_from_xyz": true,
-        "kinetic_derivation_deferred": "Option A2 (v3.1)"
+        "kinetic_derivation_deferred_to": "Option A2 (v3.1)"
       },
       "s7_rolls_and_editorial": {
-        "rolls_citation": "Rolls, 2014, 2025 (with Rolls, 2005 in bibliography; DOI 2025: 10.3390/brainsci15050507)",
+        "rolls_citation": "Rolls, 2014, 2025",
+        "rolls_full_coverage": "Rolls (2005, 2014, 2025)",
         "editorial_workflow": "Workflow C (bi-registre)",
         "strate_3a_clinical_zenodo_doi": "10.5281/zenodo.24022794",
         "strate_3a_clinical_zenodo_v3_doi": "10.5281/zenodo.25551357",
-        "strate_3b_formal_companion_path": "docs/01-Article_Cartograffect.md",
         "strate_3b_formal_zenodo_code_doi": "10.5281/zenodo.23833938"
       }
     },
@@ -212,7 +188,6 @@
       "code_license": "GNU AGPLv3 (AGPL-3.0-or-later)",
       "docs_and_taxonomy_license": "Creative Commons Attribution 4.0 International (CC-BY-4.0)",
       "physical_separation_policy": "Strict physical separation by file type (no hybrid NC clause): all source code, scripts, and formal proofs are licensed solely under OSI-approved AGPL-3.0-or-later; all texts, manuscript (docs/), documentation, and taxonomic tables are licensed under CC-BY-4.0. Zero non-commercial (NC) restriction applies to any source code or v3.0.0 artifact.",
-      "three_perimeters_summary": "3-perimeter S1 separation: (1) CC-BY-4.0 for project-authored texts, manuscript, figures, and taxonomic tables (0 NC); (2) AGPL-3.0-or-later for source code, scripts, and Lean 4 proofs (0 NC); (3) Base 86 derived exports incorporating third-party corpora (NRC-VAD v2.1, FANCat, DIMA) are scoped under upstream non-commercial research/clinical terms documented in DATA_PROVENANCE.md (0 NC in normative core, code, or Strate 1 web).",
       "non_commercial_clauses_in_code": false
     }
   };
