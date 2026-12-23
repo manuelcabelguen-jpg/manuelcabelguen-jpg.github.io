@@ -36,7 +36,7 @@ jobs:
         run: |
           URL="$CUSTOM_URL"
           if [ -z "$URL" ]; then
-            URL="https://raw.githubusercontent.com/manuelcabelguen-jpg/CARTOGRAFFECT/${TAG}/data/site-payload.json"
+            URL="https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/releases/download/${TAG}/site-payload.json"
           fi
           curl -fsSL "$URL" -o data/site-payload.json
           python3 -c 'import json; d=json.load(open("data/site-payload.json")); assert d.get("schema_version") == "2.0"; print("Loaded schema", d["schema_version"], d["release"]["tag"])'

@@ -58,6 +58,18 @@
       "canonical_discretization": "Z in {0, 1, 2}",
       "canonical_states_count": 11,
       "predictions_count": 5,
+      "editorial_workflow": "Workflow C (bi-registre)",
+      "register_role": "Strate 3b — Article compagnon formel (docs/01-Article_Cartograffect.md, Zenodo Code 10.5281/zenodo.23833938, miroir web article.html)",
+      "clinical_preprint_strate_3a": {
+        "role": "Strate 3a — Article clinique principal (Zenodo 10.5281/zenodo.24022795)",
+        "doi": "10.5281/zenodo.24022795",
+        "math_density_cap_per_1000_words": 7.0
+      },
+      "rolls_references": [
+        "Rolls (2005)",
+        "Rolls (2014)",
+        "Rolls (2025) — DOI: 10.3390/brainsci15050507"
+      ],
       "author_affiliation": "Psychologue clinicien, chercheur indépendant en psychologie, Sainte-Agathe-des-Monts, Québec, Canada",
       "legacy_v2_1_archived_provers": [
         {
@@ -129,13 +141,66 @@
         "quarantined_experiments_count": 2,
         "a4_sanctuaire_policy": "Respect absolu de l'arbitrage A4-Sanctuaire : aucune métrique quantitative in silico (PXP, min r) n'est injectée dans le corps théorique de l'article canonique ; Exp 4-5 DSM-5 / HiTOP isolées en quarantaine dans exploratory_synthetic/ (SYNTHETIC EXPLORATORY ONLY — V3 = 0).",
         "summary": "Banc compagnon de simulation Active Inference (Exp 1-3 : test de cohérence numérique du projecteur budgétaire P1, cohérence générative interne P2-P5 et identifiabilité bayésienne ; Exp 4-5 DSM-5 / HiTOP en quarantaine exploratory_synthetic/ — SYNTHETIC EXPLORATORY ONLY, V3 = 0), strictement subordonné à la Strate 0."
+      },
+      "base86_normothymie": {
+        "status": "active_post_v3_clinical_operationalization_V3_eq_0",
+        "epistemic_scope": "V3 = 0 (no human clinical data collected; heuristic non-diagnostic operationalization on L1 geometry Z in {0..5})",
+        "anchors_count": 86,
+        "strata_range": "Z in {0..5}",
+        "esm_protocol": "docs/protocole_esm_base86.md",
+        "esm_template": "data/templates/esm_normothymie_template.csv",
+        "metrics_module": "python/normothymie_metrics.py",
+        "export_metadata_config": "config/base86_export_metadata.json",
+        "mesh_config": "config/normothymic_mesh_k1.json",
+        "data_provenance_file": "DATA_PROVENANCE.md",
+        "key_tests": [
+          "tests/test_base86_clinique.py",
+          "tests/test_normothymic_mesh_k1.py",
+          "tests/test_normothymie_dynamics.py"
+        ],
+        "licensing_three_perimeters": {
+          "code_and_scripts": "AGPL-3.0-or-later (0 non-commercial clause)",
+          "protocols_and_templates": "CC-BY-4.0 (0 non-commercial clause)",
+          "third_party_derived_exports": "Non-commercial research and clinical scope strictly restricted to Base 86 derived exports incorporating NRC-VAD v2.1, FANCat, or DIMA; see licenses.base86_third_party_derived_exports_policy and DATA_PROVENANCE.md (0 NC in normative core, code, or Strate 1 web)."
+        },
+        "summary": "Chantier actif Base 86 / Normothymie (86 ancres L1 sur Z in {0..5}, V3 = 0 donnée humaine collectée) : protocole ESM pré-collecte, module d'indicateurs dynamiques normothymie_metrics.py et délimitation juridique S1 en 3 périmètres (0 clause NC dans le cœur normatif, le code et Strate 1 ; voir DATA_PROVENANCE.md)."
+      }
+    },
+    "v3_locked_arbitrations": {
+      "s1_licenses_three_perimeters": {
+        "own_texts_and_tables": "CC-BY-4.0 (0 NC)",
+        "code_scripts_and_lean4": "AGPL-3.0-or-later (0 NC)",
+        "base86_third_party_derived_exports": "Scoped exclusively to derived exports incorporating NRC-VAD v2.1, FANCat, or DIMA under upstream terms documented in DATA_PROVENANCE.md and licenses.base86_third_party_derived_exports_policy (0 NC in normative core, code, or Strate 1)."
+      },
+      "s4_b2_taxonomy_counts": {
+        "active_chain": "11 ⊂ 86 ⊂ 246 (+ 176 exploratory annex outside normative core; 198 Voie A deprecated)",
+        "canonical_lean4_states": 11,
+        "canonical_integer_taxonomy_states": 86,
+        "active_web_voie_b_states": 246,
+        "active_web_voie_b_pairs": 120,
+        "exploratory_annex_lexicon176_states": 176,
+        "deprecated_voie_a_states": 198
+      },
+      "s6_allostatic_mobilization": {
+        "option": "Option A1 (v3.0.0)",
+        "lean_field": "allostaticMobilization : Nat",
+        "python_field": "mobilisation_allostatique",
+        "decoupled_from_xyz": true,
+        "kinetic_derivation_deferred": "Option A2 (v3.1)"
+      },
+      "s7_rolls_and_editorial": {
+        "rolls_citation": "Rolls, 2014, 2025 (with Rolls, 2005 in bibliography; DOI 2025: 10.3390/brainsci15050507)",
+        "editorial_workflow": "Workflow C (bi-registre)",
+        "strate_3a_clinical_zenodo_doi": "10.5281/zenodo.24022795",
+        "strate_3b_formal_companion_path": "docs/01-Article_Cartograffect.md",
+        "strate_3b_formal_zenodo_code_doi": "10.5281/zenodo.23833938"
       }
     },
     "ai_disclosure": {
-      "author_ownership": "Conformément aux standards COPE (2023), ICMJE (2024) et APA 7, la conception théorique, les hypothèses, les arbitrages taxonomiques et la vérification directe des sources primaires relèvent exclusivement de l'auteur.",
-      "ai_assistance_scope": "Les outils d'IA générative ont servi uniquement d'assistance instrumentale (révision stylistique, mise en forme graphique et web, assistance syntaxique Lean 4 et contrôle de cohérence), sans aucune qualité d'auteur.",
-      "verification_and_audit_status": "L'ensemble de cette assistance a été intégralement examiné et validé par l'auteur, et la cohérence déductive du noyau est vérifiée mécaniquement sous Lean 4 (0 sorry, FORMAL_AUDIT_PACK.md) et ouverte à l'audit indépendant sur GitHub.",
-      "summary_en": "In accordance with COPE (2023), ICMJE (2024), and APA 7 guidelines, the theoretical design, hypotheses, taxonomic arbitrations, and verification of primary sources belong exclusively to the author. Generative AI tools served solely as instrumental assistance (stylistic revision, graphic and web formatting, Lean 4 syntactic assistance, and consistency checks), which was fully reviewed and validated by the author; formal consistency is further verified mechanically in Lean 4 (0 sorry, FORMAL_AUDIT_PACK.md) and open-sourced on GitHub for independent audit."
+      "author_ownership": "L'architecture conceptuelle, la psychologie affective, les arbitrages taxonomiques et l'orientation théorique de CARTOGRAFFECT sont entièrement conçus et assumés par l'auteur.",
+      "ai_assistance_scope": "Des outils d'IA générative ont servi d'assistants techniques pour l'aide à la rédaction, la réalisation du site web vitrine, la traduction et la formalisation sous l'assistant de preuve de référence Lean 4 (ainsi que pour les annexes exploratoires archivées sur GitHub).",
+      "verification_and_audit_status": "Psychologue clinicien et non mathématicien formel, l'auteur n'a pas vérifié manuellement ligne par ligne le code mathématique et formel généré ; la validité technique repose sur la compilation et vérification mécanique par les prouveurs ainsi que sur les tests automatisés. L'ensemble est publié en accès libre sur GitHub pour inviter l'audit indépendant de mathématiciens et de spécialistes des méthodes formelles.",
+      "summary_en": "The conceptual architecture, affective psychology, taxonomic decisions, and theoretical orientation of CARTOGRAFFECT are conceived and owned entirely by the author. Generative AI served as a technical assistant for writing, website engineering, translation, and formalization in the reference Lean 4 proof assistant (and archived exploratory annexes). As a clinical psychologist and not a formal mathematician, the author has not manually verified generated formal code line by line; technical validity relies on mechanical prover compilation and automated tests, and all artifacts are open-sourced on GitHub to invite independent specialist audit."
     },
     "licenses": {
       "code_spdx": "AGPL-3.0-or-later",
@@ -144,6 +209,7 @@
       "code_license": "GNU AGPLv3 (AGPL-3.0-or-later)",
       "docs_and_taxonomy_license": "Creative Commons Attribution 4.0 International (CC-BY-4.0)",
       "physical_separation_policy": "Strict physical separation by file type (no hybrid NC clause): all source code, scripts, and formal proofs are licensed solely under OSI-approved AGPL-3.0-or-later; all texts, manuscript (docs/), documentation, and taxonomic tables are licensed under CC-BY-4.0. Zero non-commercial (NC) restriction applies to any source code or v3.0.0 artifact.",
+      "three_perimeters_summary": "3-perimeter S1 separation: (1) CC-BY-4.0 for project-authored texts, manuscript, figures, and taxonomic tables (0 NC); (2) AGPL-3.0-or-later for source code, scripts, and Lean 4 proofs (0 NC); (3) Base 86 derived exports incorporating third-party corpora (NRC-VAD v2.1, FANCat, DIMA) are scoped under upstream non-commercial research/clinical terms documented in DATA_PROVENANCE.md (0 NC in normative core, code, or Strate 1 web).",
       "non_commercial_clauses_in_code": false
     }
   };
