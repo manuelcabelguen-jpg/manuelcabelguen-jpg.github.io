@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-CARTOGRAFFECT : Phase 4 Payload Synchronization & Go/No-Go Validator (schema 2.0, v3.0.0).
+CARTOGRAFFECT : Phase 4 Payload Synchronization & Go/No-Go Validator (schema 2.0, v3.0.x).
 
 Single Source of Truth: data/site-payload.json exported from CARTOGRAFFECT commit ca62e90.
 Usage:
@@ -145,8 +145,9 @@ def validate_payload_schema(payload: dict[str, Any]) -> list[str]:
     if payload.get("schema_version") != "2.0":
         errors.append(f"schema_version must be '2.0', got {payload.get('schema_version')!r}")
     rel = payload.get("release", {})
-    if rel.get("version") != "3.0.0":
-        errors.append(f"release.version must be '3.0.0', got {rel.get('version')!r}")
+    rel_ver = str(rel.get("version", ""))
+    if not re.fullmatch(r"3\.0\.\d+", rel_ver):
+        errors.append(f"release.version must match '3.0.x' (^3\\.0\\.\\d+$), got {rel.get('version')!r}")
     core = payload.get("strate_0_core", {})
     checks = {
         "normative_modules_count": 8,
