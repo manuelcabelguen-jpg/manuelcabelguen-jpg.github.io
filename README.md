@@ -13,7 +13,7 @@ Vitrine web statique (GitHub Pages) du programme théorique **CARTOGRAFFECT** : 
 
 - **Source de vérité unique :** [`data/site-payload.json`](data/site-payload.json) (`schema_version = "2.0"`, `version = "3.0.0"`), exporté depuis le dépôt scientifique `CARTOGRAFFECT` (`scripts/export_site_payload.py`).
 - **Validation & synchronisation :** `python scripts/sync_from_payload.py --apply` et `--check`.
-- **Styles statiques & Prépublication clinique PDF (Workflow C — Option 2) :** Tailwind CSS précompilé dans `assets/styles.min.css` (aucune dépendance CDN runtime) ; `article.html` expose l'article compagnon formel (Strate 3b, Zenodo Code `10.5281/zenodo.23833938`), tandis que `assets/Cartograffect_v3.0.0_preprint.pdf` est l'export PDF direct de la prépublication clinique principale (Strate 3a, parité SHA-256 avec Zenodo `10.5281/zenodo.24022795` — **ne jamais écraser via HeadlessChrome depuis `article.html`**).
+- **Styles statiques & Prépublication clinique PDF (Workflow C — Option 2) :** Tailwind CSS précompilé dans `assets/styles.min.css` (aucune dépendance CDN runtime) ; `article.html` expose l'article compagnon formel (Strate 3b, Zenodo Code `10.5281/zenodo.23833938`), tandis que `assets/Cartograffect_v3.0.0_preprint.pdf` est l'export PDF direct de la prépublication clinique principale (Strate 3a, parité SHA-256 avec Zenodo `10.5281/zenodo.24022794` / v3.0.0 : `10.5281/zenodo.25551357` — **ne jamais écraser via HeadlessChrome depuis `article.html`**).
 
 ## Licences (Séparation physique Phase 3)
 

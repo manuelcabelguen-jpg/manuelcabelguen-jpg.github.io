@@ -321,7 +321,7 @@
           ],
           img: 'assets/diagrams/planche-statut-epistemique.svg',
           caption: 'Partition épistémique en trois registres : V1 (Lean 4), V2 (théorie & P1-P5), V3 (horizon empirique).',
-          notes: 'Mentionner FORMAL_AUDIT_PACK.md et les DOI Zenodo (24022795 pour l’article, 23833938 pour le compendium formel).'
+          notes: 'Mentionner FORMAL_AUDIT_PACK.md et les DOI Zenodo (24022794 Concept / 25551357 v3.0.0 pour l’article, 23833938 pour le compendium formel).'
         }
       ];
     }
@@ -438,7 +438,7 @@
         ],
         img: 'assets/diagrams/planche-statut-epistemique.svg',
         caption: 'Three-register epistemic partition: V1 (Lean 4), V2 (theory & P1-P5), V3 (open empirical horizon).',
-        notes: 'Point reviewers to FORMAL_AUDIT_PACK.md and Zenodo DOIs (24022795 paper, 23833938 formal compendium).'
+        notes: 'Point reviewers to FORMAL_AUDIT_PACK.md and Zenodo DOIs (24022794 Concept / 25551357 v3.0.0 paper, 23833938 formal compendium).'
       }
     ];
   }

@@ -1601,7 +1601,7 @@
         "Copier l'entrée BibTeX": 'Copy BibTeX entry',
         'Copier la référence au format APA 7': 'Copy reference in APA 7 format',
         'Imprimer / Sauvegarder en PDF': 'Print / Save as PDF',
-        'Prépublication clinique principale (Strate 3a, identique au dépôt Zenodo 10.5281/zenodo.24022795)': 'Main clinical preprint (Stratum 3a, identical to Zenodo deposit 10.5281/zenodo.24022795)',
+        'Prépublication clinique principale (Strate 3a, identique au dépôt Zenodo 10.5281/zenodo.24022794 · v3.0.0 : 10.5281/zenodo.25551357)': 'Main clinical preprint (Stratum 3a, identical to Zenodo Concept DOI 10.5281/zenodo.24022794 · v3.0.0: 10.5281/zenodo.25551357)',
         'Télécharger la prépublication clinique Strate 3a (PDF)': 'Download the Stratum 3a clinical preprint (PDF)',
         'Article compagnon formel et méthodologique (Strate 3b — Lean 4 / équations)': 'Formal & methodological companion article (Stratum 3b — Lean 4 / equations)',
         'Article compagnon formel et méthodologique (Strate 3b)': 'Formal & methodological companion article (Stratum 3b)',

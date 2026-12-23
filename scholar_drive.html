@@ -768,7 +768,7 @@
                         <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                         <span>Lire l'Article &amp; Figures</span>
                     </a>
-                    <a href="assets/Cartograffect_v3.0.0_preprint.pdf?v=3.14.1" target="_blank" rel="noopener noreferrer" title="Prépublication clinique principale (Strate 3a, identique au dépôt Zenodo 10.5281/zenodo.24022795)" class="px-4 py-2.5 rounded-xl font-semibold text-emerald-200 hover:text-white bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-500/40 transition-all text-xs flex items-center justify-center gap-1.5">
+                    <a href="assets/Cartograffect_v3.0.0_preprint.pdf?v=3.14.1" target="_blank" rel="noopener noreferrer" title="Prépublication clinique principale (Strate 3a, identique au dépôt Zenodo 10.5281/zenodo.24022794 · v3.0.0 : 10.5281/zenodo.25551357)" class="px-4 py-2.5 rounded-xl font-semibold text-emerald-200 hover:text-white bg-emerald-950/70 hover:bg-emerald-900/80 border border-emerald-500/40 transition-all text-xs flex items-center justify-center gap-1.5">
                         <span>PDF Clinique (Strate 3a &middot; Zenodo) &darr;</span>
                     </a>
                     <button type="button" onclick="copyScholarCitation(this)" class="px-4 py-2.5 rounded-xl font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-750 border border-slate-700 transition-all text-xs flex items-center justify-center gap-1.5">
@@ -816,7 +816,7 @@
                         </div>
                         <h3 class="text-base font-bold text-white">Manuscrit Théorique <span data-payload="tag">v3.0.0</span></h3>
                         <p class="text-xs text-slate-300">
-                            Prépublication clinique principale (Strate 3a, DOI: 10.5281/zenodo.24022795 / OSF: osf.io/z89sg) : architecture hiérarchique de l'expérience affective fondée sur le traitement prédictif, analyse des 4 théories historiques (PDF identique au dépôt Zenodo).
+                            Prépublication clinique principale (Strate 3a, Concept DOI: 10.5281/zenodo.24022794 · v3.0.0: 10.5281/zenodo.25551357 / OSF: osf.io/z89sg) : architecture hiérarchique de l'expérience affective fondée sur le traitement prédictif, analyse des 4 théories historiques (PDF identique au dépôt Zenodo).
                         </p>
                     </div>
                     <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
@@ -824,7 +824,7 @@
                             <span>PDF &darr;</span>
                         </a>
                         <div class="flex items-center gap-3">
-                            <a href="https://doi.org/10.5281/zenodo.24022795" target="_blank" rel="noopener noreferrer" class="font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1">
+                            <a href="https://doi.org/10.5281/zenodo.24022794" target="_blank" rel="noopener noreferrer" class="font-semibold text-purple-400 hover:text-purple-300 flex items-center gap-1">
                                 <span>Zenodo</span>
                                 <span>&nearr;</span>
                             </a>
@@ -3215,7 +3215,7 @@
                 <div class="space-y-1.5 text-xs">
                     <div class="text-slate-300">
                         <span>Article</span> <span data-payload="tag">v3.0.0</span> :
-                        <a href="https://doi.org/10.5281/zenodo.24022795" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.24022795</a>
+                        <a href="https://doi.org/10.5281/zenodo.24022794" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.24022794</a>
                     </div>
                     <div class="text-slate-300">
                         <span>Compendium formel</span> <span data-payload="tag">v3.0.0</span> (<span data-payload="theorems_substantial">148</span> <span>th.</span> / <span data-payload="exported_declarations">169</span> <span>décl.</span> &middot; Lean <span data-payload="prover_version">4.35.0</span> &middot; <span data-payload="normative_modules_count">8</span> <span>modules</span>) :
@@ -3241,7 +3241,7 @@
         function copyScholarCitation(btn) {
             const P = window.CartograffectPayload;
             const ver = P ? P.get('release.version', '3.0.0') : '3.0.0';
-            const artDoi = P ? P.get('identifiers.zenodo_article_doi', '10.5281/zenodo.24022795') : '10.5281/zenodo.24022795';
+            const artDoi = P ? P.get('identifiers.zenodo_article_doi', '10.5281/zenodo.24022794') : '10.5281/zenodo.24022794';
             const codeDoi = P ? P.get('identifiers.zenodo_code_doi', '10.5281/zenodo.23833938') : '10.5281/zenodo.23833938';
             const osfUrl = P ? P.get('identifiers.osf_url', 'https://osf.io/z89sg') : 'https://osf.io/z89sg';
             const theorems = P ? P.get('strate_0_core.theorems_substantial', 148) : 148;
