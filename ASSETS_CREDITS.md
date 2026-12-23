@@ -45,7 +45,7 @@ Toutes les anciennes illustrations synthétiques et portraits synthétiques affi
 | `assets/diagrams/moteur-predictif-hero.svg` | Moteur prédictif, Synthèses (Planche 03) | Schéma des trois interfaces couplées `(A, C, π)` autour du seuil d’hystérésis |
 | `assets/diagrams/noyau-affectif-hero.svg` | Noyau affectif | Pyramide inversée isométrique pré-valencée (`Z = 0..5`) |
 | `assets/diagrams/matrice-affective-hero.svg` | Matrice affective | Couronne canonique `Z = 2` (8 prototypes, inversion `f² = id`, dissipation) |
-| `assets/diagrams/taxonomie-affective-hero.svg` | Taxonomie affective, Synthèses (Planche 07) | Atlas isométrique à 5 couches (`86 / 198`, 17 sous-secteurs, symétrie `D₄`) |
+| `assets/diagrams/taxonomie-affective-hero.svg` | Taxonomie affective, Synthèses (Planche 07) | Atlas isométrique à 5 couches (`86 / 246`, 17 sous-secteurs, symétrie `D₄`) |
 | `assets/diagrams/voyage-seuil-eveil.svg` | Le Voyage (Seuil) | Schéma minimaliste sur papier ivoire (`Z = 0 → Z = 1 → Z = 2`) |
 | `assets/diagrams/planche-circuit-affectif.svg` | Accueil (`#syntheses-visuelles`), Moteur, Synthèses (Planche I) | Chaîne fonctionnelle complète et boucle d’inférence active |
 | `assets/diagrams/planche-couronne-rolls.svg` | Accueil (`#syntheses-visuelles`), Matrice, Synthèses (Planche II & vignette 05) | Bijection exacte `2 × 2` entre `Z = 2` et Rolls (2014) |
@@ -68,7 +68,7 @@ Tous les schémas SVG ci-dessous sont des **créations vectorielles originales**
 | Palier 6 | Planche en 2 volets : Contrôle primaire/secondaire & Matrice 2×2 | Adapté de Rothbaum, Weisz & Snyder (1982) & Rolls (2014) |
 | Palier 7 | Boucle cybernétique du traitement prédictif / inférence active | Adapté de Friston (2010), Clark (2013), Seth (2013) |
 | Palier 7 | Diagramme séquentiel : l’épreuve du café amer (`CoffeeLoopSimulator.js`) | Adapté de Clark (2013) & Friston (2010) |
-| Palier 8.1 | Plan orthogonal exact `(X, Y)` & canal autonome `A ≥ 0` | CARTOGRAFFECT v3.0.0 (`CoreAffect.lean`) |
+| Palier 8.1 | Plan orthogonal exact `(X, Y)` & mobilisation allostatique transversale | CARTOGRAFFECT v3.0.0 (`CoreAffect.lean`) |
 | Palier 8.2 | Budget attentionnel L₁ & Couronne `Z = 2` (8 prototypes + symétries) | CARTOGRAFFECT v3.0.0 (`CoreAffect.lean`, `AffectiveMatrix.lean`) |
-| Palier 8.3 | Élévation isométrique exacte `Z = 0..5` (86 canoniques / 198 étendus) | CARTOGRAFFECT v3.0.0 (`AffectiveTaxonomy.lean`) |
+| Palier 8.3 | Élévation isométrique exacte `Z = 0..5` (86 canoniques / 246 étendus Voie B) | CARTOGRAFFECT v3.0.0 (`AffectiveTaxonomy.lean`) |
 | Statut | Matrice de partition épistémique `V1 / V2 / V3` | Lean 4.35.0 (148 th. / 169 décl. / 0 sorry) · Zenodo DOI `10.5281/zenodo.23833938` |

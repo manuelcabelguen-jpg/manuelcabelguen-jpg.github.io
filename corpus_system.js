@@ -165,8 +165,21 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@article{bottemanne2022lesprit,\n  author    = {Bottemanne, H., Longuet, Y., and Gauld, C.},\n  title     = {L’esprit prédictif : introduction à la théorie du cerveau bayésien},\n  journal   = {L’Encéphale},\n  year      = {2022},\n  doi       = {10.1016/j.encep.2021.09.011},\n  note      = {Fondement Cartograffect: Présente la double architecture de l'esprit prédictif : la croyance probabiliste (états cachés) et la hiérarchie temporelle d'abstraction croissante.}\n}"
     },
     {
-        "id": "carver2009anger",
+        "id": "brandtstadter1990tenacious",
         "number": 13,
+        "domain": "emotions",
+        "author": "Brandtstädter, J., & Renner, G. (1990)",
+        "title": "Tenacious goal pursuit and flexible goal adjustment: Explication and age-related analysis of assimilative and accommodative strategies of coping",
+        "ref": "Psychology and Aging, 5(1), 58–67.",
+        "doi": "https://doi.org/10.1037/0882-7974.5.1.58",
+        "apport": "Convergence théorique entre coping assimilatif (poursuite tenace du but, +Y) et accommodatif (ajustement flexible du but, +X sous limite objective −Y).",
+        "theme": "Théories des Émotions",
+        "year": 1990,
+        "bibtex": "@article{brandtstadter1990tenacious,\n  author  = {Brandtstädter, J. and Renner, G.},\n  title   = {Tenacious goal pursuit and flexible goal adjustment: Explication and age-related analysis of assimilative and accommodative strategies of coping},\n  journal = {Psychology and Aging},\n  volume  = {5},\n  number  = {1},\n  pages   = {58--67},\n  year    = {1990},\n  doi     = {10.1037/0882-7974.5.1.58}\n}"
+    },
+    {
+        "id": "carver2009anger",
+        "number": 14,
         "domain": "emotions",
         "author": "Carver, C. S., & Harmon-Jones, E. (2009)",
         "title": "Anger is an approach-related affect: Evidence and implications",
@@ -179,7 +192,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "clark2013whatever",
-        "number": 14,
+        "number": 15,
         "domain": "predictive",
         "author": "Clark, A. (2013)",
         "title": "Whatever next? Predictive brains, situated agents, and the future of cognitive science",
@@ -192,7 +205,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "clark2016surfing",
-        "number": 15,
+        "number": 16,
         "domain": "predictive",
         "author": "Clark, A. (2016)",
         "title": "Surfing uncertainty: Prediction, action, and the embodied mind",
@@ -205,7 +218,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "colombo2017explanatory",
-        "number": 16,
+        "number": 17,
         "domain": "predictive",
         "author": "Colombo, M., & Wright, C. (2017)",
         "title": "Explanatory pluralism: An unrewarding prediction error for free energy theorists",
@@ -218,7 +231,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "cowan2001the",
-        "number": 17,
+        "number": 18,
         "domain": "predictive",
         "author": "Cowan, N. (2001)",
         "title": "The magical number 4 in short-term memory: A reconsideration of mental storage capacity",
@@ -231,7 +244,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "dacosta2020active",
-        "number": 18,
+        "number": 19,
         "domain": "predictive",
         "author": "Da Costa, L., Parr, T., Sajid, N., Veselic, S., Neacsu, V., & Friston, K. (2020)",
         "title": "Active inference on discrete state-spaces: A synthesis",
@@ -244,7 +257,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "damasio1994descartes",
-        "number": 19,
+        "number": 20,
         "domain": "affectivism",
         "author": "Damasio, A. R. (1994)",
         "title": "Descartes’ error: Emotion, reason, and the human brain",
@@ -257,7 +270,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "damasio2003looking",
-        "number": 20,
+        "number": 21,
         "domain": "affectivism",
         "author": "Damasio, A. R. (2003)",
         "title": "Looking for Spinoza: Joy, sorrow, and the feeling brain",
@@ -270,7 +283,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "damasio2013the",
-        "number": 21,
+        "number": 22,
         "domain": "interoception",
         "author": "Damasio, A., & Carvalho, G. B. (2013)",
         "title": "The nature of feelings: Evolutionary and neurobiological origins",
@@ -283,7 +296,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "demoura2021the",
-        "number": 22,
+        "number": 23,
         "domain": "predictive",
         "author": "de Moura, L., & Ullrich, S. (2021)",
         "title": "The Lean 4 theorem prover and programming language",
@@ -296,7 +309,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "dukes2021the",
-        "number": 23,
+        "number": 24,
         "domain": "affectivism",
         "author": "Dukes, D., Abrams, K., Adolphs, R., Ahmed, M. E., Beatty, A., Berridge, K. C., Broomhall, S., Brosch, T., Campos, J. J., Clay, Z., Clément, F., Cunningham, W. A., Damasio, A., Damasio, H., D’Arms, J., Davidson, R. J., de Gelder, B., Deonna, J., de Sousa, R., ... Sander, D. (2021)",
         "title": "The rise of affectivism",
@@ -308,8 +321,21 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@article{dukes2021the,\n  author    = {Dukes, D., Abrams, K., Adolphs, R. and others},\n  title     = {The rise of affectivism},\n  journal   = {Nature Human Behaviour},\n  year      = {2021},\n  doi       = {10.1038/s41562-021-01130-8},\n  note      = {Fondement Cartograffect: Manifeste scientifique établissant l'affectivisme comme nouveau paradigme dominant des sciences de l'esprit, que Cartograffect dote d'une grammaire géométrique rigoureuse.}\n}"
     },
     {
+        "id": "ehlers2000cognitive",
+        "number": 25,
+        "domain": "clinical",
+        "author": "Ehlers, A., & Clark, D. M. (2000)",
+        "title": "A cognitive model of posttraumatic stress disorder",
+        "ref": "Behaviour Research and Therapy, 38(4), 319–345.",
+        "doi": "https://doi.org/10.1016/S0005-7967(99)00123-0",
+        "apport": "Éclaire le régime d'effraction traumatique en cascade séquentielle rapide vers Z=5 et le verrouillage des prédictions de menace.",
+        "theme": "Clinique & Psychopathologie",
+        "year": 2000,
+        "bibtex": "@article{ehlers2000cognitive,\n  author  = {Ehlers, A. and Clark, D. M.},\n  title   = {A cognitive model of posttraumatic stress disorder},\n  journal = {Behaviour Research and Therapy},\n  volume  = {38},\n  number  = {4},\n  pages   = {319--345},\n  year    = {2000},\n  doi     = {10.1016/S0005-7967(99)00123-0}\n}"
+    },
+    {
         "id": "ekman1992an",
-        "number": 24,
+        "number": 26,
         "domain": "emotions",
         "author": "Ekman, P. (1992)",
         "title": "An argument for basic emotions",
@@ -322,7 +348,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "ellsworth2003appraisal",
-        "number": 25,
+        "number": 27,
         "domain": "emotions",
         "author": "Ellsworth, P. C., & Scherer, K. R. (2003)",
         "title": "Appraisal processes in emotion",
@@ -335,7 +361,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "feldman2010attention",
-        "number": 26,
+        "number": 28,
         "domain": "predictive",
         "author": "Feldman, H., & Friston, K. J. (2010)",
         "title": "Attention, uncertainty, and free-energy",
@@ -348,7 +374,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "fontaine2007the",
-        "number": 27,
+        "number": 29,
         "domain": "emotions",
         "author": "Fontaine, J. R., Scherer, K. R., Roesch, E. B., & Ellsworth, P. C. (2007)",
         "title": "The world of emotions is not two-dimensional",
@@ -361,7 +387,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "friston2010the",
-        "number": 28,
+        "number": 30,
         "domain": "predictive",
         "author": "Friston, K. (2010)",
         "title": "The free-energy principle: A unified brain theory?",
@@ -374,7 +400,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "friston2017active",
-        "number": 29,
+        "number": 31,
         "domain": "predictive",
         "author": "Friston, K. J., FitzGerald, T., Rigoli, F., Schwartenbeck, P., & Pezzulo, G. (2017)",
         "title": "Active inference: A process theory",
@@ -387,7 +413,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "friston2017graphical",
-        "number": 30,
+        "number": 32,
         "domain": "predictive",
         "author": "Friston, K. J., Parr, T., & de Vries, B. (2017)",
         "title": "The graphical brain: Belief propagation and active inference",
@@ -400,7 +426,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "friston2015active",
-        "number": 31,
+        "number": 33,
         "domain": "predictive",
         "author": "Friston, K., Rigoli, F., Ognibene, D., Mathys, C., FitzGerald, T., & Pezzulo, G. (2015)",
         "title": "Active inference and epistemic value",
@@ -413,7 +439,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "gauld2021les",
-        "number": 32,
+        "number": 34,
         "domain": "psychiatry",
         "author": "Gauld, C., Dumas, G., Fakra, É., Mattout, J., & Micoulaud-Franchi, J.-A. (2021)",
         "title": "Les trois cultures de la psychiatrie computationnelle",
@@ -426,7 +452,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "gray2000the",
-        "number": 33,
+        "number": 35,
         "domain": "psychiatry",
         "author": "Gray, J. A., & McNaughton, N. (2000)",
         "title": "The neuropsychology of anxiety: An enquiry into the functions of the septo-hippocampal system",
@@ -439,7 +465,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "gross1998the",
-        "number": 34,
+        "number": 36,
         "domain": "emotions",
         "author": "Gross, J. J. (1998)",
         "title": "The emerging field of emotion regulation: An integrative review",
@@ -452,7 +478,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "guest2021how",
-        "number": 35,
+        "number": 37,
         "domain": "affectivism",
         "author": "Guest, O., & Martin, A. E. (2021)",
         "title": "How computational modeling can force theory building in psychological science",
@@ -465,7 +491,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "hastings2011dispositions",
-        "number": 36,
+        "number": 38,
         "domain": "emotions",
         "author": "Hastings, J., Ceusters, W., Smith, B., & Mulligan, K. (2011)",
         "title": "Dispositions and processes in the Emotion Ontology",
@@ -477,8 +503,21 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@inproceedings{hastings2011dispositions,\n  author    = {Hastings, J., Ceusters, W., Smith, B., and Mulligan, K.},\n  title     = {Dispositions and processes in the Emotion Ontology},\n  booktitle = {Proceedings of ICBO 2011},\n  year      = {2011},\n  note      = {Fondement Cartograffect: Clarifie la distinction ontologique entre processus affectifs dynamiques et dispositions émotionnelles durables (strates Z supérieures).}\n}"
     },
     {
+        "id": "hayes1996experiential",
+        "number": 39,
+        "domain": "clinical",
+        "author": "Hayes, S. C., Wilson, K. G., Gifford, E. V., Follette, V. M., & Strosahl, K. (1996)",
+        "title": "Experiential avoidance and behavioral disorders: A functional dimensional approach to diagnosis and treatment",
+        "ref": "Journal of Consulting and Clinical Psychology, 64(6), 1152–1168.",
+        "doi": "https://doi.org/10.1037/0022-006X.64.6.1152",
+        "apport": "Corrélat clinique de l'extinction passive et de la révision défensive de l'Attente visant le retrait immédiat d'une punition interne.",
+        "theme": "Clinique & Psychopathologie",
+        "year": 1996,
+        "bibtex": "@article{hayes1996experiential,\n  author  = {Hayes, S. C. and Wilson, K. G. and Gifford, E. V. and Follette, V. M. and Strosahl, K.},\n  title   = {Experiential avoidance and behavioral disorders: A functional dimensional approach to diagnosis and treatment},\n  journal = {Journal of Consulting and Clinical Psychology},\n  volume  = {64},\n  number  = {6},\n  pages   = {1152--1168},\n  year    = {1996},\n  doi     = {10.1037/0022-006X.64.6.1152}\n}"
+    },
+    {
         "id": "hesp2021deeply",
-        "number": 37,
+        "number": 40,
         "domain": "predictive",
         "author": "Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., & Ramstead, M. J. D. (2021)",
         "title": "Deeply felt affect: The emergence of valence in deep active inference",
@@ -491,7 +530,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "jackson2019emotion",
-        "number": 38,
+        "number": 41,
         "domain": "affectivism",
         "author": "Jackson, J. C., Watts, J., Henry, T. R., List, J.-M., Forkel, R., Mucha, P. J., Greenhill, S. J., Gray, R. D., & Lindquist, K. A. (2019)",
         "title": "Emotion semantics show both cultural variation and universal structure",
@@ -504,7 +543,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "james1884what",
-        "number": 39,
+        "number": 42,
         "domain": "emotions",
         "author": "James, W. (1884)",
         "title": "What is an emotion?",
@@ -516,8 +555,21 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@article{james1884what,\n  author    = {James, W.},\n  title     = {What is an emotion?},\n  journal   = {Mind},\n  year      = {1884},\n  doi       = {10.1093/mind/os-IX.34.188},\n  note      = {Fondement Cartograffect: Texte historique fondateur de la psychologie des affects : l'émotion corporelle précède le sentiment conscient, unifié dans le modèle par l'inférence intéroceptive.}\n}"
     },
     {
+        "id": "janoffbulman1992shattered",
+        "number": 43,
+        "domain": "clinical",
+        "author": "Janoff-Bulman, R. (1992)",
+        "title": "Shattered assumptions: Towards a new psychology of trauma",
+        "ref": "Free Press.",
+        "doi": "",
+        "apport": "Documente la rupture brutale des présupposés fondamentaux (sécurité, confiance, contrôlabilité globale) encodés à la strate Z=5.",
+        "theme": "Clinique & Psychopathologie",
+        "year": 1992,
+        "bibtex": "@book{janoffbulman1992shattered,\n  author    = {Janoff-Bulman, R.},\n  title     = {Shattered assumptions: Towards a new psychology of trauma},\n  publisher = {Free Press},\n  year      = {1992}\n}"
+    },
+    {
         "id": "joffily2013emotional",
-        "number": 40,
+        "number": 44,
         "domain": "predictive",
         "author": "Joffily, M., & Coricelli, G. (2013)",
         "title": "Emotional valence and the free-energy principle",
@@ -530,7 +582,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "kelso1995dynamic",
-        "number": 41,
+        "number": 45,
         "domain": "predictive",
         "author": "Kelso, J. A. S. (1995)",
         "title": "Dynamic patterns: The self-organization of brain and behavior",
@@ -543,7 +595,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "kirchhoff2018the",
-        "number": 42,
+        "number": 46,
         "domain": "predictive",
         "author": "Kirchhoff, M., Parr, T., Palacios, E., Friston, K., & Kiverstein, J. (2018)",
         "title": "The Markov blankets of life: Autonomy, active inference and the free energy principle",
@@ -556,7 +608,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "korzybski1933science",
-        "number": 43,
+        "number": 47,
         "domain": "affectivism",
         "author": "Korzybski, A. (1933)",
         "title": "Science and sanity: An introduction to non-Aristotelian systems and general semantics",
@@ -569,7 +621,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "lazarus1991emotion",
-        "number": 44,
+        "number": 48,
         "domain": "emotions",
         "author": "Lazarus, R. S. (1991)",
         "title": "Emotion and adaptation",
@@ -581,8 +633,34 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@book{lazarus1991emotion,\n  author    = {Lazarus, R. S.},\n  title     = {Emotion and adaptation},\n  year      = {1991},\n  publisher = {Oxford University Press},\n  note      = {Fondement Cartograffect: Théorie cognitive de l'évaluation adaptative ; le paradoxe temporel entre délibération et instantanéité est résolu par les a priori bayésiens descendants.}\n}"
     },
     {
+        "id": "lazarus1984stress",
+        "number": 49,
+        "domain": "emotions",
+        "author": "Lazarus, R. S., & Folkman, S. (1984)",
+        "title": "Stress, appraisal, and coping",
+        "ref": "Springer.",
+        "doi": "",
+        "apport": "Articule le coping centré sur le problème (Contrôle, +Y) et le coping / réévaluation centrés sur l'émotion (Attente, +X).",
+        "theme": "Théories des Émotions",
+        "year": 1984,
+        "bibtex": "@book{lazarus1984stress,\n  author    = {Lazarus, R. S. and Folkman, S.},\n  title     = {Stress, appraisal, and coping},\n  publisher = {Springer},\n  year      = {1984}\n}"
+    },
+    {
+        "id": "lerner2001fear",
+        "number": 50,
+        "domain": "emotions",
+        "author": "Lerner, J. S., & Keltner, D. (2001)",
+        "title": "Fear, anger, and risk",
+        "ref": "Journal of Personality and Social Psychology, 81(1), 146–159.",
+        "doi": "https://doi.org/10.1037/0022-3514.81.1.146",
+        "apport": "Appuie empiriquement la dissociation fonctionnelle de la colère (+Y, contrôle élevé) et de la peur (Y neutre / faible certitude) aux carrefours axiaux.",
+        "theme": "Théories des Émotions",
+        "year": 2001,
+        "bibtex": "@article{lerner2001fear,\n  author  = {Lerner, J. S. and Keltner, D.},\n  title   = {Fear, anger, and risk},\n  journal = {Journal of Personality and Social Psychology},\n  volume  = {81},\n  number  = {1},\n  pages   = {146--159},\n  year    = {2001},\n  doi     = {10.1037/0022-3514.81.1.146}\n}"
+    },
+    {
         "id": "ledoux2012rethinking",
-        "number": 45,
+        "number": 51,
         "domain": "interoception",
         "author": "LeDoux, J. E. (2012)",
         "title": "Rethinking the emotional brain",
@@ -595,7 +673,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "leventhal1987the",
-        "number": 46,
+        "number": 52,
         "domain": "emotions",
         "author": "Leventhal, H., & Scherer, K. R. (1987)",
         "title": "The relationship of emotion to cognition: A functional approach to a semantic controversy",
@@ -608,7 +686,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "lewis2005bridging",
-        "number": 47,
+        "number": 53,
         "domain": "emotions",
         "author": "Lewis, M. D. (2005)",
         "title": "Bridging emotion theory and neurobiology through dynamic systems modeling",
@@ -621,7 +699,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "lindquist2012the",
-        "number": 48,
+        "number": 54,
         "domain": "affectivism",
         "author": "Lindquist, K. A., Wager, T. D., Kober, H., Bliss-Moreau, E., & Barrett, L. F. (2012)",
         "title": "The brain basis of emotion: A meta-analytic review",
@@ -633,8 +711,21 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@article{lindquist2012the,\n  author    = {Lindquist, K. A., Wager, T. D., Kober, H. and others},\n  title     = {The brain basis of emotion: A meta-analytic review},\n  journal   = {Behavioral and Brain Sciences},\n  year      = {2012},\n  doi       = {10.1017/S0140525X11000446},\n  note      = {Fondement Cartograffect: Méta-analyse démontrant l'absence de signatures émotionnelles isolées ou rigides ; appuie la vision d'attracteurs probabilistes psychologiques dynamiques et distribués.}\n}"
     },
     {
+        "id": "maier2016learned",
+        "number": 55,
+        "domain": "clinical",
+        "author": "Maier, S. F., & Seligman, M. E. P. (2016)",
+        "title": "Learned helplessness at fifty: Insights from neuroscience",
+        "ref": "Psychological Review, 123(4), 349–367.",
+        "doi": "https://doi.org/10.1037/rev0000033",
+        "apport": "Éclaire la sous-estimation clinique de la contrôlabilité instrumentale (précision insuffisante sur Y, impuissance apprise).",
+        "theme": "Clinique & Psychopathologie",
+        "year": 2016,
+        "bibtex": "@article{maier2016learned,\n  author  = {Maier, S. F. and Seligman, M. E. P.},\n  title   = {Learned helplessness at fifty: Insights from neuroscience},\n  journal = {Psychological Review},\n  volume  = {123},\n  number  = {4},\n  pages   = {349--367},\n  year    = {2016},\n  doi     = {10.1037/rev0000033}\n}"
+    },
+    {
         "id": "marr2010vision",
-        "number": 49,
+        "number": 56,
         "domain": "affectivism",
         "author": "Marr, D. (2010)",
         "title": "Vision: A computational investigation into the human representation and processing of visual information",
@@ -647,7 +738,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "mesquita2017doing",
-        "number": 50,
+        "number": 57,
         "domain": "affectivism",
         "author": "Mesquita, B., Boiger, M., & De Leersnyder, J. (2017)",
         "title": "Doing emotions: The role of culture in everyday emotions",
@@ -660,7 +751,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "panksepp1998affective",
-        "number": 51,
+        "number": 58,
         "domain": "emotions",
         "author": "Panksepp, J. (1998)",
         "title": "Affective neuroscience: The foundations of human and animal emotions",
@@ -673,7 +764,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "panksepp2000the",
-        "number": 52,
+        "number": 59,
         "domain": "emotions",
         "author": "Panksepp, J. (2000)",
         "title": "The neuro-evolutionary cusp between emotions and cognitions: Implications for understanding consciousness and the emergence of a unified mind science",
@@ -686,7 +777,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "parr2022active",
-        "number": 53,
+        "number": 60,
         "domain": "predictive",
         "author": "Parr, T., Pezzulo, G., & Friston, K. J. (2022)",
         "title": "Active inference: The free energy principle in mind, brain, and behavior",
@@ -699,7 +790,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "pezzulo2015active",
-        "number": 54,
+        "number": 61,
         "domain": "interoception",
         "author": "Pezzulo, G., Rigoli, F., & Friston, K. (2015)",
         "title": "Active inference, homeostatic regulation and adaptive behavioural control",
@@ -712,7 +803,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "rao1999predictive",
-        "number": 55,
+        "number": 62,
         "domain": "predictive",
         "author": "Rao, R. P., & Ballard, D. H. (1999)",
         "title": "Predictive coding in the visual cortex: A functional interpretation of some extra-classical receptive-field effects",
@@ -725,7 +816,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "robinaugh2021invisible",
-        "number": 56,
+        "number": 63,
         "domain": "affectivism",
         "author": "Robinaugh, D. J., Haslbeck, J. M. B., Ryan, O., Fried, E. I., & Waldorp, L. J. (2021)",
         "title": "Invisible hands and fine calipers: A call to use formal theory as a toolkit for theory construction",
@@ -738,7 +829,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "rolls2005emotion",
-        "number": 57,
+        "number": 64,
         "domain": "emotions",
         "author": "Rolls, E. T. (2005)",
         "title": "Emotion explained",
@@ -751,7 +842,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "rolls2014emotion",
-        "number": 58,
+        "number": 65,
         "domain": "emotions",
         "author": "Rolls, E. T. (2014)",
         "title": "Emotion and decision-making explained",
@@ -763,8 +854,21 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@book{rolls2014emotion,\n  author    = {Rolls, E. T.},\n  title     = {Emotion and decision-making explained},\n  publisher = {Oxford University Press},\n  year      = {2014},\n  note      = {Fondement Cartograffect: Fonde la matrice 2x2 des contingences de stimuli (Rew+, Rew-, Pun+, Pun-) bornée à Z=2 et la symétrie d'antagonisme (Rew+ <-> Pun+, Rew- <-> Pun-).}\n}"
     },
     {
+        "id": "rolls2025emotion",
+        "number": 66,
+        "domain": "emotions",
+        "author": "Rolls, E. T. (2025)",
+        "title": "Emotion, motivation, reasoning, and how their brain systems are related",
+        "ref": "Brain Sciences, 15(5), 507.",
+        "doi": "https://doi.org/10.3390/brainsci15050507",
+        "apport": "Complète Rolls (2005, 2014) en actualisant l'articulation entre systèmes de récompense/punition, motivation et raisonnement en appui de la bijection Z=2.",
+        "theme": "Théories des Émotions",
+        "year": 2025,
+        "bibtex": "@article{rolls2025emotion,\n  author  = {Rolls, E. T.},\n  title   = {Emotion, motivation, reasoning, and how their brain systems are related},\n  journal = {Brain Sciences},\n  volume  = {15},\n  number  = {5},\n  pages   = {507},\n  year    = {2025},\n  doi     = {10.3390/brainsci15050507}\n}"
+    },
+    {
         "id": "rothbaum1982changing",
-        "number": 59,
+        "number": 67,
         "domain": "emotions",
         "author": "Rothbaum, F., Weisz, J. R., & Snyder, S. S. (1982)",
         "title": "Changing the world and changing the self: A two-process model of perceived control",
@@ -777,7 +881,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "russell1980a",
-        "number": 60,
+        "number": 68,
         "domain": "emotions",
         "author": "Russell, J. A. (1980)",
         "title": "A circumplex model of affect",
@@ -790,7 +894,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "russell2003core",
-        "number": 61,
+        "number": 69,
         "domain": "emotions",
         "author": "Russell, J. A. (2003)",
         "title": "Core affect and the psychological construction of emotion",
@@ -803,7 +907,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "russell1999core",
-        "number": 62,
+        "number": 70,
         "domain": "emotions",
         "author": "Russell, J. A., & Barrett, L. F. (1999)",
         "title": "Core affect, prototypical emotional episodes, and other things called emotion: Dissecting the elephant",
@@ -816,7 +920,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "scherer2005what",
-        "number": 63,
+        "number": 71,
         "domain": "emotions",
         "author": "Scherer, K. R. (2005)",
         "title": "What are emotions? And how can they be measured?",
@@ -829,7 +933,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "schiller2024the",
-        "number": 64,
+        "number": 72,
         "domain": "affectivism",
         "author": "Schiller, D., Yu, A. N. C., Alia-Klein, N., Becker, S., Cromwell, H. C., Dolcos, F., Eslinger, P. J., Frewen, P., Kemp, A. H., Pace-Schott, E. F., Raber, J., Silton, R. L., Stefanova, E., Williams, J. H. G., Abe, N., Aghajani, M., Albrecht, F., Alexander, R., Anders, S., ... Gross, J. J. (2024)",
         "title": "The human affectome",
@@ -842,7 +946,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "seth2013interoceptive",
-        "number": 65,
+        "number": 73,
         "domain": "interoception",
         "author": "Seth, A. K. (2013)",
         "title": "Interoceptive inference, emotion, and the embodied self",
@@ -855,7 +959,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "seth2016active",
-        "number": 66,
+        "number": 74,
         "domain": "interoception",
         "author": "Seth, A. K., & Friston, K. J. (2016)",
         "title": "Active interoceptive inference and the emotional brain",
@@ -868,7 +972,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "skinner1953science",
-        "number": 67,
+        "number": 75,
         "domain": "emotions",
         "author": "Skinner, B. F. (1953)",
         "title": "Science and human behavior",
@@ -880,8 +984,21 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@book{skinner1953science,\n  author    = {Skinner, B. F.},\n  title     = {Science and human behavior},\n  publisher = {Macmillan},\n  year      = {1953},\n  note      = {Fondement Cartograffect: Analyse du comportement opérant d'après la fréquence de réponse (R- actif d'échappement en Y>0), explicitement dissociée au §6.2 de la matrice de stimuli Rew±/Pun± de Rolls (2014).}\n}"
     },
     {
+        "id": "smith1985patterns",
+        "number": 76,
+        "domain": "emotions",
+        "author": "Smith, C. A., & Ellsworth, P. C. (1985)",
+        "title": "Patterns of cognitive appraisal in emotion",
+        "ref": "Journal of Personality and Social Psychology, 48(4), 813–838.",
+        "doi": "https://doi.org/10.1037/0022-3514.48.4.813",
+        "apport": "Fonde empiriquement les dimensions de certitude et de contrôle différenciant peur, colère et tristesse autour de la couronne canonique Z=2.",
+        "theme": "Théories des Émotions",
+        "year": 1985,
+        "bibtex": "@article{smith1985patterns,\n  author  = {Smith, C. A. and Ellsworth, P. C.},\n  title   = {Patterns of cognitive appraisal in emotion},\n  journal = {Journal of Personality and Social Psychology},\n  volume  = {48},\n  number  = {4},\n  pages   = {813--838},\n  year    = {1985},\n  doi     = {10.1037/0022-3514.48.4.813}\n}"
+    },
+    {
         "id": "smith2019simulating",
-        "number": 68,
+        "number": 77,
         "domain": "psychiatry",
         "author": "Smith, R., Parr, T., & Friston, K. J. (2019)",
         "title": "Simulating emotions: An active inference model of emotional state inference and emotion concept learning",
@@ -894,7 +1011,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "sterling2012allostasis",
-        "number": 69,
+        "number": 78,
         "domain": "interoception",
         "author": "Sterling, P. (2012)",
         "title": "Allostasis: A model of predictive regulation",
@@ -906,8 +1023,21 @@ root.SCIENTIFIC_CORPUS = [
         "bibtex": "@article{sterling2012allostasis,\n  author    = {Sterling, P.},\n  title     = {Allostasis: A model of predictive regulation},\n  journal   = {Physiology & Behavior},\n  year      = {2012},\n  doi       = {10.1016/j.physbeh.2011.06.004},\n  note      = {Fondement Cartograffect: Fonde la distinction entre Point de Veille (régime homéostatique réactif, points fixes) et Anticipation Z=2 (régime allostatique prédictif, ajustement dynamique).}\n}"
     },
     {
+        "id": "sykes1957techniques",
+        "number": 79,
+        "domain": "clinical",
+        "author": "Sykes, G. M., & Matza, D. (1957)",
+        "title": "Techniques of neutralization: A theory of delinquency",
+        "ref": "American Sociological Review, 22(6), 664–670.",
+        "doi": "https://doi.org/10.2307/2089195",
+        "apport": "Illustre les mécanismes de révision défensive (banalisation, minimisation) réduisant la tension interne sans mise à jour épistémique ajustée.",
+        "theme": "Clinique & Psychopathologie",
+        "year": 1957,
+        "bibtex": "@article{sykes1957techniques,\n  author  = {Sykes, G. M. and Matza, D.},\n  title   = {Techniques of neutralization: A theory of delinquency},\n  journal = {American Sociological Review},\n  volume  = {22},\n  number  = {6},\n  pages   = {664--670},\n  year    = {1957},\n  doi     = {10.2307/2089195}\n}"
+    },
+    {
         "id": "tschantz2022simulating",
-        "number": 70,
+        "number": 80,
         "domain": "interoception",
         "author": "Tschantz, A., Barca, L., Maisto, D., Buckley, C. L., Seth, A. K., & Pezzulo, G. (2022)",
         "title": "Simulating homeostatic, allostatic and goal-directed forms of interoceptive control using active inference",
@@ -920,7 +1050,7 @@ root.SCIENTIFIC_CORPUS = [
     },
     {
         "id": "vanheijst2025basic",
-        "number": 71,
+        "number": 81,
         "domain": "affectivism",
         "author": "van Heijst, K., Kret, M. E., & Ploeger, A. (2025)",
         "title": "Basic emotions or constructed emotions: Insights from taking an evolutionary perspective",

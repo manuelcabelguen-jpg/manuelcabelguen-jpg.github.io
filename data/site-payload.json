@@ -12,8 +12,8 @@
       },
       {
         "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",
-        "title": "Option 1A (Strict Instrumental Controllability `Y` & Transversal Allostatic Mobilization)",
-        "summary": "redefined `Y` strictly as perceived instrumental controllability, reframed lived activation as a transversal allostatic mobilization amplitude of the trajectory (arising from transition speed and precision on ascending errors) without adding a spatial coordinate or formal channel, removed `computeActivation(p.y)` from `Cartograffect/AffectiveMatrix.lean`, refactored `isCoherentTerminalState` / `end_to_end_coherence` in `Cartograffect/AffectiveTaxonomy.lean`, and restored semantic symmetry on `Y-` (accommodation under objective action limits in `(X > 0, Y < 0)`; aversive low-control states relocated to `Y < 0` with high allostatic mobilization)."
+        "title": "Option 1A (Strict Instrumental Controllability `Y` & Transversal Allostatic Mobilization — Option A1 v3.0.0)",
+        "summary": "redefined `Y` strictly as perceived instrumental controllability, reframed lived activation as a transversal allostatic mobilization amplitude (represented in v3.0.0 by the decoupled internal scalar parameter `allostaticMobilization : Nat` without adding a spatial coordinate or external channel; kinetic derivation from transition velocity and ascending error precision deferred to Option A2 in v3.1), removed `computeActivation(p.y)` from `Cartograffect/AffectiveMatrix.lean`, refactored `isCoherentTerminalState` / `end_to_end_coherence` in `Cartograffect/AffectiveTaxonomy.lean`, and restored semantic symmetry on `Y-` (accommodation under objective action limits in `(X > 0, Y < 0)`; aversive low-control states relocated to `Y < 0` with high allostatic mobilization)."
       },
       {
         "section": "Breaking Changes & Architectural Realignment (Phases 0–2)",

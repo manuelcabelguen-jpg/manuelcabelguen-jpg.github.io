@@ -99,7 +99,7 @@
     <polygon points="0,46 40,60 0,74 -40,60" fill="#ffffff" stroke="#1f6f54" stroke-width="2"/>
     <text x="0" y="64" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#1f6f54" text-anchor="middle">Z = 2</text>
 
-    <text x="0" y="102" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#151b26" text-anchor="middle">86 / 198 states</text>
+    <text x="0" y="102" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#151b26" text-anchor="middle">86 / 246 states</text>
   </g>
 
   <!-- Recursive active-inference feedback return arc back to Z=0 -->

@@ -299,10 +299,10 @@
           num: '07',
           kicker: 'Planche 07 · Taxonomie 5 Couches & Prédictions P1-P5',
           title: 'Architecture à 5 couches (Z ∈ [0, 5]), 17 sous-secteurs et prédictions P1-P5',
-          lead: 'L’architecture déploie le cœur canonique jusqu’à Z = 5 en 198 repères et formule cinq prédictions empiriques réfutables.',
+          lead: 'L’architecture déploie le cœur canonique jusqu’à Z = 5 en 246 repères (Voie B) et formule cinq prédictions empiriques réfutables.',
           points: [
             'Fondation canonique : Z ∈ {0, 1, 2} (11 états) dans une profondeur continue Z ∈ [0, 5].',
-            'Taxonomie à 5 couches : 6 opérateurs centraux et 96 paires antagonistes réparties sur 17 sous-secteurs fonctionnels.',
+            'Taxonomie à 5 couches : 6 opérateurs centraux et 120 paires antagonistes réparties sur 17 sous-secteurs fonctionnels.',
             '5 prédictions durcies (P1-P5) : compromis budgétaire L₁ (P1), asymétrie χ (P2), hystérésis de veille (P3), temps de transition (P4), inversion antagoniste (P5).'
           ],
           img: 'assets/diagrams/taxonomie-affective-hero.svg',
@@ -416,10 +416,10 @@
         num: '07',
         kicker: 'Plate 07 · 5-Layer Taxonomy & Predictions P1-P5',
         title: '5-Layer Taxonomy (Z ∈ [0, 5]), 17 Subsectors, and Predictions P1-P5',
-        lead: 'The architecture deploys 198 states across 5 hierarchical layers while specifying five concrete predictions for empirical falsification.',
+        lead: 'The architecture deploys 246 states (Path B) across 5 hierarchical layers while specifying five concrete predictions for empirical falsification.',
         points: [
           'Canonical core: Z ∈ {0, 1, 2} (11 states) inside continuous depth Z ∈ [0, 5].',
-          '5-layer taxonomy: 6 central operators and 96 antagonist pairs across 17 functional subsectors.',
+          '5-layer taxonomy: 6 central operators and 120 antagonist pairs across 17 functional subsectors.',
           'Hardened predictions P1-P5: L₁ budget trade-off (P1), χ asymmetry (P2), wake hysteresis (P3), transition timings (P4), antagonist inversion (P5).'
         ],
         img: 'assets/diagrams/taxonomie-affective-hero.svg',
@@ -504,8 +504,8 @@
             kicker: en ? 'Continuous Depth Z ∈ [0, 5]' : 'Profondeur continue Z ∈ [0, 5]',
             title: en ? '5-Layer Taxonomy (Z ∈ [0, 5], 17 Functional Subsectors)' : 'Taxonomie à 5 couches (Z ∈ [0, 5], 17 sous-secteurs)',
             desc: en
-              ? 'The 5-layer taxonomy deploys 198 states across 17 functional subsectors up to Z=5 (enduring dispositions), explorable in 2D and 3D.'
-              : 'La taxonomie à 5 couches déploie 198 états sur 17 sous-secteurs fonctionnels jusqu’à Z=5 (dispositions durables), explorables en 2D et 3D.',
+              ? 'The 5-layer taxonomy deploys 246 states (Path B) across 17 functional subsectors up to Z=5 (enduring dispositions), explorable in 2D and 3D.'
+              : 'La taxonomie à 5 couches déploie 246 états (Voie B) sur 17 sous-secteurs fonctionnels jusqu’à Z=5 (dispositions durables), explorables en 2D et 3D.',
             link: 'taxonomie-affective.html',
             linkLabel: en ? 'Open Taxonomy (2D / 3D) →' : 'Ouvrir la Taxonomie (2D / 3D) →'
           }
@@ -534,13 +534,13 @@
               ['Stepwise Transitions', 'Unit steps ΔZ ∈ {−1, 0, +1} plus single downward shortcut 2 → 0 bypassing Surprise (Z=1).'],
               ['Charge Poles (P2)', 'Fear (−2,0,2) and Sadness (0,−2,2) carry axial instability (χ > 0) and may pivot diagonally.'],
               ['Discharge Poles', 'Joy (0,+2,2) and Courage (+2,0,2) relax smoothly back to Wake (0,0,0) without χ instability.'],
-              ['Scope & Layers', 'Canonical core: Z ∈ {0,1,2} (11 states); 5-layer taxonomy across Z ∈ [0,5] (198 states).']
+              ['Scope & Layers', 'Canonical core: Z ∈ {0,1,2} (11 states); 5-layer taxonomy across Z ∈ [0,5] (246 states, Path B).']
             ]
           : [
               ['Transitions pas-à-pas', 'Dynamique pas-à-pas ΔZ ∈ {−1, 0, +1} et court-circuit descendant unique 2 → 0 contournant la Surprise (Z=1).'],
               ['Pôles de Charge (P2)', 'Peur (−2,0,2) et Tristesse (0,−2,2) portent seuls une instabilité axiale (χ > 0) pouvant bifurquer en diagonale.'],
               ['Pôles de Décharge', 'Joie (0,+2,2) et Courage (+2,0,2) relaxent directement vers le Point de Veille (0,0,0) sans instabilité χ.'],
-              ['Périmètre 5 couches', 'Cœur canonique : Z ∈ {0,1,2} (11 états) ; taxonomie sur Z ∈ [0, 5] (198 états en 2D/3D).']
+              ['Périmètre 5 couches', 'Cœur canonique : Z ∈ {0,1,2} (11 états) ; taxonomie sur Z ∈ [0, 5] (246 états Voie B en 2D/3D).']
             ]
       },
       plate4: {

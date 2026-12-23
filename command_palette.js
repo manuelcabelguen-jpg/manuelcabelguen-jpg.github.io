@@ -96,12 +96,12 @@
 
   let searchableItems = buildDefaultIndex();
 
-  // Enrichissement dynamique avec les 198 états 5 couches (ou repli modèle Z<=5 sans reliquats)
+  // Enrichissement dynamique avec les 246 états 5 couches (Voie B active, ou repli modèle Z<=5 sans reliquats)
   function refreshModelData() {
     const baseIndex = buildDefaultIndex();
     const baseNames = new Set(['joie', 'tristesse', 'courage', 'peur', 'désir', 'colère', 'calme', 'dégoût']);
     if (window.CartograffectTableau1b && typeof window.CartograffectTableau1b.buildDataset === 'function') {
-      const ds = window.CartograffectTableau1b.buildDataset('A');
+      const ds = window.CartograffectTableau1b.buildDataset('B');
       const items1b = (ds && Array.isArray(ds.nodes) ? ds.nodes : [])
         .filter(n => n && n.label && !baseNames.has(String(n.label).trim().toLowerCase()))
         .map(n => ({

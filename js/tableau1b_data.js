@@ -1,6 +1,6 @@
 /**
  * CARTOGRAFFECT : Tableau 1b Normatif v3.0 (5 couches Z=0..5)
- * Voie A (198 états : 6 centres + 192 périphériques) ⊂ Voie B (246 états : +48 dyadiques radiales intérieures)
+ * Voie B active (246 états : 6 centres + 240 périphériques = 86 + 88◆ + 72■) ; Voie A historique dépréciée (198 états : -48 radiales intérieures [¼, ¾])
  * SPDX-License-Identifier: AGPL-3.0-or-later AND CC-BY-4.0
  */
 (function (root) {
@@ -273,8 +273,8 @@
             register_en: 'Dispositions / moods',
             object_fr: 'Prévisibilité globale du monde',
             object_en: 'Global predictability of the world',
-            desc_fr: 'Surface pleine |X| + |Y| ≤ 8 autour de Recul (0, 0, 5) : hyperparamètres lents des schémas affectifs durables. 73 états en version étendue (comme Z = 4 : 1 + 24 + 48) : 1 opérateur + 32 canoniques entiers sur R = 8 + 40 positions dyadiques/radiales retenues sans redondance (32 tangentielles [½] + 8 radiales [½]).',
-            desc_en: 'Filled surface |X| + |Y| ≤ 8 around Stepping back (0, 0, 5): slow hyperparameters of enduring affective priors. 73 states in extended mode (matching Z = 4: 1 + 24 + 48): 1 operator + 32 integer canonicals on R = 8 + 40 non-redundant dyadic/radial positions (32 tangential [½] + 8 radial [½]).'
+            desc_fr: 'Surface pleine |X| + |Y| ≤ 8 autour de Recul (0, 0, 5) : hyperparamètres lents des schémas affectifs durables. 89 états en version étendue Voie B (1 + 32 + 32◆ + 24■) : 1 opérateur + 32 canoniques entiers sur R = 8 + 56 positions dyadiques/radiales retenues sans redondance (32 tangentielles [½] + 24 radiales [¼, ½, ¾]).',
+            desc_en: 'Filled surface |X| + |Y| ≤ 8 around Stepping back (0, 0, 5): slow hyperparameters of enduring affective priors. 89 states in Path B extended mode (1 + 32 + 32◆ + 24■): 1 operator + 32 integer canonicals on R = 8 + 56 non-redundant dyadic/radial positions (32 tangential [½] + 24 radial [¼, ½, ¾]).'
         }
     ];
 

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>4. La Taxonomie Affective : 5 Couches (Z=0..5) &amp; Carte 2D/3D | CARTOGRAFFECT</title>
     <meta name="description"
-        content="La Taxonomie Affective Cartograffect : explorez en 2D et 3D les 198 états sur 5 couches hiérarchiques (Z=0..5), 8 paires conjuguées et 17 sous-secteurs.">
+        content="La Taxonomie Affective Cartograffect : explorez en 2D et 3D les 246 états sur 5 couches hiérarchiques (Z=0..5), 8 paires conjuguées et 17 sous-secteurs.">
     <link rel="canonical" href="https://www.cartograffect.com/taxonomie-affective.html">
 
     <!-- Favicons -->
@@ -22,7 +22,7 @@
     <meta property="og:title"
         content="4. La Taxonomie Affective : 5 Couches (Z=0..5) &amp; Carte 2D/3D | CARTOGRAFFECT">
     <meta property="og:description"
-        content="Cartographie interactive 2D et 3D sur 5 couches hiérarchiques (Z=0..5, 198 états, cordes antagonistes exactes et simulateur).">
+        content="Cartographie interactive 2D et 3D sur 5 couches hiérarchiques (Z=0..5, 246 états, cordes antagonistes exactes et simulateur).">
     <meta property="og:image" content="https://www.cartograffect.com/assets/og-preview.png">
     <meta property="og:locale" content="fr_FR">
 
@@ -32,7 +32,7 @@
     <meta name="twitter:title"
         content="4. La Taxonomie Affective : 5 Couches (Z=0..5) &amp; Carte 2D/3D | CARTOGRAFFECT">
     <meta name="twitter:description"
-        content="Cartographie interactive 2D et 3D sur 5 couches hiérarchiques (Z=0..5, 198 états, cordes antagonistes exactes et simulateur).">
+        content="Cartographie interactive 2D et 3D sur 5 couches hiérarchiques (Z=0..5, 246 états, cordes antagonistes exactes et simulateur).">
     <meta name="twitter:image" content="https://www.cartograffect.com/assets/og-preview.png">
 
     <!-- Fonts -->
@@ -328,7 +328,7 @@
                             4. La Taxonomie Affective Hiérarchique : 5 Couches (Z=0..5) &amp; Carte 2D/3D
                         </h1>
                         <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-                            Le modèle déploie le moteur et la matrice sur <strong>5 couches hiérarchiques ($Z=0 \dots 5$)</strong> : 6 opérateurs centraux et <strong>198 états</strong> (86 états canoniques, dyadiques tangentielles et radiales [½]), répartis sur 8 paires conjuguées ($A_1, A_2, D_1, D_2, L_1 \dots L_4$) et 17 sous-secteurs à symétrie $D_4$ et $f^2 = \mathrm{id}$ exactes, explorables en 2D comme en 3D.
+                            Le modèle déploie le moteur et la matrice sur <strong>5 couches hiérarchiques ($Z=0 \dots 5$)</strong> : 6 opérateurs centraux et <strong>246 états</strong> (86 états canoniques, dyadiques tangentielles [½] et radiales [¼, ½, ¾] — Voie B active), répartis sur 8 paires conjuguées ($A_1, A_2, D_1, D_2, L_1 \dots L_4$) et 17 sous-secteurs à symétrie $D_4$ et $f^2 = \mathrm{id}$ exactes, explorables en 2D comme en 3D.
                         </p>
                         <div class="flex flex-wrap gap-3 pt-2">
                             <a href="#explorateur-taxonomie"
@@ -346,7 +346,7 @@
                             <div class="editorial-visual__frame">
                                 <img src="assets/diagrams/taxonomie-affective-hero.svg" width="800"
                                     height="600"
-                                    alt="Atlas isométrique vectoriel en cône inversé des cinq couches losanges concentriques (Z=0 à Z=5, 86 canoniques / 198 étendus) structurées par symétrie D4"
+                                    alt="Atlas isométrique vectoriel en cône inversé des cinq couches losanges concentriques (Z=0 à Z=5, 86 canoniques / 246 étendus Voie B) structurées par symétrie D4"
                                     class="editorial-visual__img" loading="eager" fetchpriority="high" decoding="async">
                             </div>
                             <figcaption class="editorial-visual__caption">
@@ -382,8 +382,8 @@
                         aria-label="Densité de la carte">
                         <button type="button" class="density-mode-btn active" data-density="canon86"
                             aria-pressed="true">Canoniques (86)</button>
-                        <button type="button" class="density-mode-btn" data-density="extended198"
-                            aria-pressed="false">Étendu (198)</button>
+                        <button type="button" class="density-mode-btn" data-density="extended246"
+                            aria-pressed="false">Étendu (246)</button>
                     </div>
                 </div>
 
@@ -396,7 +396,7 @@
                 <div class="relative w-full sm:w-72">
                     <div class="flex items-center">
                         <input id="emotionSearchInput" type="text" autocomplete="off"
-                            placeholder="Rechercher ou choisir un état (198)..."
+                            placeholder="Rechercher ou choisir un état (246)..."
                             aria-label="Rechercher ou choisir un état affectif" aria-expanded="false"
                             aria-controls="emotionSearchDropdown"
                             class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-3 pr-9 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pink-500">
@@ -439,7 +439,7 @@
                                 <ul class="map-legend-2d__list">
                                     <li><span class="map-legend-shape" aria-hidden="true">●</span><span>Canoniques entières (86)</span></li>
                                     <li><span class="map-legend-shape" aria-hidden="true">◆</span><span>Dyadiques tangentielles</span></li>
-                                    <li><span class="map-legend-shape" aria-hidden="true">■</span><span>Radiales [½] (198)</span></li>
+                                    <li><span class="map-legend-shape" aria-hidden="true">■</span><span>Radiales [¼, ½, ¾] (246)</span></li>
                                 </ul>
                             </div>
                             <div class="map-legend-2d__section">
@@ -612,13 +612,13 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs sm:text-sm">
                     <div class="rounded-2xl bg-slate-900/80 border border-sky-500/30 p-5 space-y-2">
                         <div class="font-mono text-xs font-bold uppercase text-sky-300">Architecture des 5 Couches
-                            &bull; 6 Opérateurs, 86 Canoniques &amp; 198 Positions</div>
+                            &bull; 6 Opérateurs, 86 Canoniques &amp; 246 Positions</div>
                         <p class="text-slate-300 leading-relaxed">
                             Autour des <strong>6 opérateurs centraux</strong> ($Z=0..5$), la couronne canonique $Z=2$
                             compte 8 prototypes ($R=2$) et les strates $Z=3..5$ déploient 72 positions périphériques sur
                             leur périmètre ($|X|+|Y|=2Z-2$), soit <strong>86 états canoniques</strong> (<code>●</code>).
-                            L'ajout des dyadiques tangentielles (<code>◆</code>) et radiales $[1/2]$ (<code>■</code>)
-                            complète la taxonomie structurée à <strong>198 états</strong> sans collision géométrique.
+                            L'ajout des 88 dyadiques tangentielles (<code>◆</code>) et des 72 radiales $[1/4, 1/2, 3/4]$ (<code>■</code>)
+                            complète la taxonomie structurée active (Voie B) à <strong>246 états</strong> sans collision géométrique (198 Voie A : projection historique dépréciée).
                         </p>
                     </div>
                     <div class="rounded-2xl bg-slate-900/80 border border-purple-500/30 p-5 space-y-2">
@@ -646,9 +646,7 @@
                         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
                             <div class="font-mono text-xs font-bold text-sky-300">Prédiction 1 durcie : Compromis
                                 budgétaire directionnel L₁ (X vs Y)</div>
-                            <p class="text-slate-300 leading-relaxed">À profondeur $Z$ et ressources concurrentes
-                                constantes ($|X|+|Y| \le 2Z-2$), augmenter l'allocation sur le Contrôle ($Y$) ou
-                                l'Attente ($X$) entraîne une diminution mesurable de l'autre voie.</p>
+                            <p class="text-slate-300 leading-relaxed">À profondeur $Z$ contrôlée indépendamment, l'exposant librement estimé $p$ de la frontière de capacité ($|X|^p+|Y|^p = R^p$) converge vers $p \approx 1$ (contre $p = 2$), sans clause d'exclusion préalable.</p>
                         </div>
                         <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
                             <div class="font-mono text-xs font-bold text-orange-300">Prédiction 2 :

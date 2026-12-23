@@ -562,7 +562,7 @@
         <div class="font-mono font-bold text-indigo-300 uppercase tracking-wider text-xs">V2 : Cadre théorique</div>
         <p class="text-slate-300 leading-relaxed">
           Architecture v3.0 : contrôlabilité instrumentale stricte <span class="font-mono text-white">Y</span> (activation vécue comme mobilisation allostatique transversale, sans canal formel supplémentaire),
-          discrétisation canonique <span class="font-mono">Z &isin; {0, 1, 2}</span> (<span data-payload="canonical_states_count">11</span> états), 5 couches hiérarchiques <span class="font-mono">Z &isin; [0, 5]</span> (198 positions),
+          discrétisation canonique <span class="font-mono">Z &isin; {0, 1, 2}</span> (<span data-payload="canonical_states_count">11</span> états), 5 couches hiérarchiques <span class="font-mono">Z &isin; [0, 5]</span> (246 positions, Voie B active),
           et <strong class="text-white" data-payload="predictions_count">5</strong> prédictions durcies (<span class="font-mono">P1-P5</span>).
         </p>
       </div>
@@ -574,11 +574,11 @@
       </div>
     </div>
 
-    <!-- Tableau de correspondance Article (86) <-> Site (198) & Journal v1.1.0 -> v3.0.0 -->
+    <!-- Tableau de correspondance Article (86) <-> Site (246) & Journal v1.1.0 -> v3.0.0 -->
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-4 pt-2">
       <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-300">Correspondance : Article canonique (86) &harr; Carte étendue (198)</h3>
+          <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-indigo-300">Correspondance : Article canonique (86) &harr; Carte étendue Voie B (246)</h3>
           <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-950/70 text-indigo-200 border border-indigo-500/30">Z = 0..5 &middot; Fig. 4</span>
         </div>
         <div class="overflow-x-auto">
@@ -589,21 +589,21 @@
                 <th class="py-1.5 px-2">Opérateur</th>
                 <th class="py-1.5 px-2">Rayon L&#8321;</th>
                 <th class="py-1.5 px-2">Article (86 &middot; Fig. 4)</th>
-                <th class="py-1.5 px-2">Site (198 &middot; dyad./rad.)</th>
+                <th class="py-1.5 px-2">Site Voie B (246 &middot; dyad./rad.)</th>
               </tr>
             </thead>
             <tbody class="text-slate-300">
               <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 0</td><td class="py-1.5 px-2">Point de Veille</td><td class="py-1.5 px-2 font-mono">R = 0</td><td class="py-1.5 px-2">1 (opérateur)</td><td class="py-1.5 px-2">1 (opérateur)</td></tr>
               <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 1</td><td class="py-1.5 px-2">Surprise</td><td class="py-1.5 px-2 font-mono">R = 0</td><td class="py-1.5 px-2">1 (opérateur)</td><td class="py-1.5 px-2">1 (opérateur)</td></tr>
               <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 2</td><td class="py-1.5 px-2">Anticipation</td><td class="py-1.5 px-2 font-mono">R = 2</td><td class="py-1.5 px-2">9 (1 + 8 prototypes)</td><td class="py-1.5 px-2">9 (1 + 8 prototypes)</td></tr>
-              <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 3</td><td class="py-1.5 px-2">Émoi</td><td class="py-1.5 px-2 font-mono">R = 4</td><td class="py-1.5 px-2">17 (1 + 16 entiers)</td><td class="py-1.5 px-2">41 (1 + 16 + 16&#9670; + 8&#9632;)</td></tr>
-              <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 4</td><td class="py-1.5 px-2">Réserve</td><td class="py-1.5 px-2 font-mono">R = 6</td><td class="py-1.5 px-2">25 (1 + 24 entiers)</td><td class="py-1.5 px-2">73 (1 + 24 + 40&#9670; + 8&#9632;)</td></tr>
-              <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 5</td><td class="py-1.5 px-2">Recul</td><td class="py-1.5 px-2 font-mono">R = 8</td><td class="py-1.5 px-2">33 (1 + 32 entiers)</td><td class="py-1.5 px-2">73 (1 + 32 + 32&#9670; + 8&#9632;)</td></tr>
-              <tr class="font-bold text-white bg-slate-900/60"><td class="py-1.5 px-2 font-mono">Total</td><td class="py-1.5 px-2">6 opérateurs</td><td class="py-1.5 px-2 font-mono">Z=0..5</td><td class="py-1.5 px-2">86 canoniques (6 + 80 &#9679;)</td><td class="py-1.5 px-2">198 états (86 + 88&#9670; + 24&#9632;)</td></tr>
+              <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 3</td><td class="py-1.5 px-2">Émoi</td><td class="py-1.5 px-2 font-mono">R = 4</td><td class="py-1.5 px-2">17 (1 + 16 entiers)</td><td class="py-1.5 px-2">57 (1 + 16 + 16&#9670; + 24&#9632;)</td></tr>
+              <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 4</td><td class="py-1.5 px-2">Réserve</td><td class="py-1.5 px-2 font-mono">R = 6</td><td class="py-1.5 px-2">25 (1 + 24 entiers)</td><td class="py-1.5 px-2">89 (1 + 24 + 40&#9670; + 24&#9632;)</td></tr>
+              <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono">Z = 5</td><td class="py-1.5 px-2">Recul</td><td class="py-1.5 px-2 font-mono">R = 8</td><td class="py-1.5 px-2">33 (1 + 32 entiers)</td><td class="py-1.5 px-2">89 (1 + 32 + 32&#9670; + 24&#9632;)</td></tr>
+              <tr class="font-bold text-white bg-slate-900/60"><td class="py-1.5 px-2 font-mono">Total</td><td class="py-1.5 px-2">6 opérateurs</td><td class="py-1.5 px-2 font-mono">Z=0..5</td><td class="py-1.5 px-2">86 canoniques (6 + 80 &#9679;)</td><td class="py-1.5 px-2">246 états (86 + 88&#9670; + 72&#9632;)</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="text-[11px] text-slate-400 leading-relaxed">Hors cœur normatif : le pavage historique à 176 entrées (Z = 0..7, Lexicon176) demeure une annexe exploratoire.</p>
+        <p class="text-[11px] text-slate-400 leading-relaxed">Projection historique dépréciée : Voie A (198 états). Hors cœur normatif : le pavage historique à 176 entrées (Z = 0..7, Lexicon176) demeure une annexe exploratoire.</p>
       </div>
 
       <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-4 space-y-2.5">
@@ -623,7 +623,7 @@
             <tbody class="text-slate-300">
               <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono font-bold">v1.1.0</td><td class="py-1.5 px-2">Noyau initial (X, Y, Z) avec axe Y hybride (contrôle + activation physiologique couplés).</td><td class="py-1.5 px-2 font-mono">17 théorèmes initiaux</td></tr>
               <tr class="border-b border-slate-800/80"><td class="py-1.5 px-2 font-mono font-bold">v2.0-2.1</td><td class="py-1.5 px-2">Pavage combinatoire Z = 0..7 (176 états, Lexicon176) et vitrine multi-prouveurs (archivés hors cœur).</td><td class="py-1.5 px-2 font-mono">Multi-prouveurs (archivés)</td></tr>
-              <tr class="text-white"><td class="py-1.5 px-2 font-mono font-bold text-emerald-300">v3.0.0</td><td class="py-1.5 px-2">Option 1A (Y strictement instrumental, activation vécue comme mobilisation allostatique transversale ; relocalisation Q1/Q3 de Sécurité, Sérénité et Plénitude en Y &gt; 0), Option 2a (pas-à-pas &Delta;Z &isin; {&minus;1,0,+1} + 2&rarr;0), Prédiction 2 asymétrique (&chi; &gt; 0 sur Peur et Tristesse), portée Z &isin; [0, 5] (86 canoniques / 198 étendus).</td><td class="py-1.5 px-2 font-mono">148 th. / 169 décl. (8 modules, 0 sorry)</td></tr>
+              <tr class="text-white"><td class="py-1.5 px-2 font-mono font-bold text-emerald-300">v3.0.0</td><td class="py-1.5 px-2">Option 1A (Y strictement instrumental, activation vécue comme mobilisation allostatique transversale [paramètre scalaire interne <code>allostaticMobilization : Nat</code> en v3.0.0 ; dérivation cinétique Option A2 prévue en v3.1] ; relocalisation Q1/Q3 de Sécurité, Sérénité et Plénitude en Y &gt; 0), Option 2a (pas-à-pas &Delta;Z &isin; {&minus;1,0,+1} + 2&rarr;0), Prédiction 2 asymétrique (&chi; &gt; 0 sur Peur et Tristesse), portée Z &isin; [0, 5] (86 canoniques / 246 étendus Voie B ; 198 Voie A dépréciée).</td><td class="py-1.5 px-2 font-mono">148 th. / 169 décl. (8 modules, 0 sorry)</td></tr>
             </tbody>
           </table>
         </div>
@@ -835,11 +835,11 @@
                             <span class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-300">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
                             </span>
-                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800/40">198 Positions</span>
+                            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800/40">246 Positions</span>
                         </div>
                         <h3 class="text-base font-bold text-white">Taxonomie à 5 Couches (2D/3D)</h3>
                         <p class="text-xs text-slate-300">
-                            Inventaire hiérarchique structuré des 198 états affectifs sans collision spatiale, 6 opérateurs centraux et 96 paires antagonistes axiales, diagonales et controlatérales.
+                            Inventaire hiérarchique structuré des 246 états affectifs sans collision spatiale (Voie B active), 6 opérateurs centraux et 120 paires antagonistes axiales, diagonales et controlatérales.
                         </p>
                     </div>
                     <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
@@ -862,10 +862,10 @@
                         </div>
                         <h3 class="text-base font-bold text-white">Dépôt GitHub du Site Web</h3>
                         <p class="text-xs text-slate-300">
-                            Code source de la plateforme web, visualisations interactives 2D/3D et scripts de vérification.</p>
+                            Code source et scripts web sous <code class="font-mono text-emerald-300" data-payload="code_spdx">AGPL-3.0-or-later</code> ; textes et schémas propres sous <code class="font-mono text-indigo-300" data-payload="docs_and_data_spdx">CC-BY-4.0</code> (traçabilité des corpus tiers : <a href="https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/blob/main/DATA_PROVENANCE.md" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">DATA_PROVENANCE.md</a>).</p>
                     </div>
                     <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-xs">
-                        <span class="text-slate-400 font-mono text-[10px]">Dépôt public</span>
+                        <span class="text-slate-400 font-mono text-[10px]" data-payload="spdx_expression">AGPL-3.0-or-later AND CC-BY-4.0</span>
                         <a href="https://github.com/manuelcabelguen-jpg/manuelcabelguen-jpg.github.io" target="_blank" rel="noopener noreferrer" class="font-semibold text-purple-300 hover:text-white flex items-center gap-1">
                             <span>GitHub</span>
                             <span>&nearr;</span>
@@ -889,7 +889,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-950/80 text-purple-300 border border-purple-700/50" id="corpusCountBadge">
-                                71 références
+                                81 références
                             </span>
                             <button type="button" onclick="downloadBibtexFile()" class="px-3.5 py-1.5 rounded-xl font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 shadow-md transition-all flex items-center gap-1.5" title="Télécharger l'intégralité du corpus au format BibTeX">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -1264,6 +1264,32 @@
                     </div>
                 </div>
 
+                <!-- Brandtstädter, J., &amp; Renner, G. (1990) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Brandtstädter, J., &amp; Renner, G. (1990)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 text-sky-300 border-sky-800/40 border shrink-0">Théories des Émotions</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Tenacious goal pursuit and flexible goal adjustment: Explication and age-related analysis of assimilative and accommodative strategies of coping</div>
+                        <p class="text-slate-400 text-[11px]">Psychology and Aging, 5(1), 58–67.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Convergence théorique entre coping assimilatif (poursuite tenace du but, +Y) et accommodatif (ajustement flexible du but, +X sous limite objective −Y).
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('brandtstadter1990tenacious', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('brandtstadter1990tenacious', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1037/0882-7974.5.1.58" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
+                    </div>
+                </div>
+
                 <!-- 13. Carver, C. S., &amp; Harmon-Jones, E. (2009) -->
                 <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
                     <div class="space-y-1.5">
@@ -1563,6 +1589,32 @@
                         <a href="https://doi.org/10.1038/s41562-021-01130-8" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
                             <span>doi.org/10.1038/s41562-021-01130-8</span> &rarr;
                         </a>
+                    </div>
+                </div>
+
+                <!-- Ehlers, A., &amp; Clark, D. M. (2000) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="clinical">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Ehlers, A., &amp; Clark, D. M. (2000)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-950 text-rose-300 border-rose-800/40 border shrink-0">Clinique &amp; Psychopathologie</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">A cognitive model of posttraumatic stress disorder</div>
+                        <p class="text-slate-400 text-[11px]">Behaviour Research and Therapy, 38(4), 319–345.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Éclaire le régime d&#x27;effraction traumatique en cascade séquentielle rapide vers Z=5 et le verrouillage des prédictions de menace.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('ehlers2000cognitive', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('ehlers2000cognitive', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1016/S0005-7967(99)00123-0" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
                     </div>
                 </div>
 
@@ -1924,6 +1976,32 @@
                     </div>
                 </div>
 
+                <!-- Hayes, S. C., Wilson, K. G., Gifford, E. V., Follette, V. M., &amp; Strosahl, K. (1996) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="clinical">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Hayes, S. C., Wilson, K. G., Gifford, E. V., Follette, V. M., &amp; Strosahl, K. (1996)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-950 text-rose-300 border-rose-800/40 border shrink-0">Clinique &amp; Psychopathologie</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Experiential avoidance and behavioral disorders: A functional dimensional approach to diagnosis and treatment</div>
+                        <p class="text-slate-400 text-[11px]">Journal of Consulting and Clinical Psychology, 64(6), 1152–1168.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Corrélat clinique de l&#x27;extinction passive et de la révision défensive de l&#x27;Attente visant le retrait immédiat d&#x27;une punition interne.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('hayes1996experiential', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('hayes1996experiential', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1037/0022-006X.64.6.1152" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
+                    </div>
+                </div>
+
                 <!-- 37. Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., &amp; Ramstead, M. J. D. (2021) -->
                 <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="predictive">
                     <div class="space-y-1.5">
@@ -2005,6 +2083,32 @@
                         <a href="https://doi.org/10.1093/mind/os-IX.34.188" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
                             <span>doi.org/10.1093/mind/os-IX.34.188</span> &rarr;
                         </a>
+                    </div>
+                </div>
+
+                <!-- Janoff-Bulman, R. (1992) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="clinical">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Janoff-Bulman, R. (1992)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-950 text-rose-300 border-rose-800/40 border shrink-0">Clinique &amp; Psychopathologie</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Shattered assumptions: Towards a new psychology of trauma</div>
+                        <p class="text-slate-400 text-[11px]">Free Press.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Documente la rupture brutale des présupposés fondamentaux (sécurité, confiance, contrôlabilité globale) encodés à la strate Z=5.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('janoffbulman1992shattered', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('janoffbulman1992shattered', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <span class="text-[10px] text-slate-500 font-mono">Ouvrage / référence canonique</span>
                     </div>
                 </div>
 
@@ -2142,6 +2246,58 @@
                     </div>
                 </div>
 
+                <!-- Lazarus, R. S., &amp; Folkman, S. (1984) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Lazarus, R. S., &amp; Folkman, S. (1984)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 text-sky-300 border-sky-800/40 border shrink-0">Théories des Émotions</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Stress, appraisal, and coping</div>
+                        <p class="text-slate-400 text-[11px]">Springer.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Articule le coping centré sur le problème (Contrôle, +Y) et le coping / réévaluation centrés sur l&#x27;émotion (Attente, +X).
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('lazarus1984stress', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('lazarus1984stress', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <span class="text-[10px] text-slate-500 font-mono">Ouvrage / référence canonique</span>
+                    </div>
+                </div>
+
+                <!-- Lerner, J. S., &amp; Keltner, D. (2001) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Lerner, J. S., &amp; Keltner, D. (2001)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 text-sky-300 border-sky-800/40 border shrink-0">Théories des Émotions</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Fear, anger, and risk</div>
+                        <p class="text-slate-400 text-[11px]">Journal of Personality and Social Psychology, 81(1), 146–159.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Appuie empiriquement la dissociation fonctionnelle de la colère (+Y, contrôle élevé) et de la peur (Y neutre / faible certitude) aux carrefours axiaux.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('lerner2001fear', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('lerner2001fear', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1037/0022-3514.81.1.146" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
+                    </div>
+                </div>
+
                 <!-- 45. LeDoux, J. E. (2012) -->
                 <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="interoception">
                     <div class="space-y-1.5">
@@ -2251,6 +2407,32 @@
                         <a href="https://doi.org/10.1017/S0140525X11000446" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
                             <span>doi.org/10.1017/S0140525X11000446</span> &rarr;
                         </a>
+                    </div>
+                </div>
+
+                <!-- Maier, S. F., &amp; Seligman, M. E. P. (2016) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="clinical">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Maier, S. F., &amp; Seligman, M. E. P. (2016)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-950 text-rose-300 border-rose-800/40 border shrink-0">Clinique &amp; Psychopathologie</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Learned helplessness at fifty: Insights from neuroscience</div>
+                        <p class="text-slate-400 text-[11px]">Psychological Review, 123(4), 349–367.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Éclaire la sous-estimation clinique de la contrôlabilité instrumentale (précision insuffisante sur Y, impuissance apprise).
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('maier2016learned', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('maier2016learned', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1037/rev0000033" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
                     </div>
                 </div>
 
@@ -2527,6 +2709,32 @@
                     </div>
                 </div>
 
+                <!-- Rolls, E. T. (2025) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Rolls, E. T. (2025)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 text-sky-300 border-sky-800/40 border shrink-0">Théories des Émotions</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Emotion, motivation, reasoning, and how their brain systems are related</div>
+                        <p class="text-slate-400 text-[11px]">Brain Sciences, 15(5), 507.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Complète Rolls (2005, 2014) en actualisant l&#x27;articulation entre systèmes de récompense/punition, motivation et raisonnement en appui de la bijection Z=2.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('rolls2025emotion', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('rolls2025emotion', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.3390/brainsci15050507" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
+                    </div>
+                </div>
+
                 <!-- 59. Rothbaum, F., Weisz, J. R., &amp; Snyder, S. S. (1982) -->
                 <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
                     <div class="space-y-1.5">
@@ -2777,6 +2985,32 @@
                     </div>
                 </div>
 
+                <!-- Smith, C. A., &amp; Ellsworth, P. C. (1985) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Smith, C. A., &amp; Ellsworth, P. C. (1985)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 text-sky-300 border-sky-800/40 border shrink-0">Théories des Émotions</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Patterns of cognitive appraisal in emotion</div>
+                        <p class="text-slate-400 text-[11px]">Journal of Personality and Social Psychology, 48(4), 813–838.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Fonde empiriquement les dimensions de certitude et de contrôle différenciant peur, colère et tristesse autour de la couronne canonique Z=2.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('smith1985patterns', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('smith1985patterns', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1037/0022-3514.48.4.813" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
+                    </div>
+                </div>
+
                 <!-- 68. Smith, R., Parr, T., &amp; Friston, K. J. (2019) -->
                 <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="psychiatry">
                     <div class="space-y-1.5">
@@ -2830,6 +3064,32 @@
                         <a href="https://doi.org/10.1016/j.physbeh.2011.06.004" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
                             <span>doi.org/10.1016/j.physbeh.2011.06.004</span> &rarr;
                         </a>
+                    </div>
+                </div>
+
+                <!-- Sykes, G. M., &amp; Matza, D. (1957) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="clinical">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Sykes, G. M., &amp; Matza, D. (1957)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-rose-950 text-rose-300 border-rose-800/40 border shrink-0">Clinique &amp; Psychopathologie</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Techniques of neutralization: A theory of delinquency</div>
+                        <p class="text-slate-400 text-[11px]">American Sociological Review, 22(6), 664–670.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Illustre les mécanismes de révision défensive (banalisation, minimisation) réduisant la tension interne sans mise à jour épistémique ajustée.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('sykes1957techniques', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('sykes1957techniques', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.2307/2089195" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
                     </div>
                 </div>
 

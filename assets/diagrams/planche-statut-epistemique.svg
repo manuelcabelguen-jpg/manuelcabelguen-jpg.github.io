@@ -58,7 +58,7 @@
     <text x="138" y="210" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="18" font-weight="700" fill="#2b3a67" text-anchor="middle">v3.0.0</text>
     <line x1="34" y1="226" x2="242" y2="226" stroke="#c3cde0" stroke-width="1.1"/>
     <text x="138" y="250" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="700" fill="#151b26" text-anchor="middle">P1-P5</text>
-    <text x="138" y="274" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11" fill="#334155" text-anchor="middle">Z &#8712; [0, 5] &#183; 11 / 86 / 198</text>
+    <text x="138" y="274" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="11" fill="#334155" text-anchor="middle">Z &#8712; [0, 5] &#183; 11 / 86 / 246</text>
     <text x="138" y="295" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="10.2" fill="#2b3a67" font-weight="600" text-anchor="middle">Falsifiable theoretical model</text>
   </g>
 

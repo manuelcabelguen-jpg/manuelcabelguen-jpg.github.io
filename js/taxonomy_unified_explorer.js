@@ -37,12 +37,12 @@
         const TB = window.CartograffectTableau1b;
         if (!TB) return;
 
-        const dataset = TB.buildDataset('A'); // 198 états (5 couches Z=0..5)
+        const dataset = TB.buildDataset('B'); // 246 états (5 couches Z=0..5, Voie B active)
         let selectedNode = dataset.byLabel.get('colère') || dataset.nodes[0];
 
         const STATE = {
             layer: 'all', // 'all' (Total) | '1' | '2' | '3' | '4' | '5'
-            density: 'canon86', // 'canon86' | 'extended198'
+            density: 'canon86', // 'canon86' | 'extended246'
             viewMode: '2d', // '2d' | '3d' | 'split'
             hoveredId: null,
             hoveredIds: [],
@@ -108,7 +108,7 @@
 
         function isVisibleInDensity(n) {
             if (!n) return false;
-            return STATE.density === 'extended198' || isCanonicalNode(n) || isTrajectoryNode(n);
+            return STATE.density === 'extended246' || isCanonicalNode(n) || isTrajectoryNode(n);
         }
 
         function getNodeColor(n) {
@@ -197,7 +197,7 @@
         }
 
         function setDensityMode(mode, opts) {
-            const next = mode === 'extended198' ? 'extended198' : 'canon86';
+            const next = (mode === 'extended246' || mode === 'extended198') ? 'extended246' : 'canon86';
             STATE.density = next;
             document.querySelectorAll('#densityModeBar .density-mode-btn').forEach((btn) => {
                 const act = btn.dataset.density === next;
@@ -243,7 +243,7 @@
                 return;
             }
 
-            const slice = items.slice(0, 198);
+            const slice = items.slice(0, 246);
             slice.forEach((n, idx) => {
                 const glyph = (n.kind === 'CENTRE' || n.kind === 'CANON86') ? '●' : (n.kind === 'DYAD_T' ? '◆' : '■');
                 const btn = document.createElement('button');
@@ -1301,7 +1301,7 @@
                 stopTrajectoryTimers();
             }
             if (!fromTrajectory && STATE.density === 'canon86' && !isCanonicalNode(em) && !isTrajectoryNode(em)) {
-                setDensityMode('extended198', { skipRedraw: true });
+                setDensityMode('extended246', { skipRedraw: true });
             }
             selectedNode = em;
             const searchInput = document.getElementById('emotionSearchInput');

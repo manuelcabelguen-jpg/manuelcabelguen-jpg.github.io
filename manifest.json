@@ -1,7 +1,7 @@
 {
   "name": "Cartograffect - Cartographie des Affects",
   "short_name": "Cartograffect",
-  "description": "Une architecture hiérarchique de l’expérience affective fondée sur le traitement prédictif et l’inférence active (198 positions, 5 couches Z=0 à Z=5) par Manuel Cabelguen, Ph. D. en psychologie, psychologue clinicien.",
+  "description": "Une architecture hiérarchique de l’expérience affective fondée sur le traitement prédictif et l’inférence active (246 positions, 5 couches Z=0 à Z=5) par Manuel Cabelguen, Ph. D. en psychologie, psychologue clinicien.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
