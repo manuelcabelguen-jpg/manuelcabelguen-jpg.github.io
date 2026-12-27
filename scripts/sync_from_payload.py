@@ -73,6 +73,32 @@ RED_LIST_PATTERNS: list[tuple[str, str]] = [
     ("bad_antagonist_formula", r"-sgn\(X\)" + r"Y\b"),
 ]
 
+ORIGINES_INDEX_START_RE = re.compile(r'<section\b[^>]*\bid="palier-1-experience"')
+ORIGINES_INDEX_END_RE = re.compile(r'<section\b[^>]*\bid="palier-8-cartograffect"')
+
+# Built via concatenation where needed so this script never triggers check_red_list().
+ORIGINES_FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("proprietary_brand", re.compile(r"\bCARTO" + r"GRAFFECT\b", re.IGNORECASE)),
+    ("couronne", re.compile(r"\bcouronnes?\b", re.IGNORECASE)),
+    ("operateur_z", re.compile(r"\bop[e\u00e9]rateur\s+Z\b", re.IGNORECASE)),
+    ("axe_xyz", re.compile(r"\b[Aa][Xx][Ee][Ss]?\s+[XYZ]\b")),
+    ("z_notation", re.compile(r"(?<![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff0-9_])Z\s*(?:=|\u2208|\\in|\u2265|\u2264|>|<)")),
+    ("signed_xyz_marker", re.compile(r"\([+\-\u2212\u00b1]?[XYZ](?:\s*,\s*[+\-\u2212\u00b1]?[XYZ]){0,2}\)")),
+    ("numeric_coords", re.compile(r"\([+\-\u2212]?\d{1,2}\s*,\s*[+\-\u2212]?\d{1,2}(?:\s*,\s*[+\-\u2212]?\d{1,2})?\)")),
+    ("standalone_xyz", re.compile(r"(?<![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff0-9_])[XYZ](?![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff0-9_])")),
+    ("point_de_veille", re.compile(r"\bPoint\s+de\s+Veille\b", re.IGNORECASE)),
+    ("l1_norm", re.compile(r"(?<![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff0-9_])L(?:1|\u2081|_1)(?![A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u00ff0-9_])")),
+    ("bijection", re.compile(r"\bbijection\b", re.IGNORECASE)),
+    ("canal_autonome", re.compile(r"\bcanal\s+autonome\b", re.IGNORECASE)),
+    ("internal_taxonomy", re.compile(r"\b(?:Lexicon176|Tableau\s+1b|Option\s+1A|Option\s+2a|Option\s+3b|Base\s+86|Voie\s+[AB])\b")),
+    ("state_counts", re.compile(r"\b(?:11|86|176|198|246)\s+(?:[e\u00e9]tats?|ancres?|entr[e\u00e9]es?|positions?)\b", re.IGNORECASE)),
+]
+
+_JS_REGEX_PREV_CHARS = set("=(,[:!&|?;{}~^%+-*")
+_JS_REGEX_PREV_KEYWORDS = {
+    "return", "case", "in", "of", "typeof", "void", "delete", "throw", "new", "yield", "await"
+}
+
 # Aliases mapping data-payload attribute keys to schema 2.0 paths
 SHORT_ALIASES = {
     "version": "release.version",
@@ -370,6 +396,308 @@ def check_internal_links() -> list[str]:
     return issues
 
 
+def _strip_preserve_newlines(pattern: str, text: str, flags: int = 0) -> str:
+    return re.sub(pattern, lambda m: "\n" * m.group(0).count("\n") + " ", text, flags=flags)
+
+
+def _is_apa_author_initial(text: str, match: re.Match[str]) -> bool:
+    if match.end() < len(text) and text[match.end()] == ".":
+        prefix = text[max(0, match.start() - 6):match.start()]
+        if re.search(r"(?:,\s+|[A-Z]\.\s+)$", prefix):
+            return True
+    return False
+
+
+def _scan_origines_html_fragment(raw_html: str, rel_label: str, base_line: int) -> list[str]:
+    issues: list[str] = []
+    cleaned = _strip_preserve_newlines(r"<!--.*?-->", raw_html, flags=re.DOTALL)
+    cleaned = _strip_preserve_newlines(
+        r"<(script|style)\b[^>]*>.*?</\1>", cleaned, flags=re.DOTALL | re.IGNORECASE
+    )
+
+    attr_re = re.compile(r'\b(aria-label|alt|title)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')', re.IGNORECASE)
+    for m in attr_re.finditer(cleaned):
+        val = html_lib.unescape(m.group(2) if m.group(2) is not None else m.group(3))
+        line_no = base_line + cleaned[:m.start()].count("\n")
+        for pname, preg in ORIGINES_FORBIDDEN_PATTERNS:
+            for pm in preg.finditer(val):
+                if pname == "standalone_xyz" and _is_apa_author_initial(val, pm):
+                    continue
+                issues.append(
+                    f"ORIGINES[{pname}] {rel_label}:{line_no} ({m.group(1)}): "
+                    f"{pm.group(0)!r} in {val.strip()[:100]!r}"
+                )
+
+    visible = html_lib.unescape(_strip_preserve_newlines(r"<[^>]+>", cleaned))
+    for offset, line in enumerate(visible.splitlines()):
+        if not line.strip():
+            continue
+        line_no = base_line + offset
+        for pname, preg in ORIGINES_FORBIDDEN_PATTERNS:
+            for pm in preg.finditer(line):
+                if pname == "standalone_xyz" and _is_apa_author_initial(line, pm):
+                    continue
+                issues.append(
+                    f"ORIGINES[{pname}] {rel_label}:{line_no}: "
+                    f"{pm.group(0)!r} in {line.strip()[:100]!r}"
+                )
+    return issues
+
+
+def _can_start_js_regex(js_text: str, idx: int) -> bool:
+    j = idx - 1
+    while j >= 0 and js_text[j] in " \t\r\n":
+        j -= 1
+    if j < 0:
+        return True
+    if js_text[j] in _JS_REGEX_PREV_CHARS:
+        return True
+    k = j
+    while k >= 0 and (js_text[k].isalnum() or js_text[k] in "_$"):
+        k -= 1
+    return js_text[k + 1:j + 1] in _JS_REGEX_PREV_KEYWORDS
+
+
+def _skip_js_regex_literal(js_text: str, i: int) -> int | None:
+    n = len(js_text)
+    j = i + 1
+    in_class = False
+    while j < n:
+        c = js_text[j]
+        if c == "\n":
+            return None
+        if c == "\\" and j + 1 < n and js_text[j + 1] != "\n":
+            j += 2
+            continue
+        if c == "[":
+            in_class = True
+        elif c == "]":
+            in_class = False
+        elif c == "/" and not in_class:
+            j += 1
+            while j < n and js_text[j].isalpha():
+                j += 1
+            return j
+        j += 1
+    return None
+
+
+def _extract_js_string_segments(js_text: str) -> list[tuple[int, str]]:
+    segments: list[tuple[int, str]] = []
+    n = len(js_text)
+    i = 0
+    line = 1
+    while i < n:
+        ch = js_text[i]
+        nxt = js_text[i + 1] if i + 1 < n else ""
+        if ch == "/" and nxt == "/":
+            nl = js_text.find("\n", i)
+            if nl == -1:
+                break
+            i = nl + 1
+            line += 1
+            continue
+        if ch == "/" and nxt == "*":
+            end = js_text.find("*/", i + 2)
+            if end == -1:
+                break
+            line += js_text[i:end + 2].count("\n")
+            i = end + 2
+            continue
+        if ch == "/" and _can_start_js_regex(js_text, i):
+            after = _skip_js_regex_literal(js_text, i)
+            if after is not None:
+                i = after
+                continue
+        if ch in ("'", '"'):
+            quote = ch
+            start_line = line
+            i += 1
+            buf: list[str] = []
+            while i < n:
+                c = js_text[i]
+                if c == "\\" and i + 1 < n:
+                    buf.append(js_text[i + 1])
+                    if js_text[i + 1] == "\n":
+                        line += 1
+                    i += 2
+                    continue
+                if c == quote:
+                    i += 1
+                    break
+                if c == "\n":
+                    line += 1
+                buf.append(c)
+                i += 1
+            segments.append((start_line, "".join(buf)))
+            continue
+        if ch == "`":
+            start_line = line
+            i += 1
+            buf = []
+            while i < n:
+                c = js_text[i]
+                if c == "\\" and i + 1 < n:
+                    buf.append(js_text[i + 1])
+                    if js_text[i + 1] == "\n":
+                        line += 1
+                    i += 2
+                    continue
+                if c == "`":
+                    i += 1
+                    break
+                if c == "$" and i + 1 < n and js_text[i + 1] == "{":
+                    if buf:
+                        segments.append((start_line, "".join(buf)))
+                        buf = []
+                    i += 2
+                    depth = 1
+                    expr_start = i
+                    expr_line = line
+                    while i < n and depth > 0:
+                        ec = js_text[i]
+                        enxt = js_text[i + 1] if i + 1 < n else ""
+                        if ec == "/" and enxt == "/":
+                            nl = js_text.find("\n", i)
+                            i = n if nl == -1 else nl + 1
+                            if nl != -1:
+                                line += 1
+                            continue
+                        if ec == "/" and enxt == "*":
+                            end = js_text.find("*/", i + 2)
+                            if end == -1:
+                                i = n
+                                break
+                            line += js_text[i:end + 2].count("\n")
+                            i = end + 2
+                            continue
+                        if ec == "/" and _can_start_js_regex(js_text, i):
+                            after = _skip_js_regex_literal(js_text, i)
+                            if after is not None:
+                                i = after
+                                continue
+                        if ec in ("'", '"'):
+                            q = ec
+                            i += 1
+                            while i < n:
+                                if js_text[i] == "\\" and i + 1 < n:
+                                    if js_text[i + 1] == "\n":
+                                        line += 1
+                                    i += 2
+                                    continue
+                                if js_text[i] == q:
+                                    i += 1
+                                    break
+                                if js_text[i] == "\n":
+                                    line += 1
+                                i += 1
+                            continue
+                        if ec == "`":
+                            i += 1
+                            td = 0
+                            while i < n:
+                                tc = js_text[i]
+                                if tc == "\\" and i + 1 < n:
+                                    if js_text[i + 1] == "\n":
+                                        line += 1
+                                    i += 2
+                                    continue
+                                if tc == "$" and i + 1 < n and js_text[i + 1] == "{":
+                                    td += 1
+                                    i += 2
+                                    continue
+                                if tc == "}" and td > 0:
+                                    td -= 1
+                                    i += 1
+                                    continue
+                                if tc == "`" and td == 0:
+                                    i += 1
+                                    break
+                                if tc == "\n":
+                                    line += 1
+                                i += 1
+                            continue
+                        if ec == "{":
+                            depth += 1
+                        elif ec == "}":
+                            depth -= 1
+                            if depth == 0:
+                                inner = js_text[expr_start:i]
+                                for s_l, s_txt in _extract_js_string_segments(inner):
+                                    segments.append((expr_line + s_l - 1, s_txt))
+                                i += 1
+                                break
+                        elif ec == "\n":
+                            line += 1
+                        i += 1
+                    start_line = line
+                    continue
+                if c == "\n":
+                    line += 1
+                buf.append(c)
+                i += 1
+            if buf:
+                segments.append((start_line, "".join(buf)))
+            continue
+        if ch == "\n":
+            line += 1
+        i += 1
+    return segments
+
+
+def check_origines_pretheoretical_decoupling(
+    index_text: str | None = None,
+    origines_files: dict[str, str] | None = None,
+) -> list[str]:
+    issues: list[str] = []
+
+    if index_text is None:
+        idx_path = ROOT / "index.html"
+        if not idx_path.exists():
+            issues.append("ORIGINES[missing] index.html not found")
+            index_text = ""
+        else:
+            index_text = idx_path.read_text(encoding="utf-8")
+
+    if index_text:
+        m_start = ORIGINES_INDEX_START_RE.search(index_text)
+        m_end = ORIGINES_INDEX_END_RE.search(index_text)
+        if not m_start or not m_end or m_end.start() <= m_start.start():
+            issues.append(
+                "ORIGINES[boundary] index.html missing or inverted boundaries "
+                '(#palier-1-experience .. #palier-8-cartograffect)'
+            )
+        else:
+            base_line = index_text[:m_start.start()].count("\n") + 1
+            issues.extend(
+                _scan_origines_html_fragment(
+                    index_text[m_start.start():m_end.start()],
+                    "index.html[Paliers 1-7]",
+                    base_line,
+                )
+            )
+
+    if origines_files is None:
+        origines_dir = ROOT / "js" / "origines"
+        if not origines_dir.is_dir():
+            issues.append("ORIGINES[missing] js/origines directory not found")
+            return issues
+        js_paths = sorted(origines_dir.glob("*.js"))
+        if not js_paths:
+            issues.append("ORIGINES[missing] no .js files found in js/origines")
+            return issues
+        origines_files = {
+            p.relative_to(ROOT).as_posix(): p.read_text(encoding="utf-8")
+            for p in js_paths
+        }
+
+    for rel_label, js_text in sorted(origines_files.items()):
+        for seg_line, seg_txt in _extract_js_string_segments(js_text):
+            issues.extend(_scan_origines_html_fragment(seg_txt, rel_label, seg_line))
+
+    return issues
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="CARTOGRAFFECT Phase 4 Payload Sync & Validator")
     group = parser.add_mutually_exclusive_group(required=True)
@@ -392,6 +720,7 @@ def main() -> int:
         errors.extend(check_js_model_and_theory())
         errors.extend(check_required_markers())
         errors.extend(check_internal_links())
+        errors.extend(check_origines_pretheoretical_decoupling())
 
     if errors:
         print(f"SYNC {'APPLY' if args.apply else 'CHECK'} FAILED ({len(errors)} issue(s)):")
