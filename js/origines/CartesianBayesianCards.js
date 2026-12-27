@@ -164,6 +164,20 @@
                     </div>
                 </div>
 
+                <!-- Encadré 7 : Du principe de constance à l'énergie libre (V2 · adaptation pré-théorique 1A) -->
+                <article class="p-genealogy-card p-genealogy-card--warm" aria-label="Du principe de constance à l'énergie libre">
+                    <div class="p-genealogy-card__meta">
+                        <span class="p-genealogy-card__kicker">S. FREUD (1895) &middot; CARHART-HARRIS &amp; FRISTON (2010) &middot; SOLMS &amp; FRISTON (2018)</span>
+                        <span class="p-genealogy-card__badge">Filiation dynamique &amp; &eacute;nergie libre &middot; V2</span>
+                    </div>
+                    <h4 class="p-genealogy-card__title">Du principe de constance &agrave; l&rsquo;&eacute;nergie libre&nbsp;: une convergence contemporaine</h4>
+                    <p class="p-genealogy-card__subtitle">Comment le traitement pr&eacute;dictif prolonge l&rsquo;intuition hom&eacute;ostatique de la psychologie dynamique</p>
+                    <div class="p-genealogy-card__body">
+                        <p>L&rsquo;architecture pr&eacute;dictive du Palier&nbsp;7 s&rsquo;inscrit dans une convergence remarquable entre neurosciences computationnelles et histoire de la psychologie dynamique. D&egrave;s son <em>Esquisse d&rsquo;une psychologie scientifique</em>, S.&nbsp;Freud (1895/1950) proposait de lire le psychisme comme un syst&egrave;me soumis &agrave; un <em>principe de constance</em> cherchant &agrave; r&eacute;sorber l&rsquo;exc&egrave;s de tension interne. Plus d&rsquo;un si&egrave;cle plus tard, Carhart-Harris et Friston (2010) ont mis en correspondance la distinction classique entre processus primaires (r&eacute;activit&eacute; spontan&eacute;e) et processus secondaires (r&eacute;gulation par l&rsquo;&eacute;preuve de r&eacute;alit&eacute;) avec l&rsquo;organisation hi&eacute;rarchique du cerveau pr&eacute;dictif qui minimise l&rsquo;&eacute;nergie libre (Friston, 2010). Prolongeant cette synth&egrave;se, Solms et Friston (2018) puis Solms (2021) soulignent que la conscience &eacute;l&eacute;mentaire &eacute;merge sous la forme d&rsquo;un <strong>ressenti affectif int&eacute;roceptif</strong> mesurant la variation d&rsquo;incertitude hom&eacute;ostatique.</p>
+                        <p><strong>Apport pour le parcours&nbsp;:</strong> cette passerelle enrichit la g&eacute;n&eacute;alogie &laquo;&nbsp;Spinoza &rarr; Damasio &rarr; Friston&nbsp;&raquo; en montrant comment l&rsquo;intuition clinique d&rsquo;une dynamique &eacute;nerg&eacute;tique et la notion de <em>sch&eacute;mas r&eacute;p&eacute;titifs</em> rejoignent naturellement la mod&eacute;lisation contemporaine des attracteurs affectifs durables (<a href="#palier-8-cartograffect" class="underline">formalis&eacute;s au Palier&nbsp;8</a>).</p>
+                    </div>
+                </article>
+
                 <!-- Grille éditoriale 2×2 statique des passions primitives en mode bayésien -->
                 <div class="orig-bayesian-section" aria-labelledby="orig-bayesian-heading">
                     <div class="orig-bayesian-header">

@@ -1386,6 +1386,201 @@
     color: #334155;
 }
 
+/* ---- Encadrés historiques, cliniques et nosographiques (V2) ---- */
+.p4-genealogy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+@media (min-width: 900px) {
+    .p4-genealogy-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.p-genealogy-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #2b3a67;
+    border-radius: 0.85rem;
+    padding: 1.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.p-genealogy-card--warm {
+    border-left-color: #8c4a27;
+}
+
+.p-genealogy-card--emerald {
+    border-left-color: #1f6f54;
+}
+
+.p-genealogy-card--nested {
+    background: #ffffff;
+    margin-top: 0.25rem;
+}
+
+.p-genealogy-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 0.75rem;
+}
+
+.p-genealogy-card__kicker {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #5c6675;
+    line-height: 1.4;
+}
+
+.p-genealogy-card__badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.18rem 0.55rem;
+    border-radius: 0.4rem;
+    background: #f5f3ee;
+    border: 1px solid #d4cfc6;
+    color: #2b3a67;
+    white-space: nowrap;
+}
+
+.p-genealogy-card--warm .p-genealogy-card__badge {
+    color: #8c4a27;
+}
+
+.p-genealogy-card--emerald .p-genealogy-card__badge {
+    color: #1f6f54;
+}
+
+.p-genealogy-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.24rem;
+    font-weight: 600;
+    line-height: 1.26;
+    color: #151b26;
+}
+
+.p-genealogy-card__subtitle {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-size: 0.96rem;
+    line-height: 1.48;
+    color: #5c6675;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #f0ede7;
+}
+
+.p-genealogy-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    font-size: 0.91rem;
+    line-height: 1.66;
+    color: #334155;
+}
+
+.p-genealogy-card__body p {
+    margin: 0;
+}
+
+.p-genealogy-card__body strong {
+    color: #151b26;
+    font-weight: 600;
+}
+
+.p8-normo-box {
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e2dc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.p8-normo-box__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.p8-normo-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.7rem;
+    background: #faf9f6;
+}
+
+.p8-normo-table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: #334155;
+}
+
+.p8-normo-table thead th {
+    padding: 0.7rem 0.9rem;
+    background: #f5f3ee;
+    border-bottom: 1.5px solid #d4cfc6;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #2b3a67;
+}
+
+.p8-normo-table tbody td {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid #e5e2dc;
+    vertical-align: top;
+    background: #ffffff;
+}
+
+.p8-normo-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.p8-normo-table__drift {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    color: #8c4a27;
+    font-weight: 500;
+}
+
+.p8-normo-note {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: #5c6675;
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #1f6f54;
+    border-radius: 0.55rem;
+    padding: 0.65rem 0.85rem;
+}
+
 /* Prévention stricte des débordements horizontaux sur mobile (390px) */
 .palier-stack > *,
 .editorial-gallery-9 > *,
@@ -1394,6 +1589,7 @@
 .p3-intro-grid > *,
 .p3-pillars-grid > *,
 .p4-prelude-strip > *,
+.p4-genealogy-grid > *,
 .p4-models-grid > *,
 .p4-debates-grid > *,
 .p5-research-grid > *,
@@ -1414,6 +1610,7 @@
     .p1-scene-card,
     .p4-model-card,
     .p4-prelude-card,
+    .p-genealogy-card,
     .p5-degree-card,
     .p6-ext-card,
     .p8-ethics-conclusion {

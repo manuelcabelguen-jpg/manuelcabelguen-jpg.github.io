@@ -391,13 +391,23 @@
     ];
 
     /**
-     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (71 références, format APA 7).
+     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (98 références, format APA 7).
      */
     const REFERENCES = [
         {
             key: 'Adolphs & Anderson (2018)',
             citationHtml: 'Adolphs, R., &amp; Anderson, D. J. (2018). <em>The neuroscience of emotion: A new synthesis</em>. Princeton University Press.',
             note: 'Distingue rigoureusement les états émotionnels fonctionnels (partagés entre espèces) des sentiments subjectifs conscients.'
+        },
+        {
+            key: 'American Psychiatric Association (1980)',
+            citationHtml: 'American Psychiatric Association. (1980). <em>Diagnostic and statistical manual of mental disorders</em> (3<sup>e</sup> éd.). American Psychiatric Association.',
+            note: 'Marque le tournant descriptif et athéorique de la nosographie psychiatrique moderne en standardisant les critères diagnostiques observables.'
+        },
+        {
+            key: 'American Psychiatric Association (2022)',
+            citationHtml: 'American Psychiatric Association. (2022). <em>Diagnostic and statistical manual of mental disorders</em> (5<sup>e</sup> éd., révision du texte). https://doi.org/10.1176/appi.books.9780890425787',
+            note: 'Édition contemporaine de référence de la classification catégorielle des troubles mentaux et des troubles de l’humeur.'
         },
         {
             key: 'Aristote (IVe s. av. J.-C.)',
@@ -430,14 +440,39 @@
             note: 'Dissocie empiriquement la saillance incitative motrice (wanting) du plaisir hédonique consommé (liking).'
         },
         {
+            key: 'Bleuler (1911)',
+            citationHtml: 'Bleuler, E. (1911). <em>Dementia praecox oder Gruppe der Schizophrenien</em>. Franz Deuticke.',
+            note: 'Introduit le concept d’ambivalence affective pour désigner la coexistence simultanée de sentiments opposés envers un même objet.'
+        },
+        {
+            key: 'Bowlby (1969)',
+            citationHtml: 'Bowlby, J. (1969). <em>Attachment and loss: Vol. 1. Attachment</em>. Basic Books.',
+            note: 'Fonde la théorie de l’attachement en ancrant le lien relationnel précoce comme système biologique primaire de sécurité et de co-régulation affective.'
+        },
+        {
+            key: 'Breuer & Freud (1895/1956)',
+            citationHtml: 'Breuer, J., &amp; Freud, S. (1956). <em>Études sur l’hystérie</em> (A. Berman, trad.). Presses Universitaires de France. (Œuvre originale publiée en 1895).',
+            note: 'Ouvrage fondateur de l’approche clinique des affects retenus et de la notion de catharsis, qui diffuse un premier lexique psychodynamique.'
+        },
+        {
             key: 'Cabelguen (2026)',
             citationHtml: 'Cabelguen, M. (2026). <em>Cartographie des affects : une architecture hiérarchique de l’expérience affective fondée sur le traitement prédictif</em> (Version 3.0.0) [Manuscrit théorique]. Zenodo. https://doi.org/10.5281/zenodo.24022794 (v3.0.0 : https://doi.org/10.5281/zenodo.25551357)',
             note: ''
         },
         {
+            key: 'Canguilhem (1943/1966)',
+            citationHtml: 'Canguilhem, G. (1966). <em>Le normal et le pathologique</em>. Presses Universitaires de France. (Œuvre originale publiée en 1943).',
+            note: 'Définit la santé non comme l’absence de perturbation, mais comme la capacité normative d’un organisme à s’ajuster aux variations de son milieu.'
+        },
+        {
             key: 'Cannon (1927)',
             citationHtml: 'Cannon, W. B. (1927). The James-Lange theory of emotions: A critical examination and an alternative theory. <em>The American Journal of Psychology</em>, <em>39</em>(1/4), 106-124.',
             note: ''
+        },
+        {
+            key: 'Carhart-Harris & Friston (2010)',
+            citationHtml: 'Carhart-Harris, R. L., &amp; Friston, K. J. (2010). The default-mode, ego-functions and free-energy: A neurobiological account of Freudian ideas. <em>Brain</em>, <em>133</em>(4), 1265-1283. https://doi.org/10.1093/brain/awq010',
+            note: 'Met en correspondance les processus psychodynamiques primaires/secondaires et la hiérarchie corticale de minimisation de l’énergie libre.'
         },
         {
             key: 'Carver & Harmon-Jones (2009)',
@@ -463,6 +498,11 @@
             key: 'Craig (2002)',
             citationHtml: 'Craig, A. D. (2002). How do you feel? Interoception: The sense of the physiological condition of the body. <em>Nature Reviews Neuroscience</em>, <em>3</em>(8), 655-666. https://doi.org/10.1038/nrn894',
             note: 'Décrit les bases neuroanatomiques de l’intéroception comme sens de l’état physiologique global du corps.'
+        },
+        {
+            key: 'Cramer (2000)',
+            citationHtml: 'Cramer, P. (2000). Defense mechanisms in psychology today: Further processes for adaptation. <em>American Psychologist</em>, <em>55</em>(6), 637-646. https://doi.org/10.1037/0003-066X.55.6.637',
+            note: 'Réintègre les mécanismes de défense dans la psychologie empirique contemporaine comme processus implicites d’adaptation et de régulation affective.'
         },
         {
             key: 'Damasio (1994)',
@@ -525,9 +565,44 @@
             note: 'Fonde la distinction stoïcienne entre ce qui dépend de nous (jugements, attentes) et ce qui n’en dépend pas, matrice philosophique du contrôle secondaire.'
         },
         {
+            key: 'Esquirol (1838)',
+            citationHtml: 'Esquirol, J.-É. (1838). <em>Des maladies mentales considérées sous les rapports médical, hygiénique et médico-légal</em> (Vols. 1-2). J.-B. Baillière.',
+            note: 'Affine la nosographie descriptive des passions et des troubles de l’humeur en isolant notamment la lypémanie (mélancolie triste).'
+        },
+        {
+            key: 'Fonagy et al. (2002)',
+            citationHtml: 'Fonagy, P., Gergely, G., Jurist, E. L., &amp; Target, M. (2002). <em>Affect regulation, mentalization, and the development of the self</em>. Other Press.',
+            note: 'Démontre comment la mentalisation et le miroir affectif marqué permettent à l’enfant de passer de la détresse corporelle au sentiment représenté.'
+        },
+        {
             key: 'Fontaine et al. (2007)',
             citationHtml: 'Fontaine, J. R. J., Scherer, K. R., Roesch, E. B., &amp; Ellsworth, P. C. (2007). The world of emotions is not two-dimensional. <em>Psychological Science</em>, <em>18</em>(12), 1050-1057. https://doi.org/10.1111/j.1467-9280.2007.02024.x',
             note: 'Établit de manière interculturelle que l’espace affectif exige, au-delà de la valence et de l’activation, le contrôle/puissance et l’imprévisibilité.'
+        },
+        {
+            key: 'Frances (2013)',
+            citationHtml: 'Frances, A. (2013). <em>Saving normal: An insider’s revolt against out-of-control psychiatric diagnosis, DSM-5, Big Pharma, and the medicalization of ordinary life</em>. William Morrow.',
+            note: 'Analyse critique de l’inflation diagnostique contemporaine et de la frontière fragilisée entre variations normothymiques et troubles psychiatriques.'
+        },
+        {
+            key: 'Freud, A. (1936/1949)',
+            citationHtml: 'Freud, A. (1949). <em>Le moi et les mécanismes de défense</em> (A. Berman, trad.). Presses Universitaires de France. (Œuvre originale publiée en 1936).',
+            note: 'Systématise les mécanismes de défense (déni, projection, rationalisation, sublimation), précurseurs directs des modèles de régulation émotionnelle.'
+        },
+        {
+            key: 'Freud, S. (1895/1950)',
+            citationHtml: 'Freud, S. (1950). <em>Esquisse d’une psychologie scientifique</em> (A. Berman, trad.). Dans <em>La naissance de la psychanalyse</em> (pp. 307-396). Presses Universitaires de France. (Œuvre originale écrite en 1895).',
+            note: 'Formule une première approche neuro-économique du psychisme régi par le principe de constance, en résonance avec les modèles homéostatiques modernes.'
+        },
+        {
+            key: 'Freud, S. (1915/1968)',
+            citationHtml: 'Freud, S. (1968). <em>L’inconscient</em> (J. Laplanche &amp; J.-B. Pontalis, trad.). Dans <em>Métapsychologie</em> (pp. 65-123). Gallimard. (Œuvre originale publiée en 1915).',
+            note: 'Distingue la charge affective (quantum d’affect) de la représentation consciente qui lui est associée, éclairant la vie affective implicite.'
+        },
+        {
+            key: 'Freud, S. (1926/2011)',
+            citationHtml: 'Freud, S. (2011). <em>Inhibition, symptôme et angoisse</em> (J. Doron &amp; R. Doron, trad.). Presses Universitaires de France. (Œuvre originale publiée en 1926).',
+            note: 'Redéfinit l’angoisse comme signal interne anticipateur face au danger, préfigurant les théories de l’évaluation cognitive et de l’allostasie.'
         },
         {
             key: 'Frijda (1986)',
@@ -550,6 +625,16 @@
             note: 'Modèle processuel de la régulation émotionnelle articulant modification de la situation et réévaluation cognitive.'
         },
         {
+            key: 'Hacking (1995)',
+            citationHtml: 'Hacking, I. (1995). The looping effects of human kinds. Dans D. Sperber, D. Premack &amp; A. J. Premack (dir.), <em>Causal cognition: A multidisciplinary debate</em> (pp. 351-394). Clarendon Press.',
+            note: 'Décrit l’effet de boucle par lequel les catégories classificatoires transforment la manière dont les individus perçoivent et vivent leurs propres états.'
+        },
+        {
+            key: 'Haslam (2016)',
+            citationHtml: 'Haslam, N. (2016). Concept creep: Psychology’s expanding concepts of harm and pathology. <em>Psychological Inquiry</em>, <em>27</em>(1), 1-17. https://doi.org/10.1080/1047840X.2016.1082418',
+            note: 'Documente l’extension sémantique (concept creep) par laquelle le lexique clinique du trauma et de la pathologie absorbe les expériences ordinaires.'
+        },
+        {
             key: 'Hesp et al. (2021)',
             citationHtml: 'Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., &amp; Ramstead, M. J. D. (2021). Deeply felt affect: The emergence of valence in deep active inference. <em>Neural Computation</em>, <em>33</em>(2), 398-446.',
             note: ''
@@ -560,9 +645,19 @@
             note: 'Premier ancrage physiologique : attribue les dispositions affectives et le tempérament à l’équilibre interne du corps plutôt qu’aux dieux.'
         },
         {
+            key: 'Horwitz & Wakefield (2007)',
+            citationHtml: 'Horwitz, A. V., &amp; Wakefield, J. C. (2007). <em>The loss of sadness: How psychiatry transformed normal sorrow into depressive disorder</em>. Oxford University Press.',
+            note: 'Montre comment l’application décontextualisée des critères symptomatiques tend à confondre la tristesse normothymique et le trouble dépressif.'
+        },
+        {
             key: 'Hume (1739-1740)',
             citationHtml: 'Hume, D. (1739-1740). <em>A treatise of human nature</em> (Vols. 1-3, Livre II : <em>Of the Passions</em>). John Noon &amp; Thomas Longman.',
             note: 'Établit le rôle moteur irréductible des passions dans la motivation et la décision face à une raison abstraite seule.'
+        },
+        {
+            key: 'Insel et al. (2010)',
+            citationHtml: 'Insel, T., Cuthbert, B., Garvey, M., Heinssen, R., Pine, D. S., Quinn, K., Sanislow, C., &amp; Wang, P. (2010). Research Domain Criteria (RDoC): Toward a new classification framework for research on mental disorders. <em>American Journal of Psychiatry</em>, <em>167</em>(7), 748-751. https://doi.org/10.1176/appi.ajp.2010.09091379',
+            note: 'Propose un cadre dimensionnel et neurobiologique (systèmes de valence positive/négative et d’éveil) dépassant les catégories nosographiques étanches.'
         },
         {
             key: 'Izard (1971)',
@@ -590,9 +685,24 @@
             note: 'Confronte l’héritage des Passions de l’âme aux théories contemporaines de l’émotion contre le stéréotype d’un dualisme désincarné.'
         },
         {
+            key: 'Kotov et al. (2017)',
+            citationHtml: 'Kotov, R., Krueger, R. F., Watson, D., Achenbach, T. M., Althoff, R. R., Bagby, R. M., Brown, T. A., Carpenter, W. T., Caspi, A., Clark, L. A., Eaton, N. R., Forbes, M. K., Forbush, K. T., Goldberg, D., Hasin, D., Hyman, S. E., Ivanova, M. Y., Lynam, D. R., Markon, K., … Zimmerman, M. (2017). The Hierarchical Taxonomy of Psychopathology (HiTOP): A dimensional alternative to traditional nosologies. <em>Journal of Abnormal Psychology</em>, <em>126</em>(4), 454-477. https://doi.org/10.1037/abn0000258',
+            note: 'Élabore une taxonomie hiérarchique et dimensionnelle de la psychopathologie offrant une alternative continue aux classifications catégorielles.'
+        },
+        {
+            key: 'Kraepelin (1899)',
+            citationHtml: 'Kraepelin, E. (1899). <em>Psychiatrie: Ein Lehrbuch für Studirende und Aerzte</em> (6<sup>e</sup> éd., Vols. 1-2). Johann Ambrosius Barth.',
+            note: 'Pose l’architecture nosographique moderne des grands troubles de l’humeur fondée sur leur évolution longitudinale.'
+        },
+        {
             key: 'Lange (1885)',
             citationHtml: 'Lange, C. G. (1885). <em>Om Sindsbevaegelser: Et Psyko-Fysiologisk Studie</em>. Jacob Lunds.',
             note: ''
+        },
+        {
+            key: 'Laplanche & Pontalis (1967)',
+            citationHtml: 'Laplanche, J., &amp; Pontalis, J.-B. (1967). <em>Vocabulaire de la psychanalyse</em>. Presses Universitaires de France.',
+            note: 'Ouvrage de référence recensant l’appareil conceptuel psychodynamique dont de nombreux termes affectifs ont irrigué le langage courant.'
         },
         {
             key: 'Lazarus (1966)',
@@ -620,6 +730,11 @@
             note: 'Introduit le concept d’autopoïèse définissant le vivant comme système auto-producteur maintenant activement sa propre frontière.'
         },
         {
+            key: 'Moscovici (1961/1976)',
+            citationHtml: 'Moscovici, S. (1976). <em>La psychanalyse, son image et son public</em> (2<sup>e</sup> éd.). Presses Universitaires de France. (Œuvre originale publiée en 1961).',
+            note: 'Étude fondatrice des représentations sociales montrant comment le vocabulaire clinique et psychanalytique se diffuse dans le sens commun.'
+        },
+        {
             key: 'Nummenmaa et al. (2014)',
             citationHtml: 'Nummenmaa, L., Glerean, E., Hari, R., &amp; Hietanen, J. K. (2014). Bodily maps of emotions. <em>PNAS</em>, <em>111</em>(2), 646-651.',
             note: 'Cartographie empirique des sensations corporelles topographiques associées aux émotions de base et complexes.'
@@ -643,6 +758,11 @@
             key: 'Pessoa (2008)',
             citationHtml: 'Pessoa, L. (2008). On the relationship between emotion and cognition. <em>Nature Reviews Neuroscience</em>, <em>9</em>(2), 148-158. https://doi.org/10.1038/nrn2317',
             note: 'Démontre l’intrication fonctionnelle des réseaux cérébraux émotionnels et cognitifs, dépassant le clivage affect vs cognition.'
+        },
+        {
+            key: 'Pinel (1801)',
+            citationHtml: 'Pinel, P. (1801). <em>Traité médico-philosophique sur l’aliénation mentale, ou la manie</em>. Richard, Caille et Ravier.',
+            note: 'Inaugure l’observation clinique systématique et la classification médicale moderne des troubles de l’esprit et des passions.'
         },
         {
             key: 'Platon (IVe s. av. J.-C.)',
@@ -715,6 +835,16 @@
             note: ''
         },
         {
+            key: 'Solms (2021)',
+            citationHtml: 'Solms, M. (2021). <em>The hidden spring: A journey to the source of consciousness</em>. W. W. Norton &amp; Company.',
+            note: 'Défend la primauté affective et intéroceptive de la conscience élémentaire au croisement des neurosciences affectives et de l’inférence active.'
+        },
+        {
+            key: 'Solms & Friston (2018)',
+            citationHtml: 'Solms, M., &amp; Friston, K. (2018). How and why consciousness arises: Some considerations from physics and physiology. <em>Journal of Consciousness Studies</em>, <em>25</em>(5-6), 202-238.',
+            note: 'Formalise l’émergence de la conscience affective comme mesure ressentie des variations d’incertitude homéostatique.'
+        },
+        {
             key: 'Spinoza (1677)',
             citationHtml: 'Spinoza, B. (1677). <em>Éthique</em> (<em>Ethica, ordine geometrico demonstrata</em>), Partie III : De l’origine et de la nature des affects. Opera Posthuma.',
             note: 'Fonde le concept de conatus et l’identité d’expression entre modification du corps et idée de l’esprit.'
@@ -733,6 +863,11 @@
             key: 'Tomkins (1962)',
             citationHtml: 'Tomkins, S. S. (1962). <em>Affect imagery consciousness: Vol. 1. The positive affects</em>. Springer.',
             note: ''
+        },
+        {
+            key: 'Vaillant (2000)',
+            citationHtml: 'Vaillant, G. E. (2000). Adaptive mental mechanisms: Their role in a positive psychology. <em>American Psychologist</em>, <em>55</em>(1), 89-98. https://doi.org/10.1037/0003-066X.55.1.89',
+            note: 'Classe les mécanismes d’ajustement défensif sur un continuum longitudinal allant des stratégies rigides aux régulations matures et adaptatives.'
         },
         {
             key: 'Van de Cruys (2017)',

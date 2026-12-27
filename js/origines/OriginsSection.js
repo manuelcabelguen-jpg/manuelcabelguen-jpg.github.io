@@ -6,7 +6,7 @@
  * - Palier 3 (#origStoneMount) : De la pierre au sujet + frise généalogique + conatus
  * - Palier 7 (#origComparatorMount, #origCoffeeMount, #origPredictiveBridgeMount) :
  *   Comparateur des 2 flux, épreuve du café matinal, pont à 3 niveaux et passions bayésiennes
- * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (71 références, APA 7)
+ * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (98 références, APA 7)
  */
 (function (global) {
     'use strict';
