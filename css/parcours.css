@@ -2842,3 +2842,49 @@
     line-height: 1.6;
     color: #334155;
 }
+
+/* ==========================================================================
+   V3.18 : Portraits historiques & critères Ch. 5
+   ========================================================================== */
+
+.author-portrait-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.author-portrait-head > div {
+    min-width: 0;
+}
+
+.author-portrait-thumb {
+    width: 3.35rem;
+    height: 3.35rem;
+    border-radius: 9999px;
+    object-fit: cover;
+    object-position: center 20%;
+    flex-shrink: 0;
+    display: block;
+    background-color: #f5f3ee;
+    border: 1.5px solid #d4cfc6;
+    box-shadow: inset 0 0 0 2px #ffffff;
+    filter: saturate(0.82) contrast(1.03);
+}
+
+.p5-degree-card__criteria {
+    margin: 0.15rem 0 0;
+    padding: 0.55rem 0 0 1.15rem;
+    border-top: 1px dashed #e5e2dc;
+    list-style: disc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #475569;
+}
+
+.p5-degree-card__criteria li::marker {
+    color: #2b3a67;
+}

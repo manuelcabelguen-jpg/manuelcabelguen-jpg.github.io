@@ -17,7 +17,7 @@
      * @property {string} name
      * @property {string} meta
      * @property {string} role
-     * @property {string} initials
+     * @property {string} [initials]
      * @property {string} [portrait]
      * @property {string} [portraitAlt]
      * @property {OrigAccent} accent
@@ -66,7 +66,6 @@
             name: 'Denis Kambouchner',
             meta: 'Philosophie · Spécialiste de Descartes',
             role: 'Réévaluation de l’union substantielle et nuance critique sur « l’erreur de Descartes » (2010, 2018)',
-            initials: 'DK',
             accent: 'top-down'
         }
     };
@@ -1035,7 +1034,7 @@
         {
             key: 'Papez (1937)',
             citationHtml: 'Papez, J. W. (1937). A proposed mechanism of emotion. <em>Archives of Neurology and Psychiatry</em>, <em>38</em>(4), 725-743. https://doi.org/10.1001/archneurpsyc.1937.02260220069003',
-            note: 'Propose le premier grand circuit cérébral distribué dédié à l’émotion (réévalué comme crucial pour la mémoire épisodique).'
+            note: 'Propose le premier grand circuit cérébral distribué dédié à l’émotion (réévalué comme central pour la mémoire épisodique).'
         },
         {
             key: 'Parr, Pezzulo, & Friston (2022)',

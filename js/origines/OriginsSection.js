@@ -3,10 +3,10 @@
  * OriginsSection : Orchestrateur modulaire des composants pédagogiques
  * répartis sur le parcours éditorial de index.html :
  * - Palier 2 (#origDialogueFoundationsMount) : Spinoza & Descartes (vue en miroir, Kambouchner, Admiration)
- * - Palier 3 (#origStoneMount) : De la pierre au sujet + frise généalogique + conatus
+ * - Palier 3 (#origStoneMount) : De la pierre au sujet (4 étapes) + renvoi conatus
  * - Palier 7 (#origComparatorMount, #origCoffeeMount, #origPredictiveBridgeMount) :
- *   Comparateur des 2 flux, épreuve du café matinal, pont à 3 niveaux et passions bayésiennes
- * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (196 références, APA 7)
+ *   Comparateur des 2 flux, épreuve du café amer, passions bayésiennes et synthèse fusionnée
+ * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (197 références, APA 7)
  */
 (function (global) {
     'use strict';

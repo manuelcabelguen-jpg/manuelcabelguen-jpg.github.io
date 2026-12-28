@@ -1238,7 +1238,6 @@
         "Confirme l'ancrage viscéral et mesurable de l'affect (James, 1884 ; Damasio, 1994), mais sa limite est claire : la carte montre où le corps s'active, pas encore quelle politique d'action (agir dehors ou réviser son attente) l'organisme adopte.": "Confirms the measurable visceral anchor of affect (James, 1884; Damasio, 1994), yet its limit is clear: the map shows where the body activates, not yet which action policy (acting outward or revising expectations) the organism adopts.",
         "Démontre la base phylogénétique antérieure au langage, tout en montrant qu'une liste de circuits biologiques ne fournit pas encore de géométrie unifiée des états complexes.": "Demonstrates the phylogenetic foundation prior to language, while showing that a list of biological circuits does not yet yield a unified geometry of complex states.",
         "Base historique libre de droits des études transculturelles ultérieures (Ekman, 1972 ; FACS) ; sa limite est de figer des catégories discrètes sans décrire les transitions ni la profondeur conceptuelle.": "Public-domain historical foundation of later cross-cultural studies (Ekman, 1972; FACS); its limit is freezing discrete categories without capturing transitions or conceptual depth.",
-        "La roue saisit brillamment les opposés et l'intensité, mais place Surprise, Anticipation et Confiance sur le même anneau que la Peur ou la Colère, alors qu'une modélisation cohérente doit distinguer les mécanismes d'amorçage ou de préparation des réactions émotionnelles de base et des attitudes relationnelles plus abstraites.": "The wheel captures opposites and intensity well, yet places Surprise, Anticipation, and Trust on the same ring as Fear or Anger, whereas a coherent model must distinguish priming or preparatory mechanisms from basic emotional reactions and more abstract relational attitudes.",
         "L'espace Valence × Activation décrit bien les nuances continues, mais confond dans le quadrant haut-gauche la Peur et la Colère, ce qui montre qu'un espace limité à la valence et à l'activation ne suffit pas à distinguer des orientations d'action opposées.": "The Valence × Arousal space captures continuous nuances well, yet merges Fear and Anger in the upper-left quadrant, showing that a space restricted to valence and arousal cannot distinguish opposite action orientations.",
         "Ces deux approches éclairent la signification contextuelle et culturelle des ressentis, mais restent soit trop séquentielles pour les réflexes brusques, soit trop dépendantes du langage pour la continuité animale.": "Both approaches illuminate contextual and cultural meaning, yet remain either too sequential for rapid reflexes or too language-dependent for animal continuity.",
         "Démontre la richesse et la continuité des vécus humains organisés en cinq grandes familles, mais cette topographie de similarité ne fournit aucune axiomatique de transition ni de distinction explicite des niveaux d'abstraction temporelle et réflexive.": "Demonstrates the richness and continuity of human experience across five families, yet this similarity topography supplies no transition axioms or explicit distinction of temporal and reflexive abstraction levels.",
@@ -1416,7 +1415,6 @@
         "Réhabiliter la normothymie : du normal au pathologique (Canguilhem, RDoC, HiTOP)": "Rehabilitating Normothymia: From Normal to Pathological (Canguilhem, RDoC, HiTOP)",
         "Pourquoi une émotion pénible n’est pas un symptôme": "Why a Painful Emotion Is Not a Symptom",
         "Vécu normothymique": "Normothymic Experience",
-        "Poursuivre vers l’ouverture intégrative (Chapitre 8) →": "Continue to the integrative opening (Chapter 8) →",
         "Poursuivre vers l’ouverture intégrative (Chapitre 9) →": "Continue to the integrative opening (Chapter 9) →",
 
         // Enrichissement encyclopédique mondial (v3.16.0 — UI HTML)
@@ -1436,6 +1434,25 @@
         'Chapitre 8 sur 9 · Informatique affective & moteur prédictif': 'Chapter 8 of 9 · Affective Computing & Predictive Engine',
         'Chapitre 9 sur 9 · Frontières 2015–2026 & ouverture intégrative': 'Chapter 9 of 9 · 2015–2026 Frontiers & Integrative Horizon',
         'Chapitre 9 · Ouverture intégrative': 'Chapter 9 · Integrative opening',
+
+        // Finalisation éditoriale v3.18.0
+        '197 réf. APA 7': '197 ref. APA 7',
+        'Références bibliographiques du parcours (197 références, APA 7)': 'Bibliographic references (197 references, APA 7)',
+        'Tableau comparatif · Sources pré-modernes': 'Comparative table · Pre-modern sources',
+        'Quatre traditions non occidentales et médiévales face aux théories contemporaines': 'Four non-Western and medieval traditions compared with contemporary theories',
+        'Tableau comparatif · Neuroanatomie 1928–1954': 'Comparative table · Neuroanatomy 1928–1954',
+        'Protocoles fondateurs, structures et réévaluation critique contemporaine': 'Foundational protocols, structures, and contemporary critical reassessment',
+        'Tableau comparatif · Sciences humaines': 'Comparative table · Humanities and social sciences',
+        'Quatre courants face aux modèles strictement naturalistes': 'Four currents compared with strictly naturalistic models',
+        'De la pierre au sujet': 'From stone to subject',
+        'Quatre étapes : de l’inerte au sujet prédictif': 'Four stages: from inert matter to predictive agent',
+        'Deux ponts théoriques : Rothbaum et Rolls': 'Two theoretical bridges: Rothbaum and Rolls',
+        'Exemple concret · L’épreuve du café amer': 'Concrete example · The bitter coffee test',
+        'De l’attente à la résolution : suivre une boucle prédictive': 'From expectation to resolution: following a predictive loop',
+        'Boucle prédictive élémentaire : l’écart gustatif du café amer': 'Elementary predictive loop: the bitter coffee taste error',
+        'Synthèse · Du conatus à l’inférence active': 'Synthesis · From conatus to active inference',
+        'De l’intuition philosophique à l’inférence active': 'From philosophical intuition to active inference',
+        'CARTOGRAFFECT : explorer l’ensemble de l’œuvre': 'CARTOGRAFFECT: explore the full work',
 
     };
 
@@ -1798,7 +1815,7 @@
         '4 · RÈGLES DE SENTIMENT & LABEUR SOCIAL': '4 · FEELING RULES & SOCIAL LABOR',
         '3 · RATIONALITÉ PRATIQUE & ÉVALUATION': '3 · PRACTICAL RATIONALITY & APPRAISAL',
         '2 · TONALITÉS EXISTENTIELLES & VALEURS': '2 · EXISTENTIAL MOODS & VALUES',
-        '1 · CORPS POSTURAL & INTENTIONNALITÉ INCARNÉE — Bull (1951) · Sheets-Johnstone (1999) · Colombetti (2014)': '1 · POSTURAL BODY & EMBODIED INTENTIONALITY — Bull (1951) · Sheets-Johnstone (1999) · Colombetti (2014)',
+        '1 · CORPS POSTURAL & INTENTIONNALITÉ INCARNÉE : Bull (1951) · Sheets-Johnstone (1999) · Colombetti (2014)': '1 · POSTURAL BODY & EMBODIED INTENTIONALITY: Bull (1951) · Sheets-Johnstone (1999) · Colombetti (2014)',
         '1 · OCC (1988) · ARBRE LOGIQUE': '1 · OCC (1988) · LOGIC TREE',
         'Situation': 'Situation',
         'Événements': 'Events',
@@ -2013,6 +2030,16 @@
         "Estampe du Neijing Tu (Diagramme du paysage intérieur, Temple du Nuage Blanc, Pékin) représentant l'unité psychosomatique entre le corps physique, le souffle vital (qi) et l'esprit (shen)": "Rubbing of the Neijing Tu (Diagram of the Internal Landscape, White Cloud Temple, Beijing) depicting psychosomatic unity of body, vital breath (qi), and spirit (shen)",
         "Lecture de la tragédie de L'Orphelin de la Chine dans le salon de Madame Geoffrin par Anicet-Charles-Gabriel Lemonnier (1812) illustrant les codes de sociabilité, la civilité et une communauté émotionnelle des Lumières": "Reading of Voltaire's Orphan of China in the Salon of Madame Geoffrin by Anicet-Charles-Gabriel Lemonnier (1812), illustrating Enlightenment sociability and emotional communities",
         "Un bar aux Folies-Bergère d'Édouard Manet (1882) montrant le contraste entre le visage impassible de la serveuse au travail et son reflet animé face au client": "A Bar at the Folies-Bergère by Édouard Manet (1882), contrasting the barmaid's composed working expression with her animated reflection before a customer",
+        "Portrait gravé d'Hippocrate d'après Pierre Paul Rubens (1638, domaine public)": "Engraved portrait of Hippocrates after Peter Paul Rubens (1638, public domain)",
+        "Buste antique de Platon au musée Pio-Clementino (Vatican, domaine public)": "Ancient bust of Plato at the Pio-Clementino Museum (Vatican, public domain)",
+        "Buste d'Aristote d'après Lysippe, Palazzo Altemps (Rome, domaine public)": "Bust of Aristotle after Lysippus, Palazzo Altemps (Rome, public domain)",
+        "Portrait d'Emmanuel Kant par Johann Gottlieb Becker (1768, domaine public)": "Portrait of Immanuel Kant by Johann Gottlieb Becker (1768, public domain)",
+        "Portrait photographique de Charles Darwin par Julia Margaret Cameron (vers 1868, domaine public)": "Photographic portrait of Charles Darwin by Julia Margaret Cameron (c. 1868, public domain)",
+        "Portrait photographique de William James par Notman Studios (1903, Houghton Library, domaine public)": "Photographic portrait of William James by Notman Studios (1903, Houghton Library, public domain)",
+        "Portrait photographique de Wilhelm Wundt (1902, domaine public)": "Photographic portrait of Wilhelm Wundt (1902, public domain)",
+        "Portrait photographique de Sigmund Freud par Max Halberstadt (vers 1921, domaine public)": "Photographic portrait of Sigmund Freud by Max Halberstadt (c. 1921, public domain)",
+        "Portrait historique de Baruch Spinoza (vers 1665, domaine public)": "Historical portrait of Baruch Spinoza (c. 1665, public domain)",
+        "Portrait historique de René Descartes d’après Frans Hals (vers 1649, Musée du Louvre, domaine public)": "Historical portrait of René Descartes after Frans Hals (c. 1649, Louvre Museum, public domain)",
 
     };
 

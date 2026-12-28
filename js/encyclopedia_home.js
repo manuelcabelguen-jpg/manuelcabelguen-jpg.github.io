@@ -473,19 +473,19 @@
     const PAIR_MESSAGES = {
         fr: {
             default: 'Survolez une œuvre pour révéler sa symétrique autour de la veille centrale.',
-            'center-wake': 'Centre de la galerie : La Veille (Odilon Redon) — repos vigilant avant toute polarité.',
-            'pair-joy-sadness': 'Paire verticale : Joie ↔ Tristesse — issue accessible face à la perte irrémédiable.',
-            'pair-fear-courage': 'Paire horizontale : Courage ↔ Peur — ouverture au risque face au repli prudent.',
-            'pair-anger-calm': 'Diagonale : Colère ↔ Calme — tenir et agir contre ajuster et laisser être.',
-            'pair-desire-disgust': 'Diagonale : Désir ↔ Dégoût — élan vers ce qui appelle contre rejet de l’inacceptable.'
+            'center-wake': 'Centre de la galerie : La Veille (Odilon Redon), repos vigilant avant toute polarité.',
+            'pair-joy-sadness': 'Paire verticale : Joie ↔ Tristesse (issue accessible face à la perte irrémédiable).',
+            'pair-fear-courage': 'Paire horizontale : Courage ↔ Peur (ouverture au risque face au repli prudent).',
+            'pair-anger-calm': 'Diagonale : Colère ↔ Calme (tenir et agir contre ajuster et laisser être).',
+            'pair-desire-disgust': 'Diagonale : Désir ↔ Dégoût (élan vers ce qui appelle contre rejet de l’inacceptable).'
         },
         en: {
             default: 'Hover over any painting to reveal its symmetric counterpart around the central vigil.',
-            'center-wake': 'Gallery center: The Vigil (Odilon Redon) — watchful stillness prior to polarity.',
-            'pair-joy-sadness': 'Vertical pair: Joy ↔ Sadness — accessible reward versus irrevocable loss.',
-            'pair-fear-courage': 'Horizontal pair: Courage ↔ Fear — openness to risk versus cautious withdrawal.',
-            'pair-anger-calm': 'Diagonal pair: Anger ↔ Calm — holding and acting versus adjusting and letting be.',
-            'pair-desire-disgust': 'Diagonal pair: Desire ↔ Disgust — moving toward appeal versus rejecting the unacceptable.'
+            'center-wake': 'Gallery center: The Vigil (Odilon Redon), watchful stillness prior to polarity.',
+            'pair-joy-sadness': 'Vertical pair: Joy ↔ Sadness (accessible reward versus irrevocable loss).',
+            'pair-fear-courage': 'Horizontal pair: Courage ↔ Fear (openness to risk versus cautious withdrawal).',
+            'pair-anger-calm': 'Diagonal pair: Anger ↔ Calm (holding and acting versus adjusting and letting be).',
+            'pair-desire-disgust': 'Diagonal pair: Desire ↔ Disgust (moving toward appeal versus rejecting the unacceptable).'
         }
     };
 
@@ -553,30 +553,30 @@
     };
 
     const WORLD_TIMELINE = [
-        { date: 'Antiquité', lineage: 'non-occidental', title: 'Bharata Muni — Nāṭyaśāstra', desc: 'Codifie 49 bhāva et huit saveurs esthétiques (rasas) dans le théâtre indien.', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
+        { date: 'Antiquité', lineage: 'non-occidental', title: 'Bharata Muni : Nāṭyaśāstra', desc: 'Codifie 49 bhāva et huit saveurs esthétiques (rasas) dans le théâtre indien.', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
         { date: 'Antiquité', lineage: 'non-occidental', title: 'Huangdi Neijing (médecine chinoise)', desc: 'Relie les Sept Émotions (qi qing) au souffle vital (qi) et aux viscères.', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
-        { date: 'Xe–XIe s.', lineage: 'non-occidental', title: 'Abhinavagupta — Abhinavabhāratī', desc: 'Distingue l’émotion ordinaire du rasa contemplatif et ajoute śānta-rasa (la paix).', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
+        { date: 'Xe–XIe s.', lineage: 'non-occidental', title: 'Abhinavagupta : Abhinavabhāratī', desc: 'Distingue l’émotion ordinaire du rasa contemplatif et ajoute śānta-rasa (la paix).', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
         { date: 'IVe–XIIIe s.', lineage: 'non-occidental', title: 'Augustin, Avicenne & Thomas d’Aquin', desc: 'Articulent nafs tripartite et séparation passions corporelles / affections de l’âme.', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
-        { date: '1798', lineage: 'philosophie', title: 'Emmanuel Kant — Anthropologie', desc: 'Oppose l’affect bref et présent à la passion (Leidenschaft) durable et cachée.', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
-        { date: '1820', lineage: 'philosophie', bottleneck: true, title: 'Thomas Brown — Lectures (Édimbourg)', desc: 'Crée la catégorie séculière unique d’« émotion », unifiant passions et affections.', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
-        { date: '1913–1916', lineage: 'philosophie', title: 'Max Scheler — Éthique matérielle des valeurs', desc: 'Fait de la vie affective une saisie intentionnelle d’une hiérarchie de valeurs.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
-        { date: '1927', lineage: 'philosophie', title: 'Martin Heidegger — Être et Temps', desc: 'Befindlichkeit et Stimmung : les tonalités révèlent comment le monde importe.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
+        { date: '1798', lineage: 'philosophie', title: 'Emmanuel Kant : Anthropologie', desc: 'Oppose l’affect bref et présent à la passion (Leidenschaft) durable et cachée.', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
+        { date: '1820', lineage: 'philosophie', bottleneck: true, title: 'Thomas Brown : Lectures (Édimbourg)', desc: 'Crée la catégorie séculière unique d’« émotion », unifiant passions et affections.', href: '#ancres-epistemologiques', ch: 'Ch. 2' },
+        { date: '1913–1916', lineage: 'philosophie', title: 'Max Scheler : Éthique matérielle des valeurs', desc: 'Fait de la vie affective une saisie intentionnelle d’une hiérarchie de valeurs.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
+        { date: '1927', lineage: 'philosophie', title: 'Martin Heidegger : Être et Temps', desc: 'Befindlichkeit et Stimmung : les tonalités révèlent comment le monde importe.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
         { date: '1928–1939', lineage: 'neurosciences', title: 'Bard (1928), Papez (1937) & Klüver–Bucy (1939)', desc: 'Hypothalamus, boucle hippocampo-cingulaire et complexe amygdalien.', href: '#palier-3-affect', ch: 'Ch. 3' },
         { date: '1939–1941', lineage: 'sciences-humaines', title: 'Norbert Elias (1939) & Lucien Febvre (1941)', desc: 'Historicisent la vie affective : civilisation et histoire des sensibilités.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
-        { date: '1949–1952', lineage: 'neurosciences', title: 'Paul D. MacLean — Cerveau viscéral & limbique', desc: 'Synthétise Papez, Klüver–Bucy et amygdale ; modèle triunique influent en clinique.', href: '#palier-3-affect', ch: 'Ch. 3' },
+        { date: '1949–1952', lineage: 'neurosciences', title: 'Paul D. MacLean : Cerveau viscéral & limbique', desc: 'Synthétise Papez, Klüver–Bucy et amygdale ; modèle triunique influent en clinique.', href: '#palier-3-affect', ch: 'Ch. 3' },
         { date: '1954', lineage: 'neurosciences', title: 'James Olds & Peter Milner', desc: 'Découvrent le renforcement positif par stimulation électrique septale.', href: '#palier-3-affect', ch: 'Ch. 3' },
         { date: '1973', lineage: 'psychologie', title: 'Peter Sifneos & John Nemiah', desc: 'Forgent l’alexithymie et distinguent émotions et sentiments avant Damasio.', href: '#palier-5-sentiments', ch: 'Ch. 5' },
-        { date: '1979–1983', lineage: 'sciences-humaines', title: 'Arlie Russell Hochschild — The Managed Heart', desc: 'Analyse les règles de sentiment, le travail et le labeur émotionnels.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
+        { date: '1979–1983', lineage: 'sciences-humaines', title: 'Arlie Russell Hochschild : The Managed Heart', desc: 'Analyse les règles de sentiment, le travail et le labeur émotionnels.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
         { date: '1984–1986', lineage: 'psychologie', title: 'Roseman (1984), Smith & Ellsworth (1985), Weiner (1985)', desc: 'Précisent les dimensions d’évaluation cognitive et d’attribution causale.', href: '#palier-4-modeles', ch: 'Ch. 4' },
-        { date: '1987', lineage: 'philosophie', title: 'Ronald de Sousa — The Rationality of Emotion', desc: 'Scénarios paradigmatiques et patrons de saillance au cœur de la rationalité.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
+        { date: '1987', lineage: 'philosophie', title: 'Ronald de Sousa : The Rationality of Emotion', desc: 'Scénarios paradigmatiques et patrons de saillance au cœur de la rationalité.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
         { date: '1988–1997', lineage: 'computationnel', title: 'OCC (1988) & Rosalind Picard (1997)', desc: 'Taxonomie logique à trois branches et naissance de l’informatique affective.', href: '#partie-moteur-predictif', ch: 'Ch. 8' },
-        { date: '1994', lineage: 'psychologie', title: 'Allan N. Schore — Régulation dyadique', desc: 'Relie l’accordage précoce soignant–nourrisson à la maturation du stress.', href: '#palier-5-sentiments', ch: 'Ch. 5' },
+        { date: '1994', lineage: 'psychologie', title: 'Allan N. Schore : Régulation dyadique', desc: 'Relie l’accordage précoce soignant–nourrisson à la maturation du stress.', href: '#palier-5-sentiments', ch: 'Ch. 5' },
         { date: '1995–2011', lineage: 'sciences-humaines', title: 'Massumi, Sedgwick, Ahmed & Berlant', desc: 'Tournant affectif : intensités, économies affectives et optimisme cruel.', href: '#palier-5b-humanites', ch: 'Ch. 6' },
         { date: '1998–2007', lineage: 'psychologie', title: 'Fredrickson (1998) & Niedenthal (2007)', desc: 'Théorie Broaden-and-Build et simulation sensorimotrice incarnée.', href: '#palier-4-modeles', ch: 'Ch. 4' },
-        { date: '2004–2009', lineage: 'computationnel', title: 'Gratch & Marsella — Modèle EMA', desc: 'Architecture BDI dynamique couplant évaluation et stratégies de coping.', href: '#partie-moteur-predictif', ch: 'Ch. 8' },
-        { date: '2017', lineage: 'neurosciences', title: 'Joseph LeDoux & Richard Brown — HOTEC', desc: 'Séparent circuits défensifs de survie et conscience émotionnelle corticale.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
-        { date: '2018–2021', lineage: 'neurosciences', title: 'Antonio Damasio — Feeling and Knowing', desc: 'Sentiments homéostatiques hybrides corps–cerveau fondant conscience et culture.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
-        { date: '2024', lineage: 'computationnel', title: 'Schiller et al. — The Human Affectome', desc: 'Cadre téléologique unifiant préoccupations et caractéristiques affectives.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
+        { date: '2004–2009', lineage: 'computationnel', title: 'Gratch & Marsella : Modèle EMA', desc: 'Architecture BDI dynamique couplant évaluation et stratégies de coping.', href: '#partie-moteur-predictif', ch: 'Ch. 8' },
+        { date: '2017', lineage: 'neurosciences', title: 'Joseph LeDoux & Richard Brown : HOTEC', desc: 'Séparent circuits défensifs de survie et conscience émotionnelle corticale.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
+        { date: '2018–2021', lineage: 'neurosciences', title: 'Antonio Damasio : Feeling and Knowing', desc: 'Sentiments homéostatiques hybrides corps–cerveau fondant conscience et culture.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
+        { date: '2024', lineage: 'computationnel', title: 'Schiller et al. : The Human Affectome', desc: 'Cadre téléologique unifiant préoccupations et caractéristiques affectives.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
         { date: '2025–2026', lineage: 'computationnel', title: 'Rolls (2025), Brain Sciences (2026) & CARTOGRAFFECT', desc: 'Renforceurs orbitofrontaux, critique du terme-parapluie et synthèse formelle.', href: '#p9-architectures-2025', ch: 'Ch. 9' }
     ];
 
@@ -660,7 +660,7 @@
        ====================================================================== */
     const ARCH_ROWS = [
         {
-            name: 'HOTEC — LeDoux & Brown (2017)',
+            name: 'HOTEC (LeDoux & Brown, 2017)',
             badge: 'Ordre supérieur & soi',
             accent: '#2b3a67',
             unit: 'Représentations d’ordre supérieur (HOR) centrées sur le soi, qui assemblent des états phénoménaux comme la peur consciente.',
@@ -669,7 +669,7 @@
             principle: 'Dissociation survie / sentiment : sépare les réponses automatiques aux menaces de l’expérience subjective construite cognitivement.'
         },
         {
-            name: 'Théorie des renforceurs — E. T. Rolls (2025)',
+            name: 'Théorie des renforceurs (E. T. Rolls, 2025)',
             badge: 'Calcul des récompenses',
             accent: '#8c4a27',
             unit: 'États déclenchés par des renforceurs instrumentaux : présentation, terminaison ou omission de récompenses et de punitions (primaires ou secondaires).',
@@ -678,7 +678,7 @@
             principle: 'Continuum émotion–motivation–raisonnement : définit et classe opérationnellement les émotions selon les contingences de renforcement.'
         },
         {
-            name: 'Sentiments homéostatiques — A. Damasio (2018–2021)',
+            name: 'Sentiments homéostatiques (A. Damasio, 2018–2021)',
             badge: 'Hybride corps–cerveau',
             accent: '#1f6f54',
             unit: 'Sentiments homéostatiques hybrides, mêlés aux états internes du corps (faim, douleur, fatigue) sans séparation entre ressenti et état ressenti.',
@@ -687,7 +687,7 @@
             principle: 'Homéostasie, épanouissement et culture : assure la continuité de la vie, la plénitude et sert de moteur à la création des cultures humaines.'
         },
         {
-            name: 'The Human Affectome — D. Schiller et al. (2024)',
+            name: 'The Human Affectome (D. Schiller et al., 2024)',
             badge: 'Synthèse téléologique',
             accent: '#0e7490',
             unit: 'Deux niveaux d’algorithmes : les préoccupations affectives (pertinence d’objets) et les caractéristiques affectives (valence, éveil).',

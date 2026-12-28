@@ -31,6 +31,16 @@ Ce fichier documente l’origine, la licence et la fonction épistémologique de
 | `p2-neijing-tu.webp` | Chapitre 2 | Estampe anonyme (Temple du Nuage Blanc, Pékin) | Dynastie Qing (stèle de 1886) | *Neijing Tu* (*Diagramme du paysage intérieur*), intégration *xing–qi–shen* | 359×770 | [Source](https://commons.wikimedia.org/wiki/File:NeijingTu1.jpg) | Public domain |
 | `p6-lemonnier-salon-geoffrin-1812.webp` | Chapitre 6 | Anicet-Charles-Gabriel Lemonnier | 1812 | *Lecture de la tragédie de L’Orphelin de la Chine dans le salon de Madame Geoffrin*, Château de Malmaison | 960×620 | [Source](https://commons.wikimedia.org/wiki/File:Anicet-Charles-Gabriel_Lemonnier_-_In_the_Salon_of_Madame_Geoffrin_in_1755_-_WGA12652.jpg) | Public domain |
 | `p6-manet-folies-bergere-1882.webp` | Chapitre 6 | Édouard Manet | 1882 | *Un bar aux Folies-Bergère*, Courtauld Gallery, Londres | 960×717 | [Source](https://commons.wikimedia.org/wiki/File:Edouard_Manet,_A_Bar_at_the_Folies-Berg%C3%A8re.jpg) | Public domain |
+| `portrait-hippocrate.webp` | Chapitre 2 | D’après Pierre Paul Rubens | 1638 | Portrait gravé d’Hippocrate | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-platon.webp` | Chapitre 2 | Anonyme (d’après Silanion) | Antiquité | Buste antique de Platon, Musée Pio-Clementino, Vatican | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-aristote.webp` | Chapitre 2 | D’après Lysippe | Antiquité | Buste d’Aristote, Palazzo Altemps, Rome | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-descartes.webp` | Chapitre 2 | D’après Frans Hals | v. 1649 | Portrait historique de René Descartes, Musée du Louvre | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-spinoza.webp` | Chapitre 2 | Anonyme | v. 1665 | Portrait historique de Baruch Spinoza | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-kant.webp` | Chapitre 2 | Johann Gottlieb Becker | 1768 | Portrait d’Emmanuel Kant | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-darwin.webp` | Chapitre 3 | Julia Margaret Cameron | v. 1868 | Portrait photographique de Charles Darwin | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-james.webp` | Chapitre 3 | Notman Studios | 1903 | Portrait photographique de William James, Houghton Library | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-wundt.webp` | Chapitre 4 | Anonyme | 1902 | Portrait photographique de Wilhelm Wundt | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
+| `portrait-freud.webp` | Chapitre 4 | Max Halberstadt | v. 1921 | Portrait photographique de Sigmund Freud | 240×240 | [Wikimedia Commons](https://commons.wikimedia.org/) | Public domain |
 
 ### Attribution complète Nummenmaa Lab (Université de Turku)
 - Nummenmaa, L., Glerean, E., Hari, R., & Hietanen, J. K. (2014). *Bodily maps of emotions*. *PNAS*, 111(2), 646-651.
@@ -55,7 +65,7 @@ Toutes les anciennes illustrations synthétiques et portraits synthétiques affi
 | `assets/diagrams/planche-couronne-rolls.svg` | Accueil (`#syntheses-visuelles`), Matrice, Synthèses (Planche II & vignette 05) | Bijection exacte `2 × 2` entre `Z = 2` et Rolls (2014) |
 | `assets/diagrams/planche-dynamique-verticale.svg` | Noyau, Synthèses (Planche 06 & Planche III) | Dynamique `ΔZ ∈ {−1, 0, +1}`, court-circuit `2 → 0` et asymétrie `χ > 0` |
 | `assets/diagrams/planche-statut-epistemique.svg` | Synthèses (Planche 08 & Planche IV) | Triptyque de partition épistémique `V1 / V2 / V3` |
-| Monogrammes typographiques (`BS`, `RD`, `DK`, `AD`, `KF`) | Paliers 2, 3 & 7 (`css/origines.css`, `css/parcours.css`) | Sceaux éditoriaux sobres à initiales (aucun portrait synthétique affiché) |
+| Monogramme typographique (`AD`) | Chapitre 3 (`css/parcours.css`) | Sceau éditorial sobre pour Antonio Damasio (auteurs classiques illustrés par des portraits domaine public ; badge `DK` retiré ; aucune photo pour les auteurs contemporains) |
 
 ## 3. Schémas scientifiques & figures mathématiques vectorielles (SVG inline, `data-i18n-svg="true"`)
 

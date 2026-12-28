@@ -499,6 +499,20 @@ body {
     color: var(--orig-ink);
 }
 
+.orig-medallion__photo {
+    padding: 0;
+    background: #f5f3ee;
+}
+
+.orig-medallion__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: saturate(0.84) contrast(1.03);
+}
+
 .orig-accent--bottom-up .orig-medallion__frame,
 .orig-accent--bottom-up .orig-medallion__monogram {
     background: var(--orig-terra-bg);
@@ -1734,6 +1748,29 @@ body {
     .orig-nuance-box {
         grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
     }
+
+    .orig-nuance-box.orig-nuance-box--no-portrait {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.orig-nuance-box--no-portrait {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.orig-nuance-box--flush {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.orig-comparator-shell--flush {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
 .orig-nuance-box__portrait {
@@ -2019,6 +2056,51 @@ body {
     color: var(--orig-body);
 }
 
+.orig-synthesis-bridge {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    margin: 1rem 0 1.05rem;
+}
+
+@media (min-width: 900px) {
+    .orig-synthesis-bridge {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.orig-synthesis-banner .orig-bridge-step {
+    background: #ffffff;
+}
+
+.orig-bridge-step__author--text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+}
+
+.orig-bridge-step__author--text strong {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--orig-ink);
+}
+
+.orig-bridge-step__author--text span {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    color: var(--orig-muted);
+}
+
+.orig-synthesis-banner__summary {
+    margin: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--orig-emerald-border);
+    font-size: 0.92rem;
+    line-height: 1.66;
+    color: var(--orig-body);
+}
+
 /* ---- Accordéon Bibliographie unifiée (APA 7) ---- */
 .orig-accordion {
     background: var(--orig-surface);
@@ -2148,6 +2230,52 @@ body {
     .orig-stone-grid-static {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+@media (min-width: 1200px) {
+    .orig-stone-grid-static.orig-stone-grid-static--4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.orig-stone-card--neutral {
+    border-top: 2.5px solid #94a3b8;
+}
+
+.orig-stone-card--bottom-up {
+    border-top: 2.5px solid var(--orig-terra);
+}
+
+.orig-stone-card--top-down {
+    border-top: 2.5px solid var(--orig-indigo);
+}
+
+.orig-stone-card__svg {
+    background: #ffffff;
+    border: 1px solid var(--orig-border);
+    border-radius: 0.55rem;
+    padding: 0.45rem;
+    margin-bottom: 0.15rem;
+}
+
+.orig-stone-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 92px;
+    margin: 0 auto;
+}
+
+.orig-stone-ref-note {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    background: #faf9f6;
+    border: 1px solid var(--orig-border);
+    border-left: 3px solid var(--orig-terra);
+    border-radius: 0.6rem;
+    font-size: 0.86rem;
+    line-height: 1.58;
+    color: var(--orig-body);
 }
 
 .orig-stone-card {
