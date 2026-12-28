@@ -18,6 +18,8 @@
      * @property {string} meta
      * @property {string} role
      * @property {string} initials
+     * @property {string} [portrait]
+     * @property {string} [portraitAlt]
      * @property {OrigAccent} accent
      */
 
@@ -29,6 +31,8 @@
             meta: '1632-1677 · Philosophie moderne',
             role: 'Unité substance corps-esprit, conatus et naturalisation des affects (Éthique, 1677)',
             initials: 'BS',
+            portrait: 'assets/epistemology/portrait-spinoza.webp',
+            portraitAlt: 'Portrait historique de Baruch Spinoza (vers 1665, domaine public)',
             accent: 'bottom-up'
         },
         descartes: {
@@ -37,6 +41,8 @@
             meta: '1596-1650 · Philosophie & physiologie',
             role: 'Union substantielle, mécanique attentionnelle et admiration primitive (Les Passions de l’âme, 1649)',
             initials: 'RD',
+            portrait: 'assets/epistemology/portrait-descartes.webp',
+            portraitAlt: 'Portrait historique de René Descartes d’après Frans Hals (vers 1649, Musée du Louvre, domaine public)',
             accent: 'top-down'
         },
         friston: {
@@ -79,12 +85,12 @@
     const STONE_STAGES = [
         {
             index: 0,
-            badge: 'Étape 1 · Inertie physique',
-            title: 'La pierre inerte',
-            subtitle: 'Chute libre, choc mécanique, transfert d’énergie : aucune expérience intérieure',
-            summary: 'Une pierre qui tombe obéit intégralement aux lois de la gravitation et de la mécanique. Lorsqu’elle heurte le sol, de l’énergie cinétique est dissipée sous forme de chaleur et de vibration, mais personne n’est « là » pour éprouver ce choc.',
-            mechanism: 'Subit les forces extérieures sans référence à soi ni frontière active.',
-            relationToExistence: 'Nulle : sa fragmentation ou sa conservation ne lui importent en rien.',
+            badge: '01 · Inerte',
+            title: 'Pierre en chute libre',
+            subtitle: 'Mouvement subi et interaction mécanique sans intériorité',
+            summary: 'Une pierre qui tombe obéit aux lois de la gravitation et de la mécanique. Lorsqu’elle heurte le sol, de l’énergie cinétique se dissipe en chaleur et en vibration, sans expérience intérieure ni référence à soi.',
+            mechanism: 'Subit les forces extérieures sans frontière active ni régulation interne.',
+            relationToExistence: 'Nulle : sa conservation ou sa fragmentation ne constituent aucun enjeu.',
             accent: /** @type {OrigAccent} */ ('neutral'),
             metrics: {
                 autonomie: 5,
@@ -99,12 +105,12 @@
         },
         {
             index: 1,
-            badge: 'Étape 2 · Réactivité câblée',
-            title: 'La pierre équipée de capteurs',
-            subtitle: 'Réaction automatisée externe, mais aucun souci de sa propre existence',
-            summary: 'Ajoutons à cette pierre un accéléromètre, une cellule photoélectrique et un petit actionneur : elle peut désormais freiner ou bipper à l’approche d’un obstacle. Pourtant, ce déclenchement reste purement mécanique : le dispositif ignore s’il continue ou non d’exister.',
-            mechanism: 'Couplage entrée-sortie programmé de l’extérieur (stimulus → réponse mécanique).',
-            relationToExistence: 'Indifférente : si sa batterie s’épuise, aucun enjeu biologique ne s’alarme.',
+            badge: '02 · Mécanique',
+            title: 'Objet doté d’un capteur',
+            subtitle: 'Réaction programmée de l’extérieur, sans souci de soi',
+            summary: 'Un dispositif muni d’un capteur et d’un actionneur peut freiner ou émettre un signal à l’approche d’un obstacle. Ce couplage reste purement mécanique : le système ignore sa propre continuité.',
+            mechanism: 'Boucle entrée-sortie câblée de l’extérieur (stimulus vers réponse programmée).',
+            relationToExistence: 'Indifférente : si la batterie s’épuise, aucun enjeu biologique ne se déclenche.',
             accent: /** @type {OrigAccent} */ ('neutral'),
             metrics: {
                 autonomie: 28,
@@ -119,12 +125,12 @@
         },
         {
             index: 2,
-            badge: 'Étape 3 · Seuil biologique',
-            title: 'L’organisme vivant',
-            subtitle: 'Automouvement orienté vers la préservation de son intégrité',
-            summary: 'Avec le vivant apparaît une frontière active qui distingue le dedans du dehors. L’organisme se meut de lui-même, compense activement les perturbations et maintient ses paramètres vitaux dans des bornes viables : l’erreur n’est plus neutre, elle menace la survie.',
-            mechanism: 'Auto-organisation métabolique et régulation active face aux écarts du milieu.',
-            relationToExistence: 'Orientée : persévérer dans son organisation devient la norme même de chaque réaction.',
+            badge: '03 · Vivant',
+            title: 'Organisme vivant',
+            subtitle: 'Membrane active, vie et autonomie orientées vers l’homéostasie',
+            summary: 'Avec le vivant apparaît une membrane et un métabolisme qui distinguent le dedans du dehors. L’organisme initie son propre mouvement et compense les perturbations : l’erreur cesse d’être neutre et l’affect apparaît.',
+            mechanism: 'Auto-organisation métabolique et régulation homéostatique active face aux écarts du milieu.',
+            relationToExistence: 'Orientée : maintenir son organisation devient la norme de chaque réaction.',
             accent: /** @type {OrigAccent} */ ('bottom-up'),
             metrics: {
                 autonomie: 74,
@@ -139,12 +145,12 @@
         },
         {
             index: 3,
-            badge: 'Étape 4 · Sujet prédictif',
-            title: 'Le sujet conscient',
-            subtitle: 'Émergence de l’esprit, de la conscience d’être à la conscience de soi',
-            summary: 'Lorsque la régulation du mouvement devient suffisamment profonde et anticipatrice, l’organisme ne se contente plus de corriger le présent : il simule l’avenir, éprouve intérieurement la valeur des écarts sous forme d’affects et se sait sujet de son expérience.',
-            mechanism: 'Boucle prédictive hiérarchique intégrant signaux corporels ascendants et modèles anticipateurs descendants.',
-            relationToExistence: 'Réflexive : de la conscience d’être (pour se mouvoir) à la conscience de soi (pour ressentir).',
+            badge: '04 · Sujet prédictif',
+            title: 'Sujet prédictif',
+            subtitle: 'Allostasie anticipatrice, modélisation interne et conscience de soi',
+            summary: 'Lorsque la régulation devient anticipatrice, l’organisme modélise le monde et son propre corps (esprit). Il éprouve la valeur des écarts sous forme d’émotions et accède à une conscience réflexive de soi.',
+            mechanism: 'Boucle prédictive reliant signaux corporels ascendants, action sur le milieu et révision des attentes.',
+            relationToExistence: 'Réflexive : l’équilibre du vivant devient expérience subjective, émotion et récit de soi.',
             accent: /** @type {OrigAccent} */ ('top-down'),
             metrics: {
                 autonomie: 96,
@@ -238,7 +244,7 @@
     const COFFEE_STEPS = [
         {
             index: 0,
-            stepLabel: 'Étape 1 / 4',
+            stepLabel: 'Étape 1 / 3',
             title: 'Anticipation descendante',
             flowTag: 'Flux descendant (top-down)',
             flowAccent: /** @type {OrigAccent} */ ('top-down'),
@@ -251,12 +257,12 @@
         },
         {
             index: 1,
-            stepLabel: 'Étape 2 / 4',
+            stepLabel: 'Étape 2 / 3',
             title: 'Surprise sensorielle ascendante',
             flowTag: 'Flux ascendant (bottom-up)',
             flowAccent: /** @type {OrigAccent} */ ('bottom-up'),
             headline: 'Dès le contact avec la langue : une amertume sèche et inattendue.',
-            narrative: 'Quelqu’un a oublié le sucre, ou remplacé votre mélange habituel par un espresso très corsé. Un signal gustatif et viscéral puissant remonte à contre-courant de l’attente initiale.',
+            narrative: 'Quelqu’un a oublié le sucre, ou remplacé votre mélange habituel par un espresso très corsé. Un signal gustatif et viscéral net remonte à contre-courant de l’attente initiale.',
             tension: 84,
             budgetSpent: 48,
             predictiveState: 'Rupture sensorielle · Alerte immédiate',
@@ -264,39 +270,26 @@
         },
         {
             index: 2,
-            stepLabel: 'Étape 3 / 4',
+            stepLabel: 'Étape 3 / 3',
             title: 'Invalidation du modèle',
             flowTag: 'Collision des deux flux',
             flowAccent: /** @type {OrigAccent} */ ('bottom-up'),
             headline: 'L’écart de prédiction déclenche une micro-émotion corporelle.',
-            narrative: 'Votre modèle anticipateur vient d’être pris en défaut : la prédiction « café sucré » ne colle plus aux données sensorielles. Le corps réagit (grimace légère, sursaut d’attention) car cet écart réclame une résolution immédiate.',
+            narrative: 'Votre modèle anticipateur est pris en défaut : la prédiction « café sucré » ne correspond plus aux données sensorielles. Une micro-émotion corporelle (grimace légère, regain d’attention) signale cet écart, qui appelle directement l’une des deux voies de résolution ci-dessous.',
             tension: 92,
             budgetSpent: 72,
-            predictiveState: 'Écart maximal · Tension à résorber',
+            predictiveState: 'Écart maximal · Résolution requise',
             svgMode: 'invalidation'
-        },
-        {
-            index: 3,
-            stepLabel: 'Étape 4 / 4',
-            title: 'Arbitrage attentionnel',
-            flowTag: 'Budget adaptatif fini',
-            flowAccent: /** @type {OrigAccent} */ ('balance'),
-            headline: 'Choisissez comment résorber l’écart avec vos ressources du moment.',
-            narrative: 'Face à un budget attentionnel et énergétique fini, le système prédictif dispose de deux voies pour faire coïncider de nouveau attente et réalité : agir sur la tasse, ou réviser ce qu’il attend d’elle.',
-            tension: 24,
-            budgetSpent: 100,
-            predictiveState: 'Résolution engagée · Retour à l’équilibre',
-            svgMode: 'arbitrage'
         }
     ];
 
     const COFFEE_STRATEGIES = {
         active: {
             id: 'active',
-            label: 'Agir sur le monde',
-            sublabel: 'Inférence active',
+            label: 'Inférence active',
+            sublabel: 'Contrôle primaire = Inférence active',
             actionExample: 'Ajouter un morceau de sucre ou reposer la tasse',
-            explanation: 'Vous modifiez l’environnement matériel pour rendre les futures entrées sensorielles conformes à votre modèle initial (« un café sucré »). L’action physique contraint le réel à rejoindre la prédiction.',
+            explanation: 'Vous modifiez l’environnement matériel pour rendre les futures entrées sensorielles conformes à votre modèle initial (« un café sucré »). L’action physique ajuste le réel à la prédiction.',
             effortCost: 68,
             modelShift: 18,
             residualTension: 14,
@@ -305,8 +298,8 @@
         },
         perceptive: {
             id: 'perceptive',
-            label: 'Réviser le modèle interne',
-            sublabel: 'Inférence perceptive',
+            label: 'Inférence perceptive',
+            sublabel: 'Contrôle secondaire = Inférence perceptive',
             actionExample: 'Mettre à jour vos attentes et apprivoiser l’amertume',
             explanation: 'Au lieu de transformer la tasse, vous assouplissez la confiance accordée à votre prédiction initiale et apprenez une nouvelle attente (« ce café-ci se déguste noir et amer »).',
             effortCost: 34,
@@ -355,8 +348,8 @@
             bayesianTag: 'Écart de prédiction neutre & modulateur de gain attentionnel',
             accent: /** @type {OrigAccent} */ ('top-down'),
             shortHint: 'Surprise pure sans valeur bonne ni mauvaise : ouverture maximale de l’attention.',
-            cartesianText: 'Première de toutes les passions, l’admiration saisit l’esprit devant ce qui lui paraît nouveau ou extraordinaire avant même qu’il ne sache si l’objet lui est convenable ou nuisible.',
-            predictiveReading: 'En termes prédictifs, c’est le moment où un écart de prédiction survient sans valence encore assignée : le système augmente brutalement la précision (le « gain ») accordée aux signaux sensoriels pour apprendre vite et suspend l’impulsion.'
+            cartesianText: '',
+            predictiveReading: 'En traitement prédictif, l’admiration correspond au moment où un écart de prédiction survient sans valence encore assignée : le système relève fortement la précision (le « gain ») accordée aux signaux sensoriels pour apprendre vite et suspend l’impulsion.'
         },
         {
             id: 'amour-haine',

@@ -30,6 +30,7 @@
         const options = opts || {};
         const size = options.size || 'md';
         const showRole = options.showRole !== false;
+        const hideBadge = Boolean(options.hideBadge);
         const note = options.customNote || author.role;
         const initials = author.initials || String(author.name || '')
             .split(/\s+/)
@@ -38,11 +39,26 @@
             .map((part) => part.charAt(0).toUpperCase())
             .join('');
 
+        let badgeHtml = '';
+        if (!hideBadge) {
+            if (author.portrait) {
+                badgeHtml = `
+                    <div class="orig-medallion__frame orig-medallion__photo">
+                        <img src="${escapeHtml(author.portrait)}" width="240" height="240" alt="${escapeHtml(author.portraitAlt || author.name)}" class="orig-medallion__img" loading="lazy" decoding="async">
+                    </div>
+                `;
+            } else {
+                badgeHtml = `
+                    <div class="orig-medallion__frame orig-medallion__monogram" aria-hidden="true">
+                        <span class="orig-medallion__initials">${escapeHtml(initials)}</span>
+                    </div>
+                `;
+            }
+        }
+
         return `
             <div class="orig-medallion orig-medallion--${escapeHtml(size)} orig-accent--${escapeHtml(author.accent)}">
-                <div class="orig-medallion__frame orig-medallion__monogram" aria-hidden="true">
-                    <span class="orig-medallion__initials">${escapeHtml(initials)}</span>
-                </div>
+                ${badgeHtml}
                 <div class="orig-medallion__body">
                     <div class="orig-medallion__name">${escapeHtml(author.name)}</div>
                     <div class="orig-medallion__meta">${escapeHtml(author.meta)}</div>
