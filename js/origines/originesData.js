@@ -384,7 +384,7 @@
     ];
 
     /**
-     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (196 références, format APA 7).
+     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (197 références, format APA 7).
      */
     const REFERENCES = [
         {
@@ -1101,6 +1101,11 @@
             key: 'Rolls (2018)',
             citationHtml: 'Rolls, E. T. (2018). <em>The brain, emotion, and depression</em>. Oxford University Press.',
             note: 'Précise le rôle du cortex orbitofrontal (OFC) humain dans l’apprentissage par inversion rapide et l’émotion subjective.'
+        },
+        {
+            key: 'Rolls (2023)',
+            citationHtml: 'Rolls, E. T. (2023). Emotion, motivation, decision-making, the orbitofrontal cortex, anterior cingulate cortex, and the amygdala. <em>Brain Structure and Function</em>, <em>228</em>(5), 1201-1257. https://doi.org/10.1007/s00429-023-02644-9',
+            note: 'Synthétise l’organisation cérébrale et la taxonomie des émotions déclenchées par les renforceurs selon leur intensité et leur contingence.'
         },
         {
             key: 'Rolls (2025)',
