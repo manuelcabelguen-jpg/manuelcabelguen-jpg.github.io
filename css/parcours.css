@@ -194,9 +194,12 @@
     color: #334155;
 }
 
-/* ---- Palier 1 : Question naïve & 4 scènes familières ---- */
+/* ---- Palier 1 : L'énigme d'ouverture & 4 scènes familières ---- */
+body.editorial-sober .p1-question-banner,
 .p1-question-banner {
-    background: #f5f3ee;
+    background-color: #f5f3ee;
+    color: #1e293b;
+    color-scheme: light;
     border: 1px solid #e5e2dc;
     border-left: 3px solid #8c4a27;
     border-radius: 0.85rem;
@@ -205,6 +208,27 @@
     grid-template-columns: 1fr;
     gap: 1.25rem;
     align-items: center;
+}
+
+body.editorial-sober .p1-question-banner .palier-kicker,
+.p1-question-banner .palier-kicker {
+    color: #723b1e;
+}
+
+body.editorial-sober .p1-question-banner .palier-card__title,
+body.editorial-sober .p1-question-banner h2,
+body.editorial-sober .p1-question-banner h3,
+.p1-question-banner .palier-card__title,
+.p1-question-banner h2,
+.p1-question-banner h3 {
+    color: #151b26;
+}
+
+body.editorial-sober .p1-question-banner .palier-card__text,
+body.editorial-sober .p1-question-banner p,
+.p1-question-banner .palier-card__text,
+.p1-question-banner p {
+    color: #1e293b;
 }
 
 @media (min-width: 900px) {
@@ -222,24 +246,39 @@
     gap: 0.6rem;
 }
 
+body.editorial-sober .p1-question-banner .p1-question-item,
 .p1-question-item {
     display: flex;
     align-items: flex-start;
     gap: 0.7rem;
     padding: 0.72rem 0.9rem;
     border-radius: 0.65rem;
-    background: #ffffff;
-    border: 1px solid #e5e2dc;
+    background-color: #ffffff;
+    border: 1px solid #d4cfc6;
     font-size: 0.88rem;
     line-height: 1.55;
-    color: #334155;
+    color: #1e293b;
 }
 
+body.editorial-sober .p1-question-banner .p1-question-item span,
+body.editorial-sober .p1-question-banner .p1-question-item em,
+.p1-question-item span,
+.p1-question-item em {
+    color: #1e293b;
+}
+
+body.editorial-sober .p1-question-banner .p1-question-item strong,
+.p1-question-item strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+body.editorial-sober .p1-question-banner .p1-question-item__num,
 .p1-question-item__num {
     font-family: 'Newsreader', Georgia, serif;
     font-size: 0.95rem;
     font-weight: 700;
-    color: #8c4a27;
+    color: #7c3f1e;
     flex-shrink: 0;
     min-width: 1.1rem;
 }
@@ -320,8 +359,11 @@
     font-weight: 600;
 }
 
+body.editorial-sober .p1-continuity-box,
 .p1-continuity-box {
-    background: #f5f3ee;
+    background-color: #f5f3ee;
+    color: #1e293b;
+    color-scheme: light;
     border: 1px solid #e5e2dc;
     border-left: 3px solid #2b3a67;
     border-radius: 0.85rem;
@@ -329,6 +371,21 @@
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
+}
+
+body.editorial-sober .p1-continuity-box .palier-kicker,
+.p1-continuity-box .palier-kicker {
+    color: #2b3a67;
+}
+
+body.editorial-sober .p1-continuity-box .palier-card__title,
+.p1-continuity-box .palier-card__title {
+    color: #151b26;
+}
+
+body.editorial-sober .p1-continuity-box .palier-card__text,
+.p1-continuity-box .palier-card__text {
+    color: #1e293b;
 }
 
 .p1-continuity-box p {

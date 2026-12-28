@@ -383,7 +383,7 @@
     ];
 
     /**
-     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (197 références, format APA 7).
+     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (198 références, format APA 7).
      */
     const REFERENCES = [
         {
@@ -750,6 +750,11 @@
             key: 'Goldie (2000)',
             citationHtml: 'Goldie, P. (2000). <em>The emotions: A philosophical exploration</em>. Clarendon Press.',
             note: 'Réhabilite la dimension vécue à travers la notion de sentiments intrinsèquement évaluatifs.'
+        },
+        {
+            key: 'Gould & Vrba (1982)',
+            citationHtml: 'Gould, S. J., &amp; Vrba, E. S. (1982). Exaptation: A missing term in the science of form. <em>Paleobiology</em>, <em>8</em>(1), 4-15. https://doi.org/10.1017/S0094837300004310',
+            note: 'Introduit le concept d’exaptation pour désigner la cooptation évolutive d’une fonction biologique existante vers un nouvel usage.'
         },
         {
             key: 'Gratch & Marsella (2004)',

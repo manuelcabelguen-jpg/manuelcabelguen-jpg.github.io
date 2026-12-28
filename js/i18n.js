@@ -1436,8 +1436,39 @@
         'Chapitre 9 · Ouverture intégrative': 'Chapter 9 · Integrative opening',
 
         // Finalisation éditoriale v3.18.0
-        '197 réf. APA 7': '197 ref. APA 7',
-        'Références bibliographiques du parcours (197 références, APA 7)': 'Bibliographic references (197 references, APA 7)',
+        '198 réf. APA 7': '198 ref. APA 7',
+        'Références bibliographiques du parcours (198 références, APA 7)': 'Bibliographic references (198 references, APA 7)',
+
+        // Mise à jour ouverture, exaptation & APA 7 (v3.18.1)
+        'Avant d’être des mots, nos émotions forment une boussole biologique qui permet au vivant de s’orienter, d’agir et de survivre. Comment cette mécanique silencieuse, partagée avec l’animal, a-t-elle été réemployée et amplifiée par le langage humain jusqu’à façonner nos sentiments les plus abstraits ? Une traversée progressive en neuf chapitres, du ressenti corporel et des traditions mondiales à l’avènement d’une approche intégrative.':
+            'Before they are words, our emotions form a biological compass that enables living organisms to orient themselves, act, and survive. How was this silent mechanism, shared with other animals, co-opted and amplified by human language to shape our most abstract feelings? A progressive journey in nine chapters, from bodily sensation and global traditions to the rise of an integrative approach.',
+        'L’énigme d’ouverture': 'The opening enigma',
+        'Du réflexe vital au récit de soi : trois questions fondamentales': 'From vital reflex to self-narrative: three fundamental questions',
+        'Nous reconnaissons d’instinct l’effroi d’un visage, l’élan d’une joie ou le relâchement de l’apaisement. Pourtant, dès que l’on cherche à comprendre ce que fait réellement une émotion, trois interrogations s’imposent :':
+            'We instinctively recognize the dread on a face, the surge of joy, or the release of calm. Yet as soon as we try to understand what an emotion actually does, three questions emerge:',
+        'Quelle est la fonction des émotions chez le vivant ?': 'What is the function of emotions in living organisms?',
+        'Bien avant le langage humain, un chien, un oiseau ou un nourrisson craint, explore ou s’attache (Panksepp, 1998). Loin d’être un bruit qui parasiterait la raison, l’émotion remplit une fonction biologique vitale : évaluer le milieu en temps réel pour orienter l’action et préserver l’équilibre de l’organisme.':
+            'Long before human language, a dog, a bird, or an infant fears, explores, or bonds (Panksepp, 1998). Far from being noise that disrupts reason, emotion fulfills a vital biological function: evaluating the environment in real time to guide action and preserve the organism’s balance.',
+        'Selon quelle logique silencieuse s’organisent-elles ?': 'By what silent logic are they organized?',
+        'Si nous décodons un sursaut, une colère ou un apaisement sans manuel, c’est que nos affects obéissent à une architecture cohérente. Pourquoi certains états s’opposent-ils frontalement tandis que d’autres se répondent ou se prolongent ?':
+            'If we decode a startle, anger, or calm without a manual, it is because our affects follow a coherent architecture. Why do certain states stand in direct opposition while others echo or extend one another?',
+        'Comment le langage a-t-il transformé cette boussole par exaptation ?': 'How has language transformed this compass through exaptation?',
+        'En biologie évolutive, l’': 'In evolutionary biology, ',
+        'désigne le réemploi d’une fonction existante vers un nouvel usage (Gould & Vrba, 1982). En se greffant sur nos circuits affectifs ancestraux, la fonction langagière les a détournés de l’urgence immédiate pour les projeter dans le temps, transformant de simples alarmes corporelles en sentiments durables, en valeurs morales et en récits d’existence (Adolphs & Anderson, 2018).':
+            'denotes the co-option of an existing function for a new use (Gould & Vrba, 1982). By grafting onto our ancestral affective circuits, the language faculty redirected them from immediate urgency and projected them across time, turning simple bodily alarms into enduring feelings, moral values, and life narratives (Adolphs & Anderson, 2018).',
+        'De la survie à la décision': 'From survival to decision',
+        'Comprendre cette boussole, c’est comprendre ce qui nous fait agir': 'Understanding this compass means understanding what moves us to act',
+        'De la réaction immédiate d’un organisme face au danger jusqu’aux choix les plus réfléchis d’une existence humaine, une même continuité opère. Sans boussole affective pour pondérer ce qui importe, aucun être vivant ne saurait hiérarchiser ses priorités ni décider dans un monde incertain (Damasio, 1994).':
+            'From an organism’s immediate reaction to danger to the most deliberate choices of a human life, a single continuity operates. Without an affective compass to weigh what matters, no living being could prioritize or make decisions in an uncertain world (Damasio, 1994).',
+        'Voilà pourquoi tant de penseurs s’y sont penchés bien avant les neurosciences modernes : l’enjeu est autant vital que philosophique. Saisir la logique de nos émotions ouvre la voie à la lucidité, à la sagesse pratique et à la liberté d’action.':
+            'That is why so many thinkers turned to them long before modern neuroscience: the stakes are as vital as they are philosophical. Grasping the logic of our emotions opens the way to clarity, practical wisdom, and freedom of action.',
+        'Répondant directement à la première question du Chapitre 1, Jaak Panksepp (1998) identifie dans les structures cérébrales profondes (sous-corticales) un socle de':
+            'Directly answering the first question of Chapter 1, Jaak Panksepp (1998) identifies in deep (subcortical) brain structures a foundation of',
+        'circuits affectifs primaires partagés chez tous les mammifères': 'primary affective circuits shared across all mammals',
+        '. Bien avant le néocortex et la parole, le vivant dispose d’une boussole biologique commune.':
+            '. Long before the neocortex and speech, living organisms share a common biological compass.',
+        'Introduit le concept d’exaptation pour désigner la cooptation évolutive d’une fonction biologique existante vers un nouvel usage.':
+            'Introduces the concept of exaptation to designate the evolutionary co-option of an existing biological function for a new use.',
         'Tableau comparatif · Sources pré-modernes': 'Comparative table · Pre-modern sources',
         'Quatre traditions non occidentales et médiévales face aux théories contemporaines': 'Four non-Western and medieval traditions compared with contemporary theories',
         'Tableau comparatif · Neuroanatomie 1928–1954': 'Comparative table · Neuroanatomy 1928–1954',

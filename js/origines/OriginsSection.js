@@ -6,7 +6,7 @@
  * - Palier 3 (#origStoneMount) : De la pierre au sujet (4 étapes) + renvoi conatus
  * - Palier 7 (#origComparatorMount, #origCoffeeMount, #origPredictiveBridgeMount) :
  *   Comparateur des 2 flux, épreuve du café amer, passions bayésiennes et synthèse fusionnée
- * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (197 références, APA 7)
+ * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (198 références, APA 7)
  */
 (function (global) {
     'use strict';
