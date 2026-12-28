@@ -1455,6 +1455,14 @@
     border: 1px solid #d4cfc6;
     color: #2b3a67;
     white-space: nowrap;
+    max-width: 100%;
+}
+
+@media (max-width: 520px) {
+    .p-genealogy-card__badge {
+        white-space: normal;
+        line-height: 1.35;
+    }
 }
 
 .p-genealogy-card--warm .p-genealogy-card__badge {
@@ -1567,6 +1575,15 @@
     font-style: italic;
     color: #8c4a27;
     font-weight: 500;
+}
+
+.p4-dim-table {
+    min-width: 740px;
+}
+
+.p4-dim-table tbody td:first-child {
+    color: #151b26;
+    white-space: nowrap;
 }
 
 .p8-normo-note {

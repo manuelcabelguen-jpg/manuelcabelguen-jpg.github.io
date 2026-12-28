@@ -391,7 +391,7 @@
     ];
 
     /**
-     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (98 références, format APA 7).
+     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (105 références, format APA 7).
      */
     const REFERENCES = [
         {
@@ -705,6 +705,11 @@
             note: 'Ouvrage de référence recensant l’appareil conceptuel psychodynamique dont de nombreux termes affectifs ont irrigué le langage courant.'
         },
         {
+            key: 'Larsen & Diener (1992)',
+            citationHtml: 'Larsen, R. J., &amp; Diener, E. (1992). Promises and problems with the circumplex model of emotion. Dans M. S. Clark (dir.), <em>Emotion: Review of personality and social psychology</em> (Vol. 13, pp. 25-59). Sage.',
+            note: 'Intègre les axes cardinaux et diagonaux dans une structure en huit octants tout en examinant de manière critique l’uniformité de la répartition affective sur le cercle.'
+        },
+        {
             key: 'Lazarus (1966)',
             citationHtml: 'Lazarus, R. S. (1966). <em>Psychological stress and the coping process</em>. McGraw-Hill.',
             note: ''
@@ -795,6 +800,11 @@
             note: ''
         },
         {
+            key: 'Russell, Weiss, & Mendelsohn (1989)',
+            citationHtml: 'Russell, J. A., Weiss, A., &amp; Mendelsohn, G. A. (1989). Affect Grid: A single-item scale of pleasure and arousal. <em>Journal of Personality and Social Psychology</em>, <em>57</em>(3), 493-502. https://doi.org/10.1037/0022-3514.57.3.493',
+            note: 'Propose l’Affect Grid, instrument psychométrique à item unique permettant une évaluation rapide et simultanée de la valence et du niveau d’activation.'
+        },
+        {
             key: 'Schachter & Singer (1962)',
             citationHtml: 'Schachter, S., &amp; Singer, J. (1962). Cognitive, social, and physiological determinants of emotional state. <em>Psychological Review</em>, <em>69</em>(5), 379-399.',
             note: ''
@@ -855,6 +865,16 @@
             note: 'Définit l’allostasie comme régulation physiologique prédictive anticipant les besoins vitaux avant la dérive homéostatique.'
         },
         {
+            key: 'Thayer (1986)',
+            citationHtml: 'Thayer, R. E. (1986). Activation-Deactivation Adjective Check List: Current overview and structural analysis. <em>Psychological Reports</em>, <em>58</em>(2), 607-614. https://doi.org/10.2466/pr0.1986.58.2.607',
+            note: 'Présente et valide la structure factorielle de l’AD ACL, échelle d’auto-évaluation des états transitoires d’éveil énergétique et d’éveil de tension.'
+        },
+        {
+            key: 'Thayer (1989)',
+            citationHtml: 'Thayer, R. E. (1989). <em>The biopsychology of mood and arousal</em>. Oxford University Press.',
+            note: 'Ancre la structure bidimensionnelle de l’humeur dans la physiologie, les rythmes circadiens et le métabolisme à travers les axes d’éveil énergétique (EA) et d’éveil de tension (TA).'
+        },
+        {
             key: 'Thompson (2007)',
             citationHtml: 'Thompson, E. (2007). <em>Mind in life: Biology, phenomenology, and the sciences of mind</em>. Belknap Press of Harvard University Press.',
             note: 'Développe la thèse de la continuité vie-esprit liant autopoïèse biologique, sensibilité incarnée et phénoménologie.'
@@ -875,9 +895,24 @@
             note: 'Formule la valence affective comme dynamique temporelle du taux de réduction des erreurs de prédiction.'
         },
         {
+            key: 'Watson, Clark, & Tellegen (1988)',
+            citationHtml: 'Watson, D., Clark, L. A., &amp; Tellegen, A. (1988). Development and validation of brief measures of positive and negative affect: The PANAS scales. <em>Journal of Personality and Social Psychology</em>, <em>54</em>(6), 1063-1070. https://doi.org/10.1037/0022-3514.54.6.1063',
+            note: 'Développe et valide les échelles brèves PANAS (Positive and Negative Affect Schedule) mesurant l’affect positif activé et l’affect négatif activé comme dimensions indépendantes.'
+        },
+        {
+            key: 'Watson & Tellegen (1985)',
+            citationHtml: 'Watson, D., &amp; Tellegen, A. (1985). Toward a consensual structure of mood. <em>Psychological Bulletin</em>, <em>98</em>(2), 219-235. https://doi.org/10.1037/0033-2909.98.2.219',
+            note: 'Établit le modèle consensuel à deux facteurs orthogonaux (Affect Positif et Affect Négatif), pivotés de 45° par rapport aux axes valence/activation.'
+        },
+        {
             key: 'Wundt (1897)',
             citationHtml: 'Wundt, W. (1897). <em>Outlines of psychology</em>. Wilhelm Engelmann.',
             note: ''
+        },
+        {
+            key: 'Yik, Russell, & Barrett (1999)',
+            citationHtml: 'Yik, M. S. M., Russell, J. A., &amp; Barrett, L. F. (1999). Structure of self-reported current affect: Integration and beyond. <em>Journal of Personality and Social Psychology</em>, <em>77</em>(3), 600-619. https://doi.org/10.1037/0022-3514.77.3.600',
+            note: 'Démontre empiriquement que les modèles de Russell, Watson et Tellegen, Thayer ainsi que Larsen et Diener s’unifient par rotation à 45° dans un même espace bidimensionnel d’affect de base.'
         },
         {
             key: 'Zajonc (1984)',

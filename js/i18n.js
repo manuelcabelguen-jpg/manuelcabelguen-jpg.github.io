@@ -1334,7 +1334,7 @@
         "Système d'inhibition comportementale (BIS)": "Behavioral Inhibition System (BIS)",
         "Dynamique de la valence prédictive": "Dynamics of Predictive Valence",
         "Appareil critique · Format APA 7": "Critical Apparatus · APA 7 Format",
-        "Références bibliographiques du parcours (98 références, APA 7)": "Unified Bibliography (98 References, APA 7)",
+        "Références bibliographiques du parcours (105 références, APA 7)": "Unified Bibliography (105 References, APA 7)",
         "Références bibliographiques": "Bibliographic References",
 
         // Enrichissement historique, clinique et nosographique (v3.14.2)
@@ -1366,6 +1366,21 @@
         "Glissement pathologisant courant": "Common pathologizing drift",
         "Critère de distinction fonctionnelle": "Functional distinction criterion",
         "Repère conceptuel et pédagogique (V2, non diagnostique) :": "Conceptual and educational benchmark (V2, non-diagnostic):",
+
+        // Généalogie des modèles dimensionnels / circumplexes (v3.14.3)
+        "Approche dimensionnelle · Synthèse comparative · V2": "Dimensional Approach · Comparative Synthesis · V2",
+        "Passerelle géométrique · V2": "Geometric Bridge · V2",
+        "PASSERELLE GÉOMÉTRIQUE · DES MODÈLES CIRCUMPLEXES À CARTOGRAFFECT (V2)": "GEOMETRIC BRIDGE · FROM CIRCUMPLEX MODELS TO CARTOGRAFFECT (V2)",
+        "D’un cercle à quatre lectures : la géométrie des modèles dimensionnels de l’affect": "From One Circle to Four Readings: The Geometry of Dimensional Models of Affect",
+        "Comment le débat entre axes cardinaux (0°/90°) et diagonaux (45°/135°) a structuré la psychométrie affective": "How the debate between cardinal (0°/90°) and diagonal (45°/135°) axes structured affective psychometrics",
+        "Comparaison synthétique des principaux modèles dimensionnels de l’affect": "Comparative Overview of the Main Dimensional Models of Affect",
+        "Auteurs (Année)": "Authors (Year)",
+        "Axes principaux (0° / 90°)": "Primary Axes (0° / 90°)",
+        "Axes diagonaux (45° / 135°)": "Diagonal Axes (45° / 135°)",
+        "Particularité théorique": "Theoretical Distinction",
+        "Instrument associé": "Associated Instrument",
+        "Pourquoi changer d’axes ? De la description du ressenti à la dynamique d’action": "Why Change Axes? From Feeling Description to Action Dynamics",
+        "Prolonger l’héritage des 8 octants en résolvant l’ambiguïté Valence × Activation": "Extending the 8-octant heritage by resolving the Valence × Arousal ambiguity",
 
     };
 
@@ -1768,6 +1783,7 @@
         "Généalogie de la régulation émotionnelle": "Genealogy of emotion regulation",
         "Du principe de constance à l'énergie libre": "From the constancy principle to free energy",
         "Tableau repère entre normothymie et langage diagnostique": "Reference table contrasting normothymia and diagnostic language",
+        "Comparaison synthétique des principaux modèles dimensionnels de l'affect": "Comparative overview of the main dimensional models of affect",
         "Sommaire des 8 paliers progressifs": '8-step progressive roadmap',
         'Repères éditoriaux et propriété intellectuelle': 'Editorial markers and intellectual property',
         'Raccourcis directs pour les chercheurs': 'Direct shortcuts for researchers'
