@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" width="360" height="180" role="img" aria-hidden="true">
+  <rect width="360" height="180" fill="#faf9f6"/>
+  <!-- Soft wash backdrop -->
+  <circle cx="112" cy="88" r="68" fill="#faf3ec" opacity="0.95"/>
+  <rect x="0" y="152" width="360" height="28" fill="#f2efe9"/>
+  <line x1="0" y1="152" x2="360" y2="152" stroke="#d9d4cb" stroke-width="1.2"/>
+
+  <!-- Door frame & ajar slamming door on the left -->
+  <rect x="46" y="26" width="54" height="126" fill="#ebe6de" stroke="#475569" stroke-width="1.4"/>
+  <polygon points="46,26 88,36 88,148 46,152" fill="#ffffff" stroke="#151b26" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="55" y="44" width="24" height="36" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="55" y="92" width="24" height="42" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>
+  <circle cx="79" cy="96" r="2.8" fill="#8c4a27"/>
+
+  <!-- Three crisp terracotta soundwave arcs from the slamming door -->
+  <g fill="none" stroke="#8c4a27" stroke-linecap="round">
+    <path d="M104 62 A30 30 0 0 1 104 114" stroke-width="2"/>
+    <path d="M119 48 A48 48 0 0 1 119 128" stroke-width="1.7" opacity="0.82"/>
+    <path d="M135 36 A66 66 0 0 1 135 140" stroke-width="1.3" opacity="0.52"/>
+  </g>
+  <!-- Small impact burst ticks -->
+  <g stroke="#8c4a27" stroke-width="1.6" stroke-linecap="round">
+    <line x1="94" y1="30" x2="102" y2="22"/>
+    <line x1="97" y1="38" x2="108" y2="34"/>
+  </g>
+
+  <!-- Startled silhouette in profile, shoulders snapping upright -->
+  <!-- Subtle shadow on floor -->
+  <ellipse cx="242" cy="152" rx="34" ry="5" fill="#e2ddd4"/>
+  <!-- Torso & raised tense shoulders -->
+  <path d="M214 152 L218 110 C219 96 226 88 238 86 C249 85 262 93 265 108 L269 152" fill="#ffffff" stroke="#151b26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle jacket lapel / collar line -->
+  <path d="M229 88 C236 96 244 96 250 88" fill="none" stroke="#475569" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Raised bent forearm (protective reflex) -->
+  <path d="M224 108 L206 119 L197 104" fill="none" stroke="#151b26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Neck & head turning sharply left toward the sound -->
+  <path d="M234 86 L234 76 M246 86 L246 76" stroke="#151b26" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M240 42 C254 42 260 53 257 67 C254 76 244 79 235 76 C228 73 226 68 227 63 C224 61 224 58 228 55 C228 47 232 42 240 42 Z" fill="#faf9f6" stroke="#151b26" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Hair sweep -->
+  <path d="M231 50 C236 39 253 39 259 51 C261 57 259 64 256 68 C252 60 250 53 243 52 C238 51 234 52 231 50 Z" fill="#151b26"/>
+  <!-- Wide alert eye -->
+  <circle cx="233" cy="57" r="1.8" fill="#151b26"/>
+
+  <!-- Fine upward jolt lines above shoulders/head -->
+  <g stroke="#8c4a27" stroke-width="1.6" stroke-linecap="round">
+    <line x1="224" y1="36" x2="219" y2="26"/>
+    <line x1="240" y1="32" x2="240" y2="20"/>
+    <line x1="256" y1="36" x2="261" y2="27"/>
+    <line x1="274" y1="90" x2="285" y2="85"/>
+    <line x1="278" y1="100" x2="289" y2="99"/>
+  </g>
+</svg>

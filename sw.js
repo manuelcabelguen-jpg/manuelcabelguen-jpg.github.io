@@ -1,13 +1,13 @@
 /**
  * CARTOGRAFFECT : Service Worker (PWA & Offline Scientific Archive)
  * version_modele    : 3.0.0 (noyau théorique & compendium formel Lean 4 — data/site-payload.json)
- * version_interface : 3.14.1-sober (release d'interface web & cache PWA, indépendante de version_modele)
+ * version_interface : 3.16.0-sober (release d'interface web & cache PWA, indépendante de version_modele)
  * License: AGPL-3.0-or-later
  */
 
 const SW_VERSION = Object.freeze({
   version_modele: '3.0.0',
-  version_interface: '3.14.1-sober'
+  version_interface: '3.16.0-sober'
 });
 
 const CACHE_NAME = `cartograffect-v${SW_VERSION.version_interface}`;
@@ -35,6 +35,11 @@ const PRECACHE_ASSETS = [
   './js/origines/CoffeeLoopSimulator.js',
   './js/origines/CartesianBayesianCards.js',
   './js/origines/OriginsSection.js',
+  './js/encyclopedia_home.js',
+  './assets/diagrams/scene-01-sursaut.svg',
+  './assets/diagrams/scene-02-elan.svg',
+  './assets/diagrams/scene-03-apaisement.svg',
+  './assets/diagrams/scene-04-cafe-amer.svg',
   './js/syntheses.js',
   './js/compendium_payload.js',
   './js/i18n.js',

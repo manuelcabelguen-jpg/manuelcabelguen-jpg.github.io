@@ -27,7 +27,7 @@
                 <div class="orig-stone-grid-static">
                     ${STONE_STAGES.map((st, idx) => `
                         <article class="orig-stone-card">
-                            <span class="orig-stone-card__num">0${idx + 1} · ${escapeHtml(st.badge.replace(/^Palier \d+ · /, ''))}</span>
+                            <span class="orig-stone-card__num">0${idx + 1} · ${escapeHtml(st.badge.replace(/^Étape \d+ · /, ''))}</span>
                             <h5 class="orig-stone-card__title">${escapeHtml(st.title)}</h5>
                             <p class="orig-stone-card__sub">${escapeHtml(st.subtitle)}</p>
                             <p class="orig-stone-card__summary">${escapeHtml(st.summary)}</p>
@@ -58,7 +58,7 @@
                 <aside class="orig-key-idea" aria-label="Idée clé sur le conatus selon Spinoza">
                     <div class="orig-key-idea__content">
                         <span class="orig-kicker orig-kicker--terra">Idée clé · Spinoza (1677)</span>
-                        <h5 class="orig-key-idea__title">Le <em>conatus</em> : pourquoi l’erreur importe au vivant</h5>
+                        <h5 class="orig-key-idea__title">Le <button type="button" class="glossary-term" data-glossary="conatus"><em>conatus</em></button> : pourquoi l’erreur importe au vivant</h5>
                         <p class="orig-key-idea__text">
                             Pour Spinoza, chaque être vivant est habité par un effort fondamental pour <strong>persévérer dans son être</strong> (<em>conatus</em>). Tant qu’une pierre chute, rien ne s’oppose à sa propre destruction : aucune valeur n’existe pour elle. Dès qu’un organisme cherche à maintenir son organisation, chaque écart vis-à-vis de son équilibre vital devient immédiatement signifiant : l’affect naît de cette dynamique vitale même.
                         </p>

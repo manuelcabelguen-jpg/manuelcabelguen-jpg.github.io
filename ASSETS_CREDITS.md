@@ -27,6 +27,10 @@ Ce fichier documente l’origine, la licence et la fonction épistémologique de
 | `p4-duchenne-1862-met.webp` | Palier 4 | Guillaume-Benjamin Duchenne de Boulogne | 1862 | *Mécanisme de la physionomie humaine*, Fig. 65 (The Met) | 960×1235 | [Source](https://commons.wikimedia.org/wiki/File:Icono-photographique._M%C3%A9canisme_de_la_Physionomie_Humaine._Fig._65_MET_DP352774.jpg) | CC0 |
 | `p4-darwin-plate-vii-1872.webp` | Palier 4 | Charles Darwin | 1872 | *The Expression of the Emotions in Man and Animals*, Plate VII | 960×1737 | [Source](https://commons.wikimedia.org/wiki/File:Expression_of_the_Emotions_Plate_VII.png) | Public domain |
 | `p5-nummenmaa-feeling-space-2018.webp` | Palier 5 | Nummenmaa, Hari, Hietanen & Glerean | 2018 | *Maps of subjective feelings*, *PNAS*, 115(37), 9198-9203 | 1400×817 | [Source](https://emotion.utu.fi/maps-of-subjective-feelings/) | Academic attribution required (Human Emotion Systems Lab, Univ. Turku) |
+| `p2-ragamala-bhairavi-1610.webp` | Chapitre 2 | Anonyme (Amber, Rajasthan) | v. 1610 | *Bhairavi Ragini*, album *Manley Ragamala* (gouache sur papier), British Museum | 960×1480 | [Source](https://commons.wikimedia.org/wiki/File:Bhairavi_Ragini,_Manley_Ragamala,_an_album_painting_in_gouache_on_paper.jpg) | Public domain |
+| `p2-neijing-tu.webp` | Chapitre 2 | Estampe anonyme (Temple du Nuage Blanc, Pékin) | Dynastie Qing (stèle de 1886) | *Neijing Tu* (*Diagramme du paysage intérieur*), intégration *xing–qi–shen* | 359×770 | [Source](https://commons.wikimedia.org/wiki/File:NeijingTu1.jpg) | Public domain |
+| `p6-lemonnier-salon-geoffrin-1812.webp` | Chapitre 6 | Anicet-Charles-Gabriel Lemonnier | 1812 | *Lecture de la tragédie de L’Orphelin de la Chine dans le salon de Madame Geoffrin*, Château de Malmaison | 960×620 | [Source](https://commons.wikimedia.org/wiki/File:Anicet-Charles-Gabriel_Lemonnier_-_In_the_Salon_of_Madame_Geoffrin_in_1755_-_WGA12652.jpg) | Public domain |
+| `p6-manet-folies-bergere-1882.webp` | Chapitre 6 | Édouard Manet | 1882 | *Un bar aux Folies-Bergère*, Courtauld Gallery, Londres | 960×717 | [Source](https://commons.wikimedia.org/wiki/File:Edouard_Manet,_A_Bar_at_the_Folies-Berg%C3%A8re.jpg) | Public domain |
 
 ### Attribution complète Nummenmaa Lab (Université de Turku)
 - Nummenmaa, L., Glerean, E., Hari, R., & Hietanen, J. K. (2014). *Bodily maps of emotions*. *PNAS*, 111(2), 646-651.
@@ -65,6 +69,11 @@ Tous les schémas SVG ci-dessous sont des **créations vectorielles originales**
 | Palier 4 | Modèle circomplexe & collision Peur/Colère | Adapté de Russell (1980) |
 | Palier 4 | Double diagramme Appraisal (SEC) & Constructionnisme | Adapté de Scherer (2009) & Barrett (2017) |
 | Palier 5 | Comparatif de la disparité des atlas lexicaux | Réf. Ekman & Ekman (2016), Scherer (2005), Nummenmaa et al. (2018) |
+| Chapitre 2 | Le goulot conceptuel de 1820 (diagramme en sablier) | Adapté de Dixon (2003, 2012), Kant (1798) & Brown (1820) |
+| Chapitre 3 | Cartographie neuroanatomique historique (1928–1954) | Bard (1928), Papez (1937), Klüver & Bucy (1939), Hess (1943), MacLean (1949/1952), Olds & Milner (1954) |
+| Chapitre 4 | Élargir et incarner (*Broaden-and-Build* & simulation incarnée) | Fredrickson (1998, 2013) & Niedenthal (2007, 2009) |
+| Chapitre 6 | Les six échelles de l’affectivité humaine (strates concentriques) | Sheets-Johnstone (1999), Colombetti (2014), Scheler (1913–1916), Heidegger (1927), de Sousa (1987), Hochschild (1983), Elias (1939), Reddy (2001), Ahmed (2004), Berlant (2011) |
+| Chapitre 8 | Trois générations de formalisation computationnelle (1988–2022) | Ortony, Clore & Collins (1988), Gratch & Marsella (2004, 2009), Friston (2010) |
 | Palier 6 | Planche en 2 volets : Contrôle primaire/secondaire & Matrice 2×2 | Adapté de Rothbaum, Weisz & Snyder (1982) & Rolls (2014) |
 | Palier 7 | Boucle cybernétique du traitement prédictif / inférence active | Adapté de Friston (2010), Clark (2013), Seth (2013) |
 | Palier 7 | Diagramme séquentiel : l’épreuve du café amer (`CoffeeLoopSimulator.js`) | Adapté de Clark (2013) & Friston (2010) |

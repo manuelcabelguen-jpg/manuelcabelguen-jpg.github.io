@@ -6,7 +6,7 @@
  * - Palier 3 (#origStoneMount) : De la pierre au sujet + frise généalogique + conatus
  * - Palier 7 (#origComparatorMount, #origCoffeeMount, #origPredictiveBridgeMount) :
  *   Comparateur des 2 flux, épreuve du café matinal, pont à 3 niveaux et passions bayésiennes
- * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (105 références, APA 7)
+ * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (196 références, APA 7)
  */
 (function (global) {
     'use strict';
@@ -22,62 +22,66 @@
         const { escapeHtml } = comps.AuthorPortraitCard;
 
         rootEl.innerHTML = `
-            <div class="orig-comparator-shell" aria-labelledby="orig-comp-heading">
-                <div class="orig-comparator-header">
-                    <div>
-                        <span class="orig-kicker orig-kicker--indigo">Comparateur fonctionnel &amp; phénoménologique</span>
-                        <h4 id="orig-comp-heading" class="orig-card-heading">Conscience du Mouvement vs Mouvement de la Conscience</h4>
+            <details class="enc-drawer enc-drawer--method" data-reading-layer="deep" aria-labelledby="orig-comp-heading">
+                <summary class="enc-drawer__summary">
+                    <span class="enc-drawer__meta">
+                        <span class="enc-drawer__tag">Tableau comparatif &middot; 5 dimensions</span>
+                        <span id="orig-comp-heading" class="enc-drawer__title">Conscience du Mouvement vs Mouvement de la Conscience</span>
+                    </span>
+                    <svg class="enc-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="enc-drawer__body">
+                    <div class="orig-comparator-shell orig-comparator-shell--flush">
+                        <!-- Vue tableau responsive (desktop & tablette large) -->
+                        <div class="orig-comp-table-wrap">
+                            <table class="orig-comp-table">
+                                <caption class="orig-sr-only">Comparaison entre Conscience du Mouvement (circuit ascendant) et Mouvement de la Conscience (circuit descendant) sur 5 dimensions</caption>
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="orig-comp-table__dim">Dimension</th>
+                                        <th scope="col" class="orig-comp-table__col orig-comp-table__col--terra">
+                                            <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Circuit ascendant (bottom-up)</span>
+                                            <strong>Conscience du Mouvement</strong>
+                                        </th>
+                                        <th scope="col" class="orig-comp-table__col orig-comp-table__col--indigo">
+                                            <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Circuit descendant (top-down)</span>
+                                            <strong>Mouvement de la Conscience</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${COMPARISON_DIMENSIONS.map((row) => `
+                                        <tr>
+                                            <th scope="row" class="orig-comp-table__rowhead">${escapeHtml(row.dimension)}</th>
+                                            <td class="orig-comp-table__cell orig-comp-table__cell--terra">${escapeHtml(row.bottomUp)}</td>
+                                            <td class="orig-comp-table__cell orig-comp-table__cell--indigo">${escapeHtml(row.topDown)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Vue cartes empilées sur mobile -->
+                        <div class="orig-comp-mobile">
+                            ${COMPARISON_DIMENSIONS.map((row) => `
+                                <article class="orig-comp-mobile-card">
+                                    <h5 class="orig-comp-mobile-card__dim">${escapeHtml(row.dimension)}</h5>
+                                    <div class="orig-comp-mobile-card__cols">
+                                        <div class="orig-comp-mobile-pane orig-comp-mobile-pane--terra">
+                                            <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Conscience du Mouvement (bottom-up)</span>
+                                            <p>${escapeHtml(row.bottomUp)}</p>
+                                        </div>
+                                        <div class="orig-comp-mobile-pane orig-comp-mobile-pane--indigo">
+                                            <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Mouvement de la Conscience (top-down)</span>
+                                            <p>${escapeHtml(row.topDown)}</p>
+                                        </div>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
                     </div>
                 </div>
-
-                <!-- Vue tableau responsive (desktop & tablette large) -->
-                <div class="orig-comp-table-wrap">
-                    <table class="orig-comp-table">
-                        <caption class="orig-sr-only">Comparaison entre Conscience du Mouvement (circuit ascendant) et Mouvement de la Conscience (circuit descendant) sur 5 dimensions</caption>
-                        <thead>
-                            <tr>
-                                <th scope="col" class="orig-comp-table__dim">Dimension</th>
-                                <th scope="col" class="orig-comp-table__col orig-comp-table__col--terra">
-                                    <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Circuit ascendant (bottom-up)</span>
-                                    <strong>Conscience du Mouvement</strong>
-                                </th>
-                                <th scope="col" class="orig-comp-table__col orig-comp-table__col--indigo">
-                                    <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Circuit descendant (top-down)</span>
-                                    <strong>Mouvement de la Conscience</strong>
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${COMPARISON_DIMENSIONS.map((row) => `
-                                <tr>
-                                    <th scope="row" class="orig-comp-table__rowhead">${escapeHtml(row.dimension)}</th>
-                                    <td class="orig-comp-table__cell orig-comp-table__cell--terra">${escapeHtml(row.bottomUp)}</td>
-                                    <td class="orig-comp-table__cell orig-comp-table__cell--indigo">${escapeHtml(row.topDown)}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Vue cartes empilées sur mobile -->
-                <div class="orig-comp-mobile">
-                    ${COMPARISON_DIMENSIONS.map((row) => `
-                        <article class="orig-comp-mobile-card">
-                            <h5 class="orig-comp-mobile-card__dim">${escapeHtml(row.dimension)}</h5>
-                            <div class="orig-comp-mobile-card__cols">
-                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--terra">
-                                    <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Conscience du Mouvement (bottom-up)</span>
-                                    <p>${escapeHtml(row.bottomUp)}</p>
-                                </div>
-                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--indigo">
-                                    <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Mouvement de la Conscience (top-down)</span>
-                                    <p>${escapeHtml(row.topDown)}</p>
-                                </div>
-                            </div>
-                        </article>
-                    `).join('')}
-                </div>
-            </div>
+            </details>
         `;
     }
 
@@ -160,6 +164,10 @@
         if (referencesEl) {
             mountReferencesAccordion(referencesEl);
         }
+
+        try {
+            window.dispatchEvent(new CustomEvent('origines:mounted'));
+        } catch (_) { /* ignore */ }
     }
 
     if (document.readyState === 'loading') {

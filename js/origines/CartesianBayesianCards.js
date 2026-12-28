@@ -74,22 +74,31 @@
                     </article>
                 </div>
 
-                <!-- Nuance critique de Kambouchner sur « l'erreur de Descartes » -->
-                <aside class="orig-nuance-box" aria-label="Nuance historique de Denis Kambouchner sur l’erreur de Descartes">
-                    <div class="orig-nuance-box__portrait">
-                        ${renderPortraitMedallion(AUTHORS.kambouchner, {
-                            size: 'md',
-                            customNote: 'Kambouchner (2010, 2018) · Relecture contemporaine de Descartes'
-                        })}
+                <!-- Nuance critique de Kambouchner sur « l'erreur de Descartes » (encadré dépliable) -->
+                <details class="enc-drawer enc-drawer--method" data-reading-layer="deep">
+                    <summary class="enc-drawer__summary">
+                        <span class="enc-drawer__meta">
+                            <span class="enc-drawer__tag">Nuance historique &middot; Kambouchner (2010, 2018)</span>
+                            <span class="enc-drawer__title">Corriger le contresens sur « l’erreur de Descartes »</span>
+                        </span>
+                        <svg class="enc-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="enc-drawer__body">
+                        <aside class="orig-nuance-box orig-nuance-box--flush" aria-label="Nuance historique de Denis Kambouchner sur l’erreur de Descartes">
+                            <div class="orig-nuance-box__portrait">
+                                ${renderPortraitMedallion(AUTHORS.kambouchner, {
+                                    size: 'md',
+                                    customNote: 'Kambouchner (2010, 2018) · Relecture contemporaine de Descartes'
+                                })}
+                            </div>
+                            <div class="orig-nuance-box__body">
+                                <p>
+                                    En opposant à juste titre la raison incarnée à une cognition désincarnée, Damasio (1994) a popularisé l’expression « l’erreur de Descartes », avant de reconnaître explicitement dans le monisme spinoziste et le <em>conatus</em> l’intuition neurobiologique moderne de l’homéostasie et de la distinction entre émotions corporelles et sentiments conscients (Damasio, 2003). Comme l’ont solidement montré les travaux de <strong>Denis Kambouchner (2010, 2018)</strong>, la critique adressée à Descartes vise toutefois davantage un cliché scolaire ultérieur que le texte des <em>Passions de l’âme</em> (1649), où les passions demeurent les gardiennes corporelles de notre survie et le terreau même de l’attention lucide.
+                                </p>
+                            </div>
+                        </aside>
                     </div>
-                    <div class="orig-nuance-box__body">
-                        <span class="orig-kicker orig-kicker--indigo">Nuance historique indispensable · Kambouchner (2010, 2018)</span>
-                        <h5 class="orig-nuance-box__title">Corriger le contresens sur « l’erreur de Descartes »</h5>
-                        <p>
-                            En opposant à juste titre la raison incarnée à une cognition désincarnée, Damasio (1994) a popularisé l’expression « l’erreur de Descartes », avant de reconnaître explicitement dans le monisme spinoziste et le <em>conatus</em> l’intuition neurobiologique moderne de l’homéostasie et de la distinction entre émotions corporelles et sentiments conscients (Damasio, 2003). Comme l’ont solidement montré les travaux de <strong>Denis Kambouchner (2010, 2018)</strong>, la critique adressée à Descartes vise toutefois davantage un cliché scolaire ultérieur que le texte des <em>Passions de l’âme</em> (1649), où les passions demeurent les gardiennes corporelles de notre survie et le terreau même de l’attention lucide.
-                        </p>
-                    </div>
-                </aside>
+                </details>
 
                 <!-- Encadré phare sur l'Admiration -->
                 <section class="orig-admiration-spotlight" aria-label="Encadré phare sur l’admiration chez Descartes">
@@ -164,19 +173,28 @@
                     </div>
                 </div>
 
-                <!-- Encadré 7 : Du principe de constance à l'énergie libre (V2 · adaptation pré-théorique 1A) -->
-                <article class="p-genealogy-card p-genealogy-card--warm" aria-label="Du principe de constance à l'énergie libre">
-                    <div class="p-genealogy-card__meta">
-                        <span class="p-genealogy-card__kicker">S. FREUD (1895) &middot; CARHART-HARRIS &amp; FRISTON (2010) &middot; SOLMS &amp; FRISTON (2018)</span>
-                        <span class="p-genealogy-card__badge">Filiation dynamique &amp; &eacute;nergie libre &middot; V2</span>
+                <!-- Encadré 7 : Convergence Freud-Friston (tiroir homogène) -->
+                <details class="enc-drawer enc-drawer--clinical" data-reading-layer="deep">
+                    <summary class="enc-drawer__summary">
+                        <span class="enc-drawer__meta">
+                            <span class="enc-drawer__tag">Éclairage clinique &amp; histoire des mots</span>
+                            <span class="enc-drawer__title">Du principe de constance à l&rsquo;&eacute;nergie libre : une convergence contemporaine</span>
+                        </span>
+                        <svg class="enc-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <div class="enc-drawer__body">
+                        <article class="p-genealogy-card p-genealogy-card--flush p-genealogy-card--warm" aria-label="Du principe de constance à l'énergie libre">
+                            <div class="p-genealogy-card__meta">
+                                <span class="p-genealogy-card__kicker">S. FREUD (1895) &middot; CARHART-HARRIS &amp; FRISTON (2010) &middot; SOLMS &amp; FRISTON (2018)</span>
+                            </div>
+                            <p class="p-genealogy-card__subtitle">Comment le traitement pr&eacute;dictif prolonge l&rsquo;intuition hom&eacute;ostatique de la psychologie dynamique</p>
+                            <div class="p-genealogy-card__body">
+                                <p>L&rsquo;architecture pr&eacute;dictive du Chapitre&nbsp;8 s&rsquo;inscrit dans une convergence remarquable entre neurosciences computationnelles et histoire de la psychologie dynamique. D&egrave;s son <em>Esquisse d&rsquo;une psychologie scientifique</em>, S.&nbsp;Freud (1895/1950) proposait de lire le psychisme comme un syst&egrave;me soumis &agrave; un <em>principe de constance</em> cherchant &agrave; r&eacute;sorber l&rsquo;exc&egrave;s de tension interne. Plus d&rsquo;un si&egrave;cle plus tard, Carhart-Harris et Friston (2010) ont mis en correspondance la distinction classique entre processus primaires (r&eacute;activit&eacute; spontan&eacute;e) et processus secondaires (r&eacute;gulation par l&rsquo;&eacute;preuve de r&eacute;alit&eacute;) avec l&rsquo;organisation hi&eacute;rarchique du cerveau pr&eacute;dictif qui minimise l&rsquo;&eacute;nergie libre (Friston, 2010). Prolongeant cette synth&egrave;se, Solms et Friston (2018) puis Solms (2021) soulignent que la conscience &eacute;l&eacute;mentaire &eacute;merge sous la forme d&rsquo;un <strong>ressenti affectif int&eacute;roceptif</strong> mesurant la variation d&rsquo;incertitude hom&eacute;ostatique.</p>
+                                <p><strong>Apport pour le parcours&nbsp;:</strong> cette passerelle enrichit la g&eacute;n&eacute;alogie &laquo;&nbsp;Spinoza &rarr; Damasio &rarr; Friston&nbsp;&raquo; en montrant comment l&rsquo;intuition clinique d&rsquo;une dynamique &eacute;nerg&eacute;tique et la notion de <em>sch&eacute;mas r&eacute;p&eacute;titifs</em> rejoignent naturellement la mod&eacute;lisation contemporaine des attracteurs affectifs durables (<a href="#palier-8-cartograffect" class="underline">mis en perspective au Chapitre&nbsp;9</a>).</p>
+                            </div>
+                        </article>
                     </div>
-                    <h4 class="p-genealogy-card__title">Du principe de constance &agrave; l&rsquo;&eacute;nergie libre&nbsp;: une convergence contemporaine</h4>
-                    <p class="p-genealogy-card__subtitle">Comment le traitement pr&eacute;dictif prolonge l&rsquo;intuition hom&eacute;ostatique de la psychologie dynamique</p>
-                    <div class="p-genealogy-card__body">
-                        <p>L&rsquo;architecture pr&eacute;dictive du Palier&nbsp;7 s&rsquo;inscrit dans une convergence remarquable entre neurosciences computationnelles et histoire de la psychologie dynamique. D&egrave;s son <em>Esquisse d&rsquo;une psychologie scientifique</em>, S.&nbsp;Freud (1895/1950) proposait de lire le psychisme comme un syst&egrave;me soumis &agrave; un <em>principe de constance</em> cherchant &agrave; r&eacute;sorber l&rsquo;exc&egrave;s de tension interne. Plus d&rsquo;un si&egrave;cle plus tard, Carhart-Harris et Friston (2010) ont mis en correspondance la distinction classique entre processus primaires (r&eacute;activit&eacute; spontan&eacute;e) et processus secondaires (r&eacute;gulation par l&rsquo;&eacute;preuve de r&eacute;alit&eacute;) avec l&rsquo;organisation hi&eacute;rarchique du cerveau pr&eacute;dictif qui minimise l&rsquo;&eacute;nergie libre (Friston, 2010). Prolongeant cette synth&egrave;se, Solms et Friston (2018) puis Solms (2021) soulignent que la conscience &eacute;l&eacute;mentaire &eacute;merge sous la forme d&rsquo;un <strong>ressenti affectif int&eacute;roceptif</strong> mesurant la variation d&rsquo;incertitude hom&eacute;ostatique.</p>
-                        <p><strong>Apport pour le parcours&nbsp;:</strong> cette passerelle enrichit la g&eacute;n&eacute;alogie &laquo;&nbsp;Spinoza &rarr; Damasio &rarr; Friston&nbsp;&raquo; en montrant comment l&rsquo;intuition clinique d&rsquo;une dynamique &eacute;nerg&eacute;tique et la notion de <em>sch&eacute;mas r&eacute;p&eacute;titifs</em> rejoignent naturellement la mod&eacute;lisation contemporaine des attracteurs affectifs durables (<a href="#palier-8-cartograffect" class="underline">formalis&eacute;s au Palier&nbsp;8</a>).</p>
-                    </div>
-                </article>
+                </details>
 
                 <!-- Grille éditoriale 2×2 statique des passions primitives en mode bayésien -->
                 <div class="orig-bayesian-section" aria-labelledby="orig-bayesian-heading">
@@ -184,7 +202,7 @@
                         <div>
                             <span class="orig-kicker orig-kicker--indigo">Traduction conceptuelle</span>
                             <h4 id="orig-bayesian-heading" class="orig-card-heading">Les passions primitives en mode bayésien</h4>
-                            <p class="orig-bayesian-sub">Chaque passion cartésienne (vue au Palier 2) trouve un équivalent fonctionnel précis dans le Traitement Prédictif.</p>
+                            <p class="orig-bayesian-sub">Chaque passion cartésienne (vue au Chapitre 2) trouve un équivalent fonctionnel précis dans le Traitement Prédictif.</p>
                         </div>
                     </div>
 

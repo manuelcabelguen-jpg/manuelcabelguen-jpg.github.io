@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" width="360" height="180" role="img" aria-hidden="true">
+  <rect width="360" height="180" fill="#faf9f6"/>
+  <!-- Soft emerald sanctuary halo around seated figure -->
+  <circle cx="224" cy="108" r="70" fill="#eef6f2"/>
+  <rect x="0" y="152" width="360" height="28" fill="#f2efe9"/>
+  <line x1="0" y1="152" x2="360" y2="152" stroke="#d9d4cb" stroke-width="1.2"/>
+
+  <!-- Tall window with calm rain outside -->
+  <rect x="44" y="24" width="112" height="106" rx="3" fill="#edf1f5" stroke="#151b26" stroke-width="1.7"/>
+  <!-- Soft cloud bands behind glass -->
+  <path d="M52 54 Q74 44 96 52 Q120 42 148 54" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Fine diagonal rain streaks -->
+  <g stroke="#64748b" stroke-width="1.15" stroke-linecap="round" opacity="0.68">
+    <line x1="68" y1="38" x2="60" y2="60"/>
+    <line x1="90" y1="42" x2="82" y2="66"/>
+    <line x1="114" y1="36" x2="106" y2="58"/>
+    <line x1="138" y1="44" x2="130" y2="68"/>
+    <line x1="64" y1="78" x2="54" y2="104"/>
+    <line x1="88" y1="82" x2="78" y2="112"/>
+    <line x1="118" y1="76" x2="108" y2="106"/>
+    <line x1="142" y1="84" x2="132" y2="114"/>
+  </g>
+  <!-- Window mullions & sill -->
+  <line x1="100" y1="24" x2="100" y2="130" stroke="#151b26" stroke-width="1.4"/>
+  <line x1="44" y1="78" x2="156" y2="78" stroke="#151b26" stroke-width="1.4"/>
+  <rect x="38" y="128" width="124" height="6" rx="1.5" fill="#ffffff" stroke="#151b26" stroke-width="1.4"/>
+
+  <!-- Small low table & quiet mug -->
+  <line x1="176" y1="126" x2="210" y2="126" stroke="#151b26" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="193" y1="126" x2="193" y2="152" stroke="#151b26" stroke-width="1.4"/>
+  <rect x="184" y="114" width="14" height="12" rx="2" fill="#ffffff" stroke="#1f6f54" stroke-width="1.5"/>
+  <path d="M198 117 C202 117 202 123 198 123" fill="none" stroke="#1f6f54" stroke-width="1.3"/>
+  <!-- Gentle slow steam / exhale arc -->
+  <path d="M191 109 C187 102 195 96 191 89" fill="none" stroke="#1f6f54" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Armchair & relaxed seated figure -->
+  <ellipse cx="266" cy="152" rx="48" ry="5" fill="#dfe5e0"/>
+  <!-- Chair frame -->
+  <path d="M236 152 L242 126 L296 126 L300 152" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M294 126 L302 88" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+  <rect x="236" y="118" width="58" height="10" rx="4" fill="#d9eae2" stroke="#1f6f54" stroke-width="1.3"/>
+
+  <!-- Seated silhouette with dropped, soft shoulders -->
+  <path d="M226 152 L238 122 L274 122 C284 122 288 110 284 96 C281 87 271 84 261 88 C252 92 248 102 250 118" fill="#ffffff" stroke="#151b26" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Relaxed arm resting softly on lap -->
+  <path d="M266 96 C258 108 249 115 240 116" fill="none" stroke="#151b26" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Head gently tilted, peaceful closed eyelid -->
+  <path d="M255 60 C264 56 274 60 276 71 C277 80 271 86 263 86 C255 86 250 78 250 69 C250 64 252 61 255 60 Z" fill="#faf9f6" stroke="#151b26" stroke-width="1.8"/>
+  <path d="M254 62 C259 54 274 55 277 67 C273 63 266 63 260 66 Z" fill="#151b26"/>
+  <path d="M254 72 Q257 74 260 72" fill="none" stroke="#151b26" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Concentric calm exhale waves in emerald -->
+  <g fill="none" stroke="#1f6f54" stroke-linecap="round">
+    <path d="M240 78 C228 76 218 70 212 62" stroke-width="1.4" opacity="0.72"/>
+    <path d="M236 86 C222 83 210 75 203 65" stroke-width="1.15" opacity="0.46"/>
+  </g>
+</svg>

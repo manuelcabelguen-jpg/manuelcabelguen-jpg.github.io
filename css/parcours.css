@@ -1004,82 +1004,177 @@
     color: #334155;
 }
 
-/* ---- Palier 8 : Synthèse géométrique CARTOGRAFFECT ---- */
-.p8-mapping-grid {
+/* ---- Palier 8 / Chapitre 8 : Épilogue encyclopédique (Affectivisme & héritage) ---- */
+.p8-affectivism-essay {
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #2b3a67;
+    border-radius: 0.9rem;
+    padding: 1.55rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.p8-affectivism-essay p {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.72;
+    color: #1e293b;
+}
+
+.p8-ages-strip {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+    .p8-ages-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.p8-age-step {
+    background: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-top: 2.5px solid #94a3b8;
+    border-radius: 0.75rem;
+    padding: 0.9rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+}
+
+.p8-age-step--active {
+    background: #eef1f7;
+    border-color: #cbd5e1;
+    border-top-color: #2b3a67;
+}
+
+.p8-age-step__num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.p8-age-step--active .p8-age-step__num {
+    color: #2b3a67;
+}
+
+.p8-age-step__title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #151b26;
+    line-height: 1.25;
+}
+
+.p8-age-step__desc {
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: #475569;
+}
+
+.p8-heritage-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding-top: 0.5rem;
+}
+
+.p8-heritage-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.95rem;
 }
 
 @media (min-width: 768px) {
-    .p8-mapping-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+    .p8-heritage-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-.p8-map-card {
+.p8-heritage-card {
     background: #ffffff;
     border: 1px solid #e5e2dc;
     border-top: 2.5px solid #2b3a67;
     border-radius: 0.85rem;
-    padding: 1.1rem 1.25rem;
+    padding: 1.15rem 1.3rem;
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.38rem;
+    min-width: 0;
 }
 
-.p8-map-card__from {
-    font-size: 0.68rem;
+.p8-heritage-card__kicker {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.66rem;
     font-weight: 700;
-    color: #5c6675;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    color: #5c6675;
 }
 
-.p8-map-card__to {
+.p8-heritage-card__title {
+    margin: 0;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 600;
     color: #151b26;
+    line-height: 1.28;
 }
 
-.p8-map-card__desc {
+.p8-heritage-card p {
     margin: 0;
-    font-size: 0.85rem;
-    line-height: 1.58;
+    font-size: 0.86rem;
+    line-height: 1.6;
     color: #334155;
 }
 
-.p8-subblock {
-    padding-top: 2.25rem;
-    border-top: 1px solid #e5e2dc;
-    scroll-margin-top: 5.5rem;
+.p8-opening-panel {
+    background: #eef6f2;
+    border: 1px solid #c9dfd4;
+    border-left: 3px solid #1f6f54;
+    border-radius: 0.9rem;
+    padding: 1.6rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
 }
 
-.p8-formula-box {
-    background: #ffffff;
-    border: 1px solid #e5e2dc;
-    border-radius: 0.85rem;
-    padding: 1.1rem 1.25rem;
-    text-align: center;
+.p8-opening-panel p {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.72;
+    color: #1e293b;
 }
 
-.p8-formula-box__eqs {
+.p8-epilogue-cta {
+    margin-top: 0.35rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 0.65rem 1.1rem;
-    font-family: 'JetBrains Mono', ui-monospace, monospace;
-    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-    font-weight: 700;
-    color: #151b26;
+    gap: 0.65rem 1rem;
 }
 
-.p8-formula-box__sub {
-    margin-top: 0.45rem;
-    font-size: 0.78rem;
-    color: #5c6675;
+.p8-epilogue-cta__link {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #1f6f54;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.p8-epilogue-cta__link:hover {
+    color: #151b26;
 }
 
 .parcours-closing-section {
@@ -1617,7 +1712,8 @@
 .p6-extensions-grid > *,
 .p7-convergence-strip > *,
 .p7-advances-grid > *,
-.p8-mapping-grid > *,
+.p8-ages-strip > *,
+.p8-heritage-grid > *,
 .palier-section .grid > *,
 #statut-epistemique .grid > * {
     min-width: 0;
@@ -1630,13 +1726,1119 @@
     .p-genealogy-card,
     .p5-degree-card,
     .p6-ext-card,
+    .p8-affectivism-essay,
+    .p8-heritage-card,
+    .p8-opening-panel,
     .p8-ethics-conclusion {
         break-inside: avoid;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .editorial-appendix-drawer__chevron {
+    .editorial-appendix-drawer__chevron,
+    .enc-drawer__chevron,
+    .editorial-art-card {
         transition: none !important;
     }
+}
+
+/* ==========================================================================
+   Refonte encyclopédique (v3.15.1)
+   Boussole d'ouverture, 3 portes, sélecteur de lecture, rail chronologique,
+   bandeaux d'époque, transitions, tiroirs unifiés & glossaire
+   ========================================================================== */
+
+/* ---- Hero : La boussole en un coup d'œil ---- */
+.hero-compass-glance {
+    margin-top: 1.15rem;
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #2b3a67;
+    border-radius: 0.85rem;
+    padding: 0.95rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.hero-compass-glance__title {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #2b3a67;
+    margin: 0;
+}
+
+.hero-compass-glance__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+    .hero-compass-glance__list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.hero-compass-glance__item {
+    background: #faf9f6;
+    border: 1px solid #ece8e0;
+    border-top: 2.5px solid #475569;
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #334155;
+    min-width: 0;
+}
+
+.hero-compass-glance__item--emerald { border-top-color: #1f6f54; }
+.hero-compass-glance__item--indigo { border-top-color: #2b3a67; }
+.hero-compass-glance__item--slate { border-top-color: #475569; }
+
+.hero-compass-glance__item strong {
+    display: block;
+    color: #151b26;
+    font-size: 0.8rem;
+    margin-bottom: 0.1rem;
+}
+
+/* ---- Trois portes d'entrée selon l'intention ---- */
+.hero-entry-doors {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .hero-entry-doors {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.hero-door-card {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+    padding: 1.05rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+    transition: border-color 0.15s ease;
+}
+
+.hero-door-card:hover {
+    border-color: #cbd5e1;
+}
+
+.hero-door-card--terra { border-top: 2.5px solid #8c4a27; }
+.hero-door-card--emerald { border-top: 2.5px solid #1f6f54; }
+.hero-door-card--indigo { border-top: 2.5px solid #2b3a67; }
+
+.hero-door-card__kicker {
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5c6675;
+}
+
+.hero-door-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: #151b26;
+    line-height: 1.25;
+}
+
+.hero-door-card__desc {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #475569;
+    flex-grow: 1;
+}
+
+.hero-door-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.9rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid #f0ede7;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.hero-door-card__sublink {
+    color: #2b3a67;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.hero-door-card__sublink:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---- Sélecteur de niveau de lecture ---- */
+.reading-toolbar-wrap {
+    padding-top: 0.25rem;
+    padding-bottom: 1.25rem;
+}
+
+.reading-toolbar {
+    margin-top: 0.5rem;
+    padding: 0.78rem 1rem;
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+}
+
+.reading-toolbar__mode {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+    min-width: 0;
+}
+
+.reading-toolbar__label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5c6675;
+    white-space: nowrap;
+}
+
+.reading-toolbar__hint {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #334155;
+    line-height: 1.42;
+    flex: 1 1 240px;
+    min-width: 0;
+}
+
+.reading-mode-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    background: #ffffff;
+    border: 1px solid #d4cfc6;
+    border-radius: 0.6rem;
+}
+
+.reading-mode-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: #475569;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.42rem 0.78rem;
+    border-radius: 0.45rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.reading-mode-btn:hover {
+    color: #151b26;
+    background: #f5f3ee;
+}
+
+.reading-mode-btn.is-active {
+    background: #2b3a67;
+    color: #ffffff;
+}
+
+/* ---- Sommaire compact (< 1280px) vs rail latéral (>= 1280px) ---- */
+.editorial-toc--compact {
+    display: flex;
+    margin-top: 0.9rem;
+}
+
+@media (min-width: 1280px) {
+    .editorial-toc--compact {
+        display: none;
+    }
+}
+
+.encyclopedia-layout {
+    width: 100%;
+    min-width: 0;
+}
+
+.encyclopedia-flow {
+    min-width: 0;
+    width: 100%;
+}
+
+.chrono-toc-rail {
+    display: none;
+}
+
+@media (min-width: 1280px) {
+    .encyclopedia-layout {
+        display: grid;
+        grid-template-columns: 236px minmax(0, 1fr);
+        gap: 2.25rem;
+        align-items: start;
+    }
+
+    .chrono-toc-rail {
+        display: block;
+        position: sticky;
+        top: 5.5rem;
+        align-self: start;
+        min-width: 0;
+    }
+}
+
+.chrono-toc-rail__inner {
+    padding: 1rem 0.9rem;
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.85rem;
+}
+
+.chrono-toc-rail__head {
+    padding-bottom: 0.65rem;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid #ece8e0;
+}
+
+.chrono-toc-rail__kicker {
+    display: block;
+    font-size: 0.67rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #5c6675;
+}
+
+.chrono-toc-progress {
+    width: 100%;
+    height: 4px;
+    background: #ece8e0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 0.45rem;
+}
+
+.chrono-toc-progress__bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #8c4a27 0%, #2b3a67 55%, #1f6f54 100%);
+    transition: width 0.18s ease-out;
+}
+
+.chrono-toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+}
+
+.chrono-toc-list__sep {
+    border-top: 1px solid #ece8e0;
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+}
+
+.chrono-toc-link {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.38rem 0.52rem;
+    border-radius: 0.45rem;
+    text-decoration: none;
+    color: #475569;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.chrono-toc-link:hover {
+    background: #faf9f6;
+    color: #151b26;
+}
+
+.chrono-toc-link.is-active {
+    background: #eef1f7;
+    color: #1e294b;
+}
+
+.chrono-toc-link--muted {
+    color: #5c6675;
+}
+
+.chrono-toc-link__num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: #8c4a27;
+    flex-shrink: 0;
+    min-width: 1.05rem;
+}
+
+.chrono-toc-link.is-active .chrono-toc-link__num {
+    color: #2b3a67;
+}
+
+.chrono-toc-link__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    min-width: 0;
+}
+
+.chrono-toc-link__title {
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.28;
+}
+
+.chrono-toc-link__era {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.63rem;
+    color: #64748b;
+    line-height: 1.25;
+}
+
+.chrono-toc-link.is-active .chrono-toc-link__era {
+    color: #2b3a67;
+}
+
+.chrono-toc-rail__legend {
+    margin-top: 0.7rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid #ece8e0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.chrono-toc-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.68rem;
+    line-height: 1.3;
+    color: #5c6675;
+}
+
+.chrono-dot {
+    display: inline-block;
+    width: 0.48rem;
+    height: 0.48rem;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+.chrono-dot--indigo { background: #2b3a67; }
+.chrono-dot--emerald { background: #1f6f54; }
+.chrono-dot--terra { background: #8c4a27; }
+
+/* ---- Bandeaux d'époque & transitions entre chapitres ---- */
+.chapter-chrono-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.85rem;
+    margin-top: 0.25rem;
+    padding: 0.62rem 0.85rem;
+    background: #f5f3ee;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #8c4a27;
+    border-radius: 0.55rem;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    color: #334155;
+}
+
+.chapter-chrono-banner__era {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8c4a27;
+    white-space: nowrap;
+}
+
+.chapter-chrono-banner__q strong {
+    color: #151b26;
+}
+
+.chapter-transition {
+    margin-top: 0.75rem;
+    padding: 0.85rem 1.05rem;
+    background: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #2b3a67;
+    border-radius: 0.65rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1.25rem;
+    font-size: 0.86rem;
+    line-height: 1.52;
+    color: #334155;
+}
+
+.chapter-transition a {
+    color: #2b3a67;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.chapter-transition a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---- Illustrations des 4 scènes du Chapitre 1 ---- */
+.p1-scene-card__art {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    background: #faf9f6;
+    border: 1px solid #ece8e0;
+    border-radius: 0.55rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.p1-scene-card__art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---- Galerie du Chapitre 1 : mise en valeur douce de la symétrie ---- */
+.gallery-symmetry-readout {
+    margin-top: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 0.5rem;
+    background: #f5f3ee;
+    border: 1px solid #ece8e0;
+    font-size: 0.79rem;
+    color: #334155;
+    text-align: center;
+    min-height: 2.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.editorial-gallery-9 .editorial-art-card {
+    transition: opacity 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.editorial-gallery-9.is-gallery-focus .editorial-art-card {
+    opacity: 0.42;
+}
+
+.editorial-gallery-9.is-gallery-focus .editorial-art-card.is-pair-highlight {
+    opacity: 1;
+    box-shadow: 0 0 0 2px #2b3a67;
+    transform: translateY(-2px);
+}
+
+.editorial-gallery-9.is-gallery-focus .editorial-art-card.is-pair-center {
+    opacity: 1;
+    box-shadow: 0 0 0 2px #1f6f54;
+}
+
+/* ---- Encadrés dépliables homogènes (.enc-drawer) ---- */
+.enc-drawer {
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-left: 3px solid #2b3a67;
+    border-radius: 0.8rem;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.enc-drawer--clinical {
+    border-left-color: #1f6f54;
+}
+
+.enc-drawer--method {
+    border-left-color: #2b3a67;
+}
+
+.enc-drawer--formal {
+    border-left-color: #475569;
+    background: #faf9f6;
+}
+
+.enc-drawer > summary,
+.enc-drawer__summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.9rem 1.15rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.88rem;
+    line-height: 1.42;
+    color: #151b26;
+    background: #faf9f6;
+    transition: background-color 0.15s ease;
+}
+
+.enc-drawer > summary::-webkit-details-marker {
+    display: none;
+}
+
+.enc-drawer > summary:hover,
+.enc-drawer__summary:hover {
+    background: #f5f3ee;
+}
+
+.enc-drawer__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.16rem;
+    min-width: 0;
+}
+
+.enc-drawer__tag {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #2b3a67;
+}
+
+.enc-drawer--clinical .enc-drawer__tag {
+    color: #1f6f54;
+}
+
+.enc-drawer--formal .enc-drawer__tag {
+    color: #475569;
+}
+
+.enc-drawer__title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #151b26;
+    line-height: 1.3;
+}
+
+.enc-drawer--clinical > summary strong {
+    color: #1f6f54;
+}
+
+.enc-drawer--method > summary strong {
+    color: #2b3a67;
+}
+
+.enc-drawer--formal > summary strong {
+    color: #151b26;
+}
+
+.enc-drawer__chevron {
+    width: 1.05rem;
+    height: 1.05rem;
+    color: #5c6675;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.enc-drawer[open] > summary .enc-drawer__chevron {
+    transform: rotate(180deg);
+}
+
+.enc-drawer__body {
+    padding: 1.1rem 1.2rem 1.25rem;
+    border-top: 1px solid #ece8e0;
+    background: #ffffff;
+    min-width: 0;
+}
+
+.p-genealogy-card--flush {
+    border: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+}
+
+/* ---- Définitions contextuelles (glossaire discret) ---- */
+.glossary-term {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    font-weight: 500;
+    border-bottom: 1.5px dotted #2b3a67;
+    cursor: help;
+    display: inline;
+    text-align: inherit;
+}
+
+.glossary-term:hover,
+.glossary-term:focus-visible {
+    color: #2b3a67;
+    background: #eef1f7;
+    border-radius: 2px;
+    outline: none;
+}
+
+.glossary-popover {
+    position: fixed;
+    z-index: 90;
+    width: auto;
+    max-width: 310px;
+    background: #151b26;
+    color: #f8fafc;
+    border-radius: 0.65rem;
+    padding: 0.7rem 0.85rem;
+    box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.42);
+    font-size: 0.79rem;
+    line-height: 1.48;
+}
+
+.glossary-popover[hidden] {
+    display: none;
+}
+
+.glossary-popover__term {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 0.96rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 0.25rem;
+}
+
+.glossary-popover__def {
+    margin: 0;
+    color: #e2e8f0;
+}
+
+/* Sécurité anti-débordement mobile sur les nouveaux conteneurs */
+.encyclopedia-layout > *,
+.hero-entry-doors > *,
+.hero-compass-glance__list > * {
+    min-width: 0;
+}
+
+/* ==========================================================================
+   V3.16 : Enrichissement encyclopédique mondial (9 chapitres, frise 6 lignées,
+   comparateur des 4 architectures contemporaines 2017–2025)
+   ========================================================================== */
+
+.reading-toolbar__shortcut {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #2b3a67;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 0.35rem 0.7rem;
+    border-radius: 0.5rem;
+    background: #eef1f7;
+    border: 1px solid #cbd5e1;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.reading-toolbar__shortcut:hover {
+    background: #e2e8f0;
+    border-color: #2b3a67;
+}
+
+/* Blocs d'enrichissement sobre dans les Chapitres 2, 3, 4, 6 et 8 */
+.p2-world-block,
+.p2-missing-link,
+.p3-neuroanatomy-block,
+.p4-rebalance-block,
+.p8-computing-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.p6-humanities-grid,
+.p8-comp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    min-width: 0;
+}
+
+@media (min-width: 900px) {
+    .p6-humanities-grid,
+    .p8-comp-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.p8-heritage-grid--6 {
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .p8-heritage-grid--6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1120px) {
+    .p8-heritage-grid--6 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Chapitre 9 : Frise mondiale filtrable (6 lignées) */
+.p9-timeline-shell,
+.p9-arch-shell {
+    scroll-margin-top: 5rem;
+    background: #ffffff;
+    border: 1px solid #e5e2dc;
+    border-radius: 0.95rem;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    min-width: 0;
+}
+
+.p9-filter-bar,
+.p9-arch-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.p9-arch-filters__label {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5c6675;
+    margin-right: 0.35rem;
+}
+
+.p9-filter-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.38rem 0.72rem;
+    border-radius: 9999px;
+    border: 1px solid #d4cfc6;
+    background: #faf9f6;
+    color: #334155;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.p9-filter-btn:hover {
+    background: #f5f3ee;
+    border-color: #94a3b8;
+    color: #151b26;
+}
+
+.p9-filter-btn.is-active {
+    background: #151b26;
+    border-color: #151b26;
+    color: #ffffff;
+}
+
+.p9-lineage-dot {
+    display: inline-block;
+    width: 0.52rem;
+    height: 0.52rem;
+    border-radius: 9999px;
+    flex-shrink: 0;
+}
+
+.p9-timeline-meta {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    color: #5c6675;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #ece8e0;
+}
+
+.p9-timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.p9-timeline-item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.35rem 0.85rem;
+    padding: 0.78rem 0.9rem;
+    border-radius: 0.65rem;
+    background: #faf9f6;
+    border: 1px solid #ece8e0;
+    border-left: 3px solid var(--lineage-color, #2b3a67);
+    min-width: 0;
+}
+
+.p9-timeline-item.is-bottleneck {
+    background: #eef1f7;
+    border-color: #cbd5e1;
+    border-left-color: #2b3a67;
+}
+
+@media (min-width: 720px) {
+    .p9-timeline-item {
+        grid-template-columns: 132px 10px minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+.p9-timeline-item__date {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #151b26;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+}
+
+.p9-bottleneck-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.16rem 0.45rem;
+    border-radius: 0.35rem;
+    background: #2b3a67;
+    color: #ffffff;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.p9-timeline-item__marker {
+    display: none;
+}
+
+@media (min-width: 720px) {
+    .p9-timeline-item__marker {
+        display: block;
+        width: 9px;
+        height: 9px;
+        border-radius: 9999px;
+        background: var(--lineage-color, #2b3a67);
+        margin-top: 0.28rem;
+    }
+}
+
+.p9-timeline-item__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+}
+
+.p9-timeline-item__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3rem 0.75rem;
+}
+
+.p9-timeline-item__title {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.p9-timeline-item__tag {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.p9-timeline-item__desc {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #334155;
+}
+
+.p9-timeline-item__link {
+    align-self: flex-start;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #2b3a67;
+    text-decoration: none;
+    margin-top: 0.1rem;
+}
+
+.p9-timeline-item__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Chapitre 9 : Comparateur des 4 architectures contemporaines (2017–2025) */
+.p9-arch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+}
+
+.p9-arch-card {
+    background: #faf9f6;
+    border: 1px solid #e5e2dc;
+    border-top: 3px solid #2b3a67;
+    border-radius: 0.8rem;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.p9-arch-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #e5e2dc;
+}
+
+.p9-arch-card__title {
+    margin: 0;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #151b26;
+}
+
+.p9-arch-card__badge {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.p9-arch-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    .p9-arch-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1120px) {
+    .p9-arch-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.p9-arch-cell {
+    background: #ffffff;
+    border: 1px solid #ece8e0;
+    border-radius: 0.55rem;
+    padding: 0.65rem 0.75rem;
+    transition: opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    min-width: 0;
+}
+
+.p9-arch-cell__label {
+    display: block;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #5c6675;
+    margin-bottom: 0.25rem;
+}
+
+.p9-arch-cell p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.48;
+    color: #334155;
+}
+
+.p9-arch-cell.is-highlighted {
+    border-color: #2b3a67;
+    box-shadow: 0 0 0 2px rgba(43, 58, 103, 0.14);
+    background: #eef1f7;
+}
+
+.p9-arch-cell.is-dimmed {
+    opacity: 0.36;
+}
+
+/* Rebond critique 2025–2026 */
+.p9-critique-callout {
+    background: #faf3ec;
+    border: 1px solid #e6d5c5;
+    border-left: 3px solid #8c4a27;
+    border-radius: 0.75rem;
+    padding: 1.05rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.p9-critique-callout p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #334155;
 }

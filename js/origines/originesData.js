@@ -79,7 +79,7 @@
     const STONE_STAGES = [
         {
             index: 0,
-            badge: 'Palier 1 · Inertie physique',
+            badge: 'Étape 1 · Inertie physique',
             title: 'La pierre inerte',
             subtitle: 'Chute libre, choc mécanique, transfert d’énergie : aucune expérience intérieure',
             summary: 'Une pierre qui tombe obéit intégralement aux lois de la gravitation et de la mécanique. Lorsqu’elle heurte le sol, de l’énergie cinétique est dissipée sous forme de chaleur et de vibration, mais personne n’est « là » pour éprouver ce choc.',
@@ -99,7 +99,7 @@
         },
         {
             index: 1,
-            badge: 'Palier 2 · Réactivité câblée',
+            badge: 'Étape 2 · Réactivité câblée',
             title: 'La pierre équipée de capteurs',
             subtitle: 'Réaction automatisée externe, mais aucun souci de sa propre existence',
             summary: 'Ajoutons à cette pierre un accéléromètre, une cellule photoélectrique et un petit actionneur : elle peut désormais freiner ou bipper à l’approche d’un obstacle. Pourtant, ce déclenchement reste purement mécanique : le dispositif ignore s’il continue ou non d’exister.',
@@ -119,7 +119,7 @@
         },
         {
             index: 2,
-            badge: 'Palier 3 · Seuil biologique',
+            badge: 'Étape 3 · Seuil biologique',
             title: 'L’organisme vivant',
             subtitle: 'Automouvement orienté vers la préservation de son intégrité',
             summary: 'Avec le vivant apparaît une frontière active qui distingue le dedans du dehors. L’organisme se meut de lui-même, compense activement les perturbations et maintient ses paramètres vitaux dans des bornes viables : l’erreur n’est plus neutre, elle menace la survie.',
@@ -139,7 +139,7 @@
         },
         {
             index: 3,
-            badge: 'Palier 4 · Sujet prédictif',
+            badge: 'Étape 4 · Sujet prédictif',
             title: 'Le sujet conscient',
             subtitle: 'Émergence de l’esprit, de la conscience d’être à la conscience de soi',
             summary: 'Lorsque la régulation du mouvement devient suffisamment profonde et anticipatrice, l’organisme ne se contente plus de corriger le présent : il simule l’avenir, éprouve intérieurement la valeur des écarts sous forme d’affects et se sait sujet de son expérience.',
@@ -391,13 +391,28 @@
     ];
 
     /**
-     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (105 références, format APA 7).
+     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (196 références, format APA 7).
      */
     const REFERENCES = [
+        {
+            key: 'Abhinavagupta (950-1020)',
+            citationHtml: 'Abhinavagupta. (950-1020). <em>Abhinavabhāratī</em> [Commentaire sur le <em>Nāṭyaśāstra</em>]. (M. Ghosh &amp; R. Gnoli, éd./trad.).',
+            note: 'Distingue l’émotion mondaine ordinaire (sādhāraṇa) de la saveur esthétique universalisée (alaukika) et introduit le neuvième rasa (śānta-rasa, la paix).'
+        },
         {
             key: 'Adolphs & Anderson (2018)',
             citationHtml: 'Adolphs, R., &amp; Anderson, D. J. (2018). <em>The neuroscience of emotion: A new synthesis</em>. Princeton University Press.',
             note: 'Distingue rigoureusement les états émotionnels fonctionnels (partagés entre espèces) des sentiments subjectifs conscients.'
+        },
+        {
+            key: 'Ahmed (2004)',
+            citationHtml: 'Ahmed, S. (2004). <em>The cultural politics of emotion</em>. Edinburgh University Press.',
+            note: 'Décrit des économies affectives où les émotions circulent entre les corps et « collent » (sticky emotions) à certaines figures culturelles.'
+        },
+        {
+            key: 'Ahmed (2010)',
+            citationHtml: 'Ahmed, S. (2010). <em>The promise of happiness</em>. Duke University Press.',
+            note: 'Analyse la dimension normative et politique des injonctions au bonheur.'
         },
         {
             key: 'American Psychiatric Association (1980)',
@@ -420,6 +435,41 @@
             note: ''
         },
         {
+            key: 'Augustin d’Hippone (Ve s.)',
+            citationHtml: 'Augustin d’Hippone. (V<sup>e</sup> siècle). <em>La Cité de Dieu</em> (Livres IX &amp; XIV).',
+            note: 'Distingue les mouvements corporels de l’appétit sensitif des affections volontaires compatibles avec la raison.'
+        },
+        {
+            key: 'Avicenne (XIe s.)',
+            citationHtml: 'Avicenne [Ibn Sina]. (XI<sup>e</sup> siècle). <em>Kitāb al-Najāt</em> [Livre du salut] (Partie sur l’âme).',
+            note: 'Articule une psychologie hiérarchique de l’âme (nafs) en trois niveaux : végétatif, animal et rationnel.'
+        },
+        {
+            key: 'Bain (1859)',
+            citationHtml: 'Bain, A. (1859). <em>The emotions and the will</em>. John W. Parker and Son.',
+            note: 'Consolide l’usage psychologique et physicaliste de la catégorie séculière d’« émotion » au XIXe siècle.'
+        },
+        {
+            key: 'Bard (1928)',
+            citationHtml: 'Bard, P. (1928). A diencephalic mechanism for the expression of rage with special reference to the sympathetic nervous system. <em>American Journal of Physiology</em>, <em>84</em>(3), 490-515. https://doi.org/10.1152/ajplegacy.1928.84.3.490',
+            note: 'Établit l’organisation hypothalamique de la « fausse rage » (sham rage) et l’inhibition descendante exercée par le néocortex.'
+        },
+        {
+            key: 'Bard (1934)',
+            citationHtml: 'Bard, P. (1934). On emotional expression after decortication with some remarks on certain theoretical views: Part I. <em>Psychological Review</em>, <em>41</em>(4), 309-329. https://doi.org/10.1037/h0070765',
+            note: 'Approfondit les bases diencéphaliques de l’expression émotionnelle coordonnée.'
+        },
+        {
+            key: 'Barrett & Russell (2015)',
+            citationHtml: 'Barrett, L. F., &amp; Russell, J. A. (Eds.). (2015). <em>The psychological construction of emotion</em>. Guilford Press.',
+            note: 'Clarifie dix malentendus sur le constructionnisme psychologique et répond au « paradoxe de l’émotion ».'
+        },
+        {
+            key: 'Barrett & Simmons (2015)',
+            citationHtml: 'Barrett, L. F., &amp; Simmons, W. K. (2015). Interoceptive predictions in the brain. <em>Nature Reviews Neuroscience</em>, <em>16</em>(7), 419-429.',
+            note: ''
+        },
+        {
             key: 'Barrett (2006)',
             citationHtml: 'Barrett, L. F. (2006). Are emotions natural kinds? <em>Perspectives on Psychological Science</em>, <em>1</em>(1), 28-58.',
             note: ''
@@ -430,14 +480,19 @@
             note: 'Approche constructionniste : rôle des concepts, du contexte socioculturel et de la prédiction dans la différenciation des émotions.'
         },
         {
-            key: 'Barrett & Simmons (2015)',
-            citationHtml: 'Barrett, L. F., &amp; Simmons, W. K. (2015). Interoceptive predictions in the brain. <em>Nature Reviews Neuroscience</em>, <em>16</em>(7), 419-429.',
-            note: ''
+            key: 'Berlant (2011)',
+            citationHtml: 'Berlant, L. (2011). <em>Cruel optimism</em>. Duke University Press.',
+            note: 'Théorise l’optimisme cruel (attachement à un objet faisant obstacle à l’épanouissement) et la « mort lente » (slow death) contemporaine.'
         },
         {
             key: 'Berridge & Robinson (2016)',
             citationHtml: 'Berridge, K. C., &amp; Robinson, T. E. (2016). Liking, wanting, and the incentive-sensitization theory of addiction. <em>American Psychologist</em>, <em>71</em>(8), 670-679. https://doi.org/10.1037/amp0000059',
             note: 'Dissocie empiriquement la saillance incitative motrice (wanting) du plaisir hédonique consommé (liking).'
+        },
+        {
+            key: 'Bharata Muni (IIe s. av.-IIe s. apr. J.-C.)',
+            citationHtml: 'Bharata Muni. (II<sup>e</sup> s. av. J.-C.-II<sup>e</sup> s. apr. J.-C.). <em>Nāṭyaśāstra</em> [Traité sanskrit sur les arts du spectacle]. (Inscrit au Registre Mémoire du monde de l’UNESCO, 2025).',
+            note: 'Architecture fondatrice de 49 états affectifs (bhāva) et circuit causal menant aux saveurs esthétiques (rasas).'
         },
         {
             key: 'Bleuler (1911)',
@@ -453,6 +508,16 @@
             key: 'Breuer & Freud (1895/1956)',
             citationHtml: 'Breuer, J., &amp; Freud, S. (1956). <em>Études sur l’hystérie</em> (A. Berman, trad.). Presses Universitaires de France. (Œuvre originale publiée en 1895).',
             note: 'Ouvrage fondateur de l’approche clinique des affects retenus et de la notion de catharsis, qui diffuse un premier lexique psychodynamique.'
+        },
+        {
+            key: 'Brown (1820)',
+            citationHtml: 'Brown, T. (1820). <em>Lectures on the philosophy of the human mind</em> (Vols. 1-4). W. &amp; C. Tait.',
+            note: 'Unifie les anciennes passions, affections rationnelles et sentiments moraux sous la catégorie séculière d’« émotion ».'
+        },
+        {
+            key: 'Bull (1951)',
+            citationHtml: 'Bull, N. (1951). <em>The attitude theory of emotion</em>. Nervous and Mental Disease Monographs.',
+            note: 'Relie l’émotion à une attitude posturale et neuromusculaire préparant l’action, réhabilitée par l’énactivisme.'
         },
         {
             key: 'Cabelguen (2026)',
@@ -490,6 +555,16 @@
             note: 'Synthèse du paradigme du cerveau prédictif liant perception, action et réduction continue des erreurs de prédiction.'
         },
         {
+            key: 'Colombetti (2014)',
+            citationHtml: 'Colombetti, G. (2014). <em>The feeling body: Affective science meets the enactive mind</em>. The MIT Press.',
+            note: 'Opère la jonction entre sciences affectives et cognition énactive en défendant l’intentionnalité affective des sentiments corporels.'
+        },
+        {
+            key: 'Corbin (1990)',
+            citationHtml: 'Corbin, A. (1990). Histoire et anthropologie sensorielle. <em>Anthropologie et Sociétés</em>, <em>14</em>(2), 13-24.',
+            note: 'Prolonge l’histoire des sensibilités inaugurée par Lucien Febvre.'
+        },
+        {
             key: 'Cowen & Keltner (2017)',
             citationHtml: 'Cowen, A. S., &amp; Keltner, D. (2017). Self-report captures 27 distinct categories of emotion bridged by continuous gradients. <em>Proceedings of the National Academy of Sciences</em>, <em>114</em>(38), E7900-E7909. https://doi.org/10.1073/pnas.1702247114',
             note: 'Cartographie empiriquement 27 variétés d’émotions reliées par des gradients continus plutôt que par des frontières discrètes étanches.'
@@ -520,9 +595,34 @@
             note: 'Relie le monisme spinoziste et le conatus aux bases neurobiologiques de l’homéostasie, des émotions corporelles et des sentiments.'
         },
         {
+            key: 'Damasio (2018)',
+            citationHtml: 'Damasio, A. R. (2018). <em>The strange order of things: Life, feeling, and the making of cultures</em>. Pantheon Books.',
+            note: 'Fait des sentiments homéostatiques le moteur évolutif des cultures humaines.'
+        },
+        {
+            key: 'Damasio (2021)',
+            citationHtml: 'Damasio, A. R. (2021). <em>Feeling and knowing: Making minds conscious</em>. Pantheon Books.',
+            note: 'Définit les sentiments comme hybrides intimes corps-cerveau conférant le sens d’appartenance et la perspective consciente.'
+        },
+        {
             key: 'Darwin (1872)',
             citationHtml: 'Darwin, C. (1872). <em>The Expression of the Emotions in Man and Animals</em>. John Murray.',
             note: 'Fonde l’étude évolutive de la continuité expressive et adaptative des émotions entre l’animal et l’humain.'
+        },
+        {
+            key: 'de Sousa (1987)',
+            citationHtml: 'de Sousa, R. (1987). <em>The rationality of emotion</em>. The MIT Press.',
+            note: 'Montre comment les émotions, apprises par scénarios paradigmatiques, brisent les impasses de la raison pure via des patrons de saillance.'
+        },
+        {
+            key: 'Deleuze (1981)',
+            citationHtml: 'Deleuze, G. (1981). <em>Spinoza : philosophie pratique</em>. Les Éditions de Minuit.',
+            note: 'Distingue affectus (variation intensive de puissance d’agir) et affectio (état d’un corps affecté), socle d’une branche de l’Affect Theory.'
+        },
+        {
+            key: 'Deonna & Teroni (2012)',
+            citationHtml: 'Deonna, J., &amp; Teroni, F. (2012). <em>The emotions: A philosophical introduction</em>. Routledge.',
+            note: 'Développe une théorie attitudinale et motivationnelle des émotions en philosophie analytique.'
         },
         {
             key: 'Descartes (1649)',
@@ -530,9 +630,29 @@
             note: 'Analyse l’union substantielle de l’âme et du corps, le rôle protecteur des passions et le statut inaugural de l’admiration (art. 53, 70 et 71).'
         },
         {
+            key: 'Dixon (2003)',
+            citationHtml: 'Dixon, T. (2003). <em>From passions to emotions: The creation of a secular psychological category</em>. Cambridge University Press.',
+            note: 'Reconstitue la genèse historique de la catégorie séculière d’« émotion » (1820) et la disparition des « affections » rationnelles médiévales.'
+        },
+        {
+            key: 'Dixon (2012)',
+            citationHtml: 'Dixon, T. (2012). “Emotion”: The history of a keyword in crisis. <em>Emotion Review</em>, <em>4</em>(4), 338-344. https://doi.org/10.1177/1754073912445814',
+            note: 'Analyse la crise sémantique persistante d’un mot-valise jeune de deux siècles.'
+        },
+        {
+            key: 'Dixon (2020)',
+            citationHtml: 'Dixon, T. (2020). <em>The history of emotions: A very short introduction</em>. Oxford University Press.',
+            note: 'Synthèse accessible présentant l’émotion comme « danse complexe du corps et de la culture ».'
+        },
+        {
             key: 'Duchenne de Boulogne (1862)',
             citationHtml: 'Duchenne de Boulogne, G.-B. (1862). <em>Mécanisme de la physionomie humaine</em>. Renouard.',
             note: 'Premières planches photographiques électro-physiologiques des muscles faciaux, source historique reprise par Darwin (1872).'
+        },
+        {
+            key: 'Dukes & Sander (2024)',
+            citationHtml: 'Dukes, D., &amp; Sander, D. (2024). Affectivisme et éléphant émotionnel : comment une approche componentielle peut réconcilier des théories opposées pour servir l’avenir des sciences affectives.<!-- TODO: compléter revue/éditeur/DOI -->',
+            note: ''
         },
         {
             key: 'Dukes et al. (2021)',
@@ -540,9 +660,9 @@
             note: ''
         },
         {
-            key: 'Dukes & Sander (2024)',
-            citationHtml: 'Dukes, D., &amp; Sander, D. (2024). Affectivisme et éléphant émotionnel : comment une approche componentielle peut réconcilier des théories opposées pour servir l’avenir des sciences affectives.<!-- TODO: compléter revue/éditeur/DOI -->',
-            note: ''
+            key: 'Ekman & Ekman (2016)',
+            citationHtml: 'Ekman, P., &amp; Ekman, E. (2016). <em>The Atlas of Emotions</em>. https://atlasofemotions.org',
+            note: 'Cartographie lexicale par continents thématiques et intensités illustrant la diversité des organisations spatiales descriptives.'
         },
         {
             key: 'Ekman (1972)',
@@ -555,9 +675,9 @@
             note: 'Définit l’approche évolutive et discrète des familles d’émotions de base universelles.'
         },
         {
-            key: 'Ekman & Ekman (2016)',
-            citationHtml: 'Ekman, P., &amp; Ekman, E. (2016). <em>The Atlas of Emotions</em>. https://atlasofemotions.org',
-            note: 'Cartographie lexicale par continents thématiques et intensités illustrant la diversité des organisations spatiales descriptives.'
+            key: 'Elias (1939)',
+            citationHtml: 'Elias, N. (1939). <em>Über den Prozess der Zivilisation</em> [La civilisation des mœurs / La dynamique de l’Occident]. Haus zum Falken.',
+            note: 'Analyse sociogénétique et psychogénétique de la transformation historique de l’autocontrôle affectif.'
         },
         {
             key: 'Épictète (IIe s. apr. J.-C.)',
@@ -568,6 +688,11 @@
             key: 'Esquirol (1838)',
             citationHtml: 'Esquirol, J.-É. (1838). <em>Des maladies mentales considérées sous les rapports médical, hygiénique et médico-légal</em> (Vols. 1-2). J.-B. Baillière.',
             note: 'Affine la nosographie descriptive des passions et des troubles de l’humeur en isolant notamment la lypémanie (mélancolie triste).'
+        },
+        {
+            key: 'Febvre (1941)',
+            citationHtml: 'Febvre, L. (1941). La sensibilité et l’histoire : comment reconstituer la vie affective d’autrefois ? <em>Annales d’histoire sociale</em>, <em>3</em>(1-2), 5-20.',
+            note: 'Manifeste contre l’anachronisme psychologique ouvrant l’histoire des sensibilités.'
         },
         {
             key: 'Fonagy et al. (2002)',
@@ -583,6 +708,21 @@
             key: 'Frances (2013)',
             citationHtml: 'Frances, A. (2013). <em>Saving normal: An insider’s revolt against out-of-control psychiatric diagnosis, DSM-5, Big Pharma, and the medicalization of ordinary life</em>. William Morrow.',
             note: 'Analyse critique de l’inflation diagnostique contemporaine et de la frontière fragilisée entre variations normothymiques et troubles psychiatriques.'
+        },
+        {
+            key: 'Fredrickson (1998)',
+            citationHtml: 'Fredrickson, B. L. (1998). What good are positive emotions? <em>Review of General Psychology</em>, <em>2</em>(3), 300-319. https://doi.org/10.1037/1089-2680.2.3.300',
+            note: 'Formule la théorie Broaden-and-Build (« élargir et construire ») sur les émotions positives.'
+        },
+        {
+            key: 'Fredrickson (2001)',
+            citationHtml: 'Fredrickson, B. L. (2001). The role of positive emotions in positive psychology: The broaden-and-build theory of positive emotions. <em>American Psychologist</em>, <em>56</em>(3), 218-226. https://doi.org/10.1037/0003-066X.56.3.218',
+            note: 'Précise l’effet d’annulation (undo effect) et la construction durable de ressources psychologiques et sociales.'
+        },
+        {
+            key: 'Fredrickson (2013)',
+            citationHtml: 'Fredrickson, B. L. (2013). Positive emotions broaden and build. In P. Devine &amp; A. Plant (Eds.), <em>Advances in experimental social psychology</em> (Vol. 47, pp. 1-53). Academic Press.',
+            note: 'Synthèse empirique de dix émotions positives représentatives et des spirales ascendantes.'
         },
         {
             key: 'Freud, A. (1936/1949)',
@@ -615,6 +755,21 @@
             note: 'Formule la dynamique commune liant perception, action et maintien de l’intégrité biologique par minimisation des écarts de prédiction.'
         },
         {
+            key: 'Goldie (2000)',
+            citationHtml: 'Goldie, P. (2000). <em>The emotions: A philosophical exploration</em>. Clarendon Press.',
+            note: 'Réhabilite la dimension vécue à travers la notion de sentiments intrinsèquement évaluatifs.'
+        },
+        {
+            key: 'Gratch & Marsella (2004)',
+            citationHtml: 'Gratch, J., &amp; Marsella, S. (2004). A domain-independent framework for modeling emotion. <em>Cognitive Systems Research</em>, <em>5</em>(4), 269-306. https://doi.org/10.1016/j.cogsys.2004.02.002',
+            note: 'Conçoit le modèle computationnel EMA articulant représentations BDI, évaluation cognitive et stratégies de coping.'
+        },
+        {
+            key: 'Gratch & Marsella (2009)',
+            citationHtml: 'Marsella, S., &amp; Gratch, J. (2009). EMA: A process model of appraisal dynamics. <em>Cognitive Systems Research</em>, <em>10</em>(1), 70-90. https://doi.org/10.1016/j.cogsys.2008.03.005',
+            note: 'Formalise la dynamique fermée évaluation-coping comme expérimentation synthétique des théories psychologiques.'
+        },
+        {
             key: 'Gray & McNaughton (2000)',
             citationHtml: 'Gray, J. A., &amp; McNaughton, N. (2000). <em>The neuropsychology of anxiety: An enquiry into the functions of the septo-hippocampal system</em> (2<sup>e</sup> éd.). Oxford University Press. https://doi.org/10.1093/acprof:oso/9780198522713.001.0001',
             note: 'Formalise le système d’inhibition comportementale (BIS) face aux conflits d’approche-évitement et à la menace incertaine.'
@@ -623,6 +778,11 @@
             key: 'Gross (1998)',
             citationHtml: 'Gross, J. J. (1998). The emerging field of emotion regulation: An integrative review. <em>Review of General Psychology</em>, <em>2</em>(3), 271-299. https://doi.org/10.1037/1089-2680.2.3.271',
             note: 'Modèle processuel de la régulation émotionnelle articulant modification de la situation et réévaluation cognitive.'
+        },
+        {
+            key: 'Gross (2015)',
+            citationHtml: 'Gross, J. J. (2015). Emotion regulation: Current status and future prospects. <em>Psychological Inquiry</em>, <em>26</em>(1), 1-26. https://doi.org/10.1080/1047840X.2014.940781',
+            note: 'Modèle processuel étendu de la régulation émotionnelle (identification, sélection, implémentation, suivi).'
         },
         {
             key: 'Hacking (1995)',
@@ -635,9 +795,19 @@
             note: 'Documente l’extension sémantique (concept creep) par laquelle le lexique clinique du trauma et de la pathologie absorbe les expériences ordinaires.'
         },
         {
+            key: 'Heidegger (1927)',
+            citationHtml: 'Heidegger, M. (1927). <em>Sein und Zeit</em> [Être et Temps]. Max Niemeyer.',
+            note: 'Élève Befindlichkeit et Stimmung au rang de structures existentiales par lesquelles le monde compte pour le Dasein.'
+        },
+        {
             key: 'Hesp et al. (2021)',
             citationHtml: 'Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., &amp; Ramstead, M. J. D. (2021). Deeply felt affect: The emergence of valence in deep active inference. <em>Neural Computation</em>, <em>33</em>(2), 398-446.',
             note: ''
+        },
+        {
+            key: 'Hess (1943)',
+            citationHtml: 'Hess, W. R. (1943). Induzierte Störungen der vegetativen Regulation. <em>Helvetica Physiologica et Pharmacologica Acta</em>, <em>1</em>, 62-78.',
+            note: 'Cartographie fonctionnelle de l’hypothalamus par stimulation électrique localisée.'
         },
         {
             key: 'Hippocrate (Ve-IVe s. av. J.-C.)',
@@ -645,9 +815,24 @@
             note: 'Premier ancrage physiologique : attribue les dispositions affectives et le tempérament à l’équilibre interne du corps plutôt qu’aux dieux.'
         },
         {
+            key: 'Hochschild (1979)',
+            citationHtml: 'Hochschild, A. R. (1979). Emotion work, feeling rules, and social structure. <em>American Journal of Sociology</em>, <em>85</em>(3), 551-575. https://doi.org/10.1086/227049',
+            note: 'Introduit les concepts de règles de sentiment (feeling rules) et de travail émotionnel (emotion work).'
+        },
+        {
+            key: 'Hochschild (1983)',
+            citationHtml: 'Hochschild, A. R. (1983). <em>The managed heart: Commercialization of human feeling</em>. University of California Press.',
+            note: 'Théorise le labeur émotionnel marchandisé, le jeu en surface (surface acting) et le jeu en profondeur (deep acting).'
+        },
+        {
             key: 'Horwitz & Wakefield (2007)',
             citationHtml: 'Horwitz, A. V., &amp; Wakefield, J. C. (2007). <em>The loss of sadness: How psychiatry transformed normal sorrow into depressive disorder</em>. Oxford University Press.',
             note: 'Montre comment l’application décontextualisée des critères symptomatiques tend à confondre la tristesse normothymique et le trouble dépressif.'
+        },
+        {
+            key: 'Huangdi Neijing (classique chinois)',
+            citationHtml: '<em>Huangdi Neijing</em> [Classique interne de l’Empereur Jaune : <em>Suwen</em> &amp; <em>Lingshu</em>]. (Édition classique chinoise, systématisé sous les Song).',
+            note: 'Intègre corps physique (xing), souffle vital (qi), esprit (shen) et cinétique viscérale des Sept Émotions (qi qing).'
         },
         {
             key: 'Hume (1739-1740)',
@@ -685,6 +870,26 @@
             note: 'Confronte l’héritage des Passions de l’âme aux théories contemporaines de l’émotion contre le stéréotype d’un dualisme désincarné.'
         },
         {
+            key: 'Kant (1790)',
+            citationHtml: 'Kant, E. (1790). <em>Kritik der Urteilskraft</em> [Critique de la faculté de juger]. Lagarde und Friedrich.',
+            note: 'Analyse notamment le sublime et l’enthousiasme comme affects liés à la raison.'
+        },
+        {
+            key: 'Kant (1797)',
+            citationHtml: 'Kant, E. (1797). <em>Die Metaphysik der Sitten</em> [Métaphysique des mœurs]. Friedrich Nicolovius.',
+            note: 'Précise la distinction normative entre affect soudain et passion enracinée.'
+        },
+        {
+            key: 'Kant (1798)',
+            citationHtml: 'Kant, E. (1798). <em>Anthropologie in pragmatischer Hinsicht</em> [Anthropologie du point de vue pragmatique]. Friedrich Nicolovius.',
+            note: 'Formalise l’opposition entre Affekt (faculté de sentir, présent, bref) et Leidenschaft (faculté de désirer, futur, durable).'
+        },
+        {
+            key: 'Klüver & Bucy (1939)',
+            citationHtml: 'Klüver, H., &amp; Bucy, P. C. (1939). Preliminary analysis of functions of the temporal lobes in monkeys. <em>Archives of Neurology and Psychiatry</em>, <em>42</em>(6), 979-1000. https://doi.org/10.1001/archneurpsyc.1939.02270240017001',
+            note: 'Décrit le syndrome de Klüver-Bucy après lobectomie temporale bilatérale chez le macaque rhésus.'
+        },
+        {
             key: 'Kotov et al. (2017)',
             citationHtml: 'Kotov, R., Krueger, R. F., Watson, D., Achenbach, T. M., Althoff, R. R., Bagby, R. M., Brown, T. A., Carpenter, W. T., Caspi, A., Clark, L. A., Eaton, N. R., Forbes, M. K., Forbush, K. T., Goldberg, D., Hasin, D., Hyman, S. E., Ivanova, M. Y., Lynam, D. R., Markon, K., … Zimmerman, M. (2017). The Hierarchical Taxonomy of Psychopathology (HiTOP): A dimensional alternative to traditional nosologies. <em>Journal of Abnormal Psychology</em>, <em>126</em>(4), 454-477. https://doi.org/10.1037/abn0000258',
             note: 'Élabore une taxonomie hiérarchique et dimensionnelle de la psychopathologie offrant une alternative continue aux classifications catégorielles.'
@@ -720,6 +925,16 @@
             note: ''
         },
         {
+            key: 'LeDoux & Brown (2017)',
+            citationHtml: 'LeDoux, J. E., &amp; Brown, R. (2017). A higher-order theory of emotional consciousness. <em>Proceedings of the National Academy of Sciences</em>, <em>114</em>(10), E2016-E2025. https://doi.org/10.1073/pnas.1619316114',
+            note: 'Formule HOTEC : dissocie circuits défensifs sous-corticaux non conscients et conscience émotionnelle corticale intégrant le soi.'
+        },
+        {
+            key: 'LeDoux & Hofmann (2018)',
+            citationHtml: 'LeDoux, J. E., &amp; Hofmann, S. G. (2018). The subjective experience of emotion: A fearful view. <em>Current Opinion in Behavioral Sciences</em>, <em>19</em>, 67-72. https://doi.org/10.1016/j.cobeha.2017.09.011',
+            note: 'Souligne les conséquences cliniques de la séparation entre réponses défensives et peur subjective consciente.'
+        },
+        {
             key: 'LeDoux (2012)',
             citationHtml: 'LeDoux, J. (2012). Rethinking the emotional brain. <em>Neuron</em>, <em>73</em>(4), 653-676.',
             note: ''
@@ -730,14 +945,64 @@
             note: ''
         },
         {
+            key: 'MacLean (1949)',
+            citationHtml: 'MacLean, P. D. (1949). Psychosomatic disease and the “visceral brain”: Recent developments bearing on the Papez theory of emotion. <em>Psychosomatic Medicine</em>, <em>11</em>(6), 338-353. https://doi.org/10.1097/00006842-194911000-00003',
+            note: 'Propose le concept de « cerveau viscéral » intégrant Papez, Klüver-Bucy et l’amygdale.'
+        },
+        {
+            key: 'MacLean (1952)',
+            citationHtml: 'MacLean, P. D. (1952). Some psychiatric implications of physiological studies on frontotemporal portion of limbic system (visceral brain). <em>Electroencephalography and Clinical Neurophysiology</em>, <em>4</em>(4), 407-418.',
+            note: 'Introduit le terme moderne de « système limbique », inspiré du grand lobe limbique de Paul Broca.'
+        },
+        {
+            key: 'MacLean (1990)',
+            citationHtml: 'MacLean, P. D. (1990). <em>The triune brain in evolution: Role in paleocerebral functions</em>. Plenum Press.',
+            note: 'Synthèse du modèle du cerveau triunique (réfuté comme module clos, mais influent en clinique).'
+        },
+        {
+            key: 'Majjhima Nikāya (Cūḷavedalla-sutta)',
+            citationHtml: '<em>Majjhima Nikāya</em> [<em>Cūḷavedalla-sutta</em>, Discours 44]. Canon pāli (trad. Bhikkhu Ñāṇamoli &amp; Bhikkhu Bodhi, 1995, Wisdom Publications).',
+            note: 'Isole la tonalité affective suscitée par l’objet et l’analyse des facteurs mentaux (cetasika) et états afflictifs (kleśa).'
+        },
+        {
+            key: 'Marty & de M’Uzan (1963)',
+            citationHtml: 'Marty, P., &amp; de M’Uzan, M. (1963). La pensée opératoire. <em>Revue française de psychanalyse</em>, <em>27</em>(spécial), 345-356.',
+            note: 'Décrit la pensée opératoire chez les patients psychosomatiques, concept en dialogue direct avec l’alexithymie.'
+        },
+        {
+            key: 'Massumi (1995)',
+            citationHtml: 'Massumi, B. (1995). The autonomy of affect. <em>Cultural Critique</em>, <em>31</em>, 83-109. https://doi.org/10.2307/1354446',
+            note: 'Opère la distinction influente (et débattue) entre affect pré-personnel et émotion narrativisée.'
+        },
+        {
+            key: 'Massumi (2002)',
+            citationHtml: 'Massumi, B. (2002). <em>Parables for the virtual: Movement, affect, sensation</em>. Duke University Press.',
+            note: 'Développe la lignée spinoziste-deleuzienne du tournant affectif.'
+        },
+        {
             key: 'Maturana & Varela (1980)',
             citationHtml: 'Maturana, H. R., &amp; Varela, F. J. (1980). <em>Autopoiesis and cognition: The realization of the living</em>. D. Reidel Publishing Company. https://doi.org/10.1007/978-94-009-8947-4',
             note: 'Introduit le concept d’autopoïèse définissant le vivant comme système auto-producteur maintenant activement sa propre frontière.'
         },
         {
+            key: 'Mencius (IVe s. av. J.-C.)',
+            citationHtml: 'Mencius. (IV<sup>e</sup> siècle av. J.-C.). <em>Mengzi</em> (trad. A. Cheng).',
+            note: 'Relie les émotions spontanées (compassion, honte) au fondement moral et au partage bienveillant.'
+        },
+        {
             key: 'Moscovici (1961/1976)',
             citationHtml: 'Moscovici, S. (1976). <em>La psychanalyse, son image et son public</em> (2<sup>e</sup> éd.). Presses Universitaires de France. (Œuvre originale publiée en 1961).',
             note: 'Étude fondatrice des représentations sociales montrant comment le vocabulaire clinique et psychanalytique se diffuse dans le sens commun.'
+        },
+        {
+            key: 'Nemiah, Freyberger, & Sifneos (1976)',
+            citationHtml: 'Nemiah, J. C., Freyberger, H., &amp; Sifneos, P. E. (1976). Alexithymia: A view of the psychosomatic process. In O. W. Hill (Ed.), <em>Modern trends in psychosomatic medicine</em> (Vol. 3, pp. 430-439). Butterworths.',
+            note: 'Pose explicitement la séparation entre émotions (neurophysiologie) et sentiments (vécu subjectif) vingt ans avant Damasio.'
+        },
+        {
+            key: 'Niedenthal (2007)',
+            citationHtml: 'Niedenthal, P. M. (2007). Embodying emotion. <em>Science</em>, <em>316</em>(5827), 1002-1005. https://doi.org/10.1126/science.1136930',
+            note: 'Consolide expérimentalement la théorie de la simulation sensorimotrice incarnée des émotions.'
         },
         {
             key: 'Nummenmaa et al. (2014)',
@@ -750,9 +1015,34 @@
             note: 'Espace empirique de 100 sentiments subjectifs regroupés en 5 clusters (émotions positives/négatives, cognition, homéostasie, maladie).'
         },
         {
+            key: 'Nussbaum (2001)',
+            citationHtml: 'Nussbaum, M. C. (2001). <em>Upheavals of thought: The intelligence of emotions</em>. Cambridge University Press.',
+            note: 'Conçoit les émotions comme des jugements de valeur eudémonistes nous orientant dans la vulnérabilité humaine.'
+        },
+        {
+            key: 'Nussbaum (2016)',
+            citationHtml: 'Nussbaum, M. C. (2016). <em>Anger and forgiveness: Resentment, generosity, justice</em>. Oxford University Press.',
+            note: 'Examine la portée éthique et politique de la colère et du pardon.'
+        },
+        {
+            key: 'Olds & Milner (1954)',
+            citationHtml: 'Olds, J., &amp; Milner, P. (1954). Positive reinforcement produced by electrical stimulation of septal area and other regions of rat brain. <em>Journal of Comparative and Physiological Psychology</em>, <em>47</em>(6), 419-427. https://doi.org/10.1037/h0058775',
+            note: 'Découvre l’autostimulation intracrânienne septale et fonde la neurobiologie moderne de la récompense.'
+        },
+        {
+            key: 'Ortony, Clore, & Collins (1988)',
+            citationHtml: 'Ortony, A., Clore, G. L., &amp; Collins, A. (1988). <em>The cognitive structure of emotions</em>. Cambridge University Press.',
+            note: 'Modèle OCC à trois branches (événements/buts, actions/normes, objets/attitudes), socle historique de l’informatique affective.'
+        },
+        {
             key: 'Panksepp (1998)',
             citationHtml: 'Panksepp, J. (1998). <em>Affective Neuroscience: The Foundations of Human and Animal Emotions</em>. Oxford University Press.',
             note: 'Identifie les circuits affectifs sous-corticaux primaires partagés chez les mammifères (exploration, peur, rage, panique, jeu, soin).'
+        },
+        {
+            key: 'Papez (1937)',
+            citationHtml: 'Papez, J. W. (1937). A proposed mechanism of emotion. <em>Archives of Neurology and Psychiatry</em>, <em>38</em>(4), 725-743. https://doi.org/10.1001/archneurpsyc.1937.02260220069003',
+            note: 'Propose le premier grand circuit cérébral distribué dédié à l’émotion (réévalué comme crucial pour la mémoire épisodique).'
         },
         {
             key: 'Parr, Pezzulo, & Friston (2022)',
@@ -763,6 +1053,11 @@
             key: 'Pessoa (2008)',
             citationHtml: 'Pessoa, L. (2008). On the relationship between emotion and cognition. <em>Nature Reviews Neuroscience</em>, <em>9</em>(2), 148-158. https://doi.org/10.1038/nrn2317',
             note: 'Démontre l’intrication fonctionnelle des réseaux cérébraux émotionnels et cognitifs, dépassant le clivage affect vs cognition.'
+        },
+        {
+            key: 'Picard (1997)',
+            citationHtml: 'Picard, R. W. (1997). <em>Affective computing</em>. The MIT Press.',
+            note: 'Institue le champ de l’informatique affective (reconnaissance, interprétation et simulation multimodales).'
         },
         {
             key: 'Pinel (1801)',
@@ -780,9 +1075,59 @@
             note: 'Roue psychoévolutionniste des 8 émotions opposées et gradients d’intensité, analysée de façon critique pour le statut de Surprise et Anticipation.'
         },
         {
+            key: 'Preece et al. (2017)',
+            citationHtml: 'Preece, D., Becerra, R., Allan, A., Robinson, K., &amp; Dandy, J. (2017). Establishing the theoretical components of alexithymia via factor analysis: Introduction and validation of the attention-appraisal model of alexithymia. <em>Personality and Individual Differences</em>, <em>119</em>, 341-352. https://doi.org/10.1016/j.paid.2017.08.003',
+            note: 'Réinterprète l’alexithymie comme déficit séquentiel d’attention et d’évaluation articulé au modèle de Gross (2015).'
+        },
+        {
+            key: 'Prinz (2004)',
+            citationHtml: 'Prinz, J. J. (2004). <em>Gut reactions: A perceptual theory of emotion</em>. Oxford University Press.',
+            note: 'Défend une théorie des perceptions incarnées évaluatives dépassant le pur cognitivisme.'
+        },
+        {
+            key: 'Reddy (2001)',
+            citationHtml: 'Reddy, W. M. (2001). <em>The navigation of feeling: A framework for the history of emotions</em>. Cambridge University Press.',
+            note: 'Introduit les concepts d’émotifs, de régimes émotionnels, de navigation et de liberté émotionnelle.'
+        },
+        {
+            key: 'Robinson & Berridge (1993)',
+            citationHtml: 'Robinson, T. E., &amp; Berridge, K. C. (1993). The neural basis of drug craving: An incentive-sensitization theory of addiction. <em>Brain Research Reviews</em>, <em>18</em>(3), 247-291. https://doi.org/10.1016/0165-0173(93)90013-P',
+            note: 'Distingue impact hédonique, apprentissage par récompense et saillance incitative.'
+        },
+        {
+            key: 'Rolls (2005)',
+            citationHtml: 'Rolls, E. T. (2005). <em>Emotion explained</em>. Oxford University Press.',
+            note: 'Développe la théorie opérationnelle des émotions fondée sur les renforceurs instrumentaux.'
+        },
+        {
             key: 'Rolls (2014)',
             citationHtml: 'Rolls, E. T. (2014). <em>Emotion and Decision-Making Explained</em>. Oxford University Press.',
             note: 'Définit rigoureusement les émotions comme des états déclenchés par la présentation, le maintien ou l’omission de récompenses et de punitions.'
+        },
+        {
+            key: 'Rolls (2018)',
+            citationHtml: 'Rolls, E. T. (2018). <em>The brain, emotion, and depression</em>. Oxford University Press.',
+            note: 'Précise le rôle du cortex orbitofrontal (OFC) humain dans l’apprentissage par inversion rapide et l’émotion subjective.'
+        },
+        {
+            key: 'Rolls (2025)',
+            citationHtml: 'Rolls, E. T. (2025). Emotion, motivation, reasoning, and how their brain systems are organized. <em>Brain Sciences</em>, <em>15</em>(5), 507. https://doi.org/10.3390/brainsci15050507',
+            note: 'Répond au « dilemme de LeDoux » en ancrant l’émotion subjective dans les systèmes orbitofrontaux de renforcement.'
+        },
+        {
+            key: 'Roseman (1984)',
+            citationHtml: 'Roseman, I. J. (1984). Cognitive determinants of emotion: A structural theory. <em>Review of Personality &amp; Social Psychology</em>, <em>5</em>, 11-36.',
+            note: 'Théorie structurale des évaluations cognitives prédisant des émotions discrètes.'
+        },
+        {
+            key: 'Roseman (2013)',
+            citationHtml: 'Roseman, I. J. (2013). Appraisal in the emotion system: Coherence in strategies for coping. <em>Emotion Review</em>, <em>5</em>(2), 141-149. https://doi.org/10.1177/1754073912469591',
+            note: 'Relie seize à dix-sept profils d’évaluation à des buts émotivationnels et stratégies de coping.'
+        },
+        {
+            key: 'Rosenwein (2006)',
+            citationHtml: 'Rosenwein, B. H. (2006). <em>Emotional communities in the early Middle Ages</em>. Cornell University Press.',
+            note: 'Substitue à un récit linéaire unique la pluralité des communautés émotionnelles coexistant au sein d’une époque.'
         },
         {
             key: 'Rothbaum, Weisz, & Snyder (1982)',
@@ -805,9 +1150,24 @@
             note: 'Propose l’Affect Grid, instrument psychométrique à item unique permettant une évaluation rapide et simultanée de la valence et du niveau d’activation.'
         },
         {
+            key: 'Sartre (1938)',
+            citationHtml: 'Sartre, J.-P. (1938). <em>Esquisse d’une théorie des émotions</em>. Hermann.',
+            note: 'Analyse phénoménologique de l’émotion comme transformation vécue du monde (rééditée en 1948).'
+        },
+        {
             key: 'Schachter & Singer (1962)',
             citationHtml: 'Schachter, S., &amp; Singer, J. (1962). Cognitive, social, and physiological determinants of emotional state. <em>Psychological Review</em>, <em>69</em>(5), 379-399.',
             note: ''
+        },
+        {
+            key: 'Scheer (2012)',
+            citationHtml: 'Scheer, M. (2012). Are emotions a kind of practice (and is that what makes them have a history)? A Bourdieuian approach to understanding emotion. <em>History and Theory</em>, <em>51</em>(2), 193-220. https://doi.org/10.1111/j.1468-2303.2012.00621.x',
+            note: 'Conçoit les émotions comme des pratiques incorporées articulant corps, langage et habitus.'
+        },
+        {
+            key: 'Scheler (1913-1916)',
+            citationHtml: 'Scheler, M. (1913-1916). <em>Der Formalismus in der Ethik und die materiale Wertethik</em> [Le formalisme en éthique et l’éthique matérielle des valeurs]. Max Niemeyer.',
+            note: 'Conteste le formalisme kantien et fait des actes affectifs l’accès à une hiérarchie objective de valeurs.'
         },
         {
             key: 'Scherer (1984)',
@@ -830,9 +1190,29 @@
             note: ''
         },
         {
-            key: 'Seth (2013)',
-            citationHtml: 'Seth, A. K. (2013). Interoceptive inference, emotion, and the embodied self. <em>Trends in Cognitive Sciences</em>, <em>17</em>(11), 565-573.',
-            note: ''
+            key: 'Schiller et al. (2024)',
+            citationHtml: 'Schiller, D., Yu, A. N. C., Alia-Klein, N., Becker, S., Cromwell, H. C., Dolcos, F., Eslinger, P. J., Frewen, P., Kemp, A. H., Pace-Schott, E. F., Raber, J., Silton, R. L., Stefanova, E., Williams, J. H. G., … Lowe, L. (2024). The Human Affectome. <em>Neuroscience &amp; Biobehavioral Reviews</em>, <em>158</em>, 105450. https://doi.org/10.1016/j.neubiorev.2023.105450',
+            note: 'Cadre téléologique unifiant préoccupations affectives adaptatives et caractéristiques dimensionnelles (valence, éveil).'
+        },
+        {
+            key: 'Schore (1994)',
+            citationHtml: 'Schore, A. N. (1994). <em>Affect regulation and the origin of the self: The neurobiology of emotional development</em>. Lawrence Erlbaum Associates.',
+            note: 'Fonde la psychobiologie développementale de la régulation dyadique de l’affect.'
+        },
+        {
+            key: 'Schore (2000)',
+            citationHtml: 'Schore, A. N. (2000). Attachment and the regulation of the right brain. <em>Attachment &amp; Human Development</em>, <em>2</em>(1), 23-47. https://doi.org/10.1080/146167300361309',
+            note: 'Analyse l’impact des transactions précoces d’accordage sur la maturation homéostatique cérébrale.'
+        },
+        {
+            key: 'Schultz, Dayan, & Montague (1997)',
+            citationHtml: 'Schultz, W., Dayan, P., &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. <em>Science</em>, <em>275</em>(5306), 1593-1599. https://doi.org/10.1126/science.275.5306.1593',
+            note: 'Met en évidence les signaux dopaminergiques prédictifs d’erreur de récompense.'
+        },
+        {
+            key: 'Sedgwick (2003)',
+            citationHtml: 'Sedgwick, E. K. (2003). <em>Touching feeling: Affect, pedagogy, performativity</em>. Duke University Press.',
+            note: 'Réhabilite la psychologie des affects de Tomkins et oppose la lecture réparatrice à la lecture paranoïaque.'
         },
         {
             key: 'Seth & Friston (2016)',
@@ -840,14 +1220,29 @@
             note: ''
         },
         {
-            key: 'Smith et al. (2019)',
-            citationHtml: 'Smith, R., Parr, T., &amp; Friston, K. J. (2019). Simulating emotions: An active inference model of emotional state inference and emotion concept learning. <em>Frontiers in Psychology</em>, <em>10</em>, 2844.',
+            key: 'Seth (2013)',
+            citationHtml: 'Seth, A. K. (2013). Interoceptive inference, emotion, and the embodied self. <em>Trends in Cognitive Sciences</em>, <em>17</em>(11), 565-573.',
             note: ''
         },
         {
-            key: 'Solms (2021)',
-            citationHtml: 'Solms, M. (2021). <em>The hidden spring: A journey to the source of consciousness</em>. W. W. Norton &amp; Company.',
-            note: 'Défend la primauté affective et intéroceptive de la conscience élémentaire au croisement des neurosciences affectives et de l’inférence active.'
+            key: 'Sheets-Johnstone (1999)',
+            citationHtml: 'Sheets-Johnstone, M. (1999). <em>The primacy of movement</em>. John Benjamins.',
+            note: 'Analyse empirico-phénoménologique de l’émotion comme série mouvante d’événements neuromusculaires et disponibilité à l’action.'
+        },
+        {
+            key: 'Sifneos (1973)',
+            citationHtml: 'Sifneos, P. E. (1973). The prevalence of “alexithymic” characteristics in psychosomatic patients. <em>Psychotherapy and Psychosomatics</em>, <em>22</em>(2-6), 255-262. https://doi.org/10.1159/000286529',
+            note: 'Forge le terme d’alexithymie pour caractériser la difficulté à identifier et verbaliser ses émotions.'
+        },
+        {
+            key: 'Smith & Ellsworth (1985)',
+            citationHtml: 'Smith, C. A., &amp; Ellsworth, P. C. (1985). Patterns of cognitive appraisal in emotion. <em>Journal of Personality and Social Psychology</em>, <em>48</em>(4), 813-838. https://doi.org/10.1037/0022-3514.48.4.813',
+            note: 'Dégage six composantes d’évaluation différenciant nuances positives, négatives et émotions mixtes.'
+        },
+        {
+            key: 'Smith et al. (2019)',
+            citationHtml: 'Smith, R., Parr, T., &amp; Friston, K. J. (2019). Simulating emotions: An active inference model of emotional state inference and emotion concept learning. <em>Frontiers in Psychology</em>, <em>10</em>, 2844.',
+            note: ''
         },
         {
             key: 'Solms & Friston (2018)',
@@ -855,9 +1250,29 @@
             note: 'Formalise l’émergence de la conscience affective comme mesure ressentie des variations d’incertitude homéostatique.'
         },
         {
+            key: 'Solms (2021)',
+            citationHtml: 'Solms, M. (2021). <em>The hidden spring: A journey to the source of consciousness</em>. W. W. Norton &amp; Company.',
+            note: 'Défend la primauté affective et intéroceptive de la conscience élémentaire au croisement des neurosciences affectives et de l’inférence active.'
+        },
+        {
+            key: 'Solomon (1976)',
+            citationHtml: 'Solomon, R. C. (1976). <em>The passions: Emotions and the meaning of life</em>. Anchor Press.',
+            note: 'Défend le cognitivisme évaluatif concevant les émotions comme jugements intelligents engageant notre responsabilité.'
+        },
+        {
+            key: 'Solomon (2008)',
+            citationHtml: 'Solomon, R. C. (2008). <em>True to our feelings: What our emotions are really telling us</em>. Oxford University Press.',
+            note: 'Synthèse tardive articulant jugement évaluatif, engagement corporel et responsabilité.'
+        },
+        {
             key: 'Spinoza (1677)',
             citationHtml: 'Spinoza, B. (1677). <em>Éthique</em> (<em>Ethica, ordine geometrico demonstrata</em>), Partie III : De l’origine et de la nature des affects. Opera Posthuma.',
             note: 'Fonde le concept de conatus et l’identité d’expression entre modification du corps et idée de l’esprit.'
+        },
+        {
+            key: 'Stearns & Stearns (1985)',
+            citationHtml: 'Stearns, P. N., &amp; Stearns, C. Z. (1985). Emotionology: Clarifying the history of emotions and emotional standards. <em>The American Historical Review</em>, <em>90</em>(4), 813-836. https://doi.org/10.2307/1858841',
+            note: 'Distingue l’émotionologie (standards collectifs) de l’expérience affective vécue.'
         },
         {
             key: 'Sterling (2012)',
@@ -873,6 +1288,11 @@
             key: 'Thayer (1989)',
             citationHtml: 'Thayer, R. E. (1989). <em>The biopsychology of mood and arousal</em>. Oxford University Press.',
             note: 'Ancre la structure bidimensionnelle de l’humeur dans la physiologie, les rythmes circadiens et le métabolisme à travers les axes d’éveil énergétique (EA) et d’éveil de tension (TA).'
+        },
+        {
+            key: 'Thomas d’Aquin (XIIIe s.)',
+            citationHtml: 'Thomas d’Aquin. (XIII<sup>e</sup> siècle). <em>Somme théologique</em> (Ia-IIae, q. 22-48 : <em>Traité des passions</em>).',
+            note: 'Systématise la distinction entre passions de l’appétit sensitif et affections volontaires de l’âme intellective.'
         },
         {
             key: 'Thompson (2007)',
@@ -895,9 +1315,9 @@
             note: 'Formule la valence affective comme dynamique temporelle du taux de réduction des erreurs de prédiction.'
         },
         {
-            key: 'Watson, Clark, & Tellegen (1988)',
-            citationHtml: 'Watson, D., Clark, L. A., &amp; Tellegen, A. (1988). Development and validation of brief measures of positive and negative affect: The PANAS scales. <em>Journal of Personality and Social Psychology</em>, <em>54</em>(6), 1063-1070. https://doi.org/10.1037/0022-3514.54.6.1063',
-            note: 'Développe et valide les échelles brèves PANAS (Positive and Negative Affect Schedule) mesurant l’affect positif activé et l’affect négatif activé comme dimensions indépendantes.'
+            key: 'Walla (2026)',
+            citationHtml: 'Walla, P. (2026). Redefining emotion today [Éditorial, dossier spécial <em>Defining Emotion</em>]. <em>Brain Sciences</em>, <em>16</em>(11), 1201. https://doi.org/10.3390/brainsci16111201',
+            note: 'Critique le terme-parapluie « émotion » et appelle à distinguer rigoureusement réactions corporelles, actions expressives et sentiments conscients.'
         },
         {
             key: 'Watson & Tellegen (1985)',
@@ -905,9 +1325,34 @@
             note: 'Établit le modèle consensuel à deux facteurs orthogonaux (Affect Positif et Affect Négatif), pivotés de 45° par rapport aux axes valence/activation.'
         },
         {
+            key: 'Watson, Clark, & Tellegen (1988)',
+            citationHtml: 'Watson, D., Clark, L. A., &amp; Tellegen, A. (1988). Development and validation of brief measures of positive and negative affect: The PANAS scales. <em>Journal of Personality and Social Psychology</em>, <em>54</em>(6), 1063-1070. https://doi.org/10.1037/0022-3514.54.6.1063',
+            note: 'Développe et valide les échelles brèves PANAS (Positive and Negative Affect Schedule) mesurant l’affect positif activé et l’affect négatif activé comme dimensions indépendantes.'
+        },
+        {
+            key: 'Weiner (1985)',
+            citationHtml: 'Weiner, B. (1985). An attributional theory of achievement motivation and emotion. <em>Psychological Review</em>, <em>92</em>(4), 548-573. https://doi.org/10.1037/0033-295X.92.4.548',
+            note: 'Théorie attributionnelle en deux temps (locus, stabilité, contrôlabilité) des émotions secondaires.'
+        },
+        {
+            key: 'Weiner (1986)',
+            citationHtml: 'Weiner, B. (1986). <em>An attributional theory of motivation and emotion</em>. Springer.',
+            note: 'Ouvrage de référence sur le rôle de l’attribution causale dans la fierté, la gratitude, la honte et la colère.'
+        },
+        {
+            key: 'Wouters (2007)',
+            citationHtml: 'Wouters, C. (2007). <em>Informalization: Manners and emotions since 1890</em>. Sage.',
+            note: 'Prolonge Elias par le concept d’informalisation des conduites depuis les années 1960-1970.'
+        },
+        {
             key: 'Wundt (1897)',
             citationHtml: 'Wundt, W. (1897). <em>Outlines of psychology</em>. Wilhelm Engelmann.',
             note: ''
+        },
+        {
+            key: 'Xunzi (IIIe s. av. J.-C.)',
+            citationHtml: 'Xunzi. (III<sup>e</sup> siècle av. J.-C.). <em>Xunzi</em> (trad. J. Knoblock).',
+            note: 'Souligne la nécessité de la réflexion et de la discipline rituelle pour réguler les dispositions innées.'
         },
         {
             key: 'Yik, Russell, & Barrett (1999)',
@@ -915,9 +1360,19 @@
             note: 'Démontre empiriquement que les modèles de Russell, Watson et Tellegen, Thayer ainsi que Larsen et Diener s’unifient par rotation à 45° dans un même espace bidimensionnel d’affect de base.'
         },
         {
+            key: 'Zaharia (2026)',
+            citationHtml: 'Zaharia, A. (2026). <em>Promoting emotional competencies and positive emotions in autism, youth, and school contexts: Multimethod approaches and new directions for psychoeducational tools</em> [Thèse de doctorat, Université de Fribourg]. FOLIA. https://doi.org/10.51363/unifr.edt.2026.004',
+            note: 'Applications éducatives et cliniques de la promotion des émotions positives chez les jeunes et dans le spectre de l’autisme.'
+        },
+        {
             key: 'Zajonc (1984)',
             citationHtml: 'Zajonc, R. B. (1984). On the primacy of affect. <em>American Psychologist</em>, <em>39</em>(2), 117-123.',
             note: ''
+        },
+        {
+            key: 'Zhuangzi (IVe s. av. J.-C.)',
+            citationHtml: '<em>Zhuangzi</em>. (Fin du IV<sup>e</sup> siècle av. J.-C.). (trad. L. Vandermeersch / J. Levi).',
+            note: 'Cultive une posture d’engagement et de détachement suivant le cours naturel (Dao) sans asservissement aux désirs personnels.'
         }
     ];
 
