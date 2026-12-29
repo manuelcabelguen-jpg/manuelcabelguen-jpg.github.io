@@ -2,7 +2,7 @@
  * CARTOGRAFFECT - Corpus Scientifique & Moteur Bibliographique (SPDX: AGPL-3.0-or-later [code] AND CC-BY-4.0 [bibliographie])
  * Manuel Cabelguen, Ph. D., Psychologue clinicien, chercheur indépendant en psychologie,
  * Sainte-Agathe-des-Monts, Québec, Canada • OPIC n° 1233199
- * 71 Références Bibliographiques Unifiées APA 7 (Traitement Prédictif, Inférence Intéroceptive, Émotions, Psychiatrie Computationnelle, Affectivisme)
+ * 81 Références Bibliographiques Unifiées APA 7 (Traitement Prédictif, Inférence Intéroceptive, Émotions, Psychiatrie Computationnelle, Affectivisme, Clinique)
  */
 
 const root = (typeof window !== "undefined") ? window : ((typeof global !== "undefined") ? global : this);
@@ -1069,15 +1069,16 @@ root.DOMAIN_LABELS = {
     interoception: "Inférence Intéroceptive & Allostasie",
     emotions: "Théories des Émotions & Modèles",
     psychiatry: "Psychiatrie Computationnelle & Biais",
-    affectivism: "Affectivisme & Psychologie Culturelle"
+    affectivism: "Affectivisme & Psychologie Culturelle",
+    clinical: "Clinique & Psychopathologie"
 };
 
 root.downloadBibtexFile = function() {
     const relVer = (typeof window !== 'undefined' && window.CartograffectPayload)
-        ? window.CartograffectPayload.get('release.version', '3.0.0')
+        ? window.CartograffectPayload.get('manuscript_version', '3.0.0')
         : '3.0.0';
     const header = "% ==============================================================================\n" +
-                   "% CARTOGRAFFECT - Bibliographie Scientifique Unifiée APA 7 (71 références)\n" +
+                   "% CARTOGRAFFECT - Bibliographie Scientifique Unifiée APA 7 (" + root.SCIENTIFIC_CORPUS.length + " références)\n" +
                    "% Auteur du modèle : Manuel Cabelguen, Ph. D., Psychologue clinicien, chercheur indépendant en psychologie, Sainte-Agathe-des-Monts, Québec, Canada\n" +
                    "% Droit d'auteur OPIC n° 1233199 • https://www.cartograffect.com\n" +
                    "% Référence principale : Cabelguen, M. (2026). Cartographie des affects : une architecture\n" +

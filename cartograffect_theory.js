@@ -44,13 +44,38 @@
         return 0;
     };
 
+    let _canon86Cache = null;
+    function getCanonicalLookup() {
+        if (root.CartograffectTableau1b && typeof root.CartograffectTableau1b.buildDataset === 'function') {
+            if (!_canon86Cache) {
+                const ds = root.CartograffectTableau1b.buildDataset('B');
+                _canon86Cache = (ds && Array.isArray(ds.nodes) ? ds.nodes : [])
+                    .filter(n => n.kind === 'CENTRE' || n.kind === 'CANON86')
+                    .map(n => ({
+                        name: n.label,
+                        x: n.x,
+                        y: n.y,
+                        z: n.z,
+                        group: n.sectorGroup,
+                        type: n.geometry,
+                        code: n.coordStr
+                    }));
+            }
+            return _canon86Cache;
+        }
+        if (root.CartograffectModel && Array.isArray(root.CartograffectModel.emotions)) {
+            return root.CartograffectModel.emotions;
+        }
+        return [];
+    }
+
     CartograffectTheory.polarityLabel = function (pol, axis) {
         const en = isEn();
         if (axis === 'A') {
             if (pol === 'pos') {
                 return en
-                    ? { code: 'A+', title: 'Certain Expectation', regime: 'Epistemic discharge', desc: 'Revisable internal model: belief updating is possible.' }
-                    : { code: 'A+', title: 'Attente Certaine', regime: 'Décharge épistémique', desc: 'Modèle interne révisable : mise à jour des croyances possible.' };
+                    ? { code: 'A+', title: 'Certain Expectation (A+ · revisable, ≠ rigidity)', regime: 'Epistemic discharge', desc: 'Epistemic security allowing flexible belief updating (≠ rigid high-precision priors).' }
+                    : { code: 'A+', title: 'Attente Certaine (A+ · révisable, ≠ rigidité)', regime: 'Décharge épistémique', desc: 'Sécurité épistémique autorisant la révision souple des croyances (≠ priors rigides).' };
             }
             if (pol === 'neg') {
                 return en
@@ -203,13 +228,11 @@
             }
         }
 
-        // Recherche du prototype / état correspondant si disponible dans CartograffectModel
-        let matchedPrototype = null;
-        if (root.CartograffectModel && Array.isArray(root.CartograffectModel.emotions)) {
-            matchedPrototype = root.CartograffectModel.emotions.find(
-                e => e.x === x && e.y === y && e.z === z
-            ) || null;
-        }
+        // Recherche du prototype / état correspondant (priorité CANON86 via CartograffectTableau1b)
+        const lookupEmotions = getCanonicalLookup();
+        const matchedPrototype = lookupEmotions.find(
+            e => e.x === x && e.y === y && e.z === z
+        ) || null;
 
         return {
             stage,
@@ -521,7 +544,7 @@
         if (!startEmotion) return [];
         const en = isEn();
         const steps = [];
-        const emotions = (root.CartograffectModel && root.CartograffectModel.emotions) || [];
+        const emotions = getCanonicalLookup();
         const findByCoord = (cx, cy, cz) => emotions.find(e => e.x === cx && e.y === cy && e.z === cz);
 
         let cx = startEmotion.x;

@@ -632,7 +632,7 @@
         },
         {
             key: 'Dukes & Sander (2024)',
-            citationHtml: 'Dukes, D., &amp; Sander, D. (2024). Affectivisme et éléphant émotionnel : comment une approche componentielle peut réconcilier des théories opposées pour servir l’avenir des sciences affectives.<!-- TODO: compléter revue/éditeur/DOI -->',
+            citationHtml: 'Dukes, D., &amp; Sander, D. (2024). Affectivisme et éléphant émotionnel : comment une approche componentielle peut réconcilier des théories opposées pour servir l’avenir des sciences affectives. <em>Affective Science</em>, <em>5</em>(3), 196-200. https://doi.org/10.1007/s42761-024-00272-y',
             note: ''
         },
         {

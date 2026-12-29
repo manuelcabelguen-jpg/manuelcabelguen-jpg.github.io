@@ -41,7 +41,7 @@
   function buildDefaultIndex() {
     const en = isEn();
     const P = (typeof window !== 'undefined' && window.CartograffectPayload) ? window.CartograffectPayload : null;
-    const tag = P ? P.get('release.tag', 'v3.0.0') : 'v3.0.0';
+    const tag = P ? P.get('manuscript_tag', 'v3.0.0') : 'v3.0.0';
     const theorems = P ? P.get('strate_0_core.theorems_substantial', 148) : 148;
     const proversCount = P ? P.get('strate_0_core.provers_count', 1) : 1;
     const leanModulesCount = P ? P.get('strate_0_core.lean_modules_count', 8) : 8;

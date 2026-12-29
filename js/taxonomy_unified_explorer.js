@@ -85,15 +85,17 @@
             },
             traumatic_breach: {
                 id: 'traumatic_breach',
-                title_fr: 'Effraction traumatique',
-                title_en: 'Traumatic breach',
+                title_fr: 'Effraction traumatique (cascade rapide ΔZ = +1)',
+                title_en: 'Traumatic breach (rapid ΔZ = +1 cascade)',
                 color: '#e11d48',
-                stepMs: 900,
+                stepMs: 650,
                 steps: [
                     { label: 'Surprise', from: null },
-                    { label: 'Effroi', from: 'Surprise' },
-                    { label: 'Tourment', from: 'Effroi' },
-                    { label: 'Impuissance', from: 'Effroi', branch: true }
+                    { label: 'Peur', from: 'Surprise' },
+                    { label: 'Effroi', from: 'Peur' },
+                    { label: 'Défiance', from: 'Effroi' },
+                    { label: 'Tourment', from: 'Défiance' },
+                    { label: 'Impuissance', from: 'Défiance', branch: true }
                 ]
             }
         };

@@ -197,6 +197,7 @@
     version: 'release.version',
     tag: 'release.tag',
     date: 'release.date',
+    manuscript_version: 'strate_0_core.manuscript_version',
     zenodo_code_doi: 'identifiers.zenodo_code_doi',
     zenodo_article_doi: 'identifiers.zenodo_article_doi',
     osf_url: 'identifiers.osf_url',
@@ -253,6 +254,10 @@
     if (key === 'version_label') {
       const ver = getByPath(payload, 'release.version');
       return ver !== undefined ? 'Version ' + ver : undefined;
+    }
+    if (key === 'manuscript_tag') {
+      const mv = getByPath(payload, 'strate_0_core.manuscript_version');
+      return mv !== undefined ? 'v' + mv : undefined;
     }
     if (key === 'provers_count' || key === 'strate_0_core.provers_count') {
       return getByPath(payload, 'strate_0_core.reference_prover') ? 1 : undefined;

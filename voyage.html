@@ -823,7 +823,7 @@
                                 <span class="editorial-kicker editorial-kicker--accent">Axe X &middot; Attente</span>
                                 <h3 class="palier-card__title">Interface Subjective</h3>
                                 <p class="text-sm leading-relaxed">
-                                    Elle mesure la <strong>r&eacute;visabilit&eacute; des attentes</strong> et la valence&nbsp;: les &eacute;carts se r&eacute;sorbent-ils favorablement (+X), ou une tension durable et une menace dominent-elles (&minus;X)&nbsp;?
+                                    Elle mesure la <strong>r&eacute;visabilit&eacute; &eacute;pist&eacute;mique des attentes</strong>&nbsp;: le mod&egrave;le interne est-il r&eacute;visable (+X, s&eacute;curit&eacute; &eacute;pist&eacute;mique &ne; rigidit&eacute;) ou maintenu non r&eacute;visable (&minus;X, verrouillage)&nbsp;? La valence h&eacute;donique n&rsquo;&eacute;merge qu&rsquo;au niveau de la Matrice via la r&egrave;gle lexicographique sur X.
                                 </p>
                             </article>
 
@@ -849,7 +849,7 @@
                                         <span class="carto-coord-pill">(&minus;2, 0, 2)</span>
                                     </div>
                                     <p class="text-sm leading-relaxed" style="margin:0;">
-                                        Une valence n&eacute;gative marqu&eacute;e (&minus;X) combin&eacute;e &agrave; un <strong>contr&ocirc;le ambigu (Y=0)</strong>. Cette position explique pourquoi la peur face &agrave; une menace impr&eacute;visible peut figer l&rsquo;action (sid&eacute;ration) avant m&ecirc;me qu&rsquo;une fuite ou une lutte ne s&rsquo;engage.
+                                        Une attente maintenue non r&eacute;visable (&minus;X, induisant une valence n&eacute;gative en Matrice) combin&eacute;e &agrave; un <strong>contr&ocirc;le ambigu (Y=0)</strong>. Cette position explique pourquoi la peur face &agrave; une menace impr&eacute;visible peut figer l&rsquo;action (sid&eacute;ration) avant m&ecirc;me qu&rsquo;une fuite ou une lutte ne s&rsquo;engage.
                                     </p>
                                 </div>
                                 <div class="ed-paper-box p-4 space-y-2">
@@ -858,7 +858,7 @@
                                         <span class="carto-coord-pill">(&minus;1, +1, 2)</span>
                                     </div>
                                     <p class="text-sm leading-relaxed" style="margin:0;">
-                                        Une dissociation entre X et Y&nbsp;: une <strong>valence n&eacute;gative (&minus;X)</strong> (une attente contredite) associ&eacute;e &agrave; une <strong>prise d&rsquo;action disponible (+Y)</strong>. Loin d&rsquo;&ecirc;tre un simple d&eacute;bordement, la col&egrave;re cherche &agrave; modifier le monde pour restaurer la coh&eacute;rence.
+                                        Une dissociation entre X et Y&nbsp;: une <strong>attente maintenue non r&eacute;visable (&minus;X, induisant une valence n&eacute;gative en Matrice)</strong> associ&eacute;e &agrave; une <strong>prise d&rsquo;action disponible (+Y)</strong>. Loin d&rsquo;&ecirc;tre un simple d&eacute;bordement, la col&egrave;re cherche &agrave; modifier le monde pour restaurer la coh&eacute;rence.
                                     </p>
                                 </div>
                             </div>
@@ -1003,7 +1003,7 @@
                                         <span class="editorial-kicker editorial-kicker--warm">Histoire &amp; traditions</span>
                                         <h3 class="palier-card__title">G&eacute;n&eacute;alogie en 9 chapitres</h3>
                                         <p class="text-xs leading-relaxed">
-                                            Parcourez deux mill&eacute;naires d&rsquo;enqu&ecirc;tes, des saveurs indiennes et du souffle vital chinois jusqu&rsquo;au cerveau pr&eacute;dictif et aux 198 r&eacute;f&eacute;rences APA&nbsp;7.
+                                            Parcourez deux mill&eacute;naires d&rsquo;enqu&ecirc;tes, des saveurs indiennes et du souffle vital chinois jusqu&rsquo;au cerveau pr&eacute;dictif et aux 197 r&eacute;f&eacute;rences APA&nbsp;7.
                                         </p>
                                     </div>
                                     <a href="index.html" class="ed-btn-secondary w-full text-center">
@@ -1168,7 +1168,7 @@
     <script>
         function copyApaCitations() {
             const P = window.CartograffectPayload;
-            const ver = P ? P.get('release.version', '3.0.0') : '3.0.0';
+            const ver = P ? P.get('manuscript_version', '3.0.0') : '3.0.0';
             const tag = P ? P.get('release.tag', 'v3.0.1') : 'v3.0.1';
             const artDoi = P ? P.get('identifiers.zenodo_article_doi', '10.5281/zenodo.24022794') : '10.5281/zenodo.24022794';
             const codeDoi = P ? P.get('identifiers.zenodo_code_doi', '10.5281/zenodo.23833938') : '10.5281/zenodo.23833938';
@@ -1238,12 +1238,12 @@
 
     <!-- Core Scripts -->
     <script src="js/compendium_payload.js"></script>
-    <script src="cartograffect_model.js"></script>
+    <script src="js/tableau1b_data.js"></script>
     <script src="cartograffect_theory.js"></script>
     <script src="script.js"></script>
     <script src="command_palette.js"></script>
-    <script src="js/i18n.js?v=3.19.0"></script>
-    <script src="voyage.js?v=3.19.0"></script>
+    <script src="js/i18n.js?v=3.20.0"></script>
+    <script src="voyage.js?v=3.20.0"></script>
 
     <!-- Register Service Worker -->
     <script>

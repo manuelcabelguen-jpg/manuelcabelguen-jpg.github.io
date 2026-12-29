@@ -1,13 +1,13 @@
 /**
  * CARTOGRAFFECT : Service Worker (PWA & Offline Scientific Archive)
  * version_modele    : 3.0.0 (noyau théorique & compendium formel Lean 4 — data/site-payload.json)
- * version_interface : 3.19.0-carto (release d'interface web & cache PWA, indépendante de version_modele)
+ * version_interface : 3.20.0-carto (release d'interface web & cache PWA, indépendante de version_modele)
  * License: AGPL-3.0-or-later
  */
 
 const SW_VERSION = Object.freeze({
   version_modele: '3.0.0',
-  version_interface: '3.19.0-carto'
+  version_interface: '3.20.0-carto'
 });
 
 const CACHE_NAME = `cartograffect-v${SW_VERSION.version_interface}`;

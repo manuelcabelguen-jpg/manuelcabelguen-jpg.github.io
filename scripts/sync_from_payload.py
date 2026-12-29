@@ -71,6 +71,10 @@ RED_LIST_PATTERNS: list[tuple[str, str]] = [
     ("revolution_claim", r"\bLa\s+r[e\u00e9]vo" + r"lution\s+de\s+l['\u2019]esprit\s+pr[e\u00e9]dictif|\bR[e\u00e9]vo" + r"lution\s+conceptuelle\b"),
     ("bad_pdf_meta", r"citation_pdf_url[^>\n]*article\." + r"html"),
     ("bad_antagonist_formula", r"-sgn\(X\)" + r"Y\b"),
+    ("y_pos_detente_action", r"D[e\u00e9]tente\s*/\s*" + r"Action"),
+    ("deprecated_198_positions", r"\b19" + r"8\s+positions\b"),
+    ("p1_concurrentes_clause", r"ressources\s+" + r"concurrentes"),
+    ("fabricated_p3_p5", r"hyst[e\u00e9]r[e\u00e9]sis\s+de\s+veille\s*\(P3\)|wake\s+hysteresis\s*\(P3\)"),
 ]
 
 ORIGINES_INDEX_START_RE = re.compile(r'<section\b[^>]*\bid="palier-1-experience"')
@@ -104,6 +108,7 @@ SHORT_ALIASES = {
     "version": "release.version",
     "tag": "release.tag",
     "date": "release.date",
+    "manuscript_version": "strate_0_core.manuscript_version",
     "zenodo_code_doi": "identifiers.zenodo_code_doi",
     "zenodo_article_doi": "identifiers.zenodo_article_doi",
     "osf_url": "identifiers.osf_url",
@@ -154,6 +159,9 @@ def resolve_payload_value(key: str, payload: dict[str, Any]) -> Any:
     if key == "version_label":
         v = get_by_path(payload, "release.version")
         return f"Version {v}" if v is not None else None
+    if key == "manuscript_tag":
+        mv = get_by_path(payload, "strate_0_core.manuscript_version")
+        return f"v{mv}" if mv is not None else None
     if key in ("provers_count", "strate_0_core.provers_count"):
         return 1 if get_by_path(payload, "strate_0_core.reference_prover") else None
     if key == "archived_provers_count":
@@ -698,6 +706,221 @@ def check_origines_pretheoretical_decoupling(
     return issues
 
 
+PDF_3A_SHA256 = "f50fdb067ee7afb3eacfc8438cc199259373279ce15ec3e97421dda3391df76c"
+
+
+def check_pdf_3a_integrity() -> list[str]:
+    pdf_path = ROOT / "assets" / "Cartograffect_v3.0.0_preprint.pdf"
+    if not pdf_path.exists():
+        return ["PDF_3A[missing] assets/Cartograffect_v3.0.0_preprint.pdf not found"]
+    digest = hashlib.sha256(pdf_path.read_bytes()).hexdigest().lower()
+    if digest != PDF_3A_SHA256:
+        return [f"PDF_3A[hash] expected {PDF_3A_SHA256}, got {digest}"]
+    return []
+
+
+def check_active_journeys_unplugged_from_lexicon176() -> list[str]:
+    issues: list[str] = []
+    banned_script = "cartograffect_" + "model.js"
+    banned_global = "Cartograffect" + "Model"
+    for rel_path in ("voyage.html", "voyage.js", "article.html"):
+        p = ROOT / rel_path
+        if not p.exists():
+            continue
+        txt = p.read_text(encoding="utf-8")
+        if banned_script in txt:
+            issues.append(f"LEXICON176_PLUGGED {rel_path}: still references {banned_script}")
+        if banned_global in txt:
+            issues.append(f"LEXICON176_PLUGGED {rel_path}: still references {banned_global}")
+    return issues
+
+
+def check_no_todos() -> list[str]:
+    issues: list[str] = []
+    marker_re = re.compile(r"\bTO" + r"DO\b|\bFIX" + r"ME\b", re.IGNORECASE)
+    targets = [ROOT / h for h in HTML_FILES] + sorted((ROOT / "js").rglob("*.js"))
+    for p in targets:
+        if not p.exists():
+            continue
+        rel = p.relative_to(ROOT).as_posix()
+        txt = p.read_text(encoding="utf-8", errors="replace")
+        for line_no, line in enumerate(txt.splitlines(), 1):
+            if marker_re.search(line):
+                issues.append(f"MARKER {rel}:{line_no}: {line.strip()[:120]}")
+    return issues
+
+
+def check_svg_invariants() -> list[str]:
+    issues: list[str] = []
+    diag = ROOT / "assets" / "diagrams"
+
+    rolls_p = diag / "planche-couronne-rolls.svg"
+    if rolls_p.exists():
+        txt = rolls_p.read_text(encoding="utf-8")
+        # Decode numeric HTML entities for semantic checks
+        dec = html_lib.unescape(txt)
+        for req in ("Q1 (+X, +Y)", "Q2 (−X, +Y)", "Q3 (−X, −Y)", "Q4 (+X, −Y)", "Rew+", "Rew−", "Pun+", "Pun−"):
+            if req not in dec:
+                issues.append(f"SVG[rolls] missing {req!r}")
+        for bad in ("Q4 (−X, −Y)", "Q3 (+X, −Y)"):
+            if bad in dec:
+                issues.append(f"SVG[rolls] inverted quadrant {bad!r}")
+        # Verify pairing inside outer badge blocks
+        expected_pairs = [
+            ("Q2 (−X, +Y)", "Rew−"),
+            ("Q1 (+X, +Y)", "Rew+"),
+            ("Q3 (−X, −Y)", "Pun+"),
+            ("Q4 (+X, −Y)", "Pun−"),
+        ]
+        for qlabel, rlabel in expected_pairs:
+            pos = dec.find(qlabel)
+            if pos != -1:
+                window = dec[max(0, pos - 220):pos + 20]
+                if rlabel not in window:
+                    issues.append(f"SVG[rolls] {qlabel} not paired with {rlabel}")
+    else:
+        issues.append("SVG[missing] planche-couronne-rolls.svg")
+
+    xy_p = diag / "deux-leviers-xy.svg"
+    if xy_p.exists():
+        dec = html_lib.unescape(xy_p.read_text(encoding="utf-8"))
+        for req in ("Q3 (−X, −Y)", "Q4 (+X, −Y)"):
+            if req not in dec:
+                issues.append(f"SVG[deux-leviers-xy] missing {req!r}")
+        for bad in ("Q4 (−X, −Y)", "Q3 (+X, −Y)"):
+            if bad in dec:
+                issues.append(f"SVG[deux-leviers-xy] inverted quadrant {bad!r}")
+    else:
+        issues.append("SVG[missing] deux-leviers-xy.svg")
+
+    bous_p = diag / "boussole-interieure.svg"
+    if bous_p.exists():
+        dec = html_lib.unescape(bous_p.read_text(encoding="utf-8"))
+        if 'fill="#1f6f54"' in dec:
+            if ">Q4<" not in dec or ">Q3<" in dec:
+                issues.append("SVG[boussole-interieure] Calme (#1f6f54) legend must be Q4, not Q3")
+    else:
+        issues.append("SVG[missing] boussole-interieure.svg")
+    return issues
+
+
+def check_bibliography_parity() -> list[str]:
+    issues: list[str] = []
+    cs_path = ROOT / "corpus_system.js"
+    if not cs_path.exists():
+        return ["BIBLIO[missing] corpus_system.js"]
+    cs_ids = re.findall(r'"id":\s*"([^"]+)"', cs_path.read_text(encoding="utf-8"))
+    n_corpus = len(cs_ids)
+    for fname in ("article.html", "scholar_drive.html"):
+        p = ROOT / fname
+        if not p.exists():
+            issues.append(f"BIBLIO[missing] {fname}")
+            continue
+        txt = p.read_text(encoding="utf-8")
+        cards = re.findall(r'class="corpus-card[^"]*"\s+data-domain="([^"]+)"', txt)
+        if len(cards) != n_corpus:
+            issues.append(f"BIBLIO[count] {fname}: {len(cards)} corpus-card(s) != {n_corpus} in corpus_system.js")
+        badge_m = re.search(r'id="corpusCountBadge"[^>]*>\s*(\d+)\s*r', txt)
+        if not badge_m or int(badge_m.group(1)) != n_corpus:
+            issues.append(f"BIBLIO[badge] {fname}: corpusCountBadge mismatch vs {n_corpus}")
+
+    od_path = ROOT / "js" / "origines" / "originesData.js"
+    voy_path = ROOT / "voyage.html"
+    if od_path.exists() and voy_path.exists():
+        n_refs = len(re.findall(r"^\s+key:\s*'", od_path.read_text(encoding="utf-8"), re.MULTILINE))
+        vtxt = html_lib.unescape(voy_path.read_text(encoding="utf-8"))
+        m = re.search(r"(\d+)\s+r[e\u00e9]f[e\u00e9]rences\s+APA\s*7", vtxt)
+        if not m or int(m.group(1)) != n_refs:
+            found = m.group(1) if m else "missing"
+            issues.append(f"BIBLIO[origines] voyage.html announces {found} APA 7 refs, originesData.js has {n_refs}")
+    return issues
+
+
+def check_manuscript_vs_compendium_semver() -> list[str]:
+    issues: list[str] = []
+    bad_re = re.compile(r"(?:L'Article|Manuscrit|Publication de R[e\u00e9]f[e\u00e9]rence|<span>Article</span>)[^\n]{0,60}data-payload=\"tag\"", re.IGNORECASE)
+    for rel_path in HTML_FILES:
+        p = ROOT / rel_path
+        if not p.exists():
+            continue
+        lines = p.read_text(encoding="utf-8").splitlines()
+        for i, line in enumerate(lines, 1):
+            if bad_re.search(line):
+                issues.append(f"SEMVER {rel_path}:{i}: Article/Manuscrit must use data-payload='manuscript_tag', not 'tag'")
+    return issues
+
+
+def check_tableau1b_and_option2a() -> list[str]:
+    issues: list[str] = []
+    tb_path = ROOT / "js" / "tableau1b_data.js"
+    if not tb_path.exists():
+        return ["TABLEAU1B[missing] js/tableau1b_data.js"]
+    tb_txt = tb_path.read_text(encoding="utf-8")
+
+    # Parse CENTRES
+    centres_m = re.search(r"const CENTRES = \[(.*?)\];", tb_txt, re.DOTALL)
+    centres = re.findall(r"z:\s*(\d+),\s*x:\s*0,\s*y:\s*0,\s*label:\s*'([^']+)'", centres_m.group(1)) if centres_m else []
+    if len(centres) != 6:
+        issues.append(f"TABLEAU1B[centres] expected 6, got {len(centres)}")
+
+    # Parse RAW_PAIRS and RAW_PAIRS_B_EXTRA
+    pair_re = re.compile(r"\[\s*(\d+)\s*,\s*-?\d+\s*,\s*\d+\s*,\s*-?\d+\s*,\s*\d+\s*,\s*'([^']+)'\s*,\s*'([^']+)'\s*,\s*'([A-Z0-9_]+)'")
+    pairs_a_m = re.search(r"const RAW_PAIRS = \[(.*?)\];", tb_txt, re.DOTALL)
+    pairs_b_m = re.search(r"const RAW_PAIRS_B_EXTRA = \[(.*?)\];", tb_txt, re.DOTALL)
+    pairs_a = pair_re.findall(pairs_a_m.group(1)) if pairs_a_m else []
+    pairs_b = pair_re.findall(pairs_b_m.group(1)) if pairs_b_m else []
+    all_pairs = pairs_a + pairs_b
+
+    canon_pairs = [p for p in all_pairs if p[3] == "CANON86"]
+    if len(canon_pairs) != 40:
+        issues.append(f"TABLEAU1B[canon86] expected 40 CANON86 pairs (86 total), got {len(canon_pairs)}")
+    if len(all_pairs) != 120:
+        issues.append(f"TABLEAU1B[total] expected 120 pairs (246 total), got {len(all_pairs)}")
+
+    label_z: dict[str, int] = {}
+    all_labels: list[str] = []
+    for zs, lbl in centres:
+        all_labels.append(lbl)
+        label_z[lbl.lower()] = int(zs)
+    for zs, lt, rt, _kind in all_pairs:
+        all_labels.extend([lt, rt])
+        label_z[lt.lower()] = int(zs)
+        label_z[rt.lower()] = int(zs)
+
+    lower_labels = [l.lower() for l in all_labels]
+    dups = len(lower_labels) - len(set(lower_labels))
+    if dups != 0:
+        issues.append(f"TABLEAU1B[dups] found {dups} duplicate label(s)")
+    if "crispation" not in label_z:
+        issues.append("TABLEAU1B[1A] missing 'Crispation'")
+    if "rage" in label_z:
+        issues.append("TABLEAU1B[1A] deprecated label 'Rage' still present")
+
+    # Option 2a check on CLINICAL_TRAJECTORIES in js/taxonomy_unified_explorer.js
+    exp_path = ROOT / "js" / "taxonomy_unified_explorer.js"
+    if exp_path.exists():
+        exp_txt = exp_path.read_text(encoding="utf-8")
+        traj_m = re.search(r"const CLINICAL_TRAJECTORIES = \{(.*?)\n        \};", exp_txt, re.DOTALL)
+        if not traj_m:
+            issues.append("OPTION2A[parse] CLINICAL_TRAJECTORIES not found in js/taxonomy_unified_explorer.js")
+        else:
+            step_re = re.compile(r"\{\s*label:\s*'([^']+)',\s*from:\s*(null|'([^']+)')")
+            for lbl, _fr_raw, fr_lbl in step_re.findall(traj_m.group(1)):
+                if lbl.lower() not in label_z:
+                    issues.append(f"OPTION2A[label] unknown label {lbl!r} in CLINICAL_TRAJECTORIES")
+                    continue
+                if fr_lbl:
+                    if fr_lbl.lower() not in label_z:
+                        issues.append(f"OPTION2A[from] unknown from-label {fr_lbl!r} in CLINICAL_TRAJECTORIES")
+                        continue
+                    dz = abs(label_z[lbl.lower()] - label_z[fr_lbl.lower()])
+                    if dz > 1:
+                        issues.append(f"OPTION2A[jump] {fr_lbl}(Z={label_z[fr_lbl.lower()]}) -> {lbl}(Z={label_z[lbl.lower()]}) has |ΔZ|={dz} > 1")
+    else:
+        issues.append("OPTION2A[missing] js/taxonomy_unified_explorer.js")
+    return issues
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="CARTOGRAFFECT Phase 4 Payload Sync & Validator")
     group = parser.add_mutually_exclusive_group(required=True)
@@ -721,6 +944,13 @@ def main() -> int:
         errors.extend(check_required_markers())
         errors.extend(check_internal_links())
         errors.extend(check_origines_pretheoretical_decoupling())
+        errors.extend(check_pdf_3a_integrity())
+        errors.extend(check_active_journeys_unplugged_from_lexicon176())
+        errors.extend(check_no_todos())
+        errors.extend(check_svg_invariants())
+        errors.extend(check_bibliography_parity())
+        errors.extend(check_manuscript_vs_compendium_semver())
+        errors.extend(check_tableau1b_and_option2a())
 
     if errors:
         print(f"SYNC {'APPLY' if args.apply else 'CHECK'} FAILED ({len(errors)} issue(s)):")

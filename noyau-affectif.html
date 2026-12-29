@@ -250,7 +250,7 @@
                     Cœur normatif Z &isin; {0, 1, 2} &amp; Coupes géométriques Z = 3..5
                 </div>
                 <p class="leading-relaxed">
-                    La discrétisation normative v3.0 se borne à <code>Z &isin; {0, 1, 2}</code> (11 états) où l'Axe <code>Y</code> code exclusivement la contrôlabilité instrumentale perçue (affrontement agentique en <code>+Y</code> ; limite objective d'action ou retrait en <code>&minus;Y</code>), tandis que l'activation vécue qualifie transversalement l'amplitude de mobilisation allostatique sans constituer une coordonnée spatiale ni un canal formel supplémentaire. Les coupes géométriques <code>Z = 3..5</code> (<code>R = 4, 6, 8</code>) illustrent la géométrie pré-valencée de périmètre <code>|X| + |Y| = 2Z &minus; 2</code> ; consultez <a href="taxonomie-affective.html" class="underline font-medium">Taxonomie Affective</a> pour la taxonomie structurée complète sur <code>Z = 0..5</code> (carte interactive 2D/3D).
+                    La discrétisation normative v3.0 se borne à <code>Z &isin; {0, 1, 2}</code> (11 états) où l'Axe <code>Y</code> code exclusivement la contrôlabilité instrumentale perçue (affrontement agentique en <code>+Y</code> ; limite objective d'action ou retrait en <code>&minus;Y</code>), tandis que l'activation vécue qualifie transversalement l'amplitude de mobilisation allostatique sans constituer une coordonnée spatiale ni un canal formel supplémentaire. <strong>Note 2A :</strong> sur la surface remplie <code>|X| + |Y| &le; 2Z &minus; 2</code>, le ratio radial <code>r<sub>1</sub> = (|X| + |Y|) / R(Z) &isin; [0, 1]</code> mesure l'engagement attentionnel radial (saturation sur la couronne <code>Z</code>), strictement distinct de la mobilisation allostatique transversale (<code>allostaticMobilization</code>, découplée de <code>(X, Y, Z)</code> en v3.0.x) ; en particulier, <strong>Calme (+1, &minus;1, 2)</strong> reste un prototype canonique de périmètre (<code>r<sub>1</sub> = 1</code>, inclus dans P1) même si sa mobilisation allostatique est basse. Les coupes géométriques <code>Z = 3..5</code> (<code>R = 4, 6, 8</code>) illustrent la géométrie pré-valencée de périmètre <code>|X| + |Y| = 2Z &minus; 2</code> ; consultez <a href="taxonomie-affective.html" class="underline font-medium">Taxonomie Affective</a> pour la taxonomie structurée complète sur <code>Z = 0..5</code> (carte interactive 2D/3D).
                 </p>
             </div>
 
@@ -326,14 +326,14 @@
                         </div>
                     </div>
 
-                    <!-- Prediction 1 Interactive Widget: Concurrence vs Coopération -->
+                    <!-- Prediction 1 Interactive Widget: Frontière de capacité L₁ -->
                     <div class="rounded-2xl bg-cosmic-850 border border-slate-700/70 p-5 space-y-3 shadow-xl">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-mono font-bold uppercase text-amber-300">Prédiction 1 • Hypothèse du Budget Fini</span>
+                            <span class="text-xs font-mono font-bold uppercase text-amber-300">Prédiction 1 • Frontière de capacité L₁</span>
                             <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700">Z constant</span>
                         </div>
                         <p class="text-xs text-slate-300 leading-relaxed">
-                            À strate constante (ex. <span class="font-mono text-sky-300">Z=4, R=6</span>), lorsque les voies pragmatique et épistémique sollicitent des ressources <strong>concurrentes</strong>, toute unité allouée au Contrôle |Y| diminue l'Attente |X| (<span class="font-mono">|X|+|Y|=6</span>). Déplacez le curseur :
+                            À strate constante (ex. <span class="font-mono text-sky-300">Z=4, R=6</span>), la prédiction P1 teste la forme de la frontière de capacité <span class="font-mono">|X|<sup>p</sup> + |Y|<sup>p</sup> = R<sup>p</sup></span> avec exposant <span class="font-mono">p &gt; 0</span> libre a priori (<span class="font-mono">p &approx; 1</span> vs <span class="font-mono">p = 2</span>), tandis que l'intérieur <span class="font-mono">|X|+|Y| &lt; R(Z)</span> accueille les états sous-saturés. Déplacez le curseur sur la frontière <span class="font-mono">|X|+|Y|=6</span> :
                         </p>
                         <div>
                             <div class="flex justify-between text-[11px] font-mono text-slate-300 mb-1">
@@ -343,7 +343,7 @@
                             <input id="arbitrageSlider" type="range" min="0" max="6" value="3" aria-label="Compromis budgétaire L₁ entre Contrôle |Y| et Attente |X|" class="w-full accent-sky-400 cursor-pointer">
                         </div>
                         <p class="text-[11px] text-slate-400 italic">
-                            Cas limite (§5.2) : si une action informative accroît simultanément contrôlabilité et révisabilité, les deux voies <em>coopèrent</em> à Z constant, ce qui constitue le modèle concurrent testable empiriquement.
+                            Note : l'exposant <em>p</em> demeure libre a priori dans P1 ; l'ajustement empirique départagera la frontière L₁ (<span class="font-mono">p &approx; 1</span>) d'une géométrie euclidienne (<span class="font-mono">p = 2</span>) ou d'un profil sous-saturé.
                         </p>
                     </div>
                 </div>
@@ -365,7 +365,7 @@
                     </div>
                     <div class="p-4 rounded-xl bg-cosmic-900 border border-sky-500/30 space-y-1">
                         <div class="font-bold text-sky-300">Axe X : Gradient d'Attente (Contrôle Secondaire)</div>
-                        <p class="text-slate-300">Répond à : <em>« Dans quelle mesure puis-je réviser mes croyances pour intégrer cet écart ? »</em> Renvoie au <strong>coût cognitif d'accommodation</strong> et au <strong>gain d'information</strong> (valeur épistémique). La révisabilité (+X) opère une décharge épistémique durable ; la non-révisabilité (−X) protège le modèle au prix d'une charge maintenue.</p>
+                        <p class="text-slate-300">Répond à : <em>« Dans quelle mesure puis-je réviser mes croyances pour intégrer cet écart ? »</em> Renvoie au <strong>coût cognitif d'accommodation</strong> et au <strong>gain d'information</strong> (valeur épistémique). La révisabilité (+X / A+, sécurité épistémique autorisant la mise à jour, &ne; rigidité) opère une décharge épistémique durable ; la non-révisabilité (−X / A−, verrouillage) protège le modèle au prix d'une charge maintenue.</p>
                     </div>
                 </div>
                 <p class="text-xs text-slate-400">
@@ -383,7 +383,7 @@
                 <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
                     <li><strong class="text-white">Cône d'amorçage (Z=0, Z=1) :</strong> le Point de Veille (0,0,0) et la Surprise (0,0,1) ont un rayon nul avant déploiement spatial. Le facteur 2 est une convention de normalisation permettant à Z=2 d'accueillir à la fois axiaux (±2,0)/(0,±2) et diagonaux (±1,±1).</li>
                     <li><strong class="text-white">Profondeur ≠ Intensité :</strong> Z ne mesure ni l'intensité subjective ni la performance ; la distance à l'origine reflète la <em>profondeur temporelle</em> et le <em>niveau d'abstraction</em> du modèle génératif mobilisé.</li>
-                    <li><strong class="text-white">Axiales instables vs Diagonales métastables (Prédiction 2) :</strong> dès que le gradient neutre d'une position axiale franchit son seuil de saillance, la conservation du budget réalloue symétriquement la résolution vers la position diagonale adjacente.</li>
+                    <li><strong class="text-white">Asymétrie axiale Charge / Décharge (Option 3b / P2) :</strong> seuls les pôles axiaux en <strong>Charge négative</strong> — Peur (−2, 0, 2) et Tristesse (0, −2, 2) — présentent une instabilité axiale (χ &gt; 0) pouvant basculer vers une diagonale proximale ; les pôles axiaux en <strong>Décharge positive</strong> — Joie (0, +2, 2) et Courage (+2, 0, 2) — relaxent directement vers le Point de Veille (0, 0, 0) sans instabilité axiale spontanée.</li>
                     <li><strong class="text-white">Statut heuristique (§2) :</strong> cette géométrie provient de conventions de construction explicites, non d'une déduction directe du principe d'énergie libre ni d'une théorie formelle de l'attention (rapprochement avec Cowan, 2001 indiqué sans être établi).</li>
                 </ul>
             </div>
@@ -485,7 +485,7 @@
                     <a href="noyau-affectif.html" class="text-indigo-300 font-semibold transition-colors">2. Noyau Affectif</a>
                     <a href="matrice-affective.html" class="text-slate-300 hover:text-white transition-colors">3. Matrice Affective</a>
                     <a href="taxonomie-affective.html" class="text-slate-300 hover:text-white transition-colors">4. Taxonomie (Z=0..5)</a>
-                    <a href="article.html" class="text-slate-300 hover:text-white transition-colors">L'Article (<span data-payload="tag">v3.0.1</span>)</a>
+                    <a href="article.html" class="text-slate-300 hover:text-white transition-colors">L'Article (<span data-payload="manuscript_tag">v3.0.0</span>)</a>
                     <a href="scholar_drive.html" class="text-slate-300 hover:text-white transition-colors">Corpus &amp; Preuves</a>
                     <a href="mentions-legales.html" class="text-slate-300 hover:text-white transition-colors col-span-2 pt-1">Mentions l&eacute;gales</a>
                     <div class="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[11px] text-slate-400">
@@ -500,7 +500,7 @@
                 <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">R&eacute;f&eacute;rences &amp; Preuves</div>
                 <div class="space-y-1.5 text-xs">
                     <div class="text-slate-300">
-                        <span>Article</span> <span data-payload="tag">v3.0.1</span> :
+                        <span>Article</span> <span data-payload="manuscript_tag">v3.0.0</span> :
                         <a href="https://doi.org/10.5281/zenodo.24022794" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.24022794</a>
                     </div>
                     <div class="text-slate-300">
@@ -670,7 +670,10 @@
                         ? (en ? 'Stable basal equilibrium' : 'Équilibre basal stable')
                         : (en ? 'Orientation suspension' : 'Suspension d’orientation');
                 } else if (typ === 'axial') {
-                    stabilityEl.textContent = en ? 'Unstable (1 active axis)' : 'Instable (1 axe actif)';
+                    const isChargeAxial = (x < 0 || y < 0);
+                    stabilityEl.textContent = isChargeAxial
+                        ? (en ? 'Unstable Charge pole (P2, χ > 0)' : 'Charge instable (P2, χ > 0)')
+                        : (en ? 'Direct relaxation (Discharge)' : 'Relaxation directe (Décharge)');
                 } else if (typ === 'diagonal') {
                     stabilityEl.textContent = en ? 'Metastable local attractor' : 'Attracteur local métastable';
                 } else {
@@ -696,9 +699,14 @@
                             ? `Central operator of stratum Z=${z}: attention is engaged without resolving the orientation between X and Y on the crown yet.`
                             : `Opérateur central de la strate Z=${z} : l’attention est engagée sans que l’orientation entre X et Y ne soit encore tranchée sur la couronne.`);
                 } else if (typ === 'axial') {
-                    noteEl.textContent = en
-                        ? 'A single dimension carries the full crown amplitude while the other stays below its salience threshold. Once the neutral dimension is resolved, the configuration shifts toward an adjacent position.'
-                        : 'Une seule dimension porte toute l’amplitude de la couronne tandis que l’autre demeure sous son seuil de saillance. Dès que la dimension neutre est tranchée, la configuration tend à basculer vers une position adjacente.';
+                    const isChargeAxial = (x < 0 || y < 0);
+                    noteEl.textContent = isChargeAxial
+                        ? (en
+                            ? 'Option 3b asymmetry: this axial negative Charge pole (Fear/Sadness) concentrates L₁ on one axis and exhibits non-zero P2 transition instability (χ > 0), shifting toward an adjacent diagonal once the neutral dimension resolves.'
+                            : 'Asymétrie Option 3b : ce pôle axial négatif en Charge (Peur ou Tristesse) concentre tout le budget L₁ sur un axe et présente une instabilité sous P2 (χ > 0), basculant vers une diagonale proximale dès que la dimension neutre est tranchée.')
+                        : (en
+                            ? 'Option 3b asymmetry: this axial positive Discharge pole (Joy/Courage) relaxes directly toward Wake Point (0,0,0) without spontaneous diagonal destabilization.'
+                            : 'Asymétrie Option 3b : ce pôle axial positif en Décharge (Joie ou Courage) relaxe directement vers le Point de Veille (0,0,0) sans déstabilisation diagonale spontanée.');
                 } else if (typ === 'diagonal') {
                     noteEl.textContent = en
                         ? 'Equal split of the attentional budget between internal revisability (X) and perceived controllability (Y). Forms a metastable local attractor.'

@@ -12,20 +12,74 @@
  *     (paramètre de vitesse transversal, non une coordonnée).
  *
  * Aucune donnée n'est envoyée : tout reste dans le navigateur.
- * Dépend de cartograffect_model.js (window.CartograffectModel).
+ * Dépend de js/tableau1b_data.js (window.CartograffectTableau1b, sous-ensemble canonique CANON86 + CENTRE = 86 états).
  */
 (function () {
     'use strict';
 
-    var M = window.CartograffectModel;
-    if (!M) {
-        console.error('[Cartographie des affects] cartograffect_model.js introuvable.');
+    var TB = window.CartograffectTableau1b;
+    if (!TB || typeof TB.buildDataset !== 'function') {
+        console.error('[Cartographie des affects] js/tableau1b_data.js introuvable.');
         var loadErr = document.getElementById('load-error');
         if (loadErr) loadErr.hidden = false;
         var startBtn = document.getElementById('btn-start');
         if (startBtn) startBtn.disabled = true;
         return;
     }
+
+    var Z3_DESCS = {
+        'Émoi': "Suspension réflexive prolongée au centre de la strate Z = 3 (0, 0, 3) : l'écart demeure saillant et l'attention reste ouverte en attente d'une orientation plus précise entre action et révision.",
+        'Enthousiasme': "Prolongement réactif de la Joie (0, +4, 3) : mobilisation active et élan soutenu vers une situation perçue comme largement maîtrisable.",
+        'Ennui': "Prolongement réactif de la Tristesse (0, −4, 3) : retrait persistant face à une situation qui n'offre ni prise instrumentale ni renouvellement.",
+        'Crainte': "Prolongement réactif de la Peur (−4, 0, 3) : vigilance soutenue et maintien ferme des repères face à une incertitude qui dure.",
+        'Curiosité': "Prolongement réactif du Courage (+4, 0, 3) : ouverture exploratoire active, prête à réviser ses attentes pour réduire l'inconnu.",
+        'Attrait': "Prolongement réactif du Désir (+2, +2, 3) : synergie soutenue entre action orientée et souplesse d'ajustement face à une perspective favorable.",
+        'Répulsion': "Prolongement réactif du Dégoût (−2, −2, 3) : mise à distance durable face à ce qui demeure à la fois incompatible avec vos attentes et hors de votre prise.",
+        'Exaspération': "Prolongement réactif de la Colère (−2, +2, 3) : effort répété et tendu pour infléchir une situation qui résiste à une attente maintenue.",
+        'Détente': "Prolongement réactif du Calme (+2, −2, 3) : relâchement stabilisé après acceptation d'une limite objective d'action et révision souple des attentes."
+    };
+
+    var ds = TB.buildDataset('B');
+    var canonNodes = ds.nodes.filter(function (n) {
+        return n.kind === 'CENTRE' || n.kind === 'CANON86';
+    });
+    var nodeById = {};
+    canonNodes.forEach(function (n) { nodeById[n.id] = n; });
+    var canonEmotions = canonNodes.map(function (n) {
+        return {
+            id: n.id,
+            name: n.label,
+            x: n.x,
+            y: n.y,
+            z: n.z,
+            group: n.sectorGroup,
+            type: n.geometry,
+            code: n.coordStr,
+            partnerId: n.partnerId,
+            desc: Z3_DESCS[n.label] || ''
+        };
+    });
+    var emoById = {};
+    var emoByName = {};
+    canonEmotions.forEach(function (e) {
+        emoById[e.id] = e;
+        emoByName[e.name.trim().toLowerCase()] = e;
+    });
+    var M = {
+        emotions: canonEmotions,
+        groupColors: TB.SECTOR_COLORS || {},
+        getByCoord: function (x, y, z) {
+            return canonEmotions.filter(function (e) { return e.x === x && e.y === y && e.z === z; })[0] || null;
+        },
+        getByName: function (name) {
+            return name ? (emoByName[String(name).trim().toLowerCase()] || null) : null;
+        },
+        getOpposite: function (name) {
+            var e = M.getByName(name);
+            if (!e) return null;
+            return emoById[e.partnerId] || null;
+        }
+    };
 
     var SVGNS = 'http://www.w3.org/2000/svg';
     var DIA = 50;   // 1 unité du modèle = 50 px dans le losange Z=2
@@ -79,7 +133,7 @@
         },
         'Joie': {
             levers: "Vous avez voulu agir sur la suite, sans encore vous prononcer sur ce que vous attendiez.",
-            vecu: "Tout le budget de votre attention est allé vers l'action : la situation vous a paru ouverte, à portée de main. C'est l'orientation de la Joie, une décharge : l'impression que les choses peuvent aller dans votre sens. Elle est instable par nature, elle appelle la suite."
+            vecu: "Tout le budget de votre attention est allé vers l'action : la situation vous a paru ouverte, à portée de main. C'est l'orientation de la Joie, un pôle de décharge positive (+Y) : l'impression que les choses peuvent aller dans votre sens. Sans instabilité axiale spontanée (Option 3b / P2), elle peut relaxer directement vers le Point de Veille (0,0,0) une fois l'écart résorbé."
         },
         'Tristesse': {
             levers: "Vous avez estimé que la suite ne dépendait pas de vous, sans trancher sur vos attentes.",
@@ -556,7 +610,7 @@
         state.tResol = now();
         var p = resolvePosition(state.x, state.y);
         var res = (p.x === 0 && p.y === 0)
-            ? M.getById(2)
+            ? M.getByCoord(0, 0, 2)
             : M.emotions.filter(function (e) { return e.z === 2 && e.x === p.x && e.y === p.y; })[0];
         state.result = res;
         var isCenter = res.name === 'Anticipation';

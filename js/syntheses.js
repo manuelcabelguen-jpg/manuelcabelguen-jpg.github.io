@@ -11,8 +11,10 @@
   function getPayload() {
     const P = (typeof window !== 'undefined' && window.CartograffectPayload) ? window.CartograffectPayload : null;
     return {
-      version: P ? P.get('release.version', '3.0.0') : '3.0.0',
-      tag: P ? P.get('release.tag', 'v3.0.0') : 'v3.0.0',
+      version: P ? P.get('release.version', '3.0.1') : '3.0.1',
+      tag: P ? P.get('release.tag', 'v3.0.1') : 'v3.0.1',
+      manuscriptVersion: P ? P.get('manuscript_version', '3.0.0') : '3.0.0',
+      manuscriptTag: P ? P.get('manuscript_tag', 'v3.0.0') : 'v3.0.0',
       prover: P ? P.get('strate_0_core.reference_prover', 'Lean 4') : 'Lean 4',
       proverVer: P ? P.get('strate_0_core.prover_version', '4.35.0') : '4.35.0',
       modules: P ? P.get('strate_0_core.normative_modules_count', 8) : 8,
@@ -42,7 +44,7 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Prototypes canoniques Z=2 (découplage Y/A + Rolls 2014 + antagoniste par morceaux)
+  // Prototypes canoniques Z=2 (découplage Y/A + Rolls 2005, 2014, 2025 + antagoniste par morceaux)
   function getPrototypes() {
     const en = isEn();
     return [
@@ -54,7 +56,7 @@
         axisType: 'Axial · Y+',
         color: '#d97706',
         svgX: 0, svgY: -96,
-        rolls: en ? 'Rew+ (Conquered / Attained Reward)' : 'Rew+ (Récompense atteinte / conquise)',
+        rolls: en ? 'Pure axial pole (outside Rolls 2×2 diagonal bijection)' : 'Pôle axial pur (hors bijection diagonale 2×2 de Rolls)',
         axisReading: en ? 'Instrumental action succeeded (+Y = +2), expectation update neutral (X = 0); positive Discharge pole.' : 'Contrôlabilité instrumentale élevée (+Y = +2), révision neutre (X = 0) ; pôle positif de Décharge.',
         antagonist: en ? 'Sadness (Tristesse) (0, -2, 2) via (-X, -Y, Z) since XY = 0' : 'Tristesse (0, −2, 2) par (−X, −Y, Z) car XY = 0',
         polarDynamics: en ? 'Direct relaxation toward Wake Point (0,0,0), without diagonal destabilization.' : 'Relaxation directe vers le Point de Veille (0,0,0), sans déstabilisation diagonale.'
@@ -67,7 +69,7 @@
         axisType: 'Axial · Y−',
         color: '#2563eb',
         svgX: 0, svgY: 96,
-        rolls: en ? 'Rew− (Loss / Omission of Reward)' : 'Rew− (Perte / Omission de récompense)',
+        rolls: en ? 'Pure axial pole (outside Rolls 2×2 diagonal bijection)' : 'Pôle axial pur (hors bijection diagonale 2×2 de Rolls)',
         axisReading: en ? 'Low perceived instrumental control (-Y = -2), expectation held (X = 0); negative Charge pole.' : 'Contrôlabilité instrumentale nulle (−Y = −2), attente neutre (X = 0) ; pôle négatif de Charge.',
         antagonist: en ? 'Joy (Joie) (0, +2, 2) via (-X, -Y, Z) since XY = 0' : 'Joie (0, +2, 2) par (−X, −Y, Z) car XY = 0',
         polarDynamics: en ? 'Axial instability (χ > 0): may bifurcate diagonally when unresolved.' : 'Instabilité axiale (χ > 0) : susceptible de bifurquer en diagonale si non résolue.'
@@ -80,7 +82,7 @@
         axisType: 'Axial · X+',
         color: '#0891b2',
         svgX: 96, svgY: 0,
-        rolls: en ? 'Pun− (Avoided / Relieved Threat)' : 'Pun− (Menace levée / évitée)',
+        rolls: en ? 'Pure axial pole (outside Rolls 2×2 diagonal bijection)' : 'Pôle axial pur (hors bijection diagonale 2×2 de Rolls)',
         axisReading: en ? 'High epistemic revisability (+X = +2), action suspended (Y = 0); positive Discharge pole.' : 'Ouverture / révisabilité maximale (+X = +2), action suspendue (Y = 0) ; pôle positif de Décharge.',
         antagonist: en ? 'Fear (Peur) (-2, 0, 2) via (-X, -Y, Z) since XY = 0' : 'Peur (−2, 0, 2) par (−X, −Y, Z) car XY = 0',
         polarDynamics: en ? 'Direct relaxation toward Wake Point (0,0,0), without diagonal destabilization.' : 'Relaxation directe vers le Point de Veille (0,0,0), sans déstabilisation diagonale.'
@@ -93,7 +95,7 @@
         axisType: 'Axial · X−',
         color: '#7c3aed',
         svgX: -96, svgY: 0,
-        rolls: en ? 'Pun+ (Imminent Threat / Punishment)' : 'Pun+ (Menace / Punition imminente)',
+        rolls: en ? 'Pure axial pole (outside Rolls 2×2 diagonal bijection)' : 'Pôle axial pur (hors bijection diagonale 2×2 de Rolls)',
         axisReading: en ? 'Non-revisable critical expectation (-X = -2), action frozen (Y = 0); negative Charge pole.' : 'Attente critique non révisable (−X = −2), action suspendue (Y = 0) ; pôle négatif de Charge.',
         antagonist: en ? 'Courage (+2, 0, 2) via (-X, -Y, Z) since XY = 0' : 'Courage (+2, 0, 2) par (−X, −Y, Z) car XY = 0',
         polarDynamics: en ? 'Axial instability (χ > 0): pivots into Anger (−1,+1,2) or Disgust (−1,−1,2) depending on Y.' : 'Instabilité axiale (χ > 0) : pivote vers Colère (−1,+1,2) ou Dégoût (−1,−1,2) selon Y.'
@@ -106,7 +108,7 @@
         axisType: 'Diagonal · +X/+Y',
         color: '#db2777',
         svgX: 48, svgY: -48,
-        rolls: en ? 'Approach synergy (+X/+Y)' : 'Synergie d’approche (+X/+Y)',
+        rolls: en ? 'Rew+ (Reward presentation · Q1)' : 'Rew+ (Présentation de récompense · Q1)',
         axisReading: en ? 'Flexible means (+X) coupled with instrumental action (+Y); transversal allostatic mobilization.' : 'Souplesse cognitive (+X) couplée à une action engagée (+Y) ; mobilisation allostatique transversale.',
         antagonist: en ? 'Disgust (Dégoût) (-1, -1, 2) via (-sgn(X)|Y|, -sgn(Y)|X|, Z)' : 'Dégoût (−1, −1, 2) par (−sgn(X)|Y|, −sgn(Y)|X|, Z)',
         polarDynamics: en ? 'Diagonal equilibrium on the L₁ ring (|X| + |Y| = 2).' : 'Équilibre diagonal sur la couronne L₁ (|X| + |Y| = 2).'
@@ -119,7 +121,7 @@
         axisType: 'Diagonal · −X/+Y',
         color: '#be123c',
         svgX: -48, svgY: -48,
-        rolls: en ? 'Ergotropic compensation (−X/+Y)' : 'Compensation ergotropique (−X/+Y)',
+        rolls: en ? 'Rew− (Omission / termination of reward · Q2)' : 'Rew− (Omission / retrait de récompense · Q2)',
         axisReading: en ? 'Expectation held firm (-X) while acting to bend the world (+Y), with high allostatic mobilization.' : 'Exigence maintenue (−X) avec action de force pour modifier la situation (+Y) à forte mobilisation allostatique.',
         antagonist: en ? 'Calm (Calme) (+1, -1, 2) via (-sgn(X)|Y|, -sgn(Y)|X|, Z)' : 'Calme (+1, −1, 2) par (−sgn(X)|Y|, −sgn(Y)|X|, Z)',
         polarDynamics: en ? 'Ergotropic pole opposite Calm across central inversion.' : 'Pôle ergotropique opposé au Calme par inversion centrale.'
@@ -132,7 +134,7 @@
         axisType: 'Diagonal · +X/−Y',
         color: '#047857',
         svgX: 48, svgY: 48,
-        rolls: en ? 'Trophotropic accommodation (+X/−Y)' : 'Accommodation trophotropique (+X/−Y)',
+        rolls: en ? 'Pun− (Termination / omission of punishment · Q4)' : 'Pun− (Terminaison / omission de punition · Q4)',
         axisReading: en ? 'Objective action limit recognized (-Y) + peaceful expectation revision (+X), bounded to Z = 2.' : 'Limite d’action reconnue (−Y) et révision sereine des attentes (+X), bornée à Z = 2.',
         antagonist: en ? 'Anger (Colère) (-1, +1, 2) via (-sgn(X)|Y|, -sgn(Y)|X|, Z)' : 'Colère (−1, +1, 2) par (−sgn(X)|Y|, −sgn(Y)|X|, Z)',
         polarDynamics: en ? 'Symmetry restored on Y− by separating instrumental controllability Y from transversal allostatic mobilization.' : 'Symétrie restaurée sur Y− en dissociant la contrôlabilité instrumentale Y de la mobilisation allostatique transversale.'
@@ -145,7 +147,7 @@
         axisType: 'Diagonal · −X/−Y',
         color: '#c2410c',
         svgX: -48, svgY: 48,
-        rolls: en ? 'Aversive congruence (−X/−Y)' : 'Congruence aversive (−X/−Y)',
+        rolls: en ? 'Pun+ (Presentation of punishment / aversive · Q3)' : 'Pun+ (Présentation de punition / aversif · Q3)',
         axisReading: en ? 'Unacceptable mismatch (-X) and unmodifiable external boundary (-Y), prompting rejection.' : 'Écart inacceptable (−X) et situation non modifiable (−Y), déclenchant le rejet / retrait.',
         antagonist: en ? 'Desire (Désir) (+1, +1, 2) via (-sgn(X)|Y|, -sgn(Y)|X|, Z)' : 'Désir (+1, +1, 2) par (−sgn(X)|Y|, −sgn(Y)|X|, Z)',
         polarDynamics: en ? 'Diagonal aversive pole opposite Desire.' : 'Pôle aversif diagonal opposé au Désir.'
@@ -158,9 +160,9 @@
     const p = getPayload();
     if (!en) {
       return {
-        eyebrow: `Synthèses Scientifiques · Architecture ${p.tag}`,
+        eyebrow: `Synthèses Scientifiques · Architecture ${p.manuscriptTag}`,
         title_html: 'Synthèses de l’architecture <span class="syn-title-accent">CARTOGRAFFECT</span>',
-        lead: `Présentation structurée du cadre théorique et formel : diaporama d’exposition en 8 planches et quatre planches schématiques synchronisées avec le noyau normatif ${p.tag}.`,
+        lead: `Présentation structurée du cadre théorique (${p.manuscriptTag}) et du compendium formel (${p.tag}) : diaporama d’exposition en 8 planches et quatre planches schématiques synchronisées.`,
         summary_title: 'Supports de synthèse théorique',
         sum_1_title: '1. Présentation théorique (8 planches)',
         sum_1_sub: 'Exposé formel, couronne interactive Z=2 et export PDF',
@@ -182,9 +184,9 @@
       };
     }
     return {
-      eyebrow: `Scientific Syntheses · Architecture ${p.tag}`,
+      eyebrow: `Scientific Syntheses · Architecture ${p.manuscriptTag}`,
       title_html: 'Syntheses of the <span class="syn-title-accent">CARTOGRAFFECT</span> Architecture',
-      lead: `Structured exposition of the theoretical and formal framework: an 8-plate presentation deck and four annotated schematic plates synchronized with the ${p.tag} normative core.`,
+      lead: `Structured exposition of the theoretical framework (${p.manuscriptTag}) and formal compendium (${p.tag}): an 8-plate presentation deck and four annotated schematic plates.`,
       summary_title: 'Theoretical synthesis formats',
       sum_1_title: '1. Theoretical Presentation (8 plates)',
       sum_1_sub: 'Formal exposition, interactive Z=2 crown, and printable PDF export',
@@ -213,7 +215,7 @@
       return [
         {
           num: '01',
-          kicker: `Planche 01 · Architecture ${p.tag}`,
+          kicker: `Planche 01 · Architecture ${p.manuscriptTag}`,
           title: 'CARTOGRAFFECT : architecture hiérarchique et dimensionnelle de l’expérience affective',
           lead: 'Modélisation formelle articulant écart de prédiction, allocation attentionnelle sous contrainte budgétaire et stratification hiérarchique des processus affectifs.',
           points: [
@@ -259,7 +261,7 @@
           title: 'Contrôlabilité instrumentale Y, révisabilité X et mobilisation transversale',
           lead: 'La v3.0 sépare strictement l’évaluation instrumentale du monde de la mobilisation physiologique afin de restaurer la symétrie sémantique sur Y−.',
           points: [
-            'Axe X (Révisabilité épistémique) : Ajuster les attentes (+X, valence favorable) vs Tenir les exigences (−X, valence aversive).',
+            'Axe X (Révisabilité épistémique) : Ajuster les attentes (+X) vs Tenir les exigences (−X) ; la valence émerge en Matrice par primauté lexicographique de X.',
             'Axe Y (Contrôlabilité instrumentale stricte) : Agir sur la situation (+Y) vs Accommoder sous limite objective (−Y).',
             'Activation vécue (mobilisation allostatique transversale) : qualifie l’amplitude de mobilisation de la trajectoire (vitesse de transition et précision sur les écarts ascendants), sans constituer une coordonnée spatiale ni un canal formel supplémentaire.'
           ],
@@ -271,7 +273,7 @@
           num: '05',
           kicker: 'Planche 05 · Couronne canonique Z = 2',
           title: 'Norme L₁ de Manhattan et prototypes primaires de la couronne Z = 2',
-          lead: 'Sélectionnez un prototype du losange pour inspecter sa coordonnée exacte, son couplage à Rolls (2014) et son antagoniste par morceaux.',
+          lead: 'Sélectionnez un prototype du losange pour inspecter sa coordonnée exacte, son couplage à Rolls (2005, 2014, 2025) et son antagoniste par morceaux.',
           points: [
             'Postulat de conservation attentionnelle en norme L₁ : |X| + |Y| = 2Z − 2, soit N(Z) = 8(Z − 1) positions par couronne (pour Z ≥ 2).',
             'Formule antagoniste exacte : (−X, −Y, Z) lorsque XY = 0 ; (−sgn(X)|Y|, −sgn(Y)|X|, Z) lorsque XY ≠ 0.',
@@ -303,7 +305,7 @@
           points: [
             'Fondation canonique : Z ∈ {0, 1, 2} (11 états) dans une profondeur continue Z ∈ [0, 5].',
             'Taxonomie à 5 couches : 6 opérateurs centraux et 120 paires antagonistes réparties sur 17 sous-secteurs fonctionnels.',
-            '5 prédictions durcies (P1-P5) : compromis budgétaire L₁ (P1), asymétrie χ (P2), hystérésis de veille (P3), temps de transition (P4), inversion antagoniste (P5).'
+            '5 prédictions durcies (P1-P5) : frontière de capacité L₁ (|X|^p + |Y|^p = R^p, p > 0 libre a priori ; P1), proximité L₁ et asymétrie Charge/Décharge χ > 0 (P2), profondeur continue Z ∈ [0, 5] (persistance et inertie de révision ; P3), primauté lexicographique de la valence sur X (+X faible, −Y fort ; P4), médiation instrumentale depuis Peur (+Y → Colère vs −Y → Dégoût ; P5).'
           ],
           img: 'assets/diagrams/taxonomie-affective-hero.svg',
           caption: 'Figure schématique · Cinq strates losanges concentriques en cône inversé.',
@@ -330,7 +332,7 @@
     return [
       {
         num: '01',
-        kicker: `Plate 01 · Architecture ${p.tag}`,
+        kicker: `Plate 01 · Architecture ${p.manuscriptTag}`,
         title: 'CARTOGRAFFECT: A Hierarchical and Dimensional Architecture of Affective Experience',
         lead: 'Formal modeling linking prediction error signals, attentional budget allocation, and gradual stratification of affective processes in a unified geometry.',
         points: [
@@ -376,7 +378,7 @@
         title: 'Instrumental Controllability Y, Revisability X, and Transversal Mobilization',
         lead: 'v3.0 decouples perceived instrumental control from physiological arousal, restoring semantic symmetry on Y−.',
         points: [
-          'X Axis (Epistemic revisability): Adjust expectations (+X) vs Hold expectations firm (−X).',
+          'X Axis (Epistemic revisability): Adjust expectations (+X) vs Hold expectations firm (−X); valence emerges in the Matrix via lexicographic primacy on X.',
           'Y Axis (Strict instrumental controllability): Act (+Y) vs Accommodate under objective limits (−Y).',
           'Lived activation (transversal allostatic mobilization): qualifies the trajectory’s mobilization amplitude (arising from transition speed and precision on ascending errors), without forming an extra spatial coordinate or formal channel.'
         ],
@@ -388,7 +390,7 @@
         num: '05',
         kicker: 'Plate 05 · Canonical Z = 2 Crown',
         title: 'L₁ Manhattan Crown Law and Primary Prototypes on Z = 2',
-        lead: 'Select any node on the diamond to inspect its exact coordinate, Rolls (2014) contingency, and piecewise antagonist.',
+        lead: 'Select any node on the diamond to inspect its exact coordinate, Rolls (2005, 2014, 2025) contingency, and piecewise antagonist.',
         points: [
           'L₁ attentional budget: |X| + |Y| = 2Z − 2, giving N(Z) = 8(Z − 1) positions per crown (for Z ≥ 2).',
           'Exact piecewise antagonist: (−X, −Y, Z) when XY = 0; (−sgn(X)|Y|, −sgn(Y)|X|, Z) when XY ≠ 0.',
@@ -420,7 +422,7 @@
         points: [
           'Canonical core: Z ∈ {0, 1, 2} (11 states) inside continuous depth Z ∈ [0, 5].',
           '5-layer taxonomy: 6 central operators and 120 antagonist pairs across 17 functional subsectors.',
-          'Hardened predictions P1-P5: L₁ budget trade-off (P1), χ asymmetry (P2), wake hysteresis (P3), transition timings (P4), antagonist inversion (P5).'
+          'Hardened predictions P1-P5: L₁ capacity frontier (|X|^p + |Y|^p = R^p, free p > 0 a priori; P1), L₁ proximity and Charge/Discharge asymmetry χ > 0 (P2), continuous depth Z ∈ [0, 5] (persistence and revision inertia; P3), lexicographic valence primacy on X (weak +X, strong −Y; P4), instrumental mediation from Fear (+Y → Anger vs −Y → Disgust; P5).'
         ],
         img: 'assets/diagrams/taxonomie-affective-hero.svg',
         caption: 'Schematic figure · Five concentric Manhattan diamond terraces in inverted depth.',
@@ -512,15 +514,15 @@
         ]
       },
       plate2: {
-        kicker: en ? 'Plate II · L₁ Crown & Rolls Bijection (2014)' : 'Planche II · Couronne L₁ & Bijection de Rolls (2014)',
+        kicker: en ? 'Plate II · L₁ Crown & Rolls Bijection (2005, 2014, 2025)' : 'Planche II · Couronne L₁ & Bijection de Rolls (2005, 2014, 2025)',
         title: en ? 'Canonical Prototypes (Z = 2), Rolls Contingencies, and Piecewise Antagonist' : 'Prototypes canoniques (Z = 2), contingences de Rolls et antagoniste par morceaux',
         img: 'assets/diagrams/planche-couronne-rolls.svg',
         alt: en
-          ? 'Top-down vector schematic of the Z=2 Manhattan diamond partitioned into the four Rolls (2014) 2x2 reinforcement quadrants with eight prototype nodes'
-          : 'Schéma vectoriel vu du dessus de la couronne losange Z=2 partitionnée en quatre quadrants de renforçateurs de Rolls (2014) avec huit prototypes',
+          ? 'Top-down vector schematic of the Z=2 Manhattan diamond partitioned into the four Rolls (2005, 2014, 2025) 2x2 reinforcement quadrants with eight prototype nodes'
+          : 'Schéma vectoriel vu du dessus de la couronne losange Z=2 partitionnée en quatre quadrants de renforçateurs de Rolls (2005, 2014, 2025) avec huit prototypes',
         caption: en
-          ? 'Select any prototype below to inspect its X/Y/A reading, Rolls (2014) contingency, and piecewise antagonist.'
-          : 'Sélectionnez un prototype ci-dessous pour afficher sa lecture X/Y/A, la contingence Rolls (2014) et son antagoniste.'
+          ? 'Select any prototype below to inspect its X/Y/A reading, Rolls (2005, 2014, 2025) contingency, and piecewise antagonist.'
+          : 'Sélectionnez un prototype ci-dessous pour afficher sa lecture X/Y/A, la contingence Rolls (2005, 2014, 2025) et son antagoniste.'
       },
       plate3: {
         kicker: en ? 'Plate III · Vertical Dynamics & Asymmetry' : 'Planche III · Dynamique verticale & Asymétrie',
@@ -556,8 +558,8 @@
           : `${p.modules} modules normatifs (${p.prover} ${p.proverVer}, ${p.declarations} déclarations exportées, ${p.pillars} théorèmes piliers, ${p.sorry} sorry) + ${p.tests} tests unitaires Python. Garantit uniquement la cohérence interne.`,
         v2Title: `${p.predictions} ${en ? 'predictions P1-P5' : 'prédictions P1-P5'}`,
         v2Text: en
-          ? `Architectural model ${p.tag} (${p.canonicalStates} canonical states across Z ∈ [0, 5]) with 5 falsifiable hypotheses ready for behavioral & psychophysiological testing.`
-          : `Modèle théorique ${p.tag} (${p.canonicalStates} états canoniques dans Z ∈ [0, 5]) accompagné de 5 prédictions falsifiables prêtes pour des protocoles expérimentaux.`,
+          ? `Architectural model ${p.manuscriptTag} (${p.canonicalStates} canonical states across Z ∈ [0, 5]; compendium ${p.tag}) with 5 falsifiable hypotheses ready for behavioral & psychophysiological testing.`
+          : `Modèle théorique ${p.manuscriptTag} (${p.canonicalStates} états canoniques dans Z ∈ [0, 5] ; compendium ${p.tag}) accompagné de 5 prédictions falsifiables prêtes pour des protocoles expérimentaux.`,
         v3Title: 'V3 = 0',
         v3Text: en
           ? '0 human dataset collected at this stage: experimental protocols ahead.'
@@ -835,7 +837,7 @@
                 <code style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:#3730a3;background:#eef2ff;padding:0.15rem 0.48rem;border-radius:0.45rem;">${escHtml(activeProto.coord)}</code>
               </div>
               <h4 class="syn-detail-panel__title">${escHtml(activeProto.name)}</h4>
-              <p class="syn-detail-panel__desc"><strong>Rolls (2014) :</strong> ${escHtml(activeProto.rolls)}</p>
+              <p class="syn-detail-panel__desc"><strong>Rolls (2005, 2014, 2025) :</strong> ${escHtml(activeProto.rolls)}</p>
               <p class="syn-detail-panel__desc" style="margin-top:0.35rem;"><strong>${en ? 'Axes (X, Y) & Mobilization:' : 'Axes (X, Y) & Mobilisation :'}</strong> ${escHtml(activeProto.axisReading)}</p>
               <p class="syn-detail-panel__desc" style="margin-top:0.35rem;"><strong>${en ? 'Piecewise Antagonist:' : 'Antagoniste par morceaux :'}</strong> ${escHtml(activeProto.antagonist)}</p>
               <p class="syn-detail-panel__desc" style="margin-top:0.35rem;"><strong>${en ? 'Polar Dynamics:' : 'Dynamique polaire :'}</strong> ${escHtml(activeProto.polarDynamics)}</p>

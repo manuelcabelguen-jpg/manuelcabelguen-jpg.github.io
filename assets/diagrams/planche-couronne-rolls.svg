@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Couronne L1 Z=2 et bijection exacte 2x2 avec les contingences de renforcement de Rolls (2014)">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Couronne L1 Z=2 et bijection diagonale 2x2 avec les contingences de renforcement de Rolls (2005, 2014, 2025)">
   <rect width="800" height="600" fill="#ffffff"/>
 
-  <text x="400" y="36" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.09em">CROWN Z = 2 &#183; ROLLS (2014) 2&#215;2 BIJECTION &#183; |X| + |Y| = 2</text>
+  <text x="400" y="36" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle" letter-spacing="0.09em">CROWN Z = 2 &#183; ROLLS (2005, 2014, 2025) 2&#215;2 BIJECTION &#183; |X| + |Y| = 2</text>
 
   <g transform="translate(400, 286)">
     <!-- 4 exact Rolls 2x2 quadrant triangles inside L1 diamond (r=178, unit=89px) -->
-    <!-- Q1 (+X, +Y): Rew+ (Desir) -->
+    <!-- Q1 (+X, +Y): Rew+ (Désir) -->
     <polygon points="0,-178 178,0 0,0" fill="#eef1f7"/>
-    <!-- Q2 (-X, +Y): Pun+ (Colere) -->
+    <!-- Q2 (−X, +Y): Rew− (Colère) -->
     <polygon points="0,-178 -178,0 0,0" fill="#faf3ec"/>
-    <!-- Q3 (+X, -Y): Pun- (Calme) -->
-    <polygon points="0,178 178,0 0,0" fill="#eef6f2"/>
-    <!-- Q4 (-X, -Y): Rew- (Degout) -->
+    <!-- Q3 (−X, −Y): Pun+ (Dégoût) -->
     <polygon points="0,178 -178,0 0,0" fill="#fef3c7" fill-opacity="0.55"/>
+    <!-- Q4 (+X, −Y): Pun− (Calme) -->
+    <polygon points="0,178 178,0 0,0" fill="#eef6f2"/>
 
     <!-- Quadrant outer badges -->
     <g font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace">
-      <!-- Q2 Pun+ -->
+      <!-- Q2 Rew− -->
       <rect x="-256" y="-142" width="112" height="44" rx="7" fill="#faf3ec" stroke="#d9b9a3" stroke-width="1.2"/>
-      <text x="-200" y="-123" font-size="12" font-weight="700" fill="#8c4a27" text-anchor="middle">Pun+</text>
+      <text x="-200" y="-123" font-size="12" font-weight="700" fill="#8c4a27" text-anchor="middle">Rew&#8722;</text>
       <text x="-200" y="-107" font-size="9.5" fill="#64748b" text-anchor="middle">Q2 (&#8722;X, +Y)</text>
 
       <!-- Q1 Rew+ -->
@@ -26,15 +26,15 @@
       <text x="200" y="-123" font-size="12" font-weight="700" fill="#2b3a67" text-anchor="middle">Rew+</text>
       <text x="200" y="-107" font-size="9.5" fill="#64748b" text-anchor="middle">Q1 (+X, +Y)</text>
 
-      <!-- Q4 Rew- -->
+      <!-- Q3 Pun+ -->
       <rect x="-256" y="98" width="112" height="44" rx="7" fill="#fef3c7" fill-opacity="0.7" stroke="#e2c985" stroke-width="1.2"/>
-      <text x="-200" y="117" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">Rew&#8722;</text>
-      <text x="-200" y="133" font-size="9.5" fill="#64748b" text-anchor="middle">Q4 (&#8722;X, &#8722;Y)</text>
+      <text x="-200" y="117" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">Pun+</text>
+      <text x="-200" y="133" font-size="9.5" fill="#64748b" text-anchor="middle">Q3 (&#8722;X, &#8722;Y)</text>
 
-      <!-- Q3 Pun- -->
+      <!-- Q4 Pun− -->
       <rect x="144" y="98" width="112" height="44" rx="7" fill="#eef6f2" stroke="#b7dccd" stroke-width="1.2"/>
       <text x="200" y="117" font-size="12" font-weight="700" fill="#1f6f54" text-anchor="middle">Pun&#8722;</text>
-      <text x="200" y="133" font-size="9.5" fill="#64748b" text-anchor="middle">Q3 (+X, &#8722;Y)</text>
+      <text x="200" y="133" font-size="9.5" fill="#64748b" text-anchor="middle">Q4 (+X, &#8722;Y)</text>
     </g>
 
     <!-- Main diamond perimeter -->

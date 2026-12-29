@@ -785,7 +785,7 @@
                         <ul class="list-disc pl-5 space-y-1.5 text-slate-300">
                         <li>A0, Attente Neutre. Les flux d’information s’écoulent en conformité avec les croyances d’arrière-plan, sans saillance épistémique, et le modèle génératif continue de fonctionner sans mobilisation saillante de cette dimension.</li>
                         <li>A−, Attente Incertaine. L’événement saillant contredit le modèle génératif ou présente une ambiguïté sémantique non résolue, et le système estime faible la possibilité d’intégrer l’écart de prédiction par une mise à jour de ses croyances. Le modèle interne est alors évalué comme non révisable et tend à être maintenu.</li>
-                        <li>A+, Attente Certaine. Le système estime élevée la possibilité d’intégrer l’écart de prédiction par une mise à jour de ses croyances. Le modèle interne est alors évalué comme révisable et tend vers un changement d’état.</li>
+                        <li>A+, Attente Certaine. Le système estime élevée la possibilité d’intégrer l’écart de prédiction par une mise à jour de ses croyances. Le modèle interne est alors évalué comme révisable et tend vers un changement d’état (<em>Note 3A :</em> sécurité épistémique autorisant la révision souple, ≠ priors rigides ou certitude dogmatique).</li>
                         </ul>
                         <p>Ces deux gradients produits par le Moteur prédictif portent une même grandeur, l’incertitude de résolution de l’écart, et ne se distinguent que par leur objet, soit la révisabilité du modèle génératif pour l’Attente (A) et la contrôlabilité de la situation pour le Contrôle (C). Dans ce cadre bayésien, l’estimation de la précision accordée aux prédictions descendantes et aux erreurs de prédiction montantes est encodée par des métacroyances. Une prédiction descendante dotée d’une précision excessive résistera par exemple à la mise à jour, tandis qu’un écart montant de haute précision imposera une révision des croyances. Chacun des deux gradients prend trois valeurs discrètes, dont les signes qualifient exclusivement un état computationnel. La valeur négative désigne une faible confiance dans la capacité de résolution, soit une charge au cours de laquelle l’écart de prédiction s’accumule. La valeur positive désigne une confiance élevée, soit une décharge au cours de laquelle l’écart de prédiction se dissipe. La valeur nulle désigne la neutralité du gradient considéré, qui demeure sous son seuil de saillance et n’engage donc ni charge ni décharge sur cette dimension. À l’échelle de l’expérience vécue, l’affect n’opère donc pas comme un simple facteur extrinsèque perturbant l’inférence, mais comme le marqueur même de cette dynamique de résolution d’incertitude (Barrett, 2017 ; Joffily & Coricelli, 2013), la manière précise dont la valence hédonique en découle étant spécifiée au niveau de la Matrice (section 6). La neutralité d’un gradient n’implique pas celle de l’ensemble du système, puisque l’autre gradient peut simultanément être engagé. La neutralité globale ne correspond qu’à l’état conjoint (A0, C0) du Point de Veille, situé à l’origine (0, 0, 0). Ce Point de Veille ne représente ni une absence d’activité ni un état fixe, mais un bassin de stabilité relative où les variations corporelles, perceptives et cognitives sont tolérées sous le seuil de saillance. Ce régime correspond à un contrôle réactif de type homéostatique, où le point de consigne demeure fixe et où les déviations ne déclenchent de réponse qu’au-delà d’un seuil de tolérance. Lorsqu’un écart franchit le seuil de saillance sensorielle, la Surprise (0, 0, 1) marque la sortie du régime de veille. L’état de couplage des deux gradients y est déjà engagé de manière latente, mais demeure concentré en une position phénoménologique unique tant que le seuil de précision attentionnelle n’est pas atteint. L’Anticipation (0, 0, 2) n’opère pas à ce même niveau réactif, mais à un niveau de traitement plus profond, comme opérateur descendant issu de l’Interface Subjective. Dès que la précision allouée franchit son seuil d’engagement, elle suspend la décharge immédiate et déploie ce couplage latent vers l’une des huit configurations où l’Attente, le Contrôle ou les deux sont tranchés. Les neuf combinaisons des trois états de chaque gradient, incluant l’état conjoint neutre (A0, C0), définissent ainsi neuf possibilités d’action sur la voie ascendante réflexive (orientée vers l’Interface Subjective) et neuf politiques d’action sur la voie descendante comportementale (orientée vers le corps et l’environnement). La modélisation de l’ensemble de ces circuits et des différentes projections qu’ils opèrent permet une configuration schématique de la communication entre les différentes interfaces (figure 1).</p>
                         <p>Les spécifications mathématiques et algorithmiques approfondies associées à cette dynamique en circuit fermé (modèles formels et scripts de simulation) sont maintenues séparément dans le dépôt GitHub compagnon à titre d’annexe technique ouverte à l’audit indépendant.</p>
@@ -806,7 +806,7 @@
                             <ul class="space-y-1.5 text-slate-300">
                                 <li><strong class="text-white">A0 (Attente Neutre) :</strong> Modèle génératif au repos ; flux d'information conformes aux croyances d'arrière-plan sans saillance sémantique.</li>
                                 <li><strong class="text-amber-400">A− (Attente Incertaine) :</strong> Événement contradictoire ou ambiguïté non résolue ; faible possibilité de révision du modèle interne qui tend à être maintenu (charge).</li>
-                                <li><strong class="text-cyan-400">A+ (Attente Certaine) :</strong> Possibilité élevée estimée de révision par mise à jour des croyances ; le modèle tend vers un changement d'état (décharge).</li>
+                                <li><strong class="text-cyan-400">A+ (Attente Certaine) :</strong> sécurité épistémique autorisant la révision souple des croyances (≠ priors rigides) ; le modèle tend vers un changement d'état (décharge).</li>
                             </ul>
                         </div>
                     </div>
@@ -1938,22 +1938,25 @@
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold" id="corpusFilters">
                                 <button type="button" class="corpus-filter-btn px-3 py-1.5 rounded-lg bg-indigo-600 text-white transition-all shadow-sm" data-domain="all">
-                                    <span>Toutes</span> <span class="opacity-80">(72)</span>
+                                    <span>Toutes</span> <span class="opacity-80">(81)</span>
                                 </button>
                                 <button type="button" class="corpus-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all" data-domain="predictive">
-                                    <span>Inférence Active</span> <span class="opacity-80">(23)</span>
+                                    <span>Inférence Active</span> <span class="opacity-80">(22)</span>
                                 </button>
                                 <button type="button" class="corpus-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all" data-domain="interoception">
                                     <span>Intéroception &amp; Allostasie</span> <span class="opacity-80">(8)</span>
                                 </button>
                                 <button type="button" class="corpus-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all" data-domain="emotions">
-                                    <span>Théories des Émotions</span> <span class="opacity-80">(23)</span>
+                                    <span>Théories des Émotions</span> <span class="opacity-80">(28)</span>
                                 </button>
                                 <button type="button" class="corpus-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all" data-domain="psychiatry">
                                     <span>Psychiatrie Computationnelle</span> <span class="opacity-80">(6)</span>
                                 </button>
                                 <button type="button" class="corpus-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all" data-domain="affectivism">
                                     <span>Affectivisme &amp; Modèles</span> <span class="opacity-80">(12)</span>
+                                </button>
+                                <button type="button" class="corpus-filter-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-all" data-domain="clinical">
+                                    <span>Clinique &amp; Psychopathologie</span> <span class="opacity-80">(5)</span>
                                 </button>
                             </div>
 
@@ -1964,7 +1967,7 @@
                         </div>
                     </div>
 
-                    <!-- Grille unifiée des 71 références APA 7 -->
+                    <!-- Grille unifiée des 81 références APA 7 -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" id="corpusCardsContainer">
 
                 <!-- 1. Adolphs, R., Mlodinow, L., &amp; Barrett, L. F. (2019) -->
@@ -2750,6 +2753,9 @@
                     </div>
                     <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('fontaine2007the', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
                             <button type="button" onclick="copyPaperBibtex('fontaine2007the', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
                                 <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
                             </button>
@@ -2982,6 +2988,32 @@
                     </div>
                 </div>
 
+                <!-- 36. Hastings, J., Ceusters, W., Smith, B., &amp; Mulligan, K. (2011) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Hastings, J., Ceusters, W., Smith, B., &amp; Mulligan, K. (2011)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 text-sky-300 border-sky-800/40 border shrink-0">Théories des Émotions</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Dispositions and processes in the Emotion Ontology</div>
+                        <p class="text-slate-400 text-[11px]">Dans O. Bodenreider, M. E. Martone, &amp; A. Ruttenberg (Éds.), Proceedings of the 2nd International Conference on Biomedical Ontology (ICBO 2011) (Vol. 833, p. 71-78). CEUR-WS.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Clarifie la distinction ontologique entre processus affectifs dynamiques et dispositions émotionnelles durables (strates Z supérieures).
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('hastings2011dispositions', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('hastings2011dispositions', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <span class="text-[10px] text-slate-500 font-mono">Ouvrage / référence canonique</span>
+                    </div>
+                </div>
+
                 <!-- Hayes, S. C., Wilson, K. G., Gifford, E. V., Follette, V. M., &amp; Strosahl, K. (1996) -->
                 <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="clinical">
                     <div class="space-y-1.5">
@@ -3005,6 +3037,90 @@
                             </button>
                         </div>
                         <a href="https://doi.org/10.1037/0022-006X.64.6.1152" target="_blank" rel="noopener noreferrer" class="text-[10px] text-indigo-400 hover:underline font-mono truncate max-w-[160px]">DOI &nearr;</a>
+                    </div>
+                </div>
+
+                <!-- 37. Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., &amp; Ramstead, M. J. D. (2021) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="predictive">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Hesp, C., Smith, R., Parr, T., Allen, M., Friston, K. J., &amp; Ramstead, M. J. D. (2021)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-950 text-indigo-300 border-indigo-800/40 border shrink-0">Inférence Active</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Deeply felt affect: The emergence of valence in deep active inference</div>
+                        <p class="text-slate-400 text-[11px]">Neural Computation, 33(2), 398-446.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Modélisation de l&#x27;émergence formelle de la valence affective dans les hiérarchies profondes d&#x27;inférence active à travers la vitesse de résolution des écarts.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('hesp2021deeply', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('hesp2021deeply', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1162/neco_a_01341" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
+                            <span>doi.org/10.1162/neco_a_01341</span> &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 38. Jackson, J. C., Watts, J., Henry, T. R., List, J.-M., Forkel, R., Mucha, P. J., Greenhill, S. J., Gray, R. D., &amp; Lindquist, K. A. (2019) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="affectivism">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Jackson, J. C., Watts, J., Henry, T. R., List, J.-M., Forkel, R., Mucha, P. J., Greenhill, S. J., Gray, R. D., &amp; Lindquist, K. A. (2019)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-950 text-amber-300 border-amber-800/40 border shrink-0">Affectivisme &amp; Modèles</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Emotion semantics show both cultural variation and universal structure</div>
+                        <p class="text-slate-400 text-[11px]">Science, 366(6472), 1517-1522.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Analyse de colexification sur près de 2500 langues démontrant que la sémantique émotionnelle repose sur une structure universelle sous-jacente tout en admettant une modulation culturelle.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('jackson2019emotion', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('jackson2019emotion', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1126/science.aaw8160" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
+                            <span>doi.org/10.1126/science.aaw8160</span> &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 39. James, W. (1884) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">James, W. (1884)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 text-sky-300 border-sky-800/40 border shrink-0">Théories des Émotions</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">What is an emotion?</div>
+                        <p class="text-slate-400 text-[11px]">Mind, 9(34), 188-205.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Texte historique fondateur de la psychologie des affects : l&#x27;émotion corporelle précède le sentiment conscient, unifié dans le modèle par l&#x27;inférence intéroceptive.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('james1884what', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('james1884what', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1093/mind/os-IX.34.188" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
+                            <span>doi.org/10.1093/mind/os-IX.34.188</span> &rarr;
+                        </a>
                     </div>
                 </div>
 
@@ -3034,9 +3150,122 @@
                     </div>
                 </div>
 
-                <!-- 36. Hastings, J., Ceusters, W., Smith, B., &amp; Mulligan, K. (2011) -->
+                <!-- 40. Joffily, M., &amp; Coricelli, G. (2013) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="predictive">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Joffily, M., &amp; Coricelli, G. (2013)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-950 text-indigo-300 border-indigo-800/40 border shrink-0">Inférence Active</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Emotional valence and the free-energy principle</div>
+                        <p class="text-slate-400 text-[11px]">PLoS Computational Biology, 9(6), e1003094.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Fournit la définition de la valence comme taux de variation négatif de l&#x27;énergie libre au cours du temps (décharge = valence positive / charge = valence négative).
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('joffily2013emotional', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('joffily2013emotional', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1371/journal.pcbi.1003094" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
+                            <span>doi.org/10.1371/journal.pcbi.1003094</span> &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 41. Kelso, J. A. S. (1995) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="predictive">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Kelso, J. A. S. (1995)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-950 text-indigo-300 border-indigo-800/40 border shrink-0">Inférence Active</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Dynamic patterns: The self-organization of brain and behavior</div>
+                        <p class="text-slate-400 text-[11px]">MIT Press.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Modélise les attracteurs métastables et l&#x27;hystérésis dans les systèmes dynamiques cérébraux et comportementaux, en appui de la rémanence allostatique.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('kelso1995dynamic', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('kelso1995dynamic', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <span class="text-[10px] text-slate-500 font-mono">Ouvrage / référence canonique</span>
+                    </div>
+                </div>
+
+                <!-- 42. Kirchhoff, M., Parr, T., Palacios, E., Friston, K., &amp; Kiverstein, J. (2018) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="predictive">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Kirchhoff, M., Parr, T., Palacios, E., Friston, K., &amp; Kiverstein, J. (2018)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-indigo-950 text-indigo-300 border-indigo-800/40 border shrink-0">Inférence Active</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">The Markov blankets of life: Autonomy, active inference and the free energy principle</div>
+                        <p class="text-slate-400 text-[11px]">Journal of The Royal Society Interface, 15(138), 20170792.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Fonde la partition markovienne du Moteur Prédictif : environnement (états externes), corps (couverture sensorielle/active) et esprit (états internes du modèle génératif).
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('kirchhoff2018the', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('kirchhoff2018the', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <a href="https://doi.org/10.1098/rsif.2017.0792" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 font-mono text-[11px] flex items-center gap-1 transition-colors" title="Consulter l'article original (DOI)">
+                            <span>doi.org/10.1098/rsif.2017.0792</span> &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 43. Korzybski, A. (1933) -->
+                <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="affectivism">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Korzybski, A. (1933)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-950 text-amber-300 border-amber-800/40 border shrink-0">Affectivisme &amp; Modèles</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Science and sanity: An introduction to non-Aristotelian systems and general semantics</div>
+                        <p class="text-slate-400 text-[11px]">International Non-Aristotelian Library Publishing.</p>
+                        <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
+                            <strong class="text-indigo-300">Apport à Cartograffect :</strong> Pose la distinction épistémologique fondatrice entre la carte formelle et le territoire vécu, prévenant toute réification clinique des coordonnées.
+                        </p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyPaperCitation('korzybski1933science', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier la référence au format APA 7">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg> <span>APA</span>
+                            </button>
+                            <button type="button" onclick="copyPaperBibtex('korzybski1933science', this)" class="px-2 py-1 rounded bg-slate-850 hover:bg-slate-800 border border-slate-750 text-slate-300 hover:text-white text-[10px] transition-colors flex items-center gap-1" title="Copier l'entrée BibTeX">
+                                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> <span>BibTeX</span>
+                            </button>
+                        </div>
+                        <span class="text-[10px] text-slate-500 font-mono">Ouvrage / référence canonique</span>
+                    </div>
+                </div>
+
+                <!-- 44. Lazarus, R. S. (1991) -->
                 <div class="corpus-card p-4 rounded-2xl bg-cosmic-900 border border-slate-800 hover:border-indigo-500/50 transition-all space-y-2.5 flex flex-col justify-between" data-domain="emotions">
                     <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm">Lazarus, R. S. (1991)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-950 text-sky-300 border-sky-800/40 border shrink-0">Théories des Émotions</span>
+                        </div>
+                        <div class="text-purple-300 italic font-medium leading-snug">Emotion and adaptation</div>
                         <p class="text-slate-400 text-[11px]">Oxford University Press.</p>
                         <p class="text-slate-300 text-[11px] leading-relaxed pt-1">
                             <strong class="text-indigo-300">Apport à Cartograffect :</strong> Théorie cognitive de l&#x27;évaluation adaptative ; le paradoxe temporel entre délibération et instantanéité est résolu par les a priori bayésiens descendants.
@@ -4004,7 +4233,7 @@
                     <a href="noyau-affectif.html" class="text-slate-300 hover:text-white transition-colors">2. Noyau Affectif</a>
                     <a href="matrice-affective.html" class="text-slate-300 hover:text-white transition-colors">3. Matrice Affective</a>
                     <a href="taxonomie-affective.html" class="text-slate-300 hover:text-white transition-colors">4. Taxonomie (Z=0..5)</a>
-                    <a href="article.html" class="text-indigo-300 font-semibold transition-colors">L'Article (<span data-payload="tag">v3.0.1</span>)</a>
+                    <a href="article.html" class="text-indigo-300 font-semibold transition-colors">L'Article (<span data-payload="manuscript_tag">v3.0.0</span>)</a>
                     <a href="scholar_drive.html" class="text-slate-300 hover:text-white transition-colors">Corpus &amp; Preuves</a>
                     <a href="mentions-legales.html" class="text-slate-300 hover:text-white transition-colors col-span-2 pt-1">Mentions l&eacute;gales</a>
                     <div class="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[11px] text-slate-400">
@@ -4019,7 +4248,7 @@
                 <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">R&eacute;f&eacute;rences &amp; Preuves</div>
                 <div class="space-y-1.5 text-xs">
                     <div class="text-slate-300">
-                        <span>Article</span> <span data-payload="tag">v3.0.1</span> :
+                        <span>Article</span> <span data-payload="manuscript_tag">v3.0.0</span> :
                         <a href="https://doi.org/10.5281/zenodo.24022794" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.24022794</a>
                     </div>
                     <div class="text-slate-300">
@@ -4108,7 +4337,7 @@
 
         function copyArticleCitation(btn) {
             const P = window.CartograffectPayload;
-            const ver = P ? P.get('release.version', '3.0.0') : '3.0.0';
+            const ver = P ? P.get('manuscript_version', '3.0.0') : '3.0.0';
             const artDoi = P ? P.get('identifiers.zenodo_article_doi', '10.5281/zenodo.24022794') : '10.5281/zenodo.24022794';
             const codeDoi = P ? P.get('identifiers.zenodo_code_doi', '10.5281/zenodo.23833938') : '10.5281/zenodo.23833938';
             const osfUrl = P ? P.get('identifiers.osf_url', 'https://osf.io/z89sg') : 'https://osf.io/z89sg';
@@ -4276,10 +4505,31 @@
             return n > 0 ? '+' + n : String(n);
         }
 
+        let _articleCanon86Cache = null;
+        function getArticleCanon86() {
+            if (_articleCanon86Cache) return _articleCanon86Cache;
+            const TB = window.CartograffectTableau1b;
+            if (!TB || typeof TB.buildDataset !== 'function') return null;
+            const ds = TB.buildDataset('B');
+            _articleCanon86Cache = (ds && Array.isArray(ds.nodes) ? ds.nodes : [])
+                .filter(n => n.kind === 'CENTRE' || n.kind === 'CANON86')
+                .map(n => ({
+                    name: n.label,
+                    x: n.x,
+                    y: n.y,
+                    z: n.z,
+                    group: n.sectorGroup,
+                    type: n.geometry,
+                    code: n.coordStr,
+                    desc: ''
+                }));
+            return _articleCanon86Cache;
+        }
+
         function updateSimulatorUI() {
             const theory = window.CartograffectTheory;
-            const model = window.CartograffectModel;
-            if (!theory || !model) return;
+            const canonList = getArticleCanon86();
+            if (!theory || !canonList) return;
             const en = Boolean(window.CartograffectI18n && window.CartograffectI18n.getLang() === 'en');
 
             const suspChk = document.getElementById('simChkSuspension');
@@ -4313,9 +4563,9 @@
             const cx = res.coords.x;
             const cy = res.coords.y;
             const cz = res.coords.z;
-            const match = res.matchedPrototype || model.emotions.find(e => e.x === cx && e.y === cy && e.z === cz);
+            const match = res.matchedPrototype || canonList.find(e => e.x === cx && e.y === cy && e.z === cz);
             const oppCoords = theory.antagonistPoint(cx, cy, cz);
-            const oppMatch = model.emotions.find(e => e.x === oppCoords.x && e.y === oppCoords.y && e.z === oppCoords.z);
+            const oppMatch = canonList.find(e => e.x === oppCoords.x && e.y === oppCoords.y && e.z === oppCoords.z);
             const hedonic = theory.computeHedonicPolarity(cx, cy);
 
             // Stratum & budget split controls feedback
@@ -4372,7 +4622,12 @@
             if (cz === 0) typeStr = en ? "Homeostatic Equilibrium (Wake)" : "Équilibre Homéostatique (Veille)";
             else if (cz === 1) typeStr = en ? "Rupture Operator (Precision < Threshold)" : "Opérateur de Rupture (Précision < Seuil)";
             else if (cx === 0 && cy === 0) typeStr = en ? `Central Suspension Operator (Z=${cz})` : `Opérateur Central de Suspension (Z=${cz})`;
-            else if (cx === 0 || cy === 0) typeStr = en ? "Pure Axial Orientation (Unstable)" : "Orientation Axiale Pure (Instable)";
+            else if (cx === 0 || cy === 0) {
+                const isChargeAxial = (cx < 0 || cy < 0);
+                typeStr = isChargeAxial
+                    ? (en ? "Pure Axial Charge Orientation (Unstable under P2, χ > 0)" : "Orientation Axiale de Charge (Instable sous P2, χ > 0)")
+                    : (en ? "Pure Axial Discharge Orientation (Direct Relaxation to Wake)" : "Orientation Axiale de Décharge (Relaxation directe vers Veille)");
+            }
             else if (Math.abs(cx) !== Math.abs(cy)) {
                 typeStr = (Math.sign(cx) === Math.sign(cy))
                     ? (en ? "Lateral Position (Congruent Sector)" : "Position Latérale (Secteur Congruent)")
@@ -4471,7 +4726,7 @@
         window.addEventListener('load', renderArticleMath);
     </script>
     <script src="js/compendium_payload.js"></script>
-    <script src="cartograffect_model.js"></script>
+    <script src="js/tableau1b_data.js"></script>
     <script src="cartograffect_theory.js"></script>
     <script src="command_palette.js"></script>
     <script src="corpus_system.js"></script>
