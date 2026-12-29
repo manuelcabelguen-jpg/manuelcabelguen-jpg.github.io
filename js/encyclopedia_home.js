@@ -577,7 +577,7 @@
         { date: '2017', lineage: 'neurosciences', title: 'Joseph LeDoux & Richard Brown : HOTEC', desc: 'Séparent circuits défensifs de survie et conscience émotionnelle corticale.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
         { date: '2018–2021', lineage: 'neurosciences', title: 'Antonio Damasio : Feeling and Knowing', desc: 'Sentiments homéostatiques hybrides corps–cerveau fondant conscience et culture.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
         { date: '2024', lineage: 'computationnel', title: 'Schiller et al. : The Human Affectome', desc: 'Cadre téléologique unifiant préoccupations et caractéristiques affectives.', href: '#p9-architectures-2025', ch: 'Ch. 9' },
-        { date: '2025–2026', lineage: 'computationnel', title: 'Rolls (2025), Brain Sciences (2026) & CARTOGRAFFECT', desc: 'Renforceurs orbitofrontaux, critique du terme-parapluie et synthèse formelle.', href: '#p9-architectures-2025', ch: 'Ch. 9' }
+        { date: '2025–2026', lineage: 'computationnel', title: 'Rolls (2025) & Brain Sciences (2026)', desc: 'Renforceurs orbitofrontaux, critique du terme-parapluie « émotion » et appel à un langage transversal.', href: '#p9-architectures-2025', ch: 'Ch. 9' }
     ];
 
     function initWorldTimeline() {

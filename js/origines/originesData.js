@@ -377,7 +377,7 @@
     ];
 
     /**
-     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (198 références, format APA 7).
+     * Bibliographie unifiée, dédoublonnée et triée alphabétiquement (197 références, format APA 7).
      */
     const REFERENCES = [
         {
@@ -504,11 +504,6 @@
             key: 'Bull (1951)',
             citationHtml: 'Bull, N. (1951). <em>The attitude theory of emotion</em>. Nervous and Mental Disease Monographs.',
             note: 'Relie l’émotion à une attitude posturale et neuromusculaire préparant l’action, réhabilitée par l’énactivisme.'
-        },
-        {
-            key: 'Cabelguen (2026)',
-            citationHtml: 'Cabelguen, M. (2026). <em>Cartographie des affects : une architecture hiérarchique de l’expérience affective fondée sur le traitement prédictif</em> (Version 3.0.0) [Manuscrit théorique]. Zenodo. https://doi.org/10.5281/zenodo.24022794 (v3.0.0 : https://doi.org/10.5281/zenodo.25551357)',
-            note: ''
         },
         {
             key: 'Canguilhem (1943/1966)',

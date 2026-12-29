@@ -6,7 +6,7 @@
  * - Palier 3 (#origStoneMount) : De la pierre au sujet (4 étapes) + renvoi conatus
  * - Palier 7 (#origComparatorMount, #origCoffeeMount, #origPredictiveBridgeMount) :
  *   Comparateur des 2 flux, épreuve du café amer, passions bayésiennes et synthèse fusionnée
- * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (198 références, APA 7)
+ * - Pied de parcours (#origReferencesMount) : Accordéon bibliographique unifié (197 références, APA 7)
  */
 (function (global) {
     'use strict';
@@ -81,7 +81,7 @@
                         </div>
 
                         <p class="p8-normo-note">
-                            Synth&egrave;se issue de la litt&eacute;rature du Traitement Pr&eacute;dictif (Friston, 2010&nbsp;; Clark, 2013&nbsp;; Parr, Pezzulo, &amp; Friston, 2022). Pour la formulation propre au mod&egrave;le (articulation entre flux ascendant visc&eacute;ral et r&eacute;gulation descendante r&eacute;flexive), consulter le chapitre&nbsp;2 de la <a href="voyage.html#ch2-concept" class="ed-link">Cartographie des affects &rarr;</a>
+                            Synth&egrave;se issue de la litt&eacute;rature du Traitement Pr&eacute;dictif (Friston, 2010&nbsp;; Clark, 2013&nbsp;; Parr, Pezzulo, &amp; Friston, 2022).
                         </p>
                     </div>
                 </div>
