@@ -86,7 +86,7 @@
                 </div>
 
                 <p class="orig-stone-ref-note">
-                    Cet effort par lequel un organisme vivant tend à préserver son organisation rejoint la notion spinoziste de <button type="button" class="glossary-term" data-glossary="conatus"><em>conatus</em></button>, exposée au <a href="#origDialogueFoundationsMount" class="ed-link">Chapitre&nbsp;2</a>.
+                    Cet effort par lequel un organisme vivant tend à préserver son organisation rejoint la notion spinoziste de <a href="#def-conatus" class="wikilink-term" data-glossary="conatus"><em>conatus</em></a>, exposée au <a href="#ch2-modernite" class="ed-link">Chapitre&nbsp;2.3</a>.
                 </p>
             </div>
         `;

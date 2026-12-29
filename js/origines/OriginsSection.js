@@ -22,15 +22,12 @@
         const { escapeHtml } = comps.AuthorPortraitCard;
 
         rootEl.innerHTML = `
-            <details class="enc-drawer enc-drawer--method" data-reading-layer="deep" aria-labelledby="orig-comp-heading">
-                <summary class="enc-drawer__summary">
-                    <span class="enc-drawer__meta">
-                        <span class="enc-drawer__tag">Tableau synth&eacute;tique &middot; Traitement pr&eacute;dictif</span>
-                        <span id="orig-comp-heading" class="enc-drawer__title">Flux ascendant (bottom-up) vs Flux descendant (top-down)</span>
-                    </span>
-                    <svg class="enc-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                </summary>
-                <div class="enc-drawer__body">
+            <div class="enc-inline-block enc-inline-block--method" aria-labelledby="orig-comp-heading">
+                <div class="enc-inline-block__head">
+                    <span class="enc-inline-block__tag">Tableau synth&eacute;tique &middot; Traitement pr&eacute;dictif</span>
+                    <h4 id="orig-comp-heading" class="enc-inline-block__title">Flux ascendant (bottom-up) vs Flux descendant (top-down)</h4>
+                </div>
+                <div class="enc-inline-block__body">
                     <div class="orig-comparator-shell orig-comparator-shell--flush">
                         <!-- Vue tableau responsive (desktop & tablette large) -->
                         <div class="orig-comp-table-wrap">
@@ -85,7 +82,7 @@
                         </p>
                     </div>
                 </div>
-            </details>
+            </div>
         `;
     }
 

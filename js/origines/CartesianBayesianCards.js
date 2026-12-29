@@ -40,7 +40,7 @@
                                 Contre toute séparation en deux substances étrangères, Spinoza conçoit l’<strong>Étendue</strong> (le corps matériel) et la <strong>Pensée</strong> (l’esprit) comme <strong>deux attributs d’une seule et même substance</strong>. Il n’y a ni corps muet ni esprit désincarné : chaque modification corporelle et l’idée de cette modification ne font qu’un seul événement exprimé sous deux registres.
                             </p>
                             <p>
-                                Dès lors, un affect n’est ni une simple décharge mécanique ni un jugement abstrait : c’est la variation même de notre effort pour persévérer dans notre être (<em>conatus</em>) ressentie de l’intérieur, un <strong>langage incarné</strong> par lequel l’organisme éprouve ce qui soutient ou entrave sa vitalité.
+                                Dès lors, un affect n’est ni une simple décharge mécanique ni un jugement abstrait : c’est la variation même de notre effort pour persévérer dans notre être (<a href="#def-conatus" class="wikilink-term" data-glossary="conatus"><em>conatus</em></a>) ressentie de l’intérieur, un <strong>langage incarné</strong> par lequel l’organisme éprouve ce qui soutient ou entrave sa vitalité.
                             </p>
                             <blockquote class="orig-quote orig-quote--terra">
                                 « Par affect, j’entends les affections du corps par lesquelles la puissance d’agir de ce corps même est augmentée ou diminuée, secondée ou réduite, et en même temps les idées de ces affections. »
@@ -74,25 +74,22 @@
                     </article>
                 </div>
 
-                <!-- Nuance critique de Kambouchner sur « l'erreur de Descartes » (encadré dépliable) -->
-                <details class="enc-drawer enc-drawer--method" data-reading-layer="deep">
-                    <summary class="enc-drawer__summary">
-                        <span class="enc-drawer__meta">
-                            <span class="enc-drawer__tag">Nuance historique &middot; Kambouchner (2010, 2018)</span>
-                            <span class="enc-drawer__title">Corriger le contresens sur « l’erreur de Descartes »</span>
-                        </span>
-                        <svg class="enc-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="enc-drawer__body">
+                <!-- Nuance critique de Kambouchner sur « l'erreur de Descartes » (bloc ouvert dans le flux) -->
+                <div class="enc-inline-block enc-inline-block--method">
+                    <div class="enc-inline-block__head">
+                        <span class="enc-inline-block__tag">Nuance historique &middot; Kambouchner (2010, 2018)</span>
+                        <h4 class="enc-inline-block__title">Corriger le contresens sur « l’erreur de Descartes »</h4>
+                    </div>
+                    <div class="enc-inline-block__body">
                         <aside class="orig-nuance-box orig-nuance-box--flush orig-nuance-box--no-portrait" aria-label="Nuance historique de Denis Kambouchner sur l’erreur de Descartes">
                             <div class="orig-nuance-box__body">
                                 <p>
-                                    En opposant la raison incarnée à une cognition désincarnée, Damasio (1994) a popularisé l’expression « l’erreur de Descartes », avant de reconnaître dans le monisme spinoziste et le <em>conatus</em> l’intuition neurobiologique moderne de l’homéostasie et de la distinction entre émotions corporelles et sentiments conscients (Damasio, 2003). Comme l’ont montré les travaux de <strong>Denis Kambouchner (2010, 2018)</strong>, la critique adressée à Descartes vise toutefois davantage un cliché scolaire ultérieur que le texte des <em>Passions de l’âme</em> (1649), où les passions demeurent les gardiennes corporelles de notre survie et le terreau de l’attention lucide.
+                                    En opposant la raison incarnée à une cognition désincarnée, Damasio (1994) a popularisé l’expression « l’erreur de Descartes », avant de reconnaître dans le monisme spinoziste et le <a href="#def-conatus" class="wikilink-term" data-glossary="conatus"><em>conatus</em></a> l’intuition neurobiologique moderne de l’<a href="#def-homeostasie" class="wikilink-term" data-glossary="homeostasie">homéostasie</a> et de la distinction entre émotions corporelles et sentiments conscients (Damasio, 2003). Comme l’ont montré les travaux de Denis Kambouchner (2010, 2018), la critique adressée à Descartes vise toutefois davantage un cliché scolaire ultérieur que le texte des <em>Passions de l’âme</em> (Descartes, 1649), où les passions demeurent les gardiennes corporelles de notre survie et le terreau de l’attention lucide.
                                 </p>
                             </div>
                         </aside>
                     </div>
-                </details>
+                </div>
 
                 <!-- Encadré phare sur l'Admiration -->
                 <section class="orig-admiration-spotlight" aria-label="Encadré phare sur l’admiration chez Descartes">
@@ -110,7 +107,7 @@
                             </p>
                         </div>
                         <div class="orig-admiration-spotlight__col orig-admiration-spotlight__callout">
-                            <h6>Pourquoi cette intuition compte pour la suite</h6>
+                            <h5>Pourquoi cette intuition compte pour la suite</h5>
                             <p>
                                 Trois siècles avant les sciences cognitives actuelles, Descartes identifie deux mécanismes centraux de notre vie affective :
                             </p>
@@ -137,28 +134,25 @@
 
         return `
             <div class="orig-dialogue-stack">
-                <!-- Encadré 7 : Convergence Freud-Friston (tiroir homogène) -->
-                <details class="enc-drawer enc-drawer--clinical" data-reading-layer="deep">
-                    <summary class="enc-drawer__summary">
-                        <span class="enc-drawer__meta">
-                            <span class="enc-drawer__tag">Éclairage clinique &amp; histoire des mots</span>
-                            <span class="enc-drawer__title">Du principe de constance à l&rsquo;&eacute;nergie libre : une convergence contemporaine</span>
-                        </span>
-                        <svg class="enc-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="enc-drawer__body">
-                        <article class="p-genealogy-card p-genealogy-card--flush p-genealogy-card--warm" aria-label="Du principe de constance à l'énergie libre">
+                <!-- Convergence Freud-Friston (bloc ouvert dans le flux) -->
+                <div class="enc-inline-block enc-inline-block--clinical" aria-label="Du principe de constance à l'énergie libre">
+                    <div class="enc-inline-block__head">
+                        <span class="enc-inline-block__tag">Éclairage clinique &amp; histoire des mots</span>
+                        <h4 class="enc-inline-block__title">Du principe de constance à l&rsquo;&eacute;nergie libre : une convergence contemporaine</h4>
+                    </div>
+                    <div class="enc-inline-block__body">
+                        <article class="p-genealogy-card p-genealogy-card--flush p-genealogy-card--warm">
                             <div class="p-genealogy-card__meta">
-                                <span class="p-genealogy-card__kicker">S. FREUD (1895) &middot; CARHART-HARRIS &amp; FRISTON (2010) &middot; SOLMS &amp; FRISTON (2018)</span>
+                                <span class="p-genealogy-card__kicker">S. FREUD (1895/1950) &middot; CARHART-HARRIS &amp; FRISTON (2010) &middot; SOLMS &amp; FRISTON (2018)</span>
                             </div>
                             <p class="p-genealogy-card__subtitle">Comment le traitement pr&eacute;dictif prolonge l&rsquo;intuition hom&eacute;ostatique de la psychologie dynamique</p>
                             <div class="p-genealogy-card__body">
-                                <p>L&rsquo;architecture pr&eacute;dictive du Chapitre&nbsp;8 s&rsquo;inscrit dans une convergence entre neurosciences computationnelles et histoire de la psychologie dynamique. D&egrave;s son <em>Esquisse d&rsquo;une psychologie scientifique</em>, S.&nbsp;Freud (1895/1950) proposait de lire le psychisme comme un syst&egrave;me soumis &agrave; un <em>principe de constance</em> cherchant &agrave; r&eacute;sorber l&rsquo;exc&egrave;s de tension interne. Plus d&rsquo;un si&egrave;cle plus tard, Carhart-Harris et Friston (2010) ont mis en correspondance la distinction classique entre processus primaires (r&eacute;activit&eacute; spontan&eacute;e) et processus secondaires (r&eacute;gulation par l&rsquo;&eacute;preuve de r&eacute;alit&eacute;) avec l&rsquo;organisation hi&eacute;rarchique du cerveau pr&eacute;dictif qui minimise l&rsquo;&eacute;nergie libre (Friston, 2010). Prolongeant cette synth&egrave;se, Solms et Friston (2018) puis Solms (2021) soulignent que la conscience &eacute;l&eacute;mentaire &eacute;merge sous la forme d&rsquo;un <strong>ressenti affectif int&eacute;roceptif</strong> mesurant la variation d&rsquo;incertitude hom&eacute;ostatique.</p>
+                                <p>L&rsquo;architecture pr&eacute;dictive du Chapitre&nbsp;8 s&rsquo;inscrit dans une convergence entre neurosciences computationnelles et histoire de la psychologie dynamique. D&egrave;s son <em>Esquisse d&rsquo;une psychologie scientifique</em>, S.&nbsp;Freud (1895/1950) proposait de lire le psychisme comme un syst&egrave;me soumis &agrave; un <em>principe de constance</em> cherchant &agrave; r&eacute;sorber l&rsquo;exc&egrave;s de tension interne. Plus d&rsquo;un si&egrave;cle plus tard, Carhart-Harris et Friston (2010) ont mis en correspondance la distinction classique entre processus primaires (r&eacute;activit&eacute; spontan&eacute;e) et processus secondaires (r&eacute;gulation par l&rsquo;&eacute;preuve de r&eacute;alit&eacute;) avec l&rsquo;organisation hi&eacute;rarchique du cerveau pr&eacute;dictif qui minimise l&rsquo;&eacute;nergie libre (Friston, 2010). Prolongeant cette synth&egrave;se, Solms et Friston (2018) puis Solms (2021) soulignent que la conscience &eacute;l&eacute;mentaire &eacute;merge sous la forme d&rsquo;un <strong>ressenti affectif int&eacute;roceptif</strong> mesurant la variation d&rsquo;incertitude <a href="#def-homeostasie" class="wikilink-term" data-glossary="homeostasie">hom&eacute;ostatique</a>.</p>
                                 <p><strong>Apport pour le parcours&nbsp;:</strong> cette passerelle enrichit la g&eacute;n&eacute;alogie &laquo;&nbsp;Spinoza &rarr; Damasio &rarr; Friston&nbsp;&raquo; en montrant comment l&rsquo;intuition clinique d&rsquo;une dynamique &eacute;nerg&eacute;tique et la notion de <em>sch&eacute;mas r&eacute;p&eacute;titifs</em> rejoignent la mod&eacute;lisation contemporaine des attracteurs affectifs durables (<a href="#palier-8-cartograffect" class="underline">mis en perspective au Chapitre&nbsp;9</a>).</p>
                             </div>
                         </article>
                     </div>
-                </details>
+                </div>
 
                 <!-- Grille éditoriale 2×2 statique des passions primitives en mode bayésien -->
                 <div class="orig-bayesian-section" aria-labelledby="orig-bayesian-heading">
