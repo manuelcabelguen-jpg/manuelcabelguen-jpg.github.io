@@ -2,7 +2,7 @@
 /**
  * StoneThoughtExperiment : Progression unique « De la pierre au sujet »
  * Quatre degrés illustrés (Inerte -> Mécanique -> Vivant -> Sujet prédictif)
- * et renvoi sobre vers l'exposé du conatus (Spinoza, 1677) au Chapitre 2.
+ * et rapprochement avec la notion spinoziste de conatus (Spinoza, 1677).
  */
 (function (global) {
     'use strict';
@@ -86,7 +86,7 @@
                 </div>
 
                 <p class="orig-stone-ref-note">
-                    Cet effort par lequel un organisme vivant tend à préserver son organisation rejoint la notion spinoziste de <a href="#def-conatus" class="wikilink-term" data-glossary="conatus"><em>conatus</em></a>, exposée au <a href="#ch2-modernite" class="ed-link">Chapitre&nbsp;2.3</a>.
+                    Cet effort par lequel un organisme vivant tend à préserver son organisation rejoint la notion spinoziste de <button type="button" class="glossary-term" data-glossary="conatus"><em>conatus</em></button>.
                 </p>
             </div>
         `;

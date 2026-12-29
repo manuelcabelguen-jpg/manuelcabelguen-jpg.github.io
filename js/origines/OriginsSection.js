@@ -101,7 +101,7 @@
                 <summary class="orig-accordion__summary">
                     <div>
                         <span class="orig-kicker orig-kicker--neutral">Appareil critique &middot; Format APA 7</span>
-                        <h3 class="orig-accordion__title">Références bibliographiques du parcours (${REFERENCES.length} références, APA 7)</h3>
+                        <h3 class="orig-accordion__title">Bibliographie (${REFERENCES.length} références, APA 7)</h3>
                     </div>
                     <span class="orig-accordion__chevron" aria-hidden="true">
                         <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>

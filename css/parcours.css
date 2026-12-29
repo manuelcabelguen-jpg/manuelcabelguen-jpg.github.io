@@ -3096,6 +3096,24 @@ body.editorial-sober .p1-continuity-box .palier-card__text,
     margin: 0;
 }
 
+.enc-book-transition {
+    max-width: 72ch;
+    margin: 0.4rem 0 0;
+    padding: 0.95rem 0 0;
+    border-top: 1px solid #e5e2dc;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.02rem;
+    font-style: italic;
+    line-height: 1.74;
+    color: #334155;
+}
+
+.enc-book-transition strong {
+    font-style: normal;
+    color: #151b26;
+    font-weight: 600;
+}
+
 .enc-internal-transition {
     max-width: 72ch;
     padding: 1rem 1.25rem;
@@ -3288,7 +3306,8 @@ body.editorial-sober .p1-continuity-box .palier-card__text,
     .enc-inline-block,
     .enc-lead-card,
     .enc-chapter-opening,
-    .enc-chapter-closing {
+    .enc-chapter-closing,
+    .enc-book-transition {
         break-inside: avoid;
     }
 }

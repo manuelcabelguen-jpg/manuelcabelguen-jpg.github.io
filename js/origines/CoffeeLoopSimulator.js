@@ -97,7 +97,6 @@
                         <figcaption class="editorial-figure__caption">
                             <span class="editorial-figure__title">Boucle prédictive élémentaire : l’écart gustatif du café amer</span>
                             <span class="editorial-figure__epistemic">Visualise en trois temps suivis de deux voies comment un écart ordinaire se résout en agissant sur le monde (indigo) ou en révisant ses attentes (émeraude).</span>
-                            <span class="editorial-figure__credit"><a href="#palier-8-cartograffect">Poursuivre vers l’ouverture intégrative (Chapitre 9) &rarr;</a></span>
                         </figcaption>
                     </figure>
 

@@ -2,10 +2,10 @@
  * CARTOGRAFFECT : Encyclopedic Homepage Interactive Controls
  * Zero-dependency companion for index.html (single complete reading edition):
  *   1. Chronological left TOC rail scrollspy + vertical progress bar
- *   2. Accessible floating glossary popover + wikilinks (16 specialist terms, FR/EN)
- *   3. Chapter 1 gallery symmetry highlighting (data-pair-id)
- *   4. Chapter 9 interactive 6-lineage world timeline (Antiquity–2026)
- *   5. Chapter 9 interactive 4-architecture comparator (2017–2025)
+ *   2. Accessible floating glossary popover (16 specialist terms, FR/EN)
+ *   3. Gallery symmetry highlighting (data-pair-id)
+ *   4. Interactive 6-lineage world timeline (Antiquity–2026)
+ *   5. Interactive 4-architecture comparator (2017–2025)
  */
 (function () {
     'use strict';
@@ -425,7 +425,7 @@
     }
 
     /* ======================================================================
-       4. GALERIE DU CHAPITRE 1 : MISE EN VALEUR DE LA SYMÉTRIE
+       4. GALERIE DES POSTURES : MISE EN VALEUR DE LA SYMÉTRIE
        ====================================================================== */
     const PAIR_MESSAGES = {
         fr: {
@@ -497,7 +497,7 @@
     }
 
     /* ======================================================================
-       5. CHAPITRE 9 : FRISE MONDIALE INTERACTIVE (6 LIGNÉES, ANTIQUITÉ–2026)
+       5. FRISE MONDIALE INTERACTIVE (6 LIGNÉES, ANTIQUITÉ–2026)
        ====================================================================== */
     const LINEAGE_META = {
         all: { fr: 'Tout afficher', en: 'Show all', color: '#151b26' },
@@ -510,31 +510,31 @@
     };
 
     const WORLD_TIMELINE = [
-        { date: 'Antiquité', lineage: 'non-occidental', title: 'Bharata Muni : Nāṭyaśāstra', desc: 'Codifie 49 bhāva et huit saveurs esthétiques (rasas) dans le théâtre indien.', href: '#ch2-mondes', ch: 'Ch. 2.2' },
-        { date: 'Antiquité', lineage: 'non-occidental', title: 'Huangdi Neijing (médecine chinoise)', desc: 'Relie les Sept Émotions (qi qing) au souffle vital (qi) et aux viscères.', href: '#ch2-mondes', ch: 'Ch. 2.2' },
-        { date: 'Xe–XIe s.', lineage: 'non-occidental', title: 'Abhinavagupta : Abhinavabhāratī', desc: 'Distingue l’émotion ordinaire du rasa contemplatif et ajoute śānta-rasa (la paix).', href: '#ch2-mondes', ch: 'Ch. 2.2' },
-        { date: 'IVe–XIIIe s.', lineage: 'non-occidental', title: 'Augustin, Avicenne & Thomas d’Aquin', desc: 'Articulent nafs tripartite et séparation passions corporelles / affections de l’âme.', href: '#ch2-mondes', ch: 'Ch. 2.2' },
-        { date: '1798', lineage: 'philosophie', title: 'Emmanuel Kant : Anthropologie', desc: 'Oppose l’affect bref et présent à la passion (Leidenschaft) durable et cachée.', href: '#ch2-1820', ch: 'Ch. 2.4' },
-        { date: '1820', lineage: 'philosophie', bottleneck: true, title: 'Thomas Brown : Lectures (Édimbourg)', desc: 'Crée la catégorie séculière unique d’« émotion », unifiant passions et affections.', href: '#ch2-1820', ch: 'Ch. 2.4' },
-        { date: '1913–1916', lineage: 'philosophie', title: 'Max Scheler : Éthique matérielle des valeurs', desc: 'Fait de la vie affective une saisie intentionnelle d’une hiérarchie de valeurs.', href: '#ch6-philosophie', ch: 'Ch. 6.1' },
-        { date: '1927', lineage: 'philosophie', title: 'Martin Heidegger : Être et Temps', desc: 'Befindlichkeit et Stimmung : les tonalités révèlent comment le monde importe.', href: '#ch6-philosophie', ch: 'Ch. 6.1' },
-        { date: '1928–1939', lineage: 'neurosciences', title: 'Bard (1928), Papez (1937) & Klüver–Bucy (1939)', desc: 'Hypothalamus, boucle hippocampo-cingulaire et complexe amygdalien.', href: '#ch3-neuroanatomie', ch: 'Ch. 3.2' },
-        { date: '1939–1941', lineage: 'sciences-humaines', title: 'Norbert Elias (1939) & Lucien Febvre (1941)', desc: 'Historicisent la vie affective : civilisation et histoire des sensibilités.', href: '#ch6-sciences-humaines', ch: 'Ch. 6.2' },
-        { date: '1949–1952', lineage: 'neurosciences', title: 'Paul D. MacLean : Cerveau viscéral & limbique', desc: 'Synthétise Papez, Klüver–Bucy et amygdale ; modèle triunique influent en clinique.', href: '#ch3-neuroanatomie', ch: 'Ch. 3.2' },
-        { date: '1954', lineage: 'neurosciences', title: 'James Olds & Peter Milner', desc: 'Découvrent le renforcement positif par stimulation électrique septale.', href: '#ch3-neuroanatomie', ch: 'Ch. 3.2' },
-        { date: '1973', lineage: 'psychologie', title: 'Peter Sifneos & John Nemiah', desc: 'Forgent l’alexithymie et distinguent émotions et sentiments avant Damasio.', href: '#ch5-genese', ch: 'Ch. 5.2' },
-        { date: '1979–1983', lineage: 'sciences-humaines', title: 'Arlie Russell Hochschild : The Managed Heart', desc: 'Analyse les règles de sentiment, le travail et le labeur émotionnels.', href: '#ch6-sciences-humaines', ch: 'Ch. 6.2' },
-        { date: '1984–1986', lineage: 'psychologie', title: 'Roseman (1984), Smith & Ellsworth (1985), Weiner (1985)', desc: 'Précisent les dimensions d’évaluation cognitive et d’attribution causale.', href: '#ch4-paradigmes', ch: 'Ch. 4.2' },
-        { date: '1987', lineage: 'philosophie', title: 'Ronald de Sousa : The Rationality of Emotion', desc: 'Scénarios paradigmatiques et patrons de saillance au cœur de la rationalité.', href: '#ch6-philosophie', ch: 'Ch. 6.1' },
-        { date: '1988–1997', lineage: 'computationnel', title: 'OCC (1988) & Rosalind Picard (1997)', desc: 'Taxonomie logique à trois branches et naissance de l’informatique affective.', href: '#ch8-symbolique', ch: 'Ch. 8.1' },
-        { date: '1994', lineage: 'psychologie', title: 'Allan N. Schore : Régulation dyadique', desc: 'Relie l’accordage précoce soignant–nourrisson à la maturation du stress.', href: '#ch5-genese', ch: 'Ch. 5.2' },
-        { date: '1995–2011', lineage: 'sciences-humaines', title: 'Massumi, Sedgwick, Ahmed & Berlant', desc: 'Tournant affectif : intensités, économies affectives et optimisme cruel.', href: '#ch6-sciences-humaines', ch: 'Ch. 6.2' },
-        { date: '1998–2007', lineage: 'psychologie', title: 'Fredrickson (1998) & Niedenthal (2007)', desc: 'Théorie Broaden-and-Build et simulation sensorimotrice incarnée.', href: '#ch4-paradigmes', ch: 'Ch. 4.2' },
-        { date: '2004–2009', lineage: 'computationnel', title: 'Gratch & Marsella : Modèle EMA', desc: 'Architecture BDI dynamique couplant évaluation et stratégies de coping.', href: '#ch8-symbolique', ch: 'Ch. 8.1' },
-        { date: '2017', lineage: 'neurosciences', title: 'Joseph LeDoux & Richard Brown : HOTEC', desc: 'Séparent circuits défensifs de survie et conscience émotionnelle corticale.', href: '#ch9-architectures', ch: 'Ch. 9.2' },
-        { date: '2018–2021', lineage: 'neurosciences', title: 'Antonio Damasio : Feeling and Knowing', desc: 'Sentiments homéostatiques hybrides corps–cerveau fondant conscience et culture.', href: '#ch9-architectures', ch: 'Ch. 9.2' },
-        { date: '2024', lineage: 'computationnel', title: 'Schiller et al. : The Human Affectome', desc: 'Cadre téléologique unifiant préoccupations et caractéristiques affectives.', href: '#ch9-architectures', ch: 'Ch. 9.2' },
-        { date: '2025–2026', lineage: 'computationnel', title: 'Rolls (2025) & Brain Sciences (2026)', desc: 'Renforceurs orbitofrontaux, critique du terme-parapluie « émotion » et appel à un langage transversal.', href: '#ch9-affectivisme', ch: 'Ch. 9.3' }
+        { date: 'Antiquité', lineage: 'non-occidental', title: 'Bharata Muni : Nāṭyaśāstra', desc: 'Codifie 49 bhāva et huit saveurs esthétiques (rasas) dans le théâtre indien.' },
+        { date: 'Antiquité', lineage: 'non-occidental', title: 'Huangdi Neijing (médecine chinoise)', desc: 'Relie les Sept Émotions (qi qing) au souffle vital (qi) et aux viscères.' },
+        { date: 'Xe–XIe s.', lineage: 'non-occidental', title: 'Abhinavagupta : Abhinavabhāratī', desc: 'Distingue l’émotion ordinaire du rasa contemplatif et ajoute śānta-rasa (la paix).' },
+        { date: 'IVe–XIIIe s.', lineage: 'non-occidental', title: 'Augustin, Avicenne & Thomas d’Aquin', desc: 'Articulent nafs tripartite et séparation passions corporelles / affections de l’âme.' },
+        { date: '1798', lineage: 'philosophie', title: 'Emmanuel Kant : Anthropologie', desc: 'Oppose l’affect bref et présent à la passion (Leidenschaft) durable et cachée.' },
+        { date: '1820', lineage: 'philosophie', bottleneck: true, title: 'Thomas Brown : Lectures (Édimbourg)', desc: 'Crée la catégorie séculière unique d’« émotion », unifiant passions et affections.' },
+        { date: '1913–1916', lineage: 'philosophie', title: 'Max Scheler : Éthique matérielle des valeurs', desc: 'Fait de la vie affective une saisie intentionnelle d’une hiérarchie de valeurs.' },
+        { date: '1927', lineage: 'philosophie', title: 'Martin Heidegger : Être et Temps', desc: 'Befindlichkeit et Stimmung : les tonalités révèlent comment le monde importe.' },
+        { date: '1928–1939', lineage: 'neurosciences', title: 'Bard (1928), Papez (1937) & Klüver–Bucy (1939)', desc: 'Hypothalamus, boucle hippocampo-cingulaire et complexe amygdalien.' },
+        { date: '1939–1941', lineage: 'sciences-humaines', title: 'Norbert Elias (1939) & Lucien Febvre (1941)', desc: 'Historicisent la vie affective : civilisation et histoire des sensibilités.' },
+        { date: '1949–1952', lineage: 'neurosciences', title: 'Paul D. MacLean : Cerveau viscéral & limbique', desc: 'Synthétise Papez, Klüver–Bucy et amygdale ; modèle triunique influent en clinique.' },
+        { date: '1954', lineage: 'neurosciences', title: 'James Olds & Peter Milner', desc: 'Découvrent le renforcement positif par stimulation électrique septale.' },
+        { date: '1973', lineage: 'psychologie', title: 'Peter Sifneos & John Nemiah', desc: 'Forgent l’alexithymie et distinguent émotions et sentiments avant Damasio.' },
+        { date: '1979–1983', lineage: 'sciences-humaines', title: 'Arlie Russell Hochschild : The Managed Heart', desc: 'Analyse les règles de sentiment, le travail et le labeur émotionnels.' },
+        { date: '1984–1986', lineage: 'psychologie', title: 'Roseman (1984), Smith & Ellsworth (1985), Weiner (1985)', desc: 'Précisent les dimensions d’évaluation cognitive et d’attribution causale.' },
+        { date: '1987', lineage: 'philosophie', title: 'Ronald de Sousa : The Rationality of Emotion', desc: 'Scénarios paradigmatiques et patrons de saillance au cœur de la rationalité.' },
+        { date: '1988–1997', lineage: 'computationnel', title: 'OCC (1988) & Rosalind Picard (1997)', desc: 'Taxonomie logique à trois branches et naissance de l’informatique affective.' },
+        { date: '1994', lineage: 'psychologie', title: 'Allan N. Schore : Régulation dyadique', desc: 'Relie l’accordage précoce soignant–nourrisson à la maturation du stress.' },
+        { date: '1995–2011', lineage: 'sciences-humaines', title: 'Massumi, Sedgwick, Ahmed & Berlant', desc: 'Tournant affectif : intensités, économies affectives et optimisme cruel.' },
+        { date: '1998–2007', lineage: 'psychologie', title: 'Fredrickson (1998) & Niedenthal (2007)', desc: 'Théorie Broaden-and-Build et simulation sensorimotrice incarnée.' },
+        { date: '2004–2009', lineage: 'computationnel', title: 'Gratch & Marsella : Modèle EMA', desc: 'Architecture BDI dynamique couplant évaluation et stratégies de coping.' },
+        { date: '2017', lineage: 'neurosciences', title: 'Joseph LeDoux & Richard Brown : HOTEC', desc: 'Séparent circuits défensifs de survie et conscience émotionnelle corticale.' },
+        { date: '2018–2021', lineage: 'neurosciences', title: 'Antonio Damasio : Feeling and Knowing', desc: 'Sentiments homéostatiques hybrides corps–cerveau fondant conscience et culture.' },
+        { date: '2024', lineage: 'computationnel', title: 'Schiller et al. : The Human Affectome', desc: 'Cadre téléologique unifiant préoccupations et caractéristiques affectives.' },
+        { date: '2025–2026', lineage: 'computationnel', title: 'Rolls (2025) & Brain Sciences (2026)', desc: 'Renforceurs orbitofrontaux, critique du terme-parapluie « émotion » et appel à un langage transversal.' }
     ];
 
     function initWorldTimeline() {
@@ -587,7 +587,6 @@
                                 <span class="p9-timeline-item__tag" style="color:${meta.color}">${escapeText(meta[lang])}</span>
                             </div>
                             <p class="p9-timeline-item__desc">${escapeText(item.desc)}</p>
-                            <a href="${item.href}" class="p9-timeline-item__link">${escapeText(item.ch)} &rarr;</a>
                         </div>
                     </li>`;
             }).join('');
@@ -613,7 +612,7 @@
     }
 
     /* ======================================================================
-       6. CHAPITRE 9 : COMPARATEUR DES 4 ARCHITECTURES (2017–2025)
+       6. COMPARATEUR DES 4 ARCHITECTURES (2017–2025)
        ====================================================================== */
     const ARCH_ROWS = [
         {

@@ -1480,6 +1480,23 @@
         'Saut conceptuel interne · Du symbolique au probabiliste incarné': 'Internal conceptual leap · From symbolic to embodied probabilistic',
         'Navigation rapide · Édition intégrale': 'Quick navigation · Full edition',
 
+        // Édition continue en livre unique (v3.21.0)
+        'Table des matières': 'Table of contents',
+        'Commencer la lecture ↓': 'Start reading ↓',
+        'Avant tout concept': 'Before any concept',
+        'Frontières contemporaines': 'Contemporary frontiers',
+        'Prolongement': 'Continuation',
+        'De l’histoire des idées à la Cartographie des affects': 'From the history of ideas to the Cartography of Affects',
+        'Découvrir le modèle : la Cartographie des affects →': 'Discover the model: the Cartography of Affects →',
+        'Bibliographie': 'Bibliography',
+        'Bibliographie (197 références, APA 7)': 'Bibliography (197 references, APA 7)',
+        'Du symbolique au probabiliste incarné': 'From symbolic to embodied probabilistic',
+        'Écart viscéral et surprise': 'Visceral discrepancy and surprise',
+        'Action et révision interne': 'Action and internal revision',
+        'Étonnement primitif': 'Primitive astonishment',
+        '↑ Haut de page': '↑ Back to top',
+        'Retour en haut': 'Back to top',
+
         // Mise à jour ouverture, exaptation & APA 7 (v3.18.1)
         'Avant d’être des mots, nos émotions forment une boussole biologique qui permet au vivant de s’orienter, d’agir et de survivre. Comment cette mécanique silencieuse, partagée avec l’animal, a-t-elle été réemployée et amplifiée par le langage humain jusqu’à façonner nos sentiments les plus abstraits ? Une traversée progressive en neuf chapitres, du ressenti corporel et des traditions mondiales à l’avènement d’une approche intégrative.':
             'Before they are words, our emotions form a biological compass that enables living organisms to orient themselves, act, and survive. How was this silent mechanism, shared with other animals, co-opted and amplified by human language to shape our most abstract feelings? A progressive journey in nine chapters, from bodily sensation and global traditions to the rise of an integrative approach.',
