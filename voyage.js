@@ -1,8 +1,8 @@
 /**
- * CARTOGRAFFECT : Le Voyage affectif
+ * CARTOGRAFFECT : Cartographie des affects (module interactif de 2 minutes)
  * Manuel Cabelguen, Ph. D. en psychologie, psychologue clinicien • OPIC n° 1233199
  *
- * Le visiteur traverse lui-même le circuit d'une émotion :
+ * Le visiteur traverse lui-même le circuit d'une émotion dans un cadre isolé :
  *   Z=0 Veille (0,0,0) → Z=1 Surprise (0,0,1) → Z=2 Anticipation (0,0,2)
  *   → résolution sur la première couronne (|X|+|Y| = 2) → ouverture Z=3 → carte complète.
  *
@@ -19,8 +19,7 @@
 
     var M = window.CartograffectModel;
     if (!M) {
-        console.error('[Voyage] cartograffect_model.js introuvable.');
-        // Message visible plutôt qu'un bouton inerte
+        console.error('[Cartographie des affects] cartograffect_model.js introuvable.');
         var loadErr = document.getElementById('load-error');
         if (loadErr) loadErr.hidden = false;
         var startBtn = document.getElementById('btn-start');
@@ -35,6 +34,7 @@
 
     var $ = function (sel) { return document.querySelector(sel); };
     var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+    var embedEl = null;
 
     var state = {
         t0: 0, tSurprise: 0, tAnticip: 0, tResol: 0,
@@ -45,11 +45,19 @@
     };
 
     /* ------------------------------------------------------------------
-       Libellés et récits (premier jet à relire par l'auteur)
+       Libellés et récits
        ------------------------------------------------------------------ */
     var CHOICE_LABELS = {
-        y: { '1': "Je prends la main : j'agis pour orienter la suite.", '0': "J'observe avant d'agir : je suspends mon geste.", '-1': "Je laisse faire : ce n'est pas moi qui décide ici." },
-        x: { '1': "J'ajuste mes attentes : je m'ouvre à cet imprévu.", '0': 'Je suspends mon jugement : je ne sais pas encore.', '-1': "Je garde mes repères : je m'en tiens à ce que j'attendais." }
+        y: {
+            '1': "Je prends la main : j'agis pour orienter la suite.",
+            '0': "J'observe avant d'agir : je suspends mon geste.",
+            '-1': "Je laisse faire : ce n'est pas moi qui décide ici."
+        },
+        x: {
+            '1': "J'ajuste mes attentes : je m'ouvre à cet imprévu.",
+            '0': 'Je suspends mon jugement : je ne sais pas encore.',
+            '-1': "Je garde mes repères : je m'en tiens à ce que j'attendais."
+        }
     };
 
     var STORIES = {
@@ -96,7 +104,11 @@
        ------------------------------------------------------------------ */
     function svgEl(tag, attrs, parent) {
         var e = document.createElementNS(SVGNS, tag);
-        if (attrs) { for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]); } }
+        if (attrs) {
+            for (var k in attrs) {
+                if (Object.prototype.hasOwnProperty.call(attrs, k)) e.setAttribute(k, attrs[k]);
+            }
+        }
         if (parent) parent.appendChild(e);
         return e;
     }
@@ -128,13 +140,21 @@
         return m ? m.length : 0;
     }
     function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
-    /** Typographie française : espace insécable avant : ; ? ! » et après «. */
     function typo(s) {
         return String(s).replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
     }
 
+    function ensureEmbedVisible() {
+        if (!embedEl) return;
+        var rect = embedEl.getBoundingClientRect();
+        var vh = window.innerHeight || 800;
+        if (rect.top < 64 || rect.top > vh * 0.45) {
+            embedEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+    }
+
     /* ------------------------------------------------------------------
-       Scènes & jauge Z
+       Scènes & jauge Z interne au module
        ------------------------------------------------------------------ */
     var SCENES = ['scene-seuil', 'scene-veille', 'scene-anticipation', 'scene-resolution', 'scene-ouverture'];
 
@@ -144,14 +164,21 @@
             var s = document.getElementById(sid);
             if (s) s.hidden = (sid !== id);
         });
-        document.body.classList.toggle('is-final-stage', id === 'scene-resolution' || id === 'scene-ouverture');
+        if (embedEl) {
+            embedEl.classList.toggle('is-final-stage', id === 'scene-resolution' || id === 'scene-ouverture');
+        }
         var scene = document.getElementById(id);
+        if (!scene) return;
         scene.classList.remove('is-entering');
-        void scene.offsetWidth; // relance l'animation
+        void scene.offsetWidth;
         scene.classList.add('is-entering');
-        if (!opts.keepScroll) window.scrollTo(0, 0);
-        var heading = scene.querySelector('h1, h2');
-        if (heading) { try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); } }
+        if (!opts.keepScroll && id !== 'scene-seuil') {
+            ensureEmbedVisible();
+        }
+        var heading = scene.querySelector('h2, h3');
+        if (heading) {
+            try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
+        }
     }
 
     function setStage(z) {
@@ -167,10 +194,6 @@
 
     /* ------------------------------------------------------------------
        Z=0 · VEILLE
-       Les paragraphes apparaissent un par un, à la demande du lecteur :
-       le temps passé sur chacun donne un rythme de lecture réellement
-       mesuré, quelle que soit la taille de l'écran. Le dernier paragraphe
-       est coupé au moment où ce rythme indique que la phrase clé est lue.
        ------------------------------------------------------------------ */
     var READ = { idx: 0, paraStart: 0, sampleWords: 0, sampleMs: 0, cutTimer: null };
 
@@ -182,7 +205,9 @@
     }
 
     function startVeille() {
-        document.body.classList.add('journey-started', 'is-breathing');
+        if (embedEl) {
+            embedEl.classList.add('is-started', 'is-breathing');
+        }
         showScene('scene-veille');
         setStage(0);
         state.t0 = now();
@@ -207,14 +232,10 @@
         if (!p) return;
         p.hidden = false;
         p.classList.add('is-revealed');
-
-        // Amène le nouveau paragraphe vers le haut de l'écran, sans le couper
-        var top = p.getBoundingClientRect().top + window.pageYOffset - window.innerHeight * 0.28;
-        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+        p.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
 
         if (p.id === 'veille-last') {
             $('#btn-next-para').hidden = true;
-            // Le bouton vient d'être masqué : garder le focus dans la lecture
             p.setAttribute('tabindex', '-1');
             try { p.focus({ preventScroll: true }); } catch (e) { p.focus(); }
             scheduleCut();
@@ -224,7 +245,6 @@
     }
 
     function scheduleCut() {
-        // Rythme mesuré sur les paragraphes précédents, borné à des valeurs plausibles
         var wpm = READ.sampleMs > 0 ? READ.sampleWords / (READ.sampleMs / 60000) : 250;
         wpm = clamp(wpm, 90, 900);
         var wait = clamp(lastWordsBeforeCut() / wpm * 60000, 2500, 30000);
@@ -249,7 +269,6 @@
         state.words = wordsBeforeCut();
         state.wpm = Math.round(state.words / (Math.max(1, state.readSec) / 60));
 
-        // Interruption au milieu du mot
         var after = $('#veille-cut-after');
         if (after) after.remove();
         var caret = document.createElement('span');
@@ -257,8 +276,10 @@
         caret.setAttribute('aria-hidden', 'true');
         $('#veille-cut-before').after(caret);
 
-        document.body.classList.remove('is-breathing');
-        document.body.classList.add('is-ruptured');
+        if (embedEl) {
+            embedEl.classList.remove('is-breathing');
+            embedEl.classList.add('is-ruptured');
+        }
         var last = $('#veille-last');
         if (!reduceMotion) last.classList.add('glitch');
         setStage(1);
@@ -276,29 +297,28 @@
             box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
             announce(prefix + state.words + ' mots en ' + secs +
                 ' secondes. Vous ne vous attendiez pas à ce que cette page vous regarde lire.');
-            // La 2e phrase apparaît à +1,3 s : on arme la réaction à ce moment avec un délai de sécurité.
-            setTimeout(armReaction, reduceMotion ? 300 : 1300);
-        }, 750);
+            setTimeout(armReaction, reduceMotion ? 300 : 1200);
+        }, 700);
     }
 
-    // Touches qui ne traduisent pas une réaction (navigation, modificateurs)
     var IGNORED_KEYS = /^(Tab|Shift|Control|Alt|AltGraph|Meta|CapsLock|Fn|OS)$/;
-    var MIN_REACTION_MS = 700; // délai de sécurité : empêche un clic accidentel de sauter la surprise
-    var TAP_SLOP_PX = 12;      // au-delà : glissement/défilement, pas un tap
+    var MIN_REACTION_MS = 700;
+    var TAP_SLOP_PX = 12;
 
     function isTopbarTarget(target) {
         var el = target && target.nodeType === 3 ? target.parentElement : target;
-        return Boolean(el && el.closest && el.closest('.v-topbar'));
+        return Boolean(el && el.closest && el.closest(
+            '.v-topbar, header, footer, .chrono-toc-rail, .editorial-toc, #mobileMenu, #commandPalette, .cmd-palette, [data-command-trigger], #langToggleBtn'
+        ));
     }
 
     function armReaction() {
         var tStart = now();
         var done = false;
         var downPos = null;
-        // Consigne affichée d'emblée : on mesure la réaction, pas le temps de deviner quoi faire
         var hintEl = $('#surprise-hint');
-    hintEl.hidden = false;
-    hintEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+        hintEl.hidden = false;
+        hintEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
 
         function cleanup() {
             window.removeEventListener('pointerdown', onDown, true);
@@ -324,7 +344,6 @@
             completeReaction('pointer');
         }
         function onClick(ev) {
-            // Repli pour lecteurs d'écran / navigation sans pointeur (évite d'ignorer un tap iOS)
             if (isTopbarTarget(ev.target)) return;
             completeReaction('click');
         }
@@ -348,8 +367,6 @@
                 afterBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
                 $('#btn-to-anticipation').focus({ preventScroll: true });
             }
-            // Si la réaction est une touche (Espace, Entrée...), attendre qu'elle soit relâchée
-            // avant de donner le focus au bouton, sinon le relâchement l'activerait aussitôt.
             if (kind === 'keydown') {
                 window.addEventListener('keyup', function onUpKey() {
                     window.removeEventListener('keyup', onUpKey, true);
@@ -390,12 +407,6 @@
         return M.emotions.filter(function (e) { return e.z === 2 && e.type !== 'operator'; });
     }
 
-    /**
-     * Dessine la première couronne.
-     * opts.labels    : afficher les noms
-     * opts.focus     : émotion du visiteur (met les autres en retrait)
-     * opts.opposite  : émotion opposée (inversion centrale)
-     */
     function drawDiamond(svg, opts) {
         opts = opts || {};
         clear(svg);
@@ -405,14 +416,12 @@
         svgEl('line', { x1: 0, y1: -150, x2: 0, y2: 150, 'class': 'dia-axis' }, svg);
         svgEl('polygon', { points: '0,' + (-R) + ' ' + R + ',0 0,' + R + ' ' + (-R) + ',0', 'class': 'dia-ring' }, svg);
 
-        // Libellés des leviers
         var t;
         t = svgEl('text', { x: 0, y: -164, 'text-anchor': 'middle', 'class': 'dia-axis-label dia-axis-label--y' }, svg); t.textContent = 'AGIR ↑';
         t = svgEl('text', { x: 0, y: 170, 'text-anchor': 'middle', 'class': 'dia-axis-label dia-axis-label--y' }, svg); t.textContent = 'LAISSER ↓';
         t = svgEl('text', { x: 184, y: 20, 'text-anchor': 'end', 'class': 'dia-axis-label dia-axis-label--x' }, svg); t.textContent = 'AJUSTER →';
         t = svgEl('text', { x: -184, y: 20, 'text-anchor': 'start', 'class': 'dia-axis-label dia-axis-label--x' }, svg); t.textContent = '← TENIR';
 
-        // Ligne d'inversion centrale
         if (opts.focus && opts.opposite) {
             svgEl('line', {
                 x1: opts.focus.x * DIA, y1: -opts.focus.y * DIA,
@@ -421,14 +430,12 @@
             }, svg);
         }
 
-        // Opérateur central
         svgEl('circle', { cx: 0, cy: 0, r: 9, fill: '#7c3aed', stroke: '#c4b5fd', 'stroke-width': 1.5, 'class': 'dia-dot' }, svg);
         if (opts.labels) {
             t = svgEl('text', { x: 0, y: 24, 'class': 'dia-center-label' }, svg);
             t.textContent = 'Anticipation';
         }
 
-        // Huit prototypes
         ringZ2().forEach(function (e) {
             var cx = e.x * DIA, cy = -e.y * DIA;
             var cls = 'dia-dot';
@@ -451,7 +458,6 @@
             }
         });
 
-        // Point du visiteur
         var you = svgEl('g', { 'class': 'you', id: svg.id + '-you' }, svg);
         svgEl('circle', { cx: 0, cy: 0, r: 15, 'class': 'you__halo' }, you);
         svgEl('circle', { cx: 0, cy: 0, r: 7.5, 'class': 'you__core' }, you);
@@ -462,25 +468,24 @@
         g.style.transform = 'translate(' + (x * DIA) + 'px, ' + (-y * DIA) + 'px)';
     }
 
-    /** Règle de résolution : |X| + |Y| = 2 sur la première couronne. */
     function resolvePosition(x, y) {
-        if (x !== 0 && y !== 0) return { x: x, y: y };      // diagonale : budget partagé
-        if (y !== 0) return { x: 0, y: 2 * y };             // axe Agir : tout le budget
-        if (x !== 0) return { x: 2 * x, y: 0 };             // axe Ajuster : tout le budget
-        return { x: 0, y: 0 };                              // suspension : Anticipation
+        if (x !== 0 && y !== 0) return { x: x, y: y };
+        if (y !== 0) return { x: 0, y: 2 * y };
+        if (x !== 0) return { x: 2 * x, y: 0 };
+        return { x: 0, y: 0 };
     }
 
     /* ------------------------------------------------------------------
        Z=2 · ANTICIPATION
        ------------------------------------------------------------------ */
     var youAnticip = null;
-    var ANTICIP_CAPTION = null; // légende initiale, restaurée à chaque nouveau passage
+    var ANTICIP_CAPTION = null;
 
     function resetChoices() {
         state.x = null;
         state.y = null;
         state.result = null;
-        Array.prototype.forEach.call(document.querySelectorAll('.choice'), function (label) {
+        Array.prototype.forEach.call(document.querySelectorAll('.voyage-embed .choice'), function (label) {
             label.classList.remove('is-selected');
             var input = label.querySelector('input');
             if (input) input.checked = false;
@@ -495,8 +500,10 @@
         cancelMapAnim();
         state.tAnticip = now();
         resetChoices();
-        document.body.classList.remove('is-ruptured');
-        document.body.classList.add('is-later');
+        if (embedEl) {
+            embedEl.classList.remove('is-ruptured');
+            embedEl.classList.add('is-later');
+        }
         showScene('scene-anticipation');
         setStage(2);
         youAnticip = drawDiamond($('#dia-anticip'), { labels: false });
@@ -511,7 +518,7 @@
         var val = Number(input.value);
         state[axis] = val;
 
-        Array.prototype.forEach.call(document.querySelectorAll('.choice[data-axis="' + axis + '"]'), function (l) {
+        Array.prototype.forEach.call(document.querySelectorAll('.voyage-embed .choice[data-axis="' + axis + '"]'), function (l) {
             l.classList.toggle('is-selected', l === label);
         });
 
@@ -562,7 +569,6 @@
 
         showScene('scene-resolution');
 
-        // En-tête
         var color = colorOf(res);
         var title = $('#resol-title');
         title.innerHTML = '';
@@ -576,7 +582,6 @@
         $('#resol-coord').textContent = codeLine(res);
         $('#resol-lead').textContent = typo(story.levers);
 
-        // Losange : départ du centre puis glissement vers la position
         var svg = $('#dia-resol');
         var you = drawDiamond(svg, { labels: true, focus: res, opposite: opp });
         moveYou(you, 0, 0);
@@ -585,7 +590,6 @@
             ? 'Votre point est resté au centre de la première couronne.'
             : 'Votre point ' + fmtAxisCoord(res.x, res.y, 2) + ' et, en pointillé, son opposé par inversion centrale' + (opp ? ' : ' + opp.name + '.' : '.'));
 
-        // Récit horodaté
         var act = activationOf(state.reaction);
         var tl = $('#story-timeline');
         clear(tl);
@@ -602,14 +606,13 @@
         addStep(tl, 'stage-result', state.tResol - state.t0, (isCenter ? 'Anticipation' : res.name) + ' ' + fmtAxisCoord(res.x, res.y, res.z),
             story.vecu);
 
-        // Encadrés complémentaires
         var extra = $('#story-extra');
         clear(extra);
         if (opp) {
             addCard(extra, 'story__card story__card--opp',
                 '<strong>Son opposé : ' + opp.name + ' ' + fmtAxisCoord(opp.x, opp.y, opp.z) + '.</strong> ' +
                 'Si vous aviez répondu à l\'inverse sur les deux leviers, c\'est lui que vous auriez traversé. ' +
-                'Dans Cartograffect, chaque émotion a son antagoniste, symétrique par rapport au centre.');
+                'Dans Cartograffect, chaque émotion a son antagoniste involutif.');
         } else {
             addCard(extra, 'story__card story__card--opp',
                 '<strong>Au centre, pas d\'opposé.</strong> C\'est le point d\'équilibre d\'où partent les huit directions de la première couronne.');
@@ -625,7 +628,6 @@
         announce('Résolution : ' + (isCenter ? 'Anticipation, en suspens.' : res.name + '.') + ' ' + story.levers);
     }
 
-    /** Leviers d'abord (langage du visiteur), coordonnées ensuite. */
     function codeLine(e) {
         return 'Agir ' + fmtSigned(e.y) + ' · Ajuster ' + fmtSigned(e.x) + ' · ' + fmtAxisCoord(e.x, e.y, e.z);
     }
@@ -633,7 +635,7 @@
     function addStep(list, cls, ms, title, text) {
         var li = document.createElement('li');
         li.className = cls;
-        li.style.animationDelay = (list.children.length * 0.18) + 's';
+        li.style.animationDelay = (list.children.length * 0.16) + 's';
         var time = document.createElement('time');
         time.textContent = fmtClock(ms);
         var body = document.createElement('div');
@@ -663,7 +665,6 @@
         var isCenter = res.name === 'Anticipation';
         showScene('scene-ouverture');
 
-        // Prolongement dans le même groupe à Z=3 : (X, Y) → (2X, 2Y)
         var next = M.emotions.filter(function (e) { return e.z === 3 && e.x === 2 * res.x && e.y === 2 * res.y; })[0];
 
         $('#ouv-lead').textContent = typo(isCenter
@@ -693,7 +694,6 @@
             nuances.textContent = typo('Le prochain élément d\'information fera basculer le point vers l\'une des seize émotions réactives de ce niveau.');
         }
 
-        // Sortie vers la carte depuis la position du visiteur
         $('#exit-map').href = 'taxonomie-affective.html?id=' + encodeURIComponent(res.name);
 
         drawMap(res, next);
@@ -738,7 +738,6 @@
             svgEl('line', { x1: res.x * MAP, y1: -res.y * MAP, x2: next.x * MAP, y2: -next.y * MAP, 'class': 'map-link' }, svg);
         }
 
-        // Visiteur et prolongement
         var you = svgEl('g', { 'class': 'you' }, svg);
         you.style.transform = 'translate(' + (res.x * MAP) + 'px, ' + (-res.y * MAP) + 'px)';
         svgEl('circle', { cx: 0, cy: 0, r: 12, 'class': 'you__halo' }, you);
@@ -752,9 +751,9 @@
         }
 
         $('#map-caption').textContent = typo('Votre point ' + fmtAxisCoord(res.x, res.y, res.z) +
-            ' sur la carte complète : 80 émotions périphériques réparties sur quatre couronnes (Z = 2 à 5), ' +
-            'autour de l\'axe des 6 opérateurs centraux, soit 86 positions de périmètre. ' +
-            'Chaque losange est un niveau plus profond : plus l\'horizon s\'élargit, plus les nuances se multiplient.');
+            ' sur la carte canonique : 80 émotions périphériques réparties sur quatre couronnes (Z = 2 à 5), ' +
+            'autour des 6 opérateurs centraux (86 positions canoniques entières), étendues à 246 positions ' +
+            'sans collision sur la carte interactive 2D / 3D (Voie B).');
 
         var from = 68, to = 196;
         if (reduceMotion) {
@@ -832,18 +831,17 @@
        Liaisons
        ------------------------------------------------------------------ */
     function init() {
+        embedEl = document.getElementById('module-circuit-2min');
         ANTICIP_CAPTION = $('#anticip-caption').innerHTML;
         renderLastPassage();
         $('#btn-start').addEventListener('click', startVeille);
         $('#btn-next-para').addEventListener('click', nextParagraph);
         $('#btn-to-anticipation').addEventListener('click', function () { startAnticipation(); });
-        Array.prototype.forEach.call(document.querySelectorAll('.choice input[type="radio"]'), function (input) {
+        Array.prototype.forEach.call(document.querySelectorAll('.voyage-embed .choice input[type="radio"]'), function (input) {
             input.addEventListener('change', function () { onChoice(input); });
         });
         $('#btn-resolve').addEventListener('click', resolve);
         $('#btn-to-ouverture').addEventListener('click', startOuverture);
-        // Refaire le voyage autrement : retour direct aux deux leviers. Relire le texte
-        // n'aurait plus de sens, la surprise étant désormais connue.
         $('#btn-replay').addEventListener('click', function () { startAnticipation({ replay: true }); });
     }
 

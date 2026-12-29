@@ -485,7 +485,7 @@
               ? 'An unexpected event crosses the hysteresis ring. Precision-weighted error surges, interrupting automatic habits and mobilizing attention.'
               : 'Un imprévu franchit le seuil d’hystérésis. L’erreur de prédiction pondérée par sa précision interrompt le pilote automatique et mobilise l’attention.',
             link: 'voyage.html',
-            linkLabel: en ? 'Experience Z=0 → Z=1 in The Journey →' : 'Vivre Z=0 → Z=1 dans Le Voyage →'
+            linkLabel: en ? 'Experience Z=0 → Z=1 in Affect Mapping →' : 'Vivre Z=0 → Z=1 dans Cartographie des affects →'
           },
           {
             id: 'h3',

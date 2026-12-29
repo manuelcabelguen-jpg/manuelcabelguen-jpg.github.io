@@ -201,39 +201,33 @@
     ];
 
     /**
-     * Comparateur visuel des deux flux sur 5 dimensions strictement fonctionnelles et phénoménologiques
-     * (aucun modèle cognitif tiers cité).
+     * Comparateur synthétique du Traitement Prédictif (flux ascendant vs flux descendant)
+     * d'après Friston (2010), Clark (2013) et Parr, Pezzulo, & Friston (2022).
      */
     const COMPARISON_DIMENSIONS = [
         {
-            id: 'vecu',
-            dimension: 'Expérience vécue',
-            bottomUp: 'Ressenti immédiat et pré-réflexif ancré dans la chair : tension viscérale, variation du rythme corporel et saisie sensorielle directe (intéroception et extéroception).',
-            topDown: 'Déploiement intentionnel, centrifuge et agentif : mise en scène de représentations mentales, anticipation, planification d’action et symbolisation consciente.'
+            id: 'nature',
+            dimension: 'Nature du flux',
+            bottomUp: 'Erreurs de prédiction issues des entrées sensorielles et viscérales qui remontent dans la hiérarchie corticale lorsqu’un écart survient entre l’attendu et le perçu (Friston, 2010 ; Clark, 2013).',
+            topDown: 'Prédictions génératives descendantes émises par les niveaux hiérarchiques supérieurs pour anticiper et expliquer les signaux sensoriels entrants (Friston, 2010 ; Parr, Pezzulo, & Friston, 2022).'
         },
         {
-            id: 'predictive',
-            dimension: 'Dynamique prédictive',
-            bottomUp: 'Remontée des écarts de prédiction depuis les surfaces sensorielles et viscérales, pondérés par la précision (fiabilité) estimée de chaque signal.',
-            topDown: 'Émission descendante de prédictions de haut niveau guidant à la fois l’interprétation du monde (inférence perceptive) et l’action motrice (inférence active).'
+            id: 'precision',
+            dimension: 'Pondération attentionnelle',
+            bottomUp: 'Modulée par la précision estimée (fiabilité ou rapport signal/bruit) des signaux ascendants : un signal jugé fiable amplifie le gain attentionnel accordé à l’écart (Clark, 2013 ; Parr, Pezzulo, & Friston, 2022).',
+            topDown: 'Modulée par la précision accordée aux modèles a priori : des attentes rigides ou très confiantes atténuent la sensibilité aux données sensorielles divergentes (Friston, 2010 ; Parr, Pezzulo, & Friston, 2022).'
         },
         {
-            id: 'regulation',
-            dimension: 'Mode de régulation',
-            bottomUp: 'Régulation réactive et homéostatique : rapide, automatique, déclenchée dès qu’une variable interne ou sensorielle dévie de son point d’équilibre.',
-            topDown: 'Régulation proactive et allostatique : plus lente et délibérative, anticipant les besoins futurs avant que le déséquilibre ne survienne.'
+            id: 'resolution',
+            dimension: 'Voie de résolution',
+            bottomUp: 'Actualisation perceptive (inférence perceptive) : les niveaux supérieurs révisent leurs hypothèses internes pour mieux rendre compte des signaux entrants (Clark, 2013).',
+            topDown: 'Action sur le milieu (inférence active) : l’organisme agit sur son environnement pour aligner les futures entrées sensorielles sur ses prédictions (Friston, 2010 ; Parr, Pezzulo, & Friston, 2022).'
         },
         {
-            id: 'moteur',
-            dimension: 'Moteur primordial',
-            bottomUp: 'La Surprise : le jaillissement d’un écart irréductible entre ce que le corps éprouve à l’instant présent et ce qui était attendu.',
-            topDown: 'L’Anticipation : la projection active d’un futur probable ou désiré qui oriente l’attention et prépare l’organisme à l’action.'
-        },
-        {
-            id: 'portee',
-            dimension: 'Portée cognitive',
-            bottomUp: 'Ancrée dans le ressenti corporel immédiat, la mobilisation énergétique de l’organisme et le contrôle perceptivo-moteur en temps réel.',
-            topDown: 'Mobilisant le langage, les normes culturelles, le récit autobiographique et la réflexion consciente sur le sens de ce qui est vécu.'
+            id: 'horizon',
+            dimension: 'Horizon temporel',
+            bottomUp: 'Ancré dans l’instant présent et les perturbations immédiates enregistrées aux interfaces sensorielles et intéroceptives (Clark, 2013).',
+            topDown: 'Déployé vers l’anticipation prospective et la planification hiérarchique de politiques d’action sur des horizons plus longs (Parr, Pezzulo, & Friston, 2022).'
         }
     ];
 

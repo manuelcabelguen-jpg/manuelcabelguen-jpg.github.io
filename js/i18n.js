@@ -18,6 +18,12 @@
         'Architecture hiérarchique affective': 'Hierarchical Affective Architecture',
         'Accueil': 'Home',
         'Le Voyage': 'The Journey',
+        'Cartographie des affects': 'Affect Mapping',
+        'Cartographie des affects →': 'Affect Mapping →',
+        'Découvrir la Cartographie des affects →': 'Discover Affect Mapping →',
+        'Explorer la Cartographie des affects →': 'Explore Affect Mapping →',
+        'Commencer la traversée (Chapitre 1) ↓': 'Start the journey (Chapter 1) ↓',
+        'Références bibliographiques': 'Bibliographic References',
         'Synthèses': 'Syntheses',
         'Synthèses Visuelles': 'Visual Syntheses',
         'Synthèses Scientifiques • v3.0.0': 'Scientific Syntheses • v3.0.0',
@@ -1875,6 +1881,7 @@
     // Normalized attribute & metadata dictionaries
     const TITLE_FR_EN = {
         'Parcours expérientiel guidé (2 min)': 'Guided experiential journey (2 min)',
+        'Genèse, concept et parcours interactif (2 min)': 'Genesis, concept and interactive journey (2 min)',
         'Rechercher un état affectif, concept ou niveau (Ctrl+K)': 'Search an affective state, concept or level (Ctrl+K)',
         'English / Français Summary': 'Switch interface to English',
         'Zoom avant': 'Zoom in',
@@ -2090,6 +2097,7 @@
         "L'Article Théorique | Cartographie des affects : architecture hiérarchique fondée sur le traitement prédictif": 'Theoretical Paper | Affective Mapping: Hierarchical Architecture Grounded in Predictive Processing',
         'Modèles Théoriques : Affects, Émotions & Sentiments | CARTOGRAFFECT': 'Theoretical Models: Affects, Emotions & Feelings | CARTOGRAFFECT',
         "Le Voyage affectif : vivez le circuit d'une émotion | CARTOGRAFFECT": 'The Affective Journey: Experience an Emotion Circuit | CARTOGRAFFECT',
+        "Cartographie des affects : genèse, concept et parcours interactif | CARTOGRAFFECT": 'Affect Mapping: Genesis, Concept & Interactive Journey | CARTOGRAFFECT',
         'Mentions Légales & Propriété Intellectuelle | Cartograffect': 'Legal Notice & Intellectual Property | Cartograffect',
         '404 - Coordonnées Introuvables | CARTOGRAFFECT': '404 - Coordinates Not Found | CARTOGRAFFECT'
     };

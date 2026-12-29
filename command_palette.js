@@ -52,7 +52,7 @@
 
     return [
       // Expérience immersive & Synthèses scientifiques
-      { id: 'voyage', title: en ? "The Affective Journey: Live an Emotion's Circuit (2 min)" : "Le Voyage Affectif : Vivre le Circuit d'une Émotion (2 min)", category: en ? 'Experience' : 'Expérience', filterKey: 'Expérience', url: 'voyage.html', icon: ICONS.voyage, badge: en ? 'Interactive' : 'Interactif' },
+      { id: 'voyage', title: en ? "Affect Mapping: Genesis, Concept & Experience (2 min)" : "Cartographie des affects : Genèse, concept et expérience (2 min)", category: en ? 'Experience' : 'Expérience', filterKey: 'Expérience', url: 'voyage.html', icon: ICONS.voyage, badge: en ? 'Interactive' : 'Interactif' },
       { id: 'syntheses', title: en ? 'Scientific Syntheses: 8-Plate Presentation & Schematic Plates' : 'Synthèses Scientifiques : Présentation (8 planches) & Planches Schématiques', category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'syntheses.html', icon: ICONS.concept, badge: en ? 'Synthesis' : 'Synthèses' },
       { id: 'syn-deck', title: en ? 'Theoretical Presentation: 8 Formal Plates' : 'Présentation théorique : 8 Planches formelles', category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'syntheses.html#presentation', icon: ICONS.article, badge: '8 pl.' },
       { id: 'syn-info', title: en ? 'Schematic Plates: Circuit, L₁ & Rolls, Vertical Dynamics & V1/V2/V3' : 'Planches schématiques : Circuit, L₁ & Rolls, Dynamique verticale & V1/V2/V3', category: en ? 'Research' : 'Recherche', filterKey: 'Recherche', url: 'syntheses.html#planches', icon: ICONS.matrix, badge: '4 pl.' },

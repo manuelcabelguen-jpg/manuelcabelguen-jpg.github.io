@@ -1,12 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Voyage affectif : vivez le circuit d'une émotion | CARTOGRAFFECT</title>
-    <meta name="description"
-        content="En deux minutes, traversez le circuit d'une émotion : de la veille à la surprise, puis entre agir et ajuster vos attentes. Parcours Cartograffect.">
+    <title>Cartographie des affects : genèse, concept et parcours interactif | CARTOGRAFFECT</title>
+    <meta name="description" content="Comprendre simplement CARTOGRAFFECT : nécessité théorique, exaptation langagière des affects, genèse v3.0.0, expérience interactive en 2 minutes, portée scientifique et citations.">
     <link rel="canonical" href="https://www.cartograffect.com/voyage.html">
 
     <!-- Favicons -->
@@ -19,311 +17,1235 @@
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.cartograffect.com/voyage.html">
-    <meta property="og:title" content="Le Voyage affectif | CARTOGRAFFECT">
-    <meta property="og:description"
-        content="Ne lisez pas une théorie des émotions : traversez-la. De la veille à la surprise, puis à votre première émotion, en deux minutes.">
+    <meta property="og:title" content="Cartographie des affects | CARTOGRAFFECT">
+    <meta property="og:description" content="Comment nos affects, nés pour apprivoiser un environnement incertain, sont devenus un langage partagé permettant de communiquer nos états adaptatifs.">
     <meta property="og:image" content="https://www.cartograffect.com/assets/og-preview.png">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content="CARTOGRAFFECT">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Le Voyage affectif | CARTOGRAFFECT">
-    <meta name="twitter:description"
-        content="Ne lisez pas une théorie des émotions : traversez-la. De la veille à la surprise, puis à votre première émotion, en deux minutes.">
+    <meta name="twitter:title" content="Cartographie des affects | CARTOGRAFFECT">
+    <meta name="twitter:description" content="Comment nos affects, nés pour apprivoiser un environnement incertain, sont devenus un langage partagé permettant de communiquer nos états adaptatifs.">
     <meta name="twitter:image" content="https://www.cartograffect.com/assets/og-preview.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="voyage.css?v=3.4.0-light">
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="assets/styles.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css?v=3.4.0-light">
+    <link rel="stylesheet" href="css/origines.css?v=3.18.0">
+    <link rel="stylesheet" href="css/parcours.css?v=3.18.1">
+    <link rel="stylesheet" href="css/editorial-sober.css?v=3.18.0">
+    <link rel="stylesheet" href="voyage.css?v=3.19.0">
 </head>
+<body class="editorial-sober bg-cosmic-900 text-slate-200 min-h-screen selection:bg-indigo-700 selection:text-white">
+    <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
 
-<body class="voyage">
-    <a href="#voyage" class="skip-link">Aller au contenu principal</a>
+    <div id="main-content" class="flex flex-col min-h-screen w-full opacity-100 transition-opacity duration-500">
+    <!-- Unified Navigation Header -->
+    <header class="sticky top-0 z-50 w-full backdrop-blur-xl border-b border-white/[0.08] bg-[#070b14]/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <a href="index.html" class="flex items-center gap-2.5 group shrink-0">
+                <img src="assets/logo-96.png" width="96" height="96" alt="Cartograffect" class="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-105" loading="eager">
+                <div class="flex flex-col leading-none">
+                    <span class="font-heading font-bold text-lg tracking-wider text-white">CARTOGRAFFECT</span>
+                    <span class="text-[10px] font-mono text-slate-400 tracking-tight hidden sm:block mt-0.5">Architecture hi&eacute;rarchique affective</span>
+                </div>
+            </a>
 
-    <!-- Barre supérieure : marque + passerelle sobre vers le modèle -->
-    <header class="v-topbar">
-        <a href="index.html" class="v-brand" aria-label="Cartograffect, retour à l'accueil">
-            <img src="assets/logo-96.png" width="96" height="96" alt="">
-            <span>CARTOGRAFFECT</span>
-        </a>
-        <div class="v-topbar__actions">
-            <a href="syntheses.html" class="v-nav-link v-nav-link--desktop">Synth&egrave;ses</a>
-            <a href="moteur-predictif.html" class="v-nav-link v-nav-link--desktop">Le Modèle (1-4)</a>
-            <a href="taxonomie-affective.html" class="v-nav-link v-nav-link--desktop">Carte 2D / 3D</a>
-            <a href="article.html" class="v-nav-link v-nav-link--desktop">L'Article</a>
-            <a href="index.html" class="v-skip" id="skip-voyage"><span aria-hidden="true">&larr;</span> Accueil</a>
+            <!-- Desktop Primary Navigation -->
+            <nav aria-label="Navigation principale" class="hidden lg:flex items-center gap-1">
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">Accueil</a>
+                <a href="voyage.html" aria-current="page" class="px-3 py-1.5 rounded-lg text-[13px] font-semibold bg-indigo-500/15 text-indigo-200 border border-indigo-500/35 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap" title="Genèse, concept et parcours interactif (2 min)">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                    <span>Cartographie des affects</span>
+                </a>
+                <a href="syntheses.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">Synth&egrave;ses</a>
+
+                <!-- Le Modèle Dropdown -->
+                <div class="relative" id="modelDropdownWrapper">
+                    <button type="button" id="modelDropdownBtn" aria-expanded="false" aria-haspopup="true" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+                        <span>Le Mod&egrave;le</span>
+                        <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div id="modelDropdownMenu" class="hidden absolute left-0 mt-2 w-80 rounded-2xl bg-[#0b1120]/[0.98] backdrop-blur-md border border-slate-600/80 shadow-2xl p-2 z-[999]">
+                        <a href="moteur-predictif.html" class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-colors">
+                            <span class="w-6 h-6 rounded-md bg-purple-500/20 border border-purple-500/35 text-purple-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <div>
+                                <div class="text-xs font-semibold text-white">Moteur Pr&eacute;dictif</div>
+                                <div class="text-[11px] text-slate-400">Interfaces, seuils &amp; gradients A/C</div>
+                            </div>
+                        </a>
+                        <a href="noyau-affectif.html" class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-colors">
+                            <span class="w-6 h-6 rounded-md bg-sky-500/20 border border-sky-500/35 text-sky-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <div>
+                                <div class="text-xs font-semibold text-white">Noyau Affectif</div>
+                                <div class="text-[11px] text-slate-400">Espace (X, Y, Z) &amp; norme L&#8321;</div>
+                            </div>
+                        </a>
+                        <a href="matrice-affective.html" class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-colors">
+                            <span class="w-6 h-6 rounded-md bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <div>
+                                <div class="text-xs font-semibold text-white">Matrice Affective</div>
+                                <div class="text-[11px] text-slate-400">Orientation, valence &amp; prototypes Z=2</div>
+                            </div>
+                        </a>
+                        <a href="taxonomie-affective.html" class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-white/[0.05] transition-colors">
+                            <span class="w-6 h-6 rounded-md bg-pink-500/20 border border-pink-500/35 text-pink-300 font-mono font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">4</span>
+                            <div>
+                                <div class="text-xs font-semibold text-white">Taxonomie Affective</div>
+                                <div class="text-[11px] text-slate-400">5 couches (Z=0..5) &amp; carte 2D/3D</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <a href="article.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">L'Article</a>
+                <a href="scholar_drive.html" class="px-3 py-1.5 rounded-lg text-[13px] font-medium text-slate-300 hover:text-white hover:bg-white/[0.05] transition-colors whitespace-nowrap">Corpus &amp; Preuves</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" data-command-trigger class="group hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-colors" title="Rechercher un état affectif, concept ou niveau (Ctrl+K)">
+                    <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <span>Rechercher</span>
+                    <kbd class="hidden xl:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-slate-800 text-slate-400 rounded border border-slate-700">&#8984;K</kbd>
+                </button>
+
+                <button type="button" id="langToggleBtn" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800 border border-slate-700/80 transition-colors whitespace-nowrap" title="English / Français Summary" aria-label="FR | EN (UI only)">
+                    <svg class="w-3.5 h-3.5 text-indigo-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                    <span class="lang-label-full">FR | EN (UI only)</span>
+                    <span class="lang-label-short" aria-hidden="true">FR | EN</span>
+                </button>
+
+                <a href="taxonomie-affective.html#carte-interactive" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-xs text-white bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-sm transition-colors whitespace-nowrap">
+                    <span>Carte 2D/3D</span>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
+                </a>
+
+                <button id="mobileMenuBtn" type="button" aria-label="Ouvrir le menu de navigation" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 border border-slate-700/70 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
+            </div>
         </div>
     </header>
 
-    <!-- Halo de respiration (Veille) -->
-    <div class="breath" aria-hidden="true"></div>
-
-    <!-- Jauge de progression dans le circuit affectif -->
-    <div class="z-gauge" id="z-gauge" data-z="0" role="group" aria-label="Progression dans le circuit affectif">
-        <div class="z-gauge__track" aria-hidden="true"><span class="z-gauge__dot"></span></div>
-        <ol class="z-gauge__stops">
-            <li data-stop="0" class="is-current" aria-current="step"><strong>Z=0 &middot; Veille</strong><span
-                    class="mono">(0,0,0)</span></li>
-            <li data-stop="1"><strong>Z=1 &middot; Surprise</strong><span class="mono">(0,0,1)</span></li>
-            <li data-stop="2"><strong>Z=2 &middot; Anticipation</strong><span class="mono">(0,0,2)</span></li>
-        </ol>
-    </div>
-
-    <!-- Annonces pour lecteurs d'écran -->
-    <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-
-    <main id="voyage">
-
-        <!-- ===================================================== -->
-        <!-- SEUIL : invitation                                     -->
-        <!-- ===================================================== -->
-        <section id="scene-seuil" class="scene scene--narrow" aria-labelledby="seuil-title">
-            <p class="eyebrow">Cartograffect &middot; Expérience</p>
-            <h1 id="seuil-title" tabindex="-1">Le <span class="grad">Voyage affectif</span></h1>
-            <p class="lead">
-                Pendant environ deux minutes, vous n'allez pas lire une théorie des émotions&nbsp;: vous allez en
-                traverser une.
-            </p>
-            <figure class="v-seuil-visual">
-                <div class="v-seuil-visual__frame">
-                    <img src="assets/diagrams/voyage-seuil-eveil.svg" width="1050" height="450" alt="Schéma minimaliste sur papier ivoire de cercles concentriques indigo traversés par une trajectoire ambre-terracotta de Z=0 vers Z=1 et Z=2" class="v-seuil-visual__img" loading="eager" fetchpriority="high" decoding="async">
-                </div>
-                <figcaption class="v-seuil-visual__caption">
-                    De la veille silencieuse à l'étincelle d'une première orientation affective.
-                </figcaption>
-            </figure>
-            <ol class="seuil-steps">
-                <li><span class="num" aria-hidden="true">1</span><span>Lisez à votre rythme, comme d'habitude, et passez
-                        au paragraphe suivant quand vous êtes prêt·e.</span></li>
-                <li><span class="num" aria-hidden="true">2</span><span>Observez simplement ce qui se passe en vous au
-                        fil de la lecture.</span></li>
-                <li><span class="num" aria-hidden="true">3</span><span>Répondez spontanément à deux questions.</span>
-                </li>
-            </ol>
-            <button type="button" id="btn-start" class="v-btn">Commencer le voyage <span
-                    aria-hidden="true">&rarr;</span></button>
-            <p class="note note--recall" id="seuil-recall" hidden></p>
-            <p class="note">
-                Aucune donnée ne quitte votre navigateur&nbsp;: seul votre résultat final est gardé sur cet appareil,
-                pour vous le rappeler plus tard. Ce voyage illustre le modèle Cartograffect&nbsp;; ce n'est pas un test
-                psychologique.
-            </p>
-            <noscript>
-                <p class="note note--warn">
-                    Le Voyage affectif a besoin de JavaScript pour fonctionner.
-                    Vous pouvez <a href="index.html#partie-moteur-predictif">découvrir le modèle expliqué pas à pas</a>.
-                </p>
-            </noscript>
-            <p class="note note--warn" id="load-error" role="alert" hidden>
-                L'expérience n'a pas pu se charger. Rechargez la page, ou <a
-                    href="index.html#partie-moteur-predictif">découvrez le modèle expliqué pas à pas</a>.
-            </p>
-        </section>
-
-        <!-- ===================================================== -->
-        <!-- Z=0 VEILLE → Z=1 SURPRISE                              -->
-        <!-- ===================================================== -->
-        <section id="scene-veille" class="scene scene--narrow" aria-labelledby="veille-title" hidden>
-            <h2 id="veille-title" class="sr-only" tabindex="-1">Lecture</h2>
-
-            <div class="veille-text" id="veille-text">
-                <p data-para="0">Chaque matin, quelque quatre-vingt-six milliards de neurones s'éveillent un peu avant
-                    vous. Ils vérifient la température de la pièce, le poids de la couverture, la lumière qui filtre
-                    derrière les paupières. Tout est conforme à ce qu'ils avaient prévu.</p>
-                <p data-para="1" hidden>Puis la journée commence. Le café a le goût du café. L'escalier a le même nombre
-                    de marches qu'hier. La porte s'ouvre du côté où elle s'ouvre toujours. À chaque instant, votre
-                    cerveau compare ce qui arrive à ce qu'il attendait, et constate que tout correspond.</p>
-                <p data-para="2" hidden>C'est un travail immense et parfaitement silencieux. Vous ne le remarquez
-                    jamais, précisément parce qu'il réussit. Quand la prédiction est juste, il n'y a rien à
-                    signaler&nbsp;: pas d'alerte, pas d'émotion, simplement le fond tranquille de la vie qui continue.
-                </p>
-                <p id="veille-last" data-para="3" hidden><span>En ce moment même, il en va de même pour cette page. Une
-                        page claire, des lignes de texte, une lecture sans surprise. Votre regard descend d'une ligne à
-                        l'autre à son rythme habituel. </span><span id="veille-cut-before">Rien ne mérite votre
-                        atten</span><span id="veille-cut-after">tion. Vous pouvez continuer à lire tranquillement, rien
-                        ne va changer.</span></p>
-            </div>
-
-            <!-- Avance paragraphe par paragraphe : mesure réelle du rythme de lecture -->
-            <button type="button" id="btn-next-para" class="v-next">Suite <span
-                    aria-hidden="true">&darr;</span></button>
-
-            <div id="surprise-box" class="surprise" hidden>
-                <p class="surprise__line1">Vous venez de lire environ <strong id="surprise-words">0</strong>&nbsp;mots
-                    en <strong id="surprise-seconds">0</strong>&nbsp;secondes.</p>
-                <p class="surprise__line2">Vous ne vous attendiez pas à ce que cette page vous regarde lire.</p>
-                <p id="surprise-hint" class="surprise__hint">Touchez l'écran ou appuyez sur une touche pour continuer.
-                </p>
-
-                <div id="surprise-after" class="surprise-after" hidden>
-                    <p class="reaction">Il vous a fallu <strong id="reaction-time">-</strong> pour réagir.</p>
-                    <p>
-                        C'était la <strong>Surprise</strong> <span class="coord">(X=0, Y=0, Z=1)</span>&nbsp;: un écart
-                        entre
-                        ce que votre cerveau prévoyait et ce qui est arrivé.
-                        Votre attention vient de quitter le pilote automatique.
-                    </p>
-                    <button type="button" id="btn-to-anticipation" class="v-btn">Et maintenant&nbsp;? &rarr;</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================================================== -->
-        <!-- Z=2 ANTICIPATION : les deux leviers                    -->
-        <!-- ===================================================== -->
-        <section id="scene-anticipation" class="scene scene--wide" aria-labelledby="anticip-title" hidden>
-            <div class="split">
-                <div class="split__visual">
-                    <svg id="dia-anticip" class="diamond" viewBox="-192 -180 384 360" role="img"
-                        aria-labelledby="anticip-caption"></svg>
-                    <p class="caption" id="anticip-caption">Votre point est au centre&nbsp;: l'Anticipation <span
-                            class="coord">(X=0, Y=0, Z=2)</span>. Rien n'est encore engagé.</p>
-                </div>
-
-                <div class="split__text">
-                    <p class="eyebrow">Z = 2 &middot; Anticipation</p>
-                    <h2 id="anticip-title" tabindex="-1">Votre cerveau cherche déjà la suite.</h2>
-                    <p class="lead">Face à l'imprévu, il se pose deux questions, toujours les mêmes. Répondez
-                        spontanément&nbsp;: il n'y a pas de bonne réponse.</p>
-
-                    <fieldset class="question" id="q-y">
-                        <legend><span class="lever lever--y">1/2 &middot; AGIR OU LAISSER (Contrôle Y)</span>Face à
-                            cette page qui
-                            vous a surpris·e, que
-                            faites-vous&nbsp;?</legend>
-                        <div class="choices">
-                            <label class="choice" data-axis="y"><input type="radio" class="sr-only" name="lever-y"
-                                    id="choice-y-plus" value="1"><span class="choice__icon"
-                                    aria-hidden="true">&uarr;</span><span>Je prends la main&nbsp;: j'agis pour orienter
-                                    la
-                                    suite.</span></label>
-                            <label class="choice" data-axis="y"><input type="radio" class="sr-only" name="lever-y"
-                                    id="choice-y-zero" value="0"><span class="choice__icon"
-                                    aria-hidden="true">&middot;</span><span>J'observe avant d'agir&nbsp;: je suspends
-                                    mon
-                                    geste.</span></label>
-                            <label class="choice" data-axis="y"><input type="radio" class="sr-only" name="lever-y"
-                                    id="choice-y-minus" value="-1"><span class="choice__icon"
-                                    aria-hidden="true">&darr;</span><span>Je laisse faire&nbsp;: ce n'est pas moi qui
-                                    décide ici.</span></label>
-                        </div>
-                    </fieldset>
-
-                    <fieldset class="question" id="q-x" hidden>
-                        <legend><span class="lever lever--x">2/2 &middot; AJUSTER OU TENIR (Attente X)</span>Ce que vous
-                            vous
-                            attendiez à
-                            vivre en arrivant ici...</legend>
-                        <div class="choices">
-                            <label class="choice" data-axis="x"><input type="radio" class="sr-only" name="lever-x"
-                                    id="choice-x-plus" value="1"><span class="choice__icon"
-                                    aria-hidden="true">&rarr;</span><span>J'ajuste mes attentes&nbsp;: je m'ouvre à cet
-                                    imprévu.</span></label>
-                            <label class="choice" data-axis="x"><input type="radio" class="sr-only" name="lever-x"
-                                    id="choice-x-zero" value="0"><span class="choice__icon"
-                                    aria-hidden="true">&middot;</span><span>Je suspends mon jugement&nbsp;: je ne sais
-                                    pas
-                                    encore.</span></label>
-                            <label class="choice" data-axis="x"><input type="radio" class="sr-only" name="lever-x"
-                                    id="choice-x-minus" value="-1"><span class="choice__icon"
-                                    aria-hidden="true">&larr;</span><span>Je garde mes repères&nbsp;: je m'en tiens à ce
-                                    que j'attendais.</span></label>
-                        </div>
-                    </fieldset>
-
-                    <button type="button" id="btn-resolve" class="v-btn" disabled>Révéler ma position affective
-                        &rarr;</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================================================== -->
-        <!-- RÉSOLUTION sur la première couronne + RÉCIT            -->
-        <!-- ===================================================== -->
-        <section id="scene-resolution" class="scene scene--wide" aria-labelledby="resol-title" hidden>
-            <div class="split">
-                <div class="split__visual">
-                    <svg id="dia-resol" class="diamond" viewBox="-192 -180 384 360" role="img"
-                        aria-labelledby="resol-caption"></svg>
-                    <p class="caption" id="resol-caption"></p>
-                </div>
-                <div class="split__text">
-                    <p class="eyebrow eyebrow--pink">Résolution &middot; Première couronne</p>
-                    <h2 id="resol-title" tabindex="-1"></h2>
-                    <p class="coord-big" id="resol-coord"></p>
-                    <p class="lead" id="resol-lead"></p>
-                </div>
-            </div>
-
-            <div class="story">
-                <h3>Votre histoire, telle que Cartograffect la lit</h3>
-                <ol class="timeline" id="story-timeline"></ol>
-                <div class="story__extra" id="story-extra"></div>
-                <button type="button" id="btn-to-ouverture" class="v-btn">Et après&nbsp;? &rarr;</button>
-            </div>
-        </section>
-
-        <!-- ===================================================== -->
-        <!-- OUVERTURE Z=3 + RÉVÉLATION DE LA CARTE                 -->
-        <!-- ===================================================== -->
-        <section id="scene-ouverture" class="scene scene--wide" aria-labelledby="ouv-title" hidden>
-            <div class="split split--reverse">
-                <div class="split__text">
-                    <p class="eyebrow eyebrow--pink">Z = 3 &middot; Émoi</p>
-                    <h2 id="ouv-title" tabindex="-1">Si vous êtes encore là, quelque chose a peut-être déjà changé.</h2>
-                    <p class="lead" id="ouv-lead"></p>
-                    <div class="prolong-card" id="prolong-card"></div>
-                    <p class="nuances" id="ouv-nuances"></p>
-                </div>
-                <div class="split__visual">
-                    <svg id="map-full" class="map" viewBox="-68 -68 136 136" role="img"
-                        aria-labelledby="map-caption"></svg>
-                    <p class="caption" id="map-caption"></p>
-                </div>
-            </div>
-
-            <div class="exits">
-                <a id="exit-map" class="exit exit--primary" href="taxonomie-affective.html">
-                    <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20"
-                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="12" r="10" />
-                                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-                            </svg></span>
-                        <span><strong>Explorer la carte depuis ma position</strong><small>Carte interactive 2D / 3D · 5 couches (Z=0..5)</small></span></span>
-                </a>
-                <a id="exit-understand" class="exit" href="moteur-predictif.html">
-                    <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20"
-                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                            </svg></span>
-                        <span><strong>Comprendre ce qui vient de se passer</strong><small>Passer au Moteur Prédictif
-                                &amp; aux axes (X, Y, Z)</small></span></span>
-                </a>
-                <button type="button" id="btn-replay" class="exit">
-                    <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20"
-                                fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                                <path d="M3 3v5h5" />
-                            </svg></span>
-                        <span><strong>Refaire le voyage autrement</strong><small>Voir où mène un autre
-                                choix</small></span></span>
+    <!-- Unified Mobile Navigation Overlay -->
+    <div id="mobileMenu" class="mobile-menu-overlay" role="dialog" aria-modal="true" aria-label="Menu de navigation" aria-hidden="true">
+        <div class="w-full max-w-sm bg-[#0b1120] border border-slate-800 rounded-2xl p-6 shadow-2xl space-y-2 relative my-auto">
+            <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-800">
+                <span class="font-heading font-bold text-sm tracking-wider text-white">NAVIGATION</span>
+                <button id="mobileMenuClose" type="button" aria-label="Fermer le menu" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
 
-            <p class="disclaimer">
-                Ce voyage illustre le modèle Cartograffect&nbsp;; ce n'est pas un outil diagnostique. &middot; <a href="mentions-legales.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">Mentions légales</a>
-            </p>
+            <button type="button" data-command-trigger class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700/80 text-sm font-medium transition-colors">
+                <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-indigo-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span>Recherche rapide</span>
+                <kbd class="ml-auto px-1.5 py-0.5 text-[10px] font-mono bg-slate-800 text-slate-400 rounded border border-slate-700">&#8984;K</kbd>
+            </button>
+
+            <a href="voyage.html"><span class="menu-dot bg-amber-400"></span>Cartographie des affects</a>
+            <a href="syntheses.html"><span class="menu-dot bg-indigo-500"></span>Synth&egrave;ses Visuelles</a>
+            <a href="index.html"><span class="menu-dot bg-indigo-400"></span>Accueil</a>
+            <a href="moteur-predictif.html"><span class="menu-dot bg-purple-400"></span>1. Moteur Pr&eacute;dictif</a>
+            <a href="noyau-affectif.html"><span class="menu-dot bg-sky-400"></span>2. Noyau Affectif (X,Y,Z)</a>
+            <a href="matrice-affective.html"><span class="menu-dot bg-emerald-400"></span>3. Matrice Affective</a>
+            <a href="taxonomie-affective.html"><span class="menu-dot bg-pink-400"></span>4. Taxonomie (5 couches &middot; Z=0..5)</a>
+            <a href="article.html"><span class="menu-dot bg-slate-300"></span>L'Article Scientifique</a>
+            <a href="scholar_drive.html"><span class="menu-dot bg-slate-400"></span>Corpus &amp; Preuves formelles</a>
+            <a href="mentions-legales.html"><span class="menu-dot bg-slate-500"></span>Mentions L&eacute;gales &amp; PI</a>
+        </div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- MAIN : CARTOGRAPHIE DES AFFECTS (EXPOSÉ VULGARISÉ)       -->
+    <!-- ======================================================== -->
+    <main id="contenu-principal" class="flex-grow">
+
+        <!-- A. OUVERTURE : REPÈRES ESSENTIELS (blocs migrés d'index.html) -->
+        <section id="ouverture-reperes" class="page-section hero-editorial-band max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <div>
+                        <span class="editorial-kicker editorial-kicker--accent">
+                            Expos&eacute; vulgarisé &middot; CARTOGRAFFECT v3.0.0
+                        </span>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl mt-2">
+                            Cartographie des affects
+                        </h1>
+                        <p class="hero-lead">
+                            Comment nos affects, n&eacute;s pour apprivoiser un environnement incertain, sont devenus un langage partag&eacute; permettant de communiquer nos &eacute;tats adaptatifs.
+                        </p>
+                    </div>
+
+                    <!-- Bloc 1 (migré) : La boussole en un coup d'œil -->
+                    <div class="hero-compass-glance" aria-label="La boussole en un coup d'œil">
+                        <div class="hero-compass-glance__title">La boussole en un coup d&rsquo;&oelig;il</div>
+                        <ul class="hero-compass-glance__list">
+                            <li class="hero-compass-glance__item hero-compass-glance__item--emerald">
+                                <strong>Attente</strong>
+                                <span>Puis-je assouplir mes attentes ou r&eacute;viser mon regard face &agrave; l&rsquo;impr&eacute;vu&nbsp;?</span>
+                            </li>
+                            <li class="hero-compass-glance__item hero-compass-glance__item--indigo">
+                                <strong>Contr&ocirc;le</strong>
+                                <span>Puis-je agir concr&egrave;tement sur la situation ext&eacute;rieure pour la transformer&nbsp;?</span>
+                            </li>
+                            <li class="hero-compass-glance__item hero-compass-glance__item--slate">
+                                <strong>Profondeur d&rsquo;abstraction</strong>
+                                <span>Du r&eacute;flexe corporel imm&eacute;diat aux sentiments qui traversent une vie.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#module-circuit-2min" class="ed-btn-primary">Vivre le circuit (2 min) &darr;</a>
+                        <a href="#ch1-necessite" class="ed-btn-secondary">Lire l&rsquo;expos&eacute; &darr;</a>
+                    </div>
+                </div>
+
+                <!-- Schéma vectoriel en losanges (migré) -->
+                <div class="lg:col-span-6">
+                    <figure class="editorial-figure editorial-figure--formal">
+                        <div class="editorial-figure__body">
+                            <img src="assets/diagrams/boussole-interieure.svg" width="800" height="450" alt="Boussole vectorielle en losanges imbriqués illustrant les axes orthogonaux et la profondeur d'abstraction" class="editorial-figure__img" loading="eager" fetchpriority="high" decoding="async">
+                        </div>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- Bloc 2 (migré) : Portée scientifique et limites actuelles -->
+            <div id="statut-epistemique" class="pt-8">
+                <div class="palier-card space-y-5">
+                    <div class="flex flex-wrap items-baseline justify-between gap-3 ed-rule-b pb-3.5">
+                        <h2 class="ed-serif-title text-xl sm:text-2xl">
+                            Port&eacute;e scientifique et limites actuelles
+                        </h2>
+                        <a href="scholar_drive.html#noyau-formel-v3" class="text-xs font-semibold ed-link" style="color:#2b3a67">D&eacute;tails techniques &amp; preuves &rarr;</a>
+                    </div>
+                    <p class="text-sm leading-relaxed text-slate-600 max-w-3xl">
+                        Une carte rigoureuse indique toujours ce qu&rsquo;elle &eacute;tablit et ce qui reste &agrave; d&eacute;montrer. Voici, en toute transparence, l&rsquo;&eacute;tat exact des connaissances autour de <strong>CARTOGRAFFECT</strong>&nbsp;:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="ed-paper-box p-4 space-y-1.5" style="border-top: 2.5px solid #1f6f54;">
+                            <div class="font-semibold text-xs uppercase tracking-wider" style="color:#1f6f54">Coh&eacute;rence logique</div>
+                            <p class="leading-relaxed">
+                                La structure math&eacute;matique interne du mod&egrave;le a &eacute;t&eacute; v&eacute;rifi&eacute;e m&eacute;caniquement sous Lean&nbsp;<span data-payload="prover_version">4.35.0</span> (logique classique, sans <em>sorry</em>) afin d&rsquo;&eacute;carter toute contradiction entre ses r&egrave;gles. Cela garantit sa solidit&eacute; formelle, jamais sa v&eacute;rit&eacute; psychologique.
+                            </p>
+                        </div>
+                        <div class="ed-paper-box p-4 space-y-1.5" style="border-top: 2.5px solid #2b3a67;">
+                            <div class="font-semibold text-xs uppercase tracking-wider" style="color:#2b3a67">Cadre th&eacute;orique</div>
+                            <p class="leading-relaxed">
+                                CARTOGRAFFECT est une synth&egrave;se conceptuelle et heuristique qui formule <span data-payload="predictions_count">5</span> pr&eacute;dictions pr&eacute;cises et r&eacute;futables par l&rsquo;exp&eacute;rience. Ce n&rsquo;est ni un outil de diagnostic ni une m&eacute;thode th&eacute;rapeutique valid&eacute;e.
+                            </p>
+                        </div>
+                        <div class="ed-paper-box p-4 space-y-1.5" style="border-top: 2.5px solid #8c4a27;">
+                            <div class="font-semibold text-xs uppercase tracking-wider" style="color:#8c4a27">Validation humaine</div>
+                            <p class="leading-relaxed">
+                                <strong>Aucune donn&eacute;e humaine ou clinique n&rsquo;a encore &eacute;t&eacute; recueillie &agrave; ce stade.</strong> Les protocoles exp&eacute;rimentaux destin&eacute;s &agrave; confronter le mod&egrave;le au v&eacute;cu r&eacute;el restent &agrave; conduire.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
+        <!-- Sommaire compact (< 1280px) -->
+        <div class="reading-toolbar-wrap max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="editorial-toc editorial-toc--compact" aria-label="Sommaire de la Cartographie des affects">
+                <div class="editorial-toc__heading">Sommaire du parcours</div>
+                <ol class="editorial-toc__list">
+                    <li><a href="#ouverture-reperes" class="editorial-toc__link"><span class="editorial-toc__num">00</span><span>Rep&egrave;res &amp; circuit (2 min)</span></a></li>
+                    <li><a href="#ch1-necessite" class="editorial-toc__link"><span class="editorial-toc__num">01</span><span>Pourquoi une cartographie&nbsp;?</span></a></li>
+                    <li><a href="#ch2-concept" class="editorial-toc__link"><span class="editorial-toc__num">02</span><span>Le concept &amp; l&rsquo;exaptation</span></a></li>
+                    <li><a href="#ch3-genese" class="editorial-toc__link"><span class="editorial-toc__num">03</span><span>Gen&egrave;se &amp; m&eacute;canique v3.0.0</span></a></li>
+                    <li class="editorial-toc__item--wide"><a href="#cloture-oeuvre" class="editorial-toc__link editorial-toc__link--muted"><span class="editorial-toc__num">&sect;</span><span>Garde-fous, &oelig;uvre &amp; citations</span></a></li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Mise en page avec rail latéral fixe (>= 1280px) -->
+        <div class="encyclopedia-layout max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <aside class="chrono-toc-rail" aria-label="Sommaire latéral de la Cartographie des affects">
+                <div class="chrono-toc-rail__inner">
+                    <div class="chrono-toc-rail__head">
+                        <span class="chrono-toc-rail__kicker">Cartographie des affects</span>
+                        <div class="chrono-toc-progress" aria-hidden="true">
+                            <div class="chrono-toc-progress__bar" id="cartoTocProgressBar"></div>
+                        </div>
+                    </div>
+                    <ol class="chrono-toc-list">
+                        <li>
+                            <a href="#ouverture-reperes" class="chrono-toc-link is-active" data-chrono-target="ouverture-reperes" aria-current="location">
+                                <span class="chrono-toc-link__num">00</span>
+                                <span class="chrono-toc-link__body">
+                                    <span class="chrono-toc-link__title">Rep&egrave;res &amp; circuit</span>
+                                    <span class="chrono-toc-link__era">Boussole &amp; 2 min</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#ch1-necessite" class="chrono-toc-link" data-chrono-target="ch1-necessite">
+                                <span class="chrono-toc-link__num">01</span>
+                                <span class="chrono-toc-link__body">
+                                    <span class="chrono-toc-link__title">La n&eacute;cessit&eacute;</span>
+                                    <span class="chrono-toc-link__era">Sortir du flou</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#ch2-concept" class="chrono-toc-link" data-chrono-target="ch2-concept">
+                                <span class="chrono-toc-link__num">02</span>
+                                <span class="chrono-toc-link__body">
+                                    <span class="chrono-toc-link__title">Le concept</span>
+                                    <span class="chrono-toc-link__era">Survie &rarr; langage</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#ch3-genese" class="chrono-toc-link" data-chrono-target="ch3-genese">
+                                <span class="chrono-toc-link__num">03</span>
+                                <span class="chrono-toc-link__body">
+                                    <span class="chrono-toc-link__title">Gen&egrave;se v3.0.0</span>
+                                    <span class="chrono-toc-link__era">11 &sub; 86 &sub; 246</span>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="chrono-toc-list__sep">
+                            <a href="#cloture-oeuvre" class="chrono-toc-link chrono-toc-link--muted" data-chrono-target="cloture-oeuvre">
+                                <span class="chrono-toc-link__num">&sect;</span>
+                                <span class="chrono-toc-link__body">
+                                    <span class="chrono-toc-link__title">Garde-fous &amp; &oelig;uvre</span>
+                                    <span class="chrono-toc-link__era">Acc&egrave;s &amp; citations</span>
+                                </span>
+                            </a>
+                        </li>
+                    </ol>
+                    <div class="chrono-toc-rail__legend">
+                        <span class="chrono-toc-legend-item"><i class="chrono-dot chrono-dot--indigo"></i>Contr&ocirc;le (Axe Y)</span>
+                        <span class="chrono-toc-legend-item"><i class="chrono-dot chrono-dot--emerald"></i>Attente (Axe X)</span>
+                        <span class="chrono-toc-legend-item"><i class="chrono-dot chrono-dot--terra"></i>Signal / &eacute;cart</span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="encyclopedia-flow">
+
+                <!-- ==================================================== -->
+                <!-- EXPÉRIENCE INTERACTIVE COURTE (2 MIN)                -->
+                <!-- ==================================================== -->
+                <section id="module-circuit-section" class="page-section palier-section">
+                    <div class="voyage-embed" id="module-circuit-2min" aria-label="Expérience interactive : vivre le circuit en 2 minutes">
+                        <div class="voyage-embed__head">
+                            <div class="voyage-embed__title-wrap">
+                                <span class="voyage-embed__kicker">Exp&eacute;rience interactive courte</span>
+                                <h2 class="voyage-embed__heading">Vivre le circuit en 2 minutes</h2>
+                            </div>
+
+                            <!-- Jauge de progression interne -->
+                            <div class="z-gauge" id="z-gauge" data-z="0" role="group" aria-label="Progression dans le circuit affectif">
+                                <div class="z-gauge__track" aria-hidden="true"><span class="z-gauge__dot"></span></div>
+                                <ol class="z-gauge__stops">
+                                    <li data-stop="0" class="is-current" aria-current="step"><strong>Z=0 &middot; Veille</strong><span class="mono">(0,0,0)</span></li>
+                                    <li data-stop="1"><strong>Z=1 &middot; Surprise</strong><span class="mono">(0,0,1)</span></li>
+                                    <li data-stop="2"><strong>Z=2 &middot; Anticipation</strong><span class="mono">(0,0,2)</span></li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Halo de respiration confiné -->
+                        <div class="breath" aria-hidden="true"></div>
+
+                        <!-- Annonces pour lecteurs d'écran -->
+                        <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+                        <div id="voyage">
+                            <!-- SEUIL -->
+                            <section id="scene-seuil" class="scene scene--narrow" aria-labelledby="seuil-title">
+                                <p class="eyebrow">Cartograffect &middot; Exp&eacute;rience</p>
+                                <h3 id="seuil-title" tabindex="-1">Ressentir la <span class="grad">m&eacute;canique du circuit</span> avant de la lire</h3>
+                                <p class="lead">
+                                    Pendant environ deux minutes, vous n&rsquo;allez pas lire une th&eacute;orie des &eacute;motions&nbsp;: vous allez en traverser la boucle de base, de la Veille &agrave; la Surprise puis &agrave; l&rsquo;Anticipation.
+                                </p>
+                                <figure class="v-seuil-visual">
+                                    <div class="v-seuil-visual__frame">
+                                        <img src="assets/diagrams/voyage-seuil-eveil.svg" width="1050" height="450" alt="Schéma minimaliste sur papier ivoire de cercles concentriques indigo traversés par une trajectoire ambre-terracotta de Z=0 vers Z=1 et Z=2" class="v-seuil-visual__img" loading="lazy" decoding="async">
+                                    </div>
+                                    <figcaption class="v-seuil-visual__caption">
+                                        De la veille silencieuse &agrave; l&rsquo;&eacute;tincelle d&rsquo;une premi&egrave;re orientation affective.
+                                    </figcaption>
+                                </figure>
+                                <ol class="seuil-steps">
+                                    <li><span class="num" aria-hidden="true">1</span><span>Lisez &agrave; votre rythme et passez au paragraphe suivant quand vous &ecirc;tes pr&ecirc;t&middot;e.</span></li>
+                                    <li><span class="num" aria-hidden="true">2</span><span>Observez simplement ce qui se passe en vous au fil de la lecture.</span></li>
+                                    <li><span class="num" aria-hidden="true">3</span><span>R&eacute;pondez spontan&eacute;ment &agrave; deux questions.</span></li>
+                                </ol>
+                                <button type="button" id="btn-start" class="v-btn">Lancer l&rsquo;exp&eacute;rience (2 min) <span aria-hidden="true">&rarr;</span></button>
+                                <p class="note note--recall" id="seuil-recall" hidden></p>
+                                <p class="note">
+                                    Aucune donn&eacute;e ne quitte votre navigateur&nbsp;: seul votre r&eacute;sultat final est gard&eacute; sur cet appareil, pour vous le rappeler plus tard. Ce parcours illustre le mod&egrave;le Cartograffect&nbsp;; ce n&rsquo;est pas un test psychologique.
+                                </p>
+                                <noscript>
+                                    <p class="note note--warn">
+                                        Le module interactif a besoin de JavaScript pour fonctionner. Vous pouvez poursuivre directement la lecture ci-dessous.
+                                    </p>
+                                </noscript>
+                                <p class="note note--warn" id="load-error" role="alert" hidden>
+                                    L&rsquo;exp&eacute;rience n&rsquo;a pas pu se charger. Rechargez la page, ou poursuivez la lecture ci-dessous.
+                                </p>
+                            </section>
+
+                            <!-- Z=0 VEILLE -> Z=1 SURPRISE -->
+                            <section id="scene-veille" class="scene scene--narrow" aria-labelledby="veille-title" hidden>
+                                <h2 id="veille-title" class="sr-only" tabindex="-1">Lecture</h2>
+                                <div class="veille-text" id="veille-text">
+                                    <p data-para="0">Chaque matin, quelque quatre-vingt-six milliards de neurones s&rsquo;&eacute;veillent un peu avant vous. Ils v&eacute;rifient la temp&eacute;rature de la pi&egrave;ce, le poids de la couverture, la lumi&egrave;re qui filtre derri&egrave;re les paupi&egrave;res. Tout est conforme &agrave; ce qu&rsquo;ils avaient pr&eacute;vu.</p>
+                                    <p data-para="1" hidden>Puis la journ&eacute;e commence. Le caf&eacute; a le go&ucirc;t du caf&eacute;. L&rsquo;escalier a le m&ecirc;me nombre de marches qu&rsquo;hier. La porte s&rsquo;ouvre du c&ocirc;t&eacute; o&ugrave; elle s&rsquo;ouvre toujours. &Agrave; chaque instant, votre cerveau compare ce qui arrive &agrave; ce qu&rsquo;il attendait, et constate que tout correspond.</p>
+                                    <p data-para="2" hidden>C&rsquo;est un travail immense et parfaitement silencieux. Vous ne le remarquez jamais, pr&eacute;cis&eacute;ment parce qu&rsquo;il r&eacute;ussit. Quand la pr&eacute;diction est juste, il n&rsquo;y a rien &agrave; signaler&nbsp;: pas d&rsquo;alerte, pas d&rsquo;&eacute;motion, simplement le fond tranquille de la vie qui continue.</p>
+                                    <p id="veille-last" data-para="3" hidden><span>En ce moment m&ecirc;me, il en va de m&ecirc;me pour cette page. Une page claire, des lignes de texte, une lecture sans surprise. Votre regard descend d&rsquo;une ligne &agrave; l&rsquo;autre &agrave; son rythme habituel. </span><span id="veille-cut-before">Rien ne m&eacute;rite votre atten</span><span id="veille-cut-after">tion. Vous pouvez continuer &agrave; lire tranquillement, rien ne va changer.</span></p>
+                                </div>
+
+                                <button type="button" id="btn-next-para" class="v-next">Suite <span aria-hidden="true">&darr;</span></button>
+
+                                <div id="surprise-box" class="surprise" hidden>
+                                    <p class="surprise__line1">Vous venez de lire environ <strong id="surprise-words">0</strong>&nbsp;mots en <strong id="surprise-seconds">0</strong>&nbsp;secondes.</p>
+                                    <p class="surprise__line2">Vous ne vous attendiez pas &agrave; ce que cette page vous regarde lire.</p>
+                                    <p id="surprise-hint" class="surprise__hint">Touchez l&rsquo;&eacute;cran ou appuyez sur une touche pour continuer.</p>
+
+                                    <div id="surprise-after" class="surprise-after" hidden>
+                                        <p class="reaction">Il vous a fallu <strong id="reaction-time">-</strong> pour r&eacute;agir.</p>
+                                        <p>
+                                            C&rsquo;&eacute;tait la <strong>Surprise</strong> <span class="coord">(X=0, Y=0, Z=1)</span>&nbsp;: un &eacute;cart entre ce que votre cerveau pr&eacute;voyait et ce qui est arriv&eacute;. Votre attention vient de quitter le pilote automatique.
+                                        </p>
+                                        <button type="button" id="btn-to-anticipation" class="v-btn">Et maintenant&nbsp;? &rarr;</button>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Z=2 ANTICIPATION -->
+                            <section id="scene-anticipation" class="scene scene--wide" aria-labelledby="anticip-title" hidden>
+                                <div class="split">
+                                    <div class="split__visual">
+                                        <svg id="dia-anticip" class="diamond" viewBox="-192 -180 384 360" role="img" aria-labelledby="anticip-caption"></svg>
+                                        <p class="caption" id="anticip-caption">Votre point est au centre&nbsp;: l&rsquo;Anticipation <span class="coord">(X=0, Y=0, Z=2)</span>. Rien n&rsquo;est encore engag&eacute;.</p>
+                                    </div>
+
+                                    <div class="split__text">
+                                        <p class="eyebrow">Z = 2 &middot; Anticipation</p>
+                                        <h2 id="anticip-title" tabindex="-1">Votre cerveau cherche d&eacute;j&agrave; la suite.</h2>
+                                        <p class="lead">Face &agrave; l&rsquo;impr&eacute;vu, il se pose deux questions, toujours les m&ecirc;mes. R&eacute;pondez spontan&eacute;ment&nbsp;: il n&rsquo;y a pas de bonne r&eacute;ponse.</p>
+
+                                        <fieldset class="question" id="q-y">
+                                            <legend><span class="lever lever--y">1/2 &middot; AGIR OU LAISSER (Contr&ocirc;le Y)</span>Face &agrave; cette page qui vous a surpris&middot;e, que faites-vous&nbsp;?</legend>
+                                            <div class="choices">
+                                                <label class="choice" data-axis="y"><input type="radio" class="sr-only" name="lever-y" id="choice-y-plus" value="1"><span class="choice__icon" aria-hidden="true">&uarr;</span><span>Je prends la main&nbsp;: j&rsquo;agis pour orienter la suite.</span></label>
+                                                <label class="choice" data-axis="y"><input type="radio" class="sr-only" name="lever-y" id="choice-y-zero" value="0"><span class="choice__icon" aria-hidden="true">&middot;</span><span>J&rsquo;observe avant d&rsquo;agir&nbsp;: je suspends mon geste.</span></label>
+                                                <label class="choice" data-axis="y"><input type="radio" class="sr-only" name="lever-y" id="choice-y-minus" value="-1"><span class="choice__icon" aria-hidden="true">&darr;</span><span>Je laisse faire&nbsp;: ce n&rsquo;est pas moi qui d&eacute;cide ici.</span></label>
+                                            </div>
+                                        </fieldset>
+
+                                        <fieldset class="question" id="q-x" hidden>
+                                            <legend><span class="lever lever--x">2/2 &middot; AJUSTER OU TENIR (Attente X)</span>Ce que vous vous attendiez &agrave; vivre en arrivant ici...</legend>
+                                            <div class="choices">
+                                                <label class="choice" data-axis="x"><input type="radio" class="sr-only" name="lever-x" id="choice-x-plus" value="1"><span class="choice__icon" aria-hidden="true">&rarr;</span><span>J&rsquo;ajuste mes attentes&nbsp;: je m&rsquo;ouvre &agrave; cet impr&eacute;vu.</span></label>
+                                                <label class="choice" data-axis="x"><input type="radio" class="sr-only" name="lever-x" id="choice-x-zero" value="0"><span class="choice__icon" aria-hidden="true">&middot;</span><span>Je suspends mon jugement&nbsp;: je ne sais pas encore.</span></label>
+                                                <label class="choice" data-axis="x"><input type="radio" class="sr-only" name="lever-x" id="choice-x-minus" value="-1"><span class="choice__icon" aria-hidden="true">&larr;</span><span>Je garde mes rep&egrave;res&nbsp;: je m&rsquo;en tiens &agrave; ce que j&rsquo;attendais.</span></label>
+                                            </div>
+                                        </fieldset>
+
+                                        <button type="button" id="btn-resolve" class="v-btn" disabled>R&eacute;v&eacute;ler ma position affective &rarr;</button>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- RÉSOLUTION -->
+                            <section id="scene-resolution" class="scene scene--wide" aria-labelledby="resol-title" hidden>
+                                <div class="split">
+                                    <div class="split__visual">
+                                        <svg id="dia-resol" class="diamond" viewBox="-192 -180 384 360" role="img" aria-labelledby="resol-caption"></svg>
+                                        <p class="caption" id="resol-caption"></p>
+                                    </div>
+                                    <div class="split__text">
+                                        <p class="eyebrow eyebrow--pink">R&eacute;solution &middot; Premi&egrave;re couronne</p>
+                                        <h2 id="resol-title" tabindex="-1"></h2>
+                                        <p class="coord-big" id="resol-coord"></p>
+                                        <p class="lead" id="resol-lead"></p>
+                                    </div>
+                                </div>
+
+                                <div class="story">
+                                    <h3>Votre histoire, telle que Cartograffect la lit</h3>
+                                    <ol class="timeline" id="story-timeline"></ol>
+                                    <div class="story__extra" id="story-extra"></div>
+                                    <button type="button" id="btn-to-ouverture" class="v-btn">Et apr&egrave;s&nbsp;? &rarr;</button>
+                                </div>
+                            </section>
+
+                            <!-- OUVERTURE Z=3 -->
+                            <section id="scene-ouverture" class="scene scene--wide" aria-labelledby="ouv-title" hidden>
+                                <div class="split split--reverse">
+                                    <div class="split__text">
+                                        <p class="eyebrow eyebrow--pink">Z = 3 &middot; &Eacute;moi</p>
+                                        <h2 id="ouv-title" tabindex="-1">Si vous &ecirc;tes encore l&agrave;, quelque chose a peut-&ecirc;tre d&eacute;j&agrave; chang&eacute;.</h2>
+                                        <p class="lead" id="ouv-lead"></p>
+                                        <div class="prolong-card" id="prolong-card"></div>
+                                        <p class="nuances" id="ouv-nuances"></p>
+                                    </div>
+                                    <div class="split__visual">
+                                        <svg id="map-full" class="map" viewBox="-68 -68 136 136" role="img" aria-labelledby="map-caption"></svg>
+                                        <p class="caption" id="map-caption"></p>
+                                    </div>
+                                </div>
+
+                                <div class="exits">
+                                    <a id="exit-map" class="exit exit--primary" href="taxonomie-affective.html">
+                                        <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+                                            <span><strong>Explorer la carte depuis ma position</strong><small>Carte interactive 2D / 3D &middot; 5 couches (Z=0..5)</small></span></span>
+                                    </a>
+                                    <a id="exit-understand" class="exit" href="moteur-predictif.html">
+                                        <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                                            <span><strong>Comprendre ce qui vient de se passer</strong><small>Passer au Moteur Pr&eacute;dictif &amp; aux axes (X, Y, Z)</small></span></span>
+                                    </a>
+                                    <button type="button" id="btn-replay" class="exit">
+                                        <span class="exit__row"><span class="exit__icon" aria-hidden="true"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+                                            <span><strong>Refaire l&rsquo;exp&eacute;rience autrement</strong><small>Voir o&ugrave; m&egrave;ne un autre choix</small></span></span>
+                                    </button>
+                                </div>
+
+                                <p class="disclaimer">
+                                    Ce module illustre le mod&egrave;le Cartograffect&nbsp;; ce n&rsquo;est pas un outil diagnostique. &middot; <a href="mentions-legales.html">Mentions l&eacute;gales</a>
+                                </p>
+                            </section>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- B. CHAPITRE 1 : LA NÉCESSITÉ                         -->
+                <!-- ==================================================== -->
+                <section id="ch1-necessite" class="page-section palier-section">
+                    <div class="palier-stack">
+                        <header class="palier-header">
+                            <span class="palier-step-label">Chapitre 1 sur 3 &middot; La n&eacute;cessit&eacute;</span>
+                            <h2 class="palier-title">
+                                Pourquoi avons-nous besoin d&rsquo;une cartographie des affects&nbsp;?
+                            </h2>
+                            <p class="palier-lead">
+                                Avant de proposer un mod&egrave;le, il faut comprendre pourquoi le vocabulaire ordinaire et les th&eacute;ories fragment&eacute;es peinent encore &agrave; s&rsquo;articuler.
+                            </p>
+                        </header>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <article class="palier-card space-y-3">
+                                <span class="editorial-kicker editorial-kicker--warm">Origine lexicale</span>
+                                <h3 class="palier-card__title">Les limites du mot &laquo;&nbsp;&eacute;motion&nbsp;&raquo;</h3>
+                                <p class="text-sm leading-relaxed">
+                                    Le mot unifi&eacute; d&rsquo;&laquo;&nbsp;&eacute;motion&nbsp;&raquo; n&rsquo;est pas une donn&eacute;e naturelle intemporelle. Comme l&rsquo;ont montr&eacute; les travaux historiques de Thomas Dixon (2003, 2012), son usage moderne s&rsquo;est impos&eacute; &agrave; partir du d&eacute;but du XIX<sup>e</sup>&nbsp;si&egrave;cle (Thomas Brown, 1820), en rempla&ccedil;ant une cat&eacute;gorie autrefois plus nuanc&eacute;e (passions, affections, sentiments moraux) et en s&eacute;parant artificiellement raison et sensibilit&eacute;.
+                                </p>
+                                <p class="text-sm leading-relaxed">
+                                    Plus r&eacute;cemment, le dossier critique &laquo;&nbsp;Defining Emotion&nbsp;&raquo; (Walla, 2026) rappelle que ce terme reste trop flou&nbsp;: il sert de <strong>terme-parapluie</strong> m&ecirc;lant r&eacute;actions physiologiques, &eacute;valuations cognitives, v&eacute;cu subjectif, expressions faciales et tendances d&rsquo;action.
+                                </p>
+                            </article>
+
+                            <article class="palier-card space-y-3">
+                                <span class="editorial-kicker editorial-kicker--accent">Pluralit&eacute; th&eacute;orique</span>
+                                <h3 class="palier-card__title">L&rsquo;&laquo;&nbsp;&eacute;l&eacute;phant &eacute;motionnel&nbsp;&raquo;</h3>
+                                <p class="text-sm leading-relaxed">
+                                    Reprenant la c&eacute;l&egrave;bre parabole, Dukes et Sander (2024) parlent d&rsquo;un <strong>&laquo;&nbsp;&eacute;l&eacute;phant &eacute;motionnel&nbsp;&raquo;</strong>&nbsp;: chaque grande &eacute;cole des sciences affectives saisit avec justesse une facette du ph&eacute;nom&egrave;ne, mais peine &agrave; l&rsquo;embo&icirc;ter dans les autres.
+                                </p>
+                                <p class="text-sm leading-relaxed">
+                                    Les &eacute;motions de base insistent sur les programmes biologiques&nbsp;; les mod&egrave;les dimensionnels sur la valence et l&rsquo;&eacute;veil&nbsp;; l&rsquo;&eacute;valuation cognitive sur le sens de la situation&nbsp;; le constructionnisme sur le langage et la culture&nbsp;; les neurosciences sur les circuits dynamiques. Sans grammaire commune, ces descriptions coexistent sans se traduire.
+                                </p>
+                            </article>
+                        </div>
+
+                        <div class="p8-opening-panel space-y-3">
+                            <span class="editorial-kicker editorial-kicker--accent">Renversement de m&eacute;thode</span>
+                            <h3 class="ed-serif-title text-xl sm:text-2xl">
+                                Proc&eacute;der par ing&eacute;nierie invers&eacute;e
+                            </h3>
+                            <p class="text-sm sm:text-base leading-relaxed">
+                                Au lieu de partir d&rsquo;&eacute;tiquettes fig&eacute;es (peur, col&egrave;re, honte, fiert&eacute;) pour chercher ensuite leur cause ou leur r&eacute;gion c&eacute;r&eacute;brale, <strong>CARTOGRAFFECT</strong> inverse la question. Il part d&rsquo;un principe vital unique&nbsp;: comment un organisme vivant anticipe-t-il son environnement pour maintenir son &eacute;quilibre dans l&rsquo;incertitude&nbsp;? Les mots de nos sentiments apparaissent alors non comme des cases isol&eacute;es, mais comme des <strong>positions orient&eacute;es</strong> le long d&rsquo;une m&ecirc;me dynamique adaptative.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- C. CHAPITRE 2 : LE CONCEPT                           -->
+                <!-- ==================================================== -->
+                <section id="ch2-concept" class="page-section palier-section">
+                    <div class="palier-stack">
+                        <header class="palier-header">
+                            <span class="palier-step-label">Chapitre 2 sur 3 &middot; Le concept</span>
+                            <h2 class="palier-title">
+                                De la survie biologique &agrave; l&rsquo;exaptation langagi&egrave;re
+                            </h2>
+                            <p class="palier-lead">
+                                Comment une m&eacute;canique silencieuse d&rsquo;ajustement face &agrave; l&rsquo;impr&eacute;vu devient-elle, avec le langage humain, une boussole sociale et culturelle&nbsp;?
+                            </p>
+                        </header>
+
+                        <article class="palier-card space-y-4">
+                            <span class="editorial-kicker editorial-kicker--accent">Danse pr&eacute;dictive</span>
+                            <h3 class="palier-card__title">Le Point de Veille et la Surprise</h3>
+                            <p class="text-sm sm:text-base leading-relaxed">
+                                Sans jargon probabiliste, la vie d&rsquo;un organisme ressemble &agrave; une veille attentive. Tant que ce qui arrive correspond &agrave; ce qui est attendu, le syst&egrave;me reste en <strong>Point de Veille</strong>&nbsp;: aucune alerte affective ne se d&eacute;clenche. D&egrave;s qu&rsquo;un &eacute;cart inattendu se produit entre l&rsquo;attendu et le per&ccedil;u, la <strong>Surprise</strong> saisit l&rsquo;organisme et interrompt le pilote automatique.
+                            </p>
+                            <p class="text-sm sm:text-base leading-relaxed">
+                                Dans la formulation propre &agrave; CARTOGRAFFECT, cette boucle met en dialogue deux mouvements compl&eacute;mentaires&nbsp;: la <em>Conscience du Mouvement</em> (flux ascendant visc&eacute;ral et sensoriel) et le <em>Mouvement de la Conscience</em> (r&eacute;gulation descendante r&eacute;flexive et intentionnelle).
+                            </p>
+
+                            <!-- Tableau migré du Chapitre 8 d'index.html -->
+                            <div class="orig-vars pt-2">
+                                <div class="orig-comparator-shell orig-comparator-shell--flush">
+                                    <div class="orig-comp-table-wrap">
+                                        <table class="orig-comp-table">
+                                            <caption class="orig-sr-only">Comparaison entre Conscience du Mouvement (flux ascendant) et Mouvement de la Conscience (flux descendant) sur 5 dimensions</caption>
+                                            <thead>
+                                                <tr>
+                                                    <th scope="col" class="orig-comp-table__dim">Dimension</th>
+                                                    <th scope="col" class="orig-comp-table__col orig-comp-table__col--terra">
+                                                        <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Circuit ascendant (bottom-up)</span>
+                                                        <strong>Conscience du Mouvement</strong>
+                                                    </th>
+                                                    <th scope="col" class="orig-comp-table__col orig-comp-table__col--indigo">
+                                                        <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Circuit descendant (top-down)</span>
+                                                        <strong>Mouvement de la Conscience</strong>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th scope="row" class="orig-comp-table__rowhead">Exp&eacute;rience v&eacute;cue</th>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--terra">Ressenti imm&eacute;diat et pr&eacute;-r&eacute;flexif ancr&eacute; dans la chair&nbsp;: tension visc&eacute;rale, variation du rythme corporel et saisie sensorielle directe (int&eacute;roception et ext&eacute;roception).</td>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--indigo">D&eacute;ploiement intentionnel, centrifuge et agentif&nbsp;: mise en sc&egrave;ne de repr&eacute;sentations mentales, anticipation, planification d&rsquo;action et symbolisation consciente.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row" class="orig-comp-table__rowhead">Dynamique pr&eacute;dictive</th>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--terra">Remont&eacute;e des &eacute;carts de pr&eacute;diction depuis les surfaces sensorielles et visc&eacute;rales, pond&eacute;r&eacute;s par la pr&eacute;cision (fiabilit&eacute;) estim&eacute;e de chaque signal.</td>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--indigo">&Eacute;mission descendante de pr&eacute;dictions de haut niveau guidant &agrave; la fois l&rsquo;interpr&eacute;tation du monde (inf&eacute;rence perceptive) et l&rsquo;action motrice (inf&eacute;rence active).</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row" class="orig-comp-table__rowhead">Mode de r&eacute;gulation</th>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--terra">R&eacute;gulation r&eacute;active et hom&eacute;ostatique&nbsp;: rapide, automatique, d&eacute;clench&eacute;e d&egrave;s qu&rsquo;une variable interne ou sensorielle d&eacute;vie de son point d&rsquo;&eacute;quilibre.</td>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--indigo">R&eacute;gulation proactive et allostatique&nbsp;: plus lente et d&eacute;lib&eacute;rative, anticipant les besoins futurs avant que le d&eacute;s&eacute;quilibre ne survienne.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row" class="orig-comp-table__rowhead">Moteur primordial</th>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--terra">La Surprise&nbsp;: le jaillissement d&rsquo;un &eacute;cart irr&eacute;ductible entre ce que le corps &eacute;prouve &agrave; l&rsquo;instant pr&eacute;sent et ce qui &eacute;tait attendu.</td>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--indigo">L&rsquo;Anticipation&nbsp;: la projection active d&rsquo;un futur probable ou d&eacute;sir&eacute; qui oriente l&rsquo;attention et pr&eacute;pare l&rsquo;organisme &agrave; l&rsquo;action.</td>
+                                                </tr>
+                                                <tr>
+                                                    <th scope="row" class="orig-comp-table__rowhead">Port&eacute;e cognitive</th>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--terra">Ancr&eacute;e dans le ressenti corporel imm&eacute;diat, la mobilisation &eacute;nerg&eacute;tique de l&rsquo;organisme et le contr&ocirc;le perceptivo-moteur en temps r&eacute;el.</td>
+                                                    <td class="orig-comp-table__cell orig-comp-table__cell--indigo">Mobilisant le langage, les normes culturelles, le r&eacute;cit autobiographique et la r&eacute;flexion consciente sur le sens de ce qui est v&eacute;cu.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                    <!-- Vue mobile empilée -->
+                                    <div class="orig-comp-mobile">
+                                        <article class="orig-comp-mobile-card">
+                                            <h5 class="orig-comp-mobile-card__dim">Exp&eacute;rience v&eacute;cue</h5>
+                                            <div class="orig-comp-mobile-card__cols">
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--terra">
+                                                    <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Conscience du Mouvement (bottom-up)</span>
+                                                    <p>Ressenti imm&eacute;diat et pr&eacute;-r&eacute;flexif ancr&eacute; dans la chair&nbsp;: tension visc&eacute;rale, variation du rythme corporel et saisie sensorielle directe.</p>
+                                                </div>
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--indigo">
+                                                    <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Mouvement de la Conscience (top-down)</span>
+                                                    <p>D&eacute;ploiement intentionnel, centrifuge et agentif&nbsp;: repr&eacute;sentations mentales, anticipation, planification d&rsquo;action et symbolisation consciente.</p>
+                                                </div>
+                                            </div>
+                                        </article>
+                                        <article class="orig-comp-mobile-card">
+                                            <h5 class="orig-comp-mobile-card__dim">Dynamique pr&eacute;dictive</h5>
+                                            <div class="orig-comp-mobile-card__cols">
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--terra">
+                                                    <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Conscience du Mouvement (bottom-up)</span>
+                                                    <p>Remont&eacute;e des &eacute;carts de pr&eacute;diction depuis les surfaces sensorielles et visc&eacute;rales, pond&eacute;r&eacute;s par leur pr&eacute;cision estim&eacute;e.</p>
+                                                </div>
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--indigo">
+                                                    <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Mouvement de la Conscience (top-down)</span>
+                                                    <p>Pr&eacute;dictions de haut niveau guidant l&rsquo;interpr&eacute;tation perceptive et l&rsquo;action motrice (inf&eacute;rence active).</p>
+                                                </div>
+                                            </div>
+                                        </article>
+                                        <article class="orig-comp-mobile-card">
+                                            <h5 class="orig-comp-mobile-card__dim">Mode de r&eacute;gulation</h5>
+                                            <div class="orig-comp-mobile-card__cols">
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--terra">
+                                                    <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Conscience du Mouvement (bottom-up)</span>
+                                                    <p>R&eacute;gulation r&eacute;active et hom&eacute;ostatique, rapide et automatique d&egrave;s qu&rsquo;une variable d&eacute;vie de son &eacute;quilibre.</p>
+                                                </div>
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--indigo">
+                                                    <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Mouvement de la Conscience (top-down)</span>
+                                                    <p>R&eacute;gulation proactive et allostatique, plus lente et d&eacute;lib&eacute;rative, anticipant les besoins futurs.</p>
+                                                </div>
+                                            </div>
+                                        </article>
+                                        <article class="orig-comp-mobile-card">
+                                            <h5 class="orig-comp-mobile-card__dim">Moteur primordial</h5>
+                                            <div class="orig-comp-mobile-card__cols">
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--terra">
+                                                    <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Conscience du Mouvement (bottom-up)</span>
+                                                    <p>La Surprise&nbsp;: jaillissement d&rsquo;un &eacute;cart entre ce que le corps &eacute;prouve et ce qui &eacute;tait attendu.</p>
+                                                </div>
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--indigo">
+                                                    <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Mouvement de la Conscience (top-down)</span>
+                                                    <p>L&rsquo;Anticipation&nbsp;: projection active d&rsquo;un futur probable ou d&eacute;sir&eacute; orientant l&rsquo;attention et l&rsquo;action.</p>
+                                                </div>
+                                            </div>
+                                        </article>
+                                        <article class="orig-comp-mobile-card">
+                                            <h5 class="orig-comp-mobile-card__dim">Port&eacute;e cognitive</h5>
+                                            <div class="orig-comp-mobile-card__cols">
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--terra">
+                                                    <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Conscience du Mouvement (bottom-up)</span>
+                                                    <p>Ressenti corporel imm&eacute;diat, mobilisation &eacute;nerg&eacute;tique et contr&ocirc;le perceptivo-moteur.</p>
+                                                </div>
+                                                <div class="orig-comp-mobile-pane orig-comp-mobile-pane--indigo">
+                                                    <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Mouvement de la Conscience (top-down)</span>
+                                                    <p>Langage, normes culturelles, r&eacute;cit autobiographique et r&eacute;flexion consciente.</p>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <article class="palier-card space-y-3">
+                                <span class="editorial-kicker editorial-kicker--accent">M&eacute;ta-apprentissage</span>
+                                <h3 class="palier-card__title">La normothymie n&rsquo;est pas l&rsquo;absence de d&eacute;plaisir</h3>
+                                <p class="text-sm leading-relaxed">
+                                    Dans cette perspective, l&rsquo;&eacute;quilibre affectif (normothymie) ne consiste jamais &agrave; supprimer les affects d&eacute;sagr&eacute;ables. L&rsquo;affect fonctionne comme un syst&egrave;me de <strong>m&eacute;ta-apprentissage</strong> qui signale la qualit&eacute; de nos mod&egrave;les du monde.
+                                </p>
+                                <p class="text-sm leading-relaxed">
+                                    La <strong>valence n&eacute;gative</strong> indique qu&rsquo;un mod&egrave;le interne r&eacute;siste &agrave; la r&eacute;alit&eacute; et doit &ecirc;tre r&eacute;vis&eacute;&nbsp;: elle pousse &agrave; l&rsquo;<em>exploration</em>. La <strong>valence positive</strong> confirme que les attentes correspondent durablement au r&eacute;el&nbsp;: elle autorise l&rsquo;<em>exploitation</em> des acquis.
+                                </p>
+                            </article>
+
+                            <article class="palier-card palier-card--tinted space-y-3">
+                                <span class="editorial-kicker editorial-kicker--warm">Th&egrave;se centrale &middot; Exaptation</span>
+                                <h3 class="palier-card__title">Un langage partag&eacute; d&rsquo;hom&eacute;ostasie sociale</h3>
+                                <p class="text-sm leading-relaxed">
+                                    En biologie de l&rsquo;&eacute;volution, une <em>exaptation</em> (Gould &amp; Vrba, 1982) d&eacute;signe le recyclage d&rsquo;une fonction ancienne vers un usage nouveau. Un m&eacute;canisme d&rsquo;abord biologique de r&eacute;gulation face &agrave; l&rsquo;incertitude a ainsi &eacute;t&eacute; recycl&eacute;, avec le langage humain, pour assurer une <strong>hom&eacute;ostasie sociale</strong>.
+                                </p>
+                                <p class="text-sm leading-relaxed">
+                                    Exprimer, nuancer et nommer un affect sert &agrave; transmettre &agrave; autrui (et &agrave; soi-m&ecirc;me) trois informations adaptatives concr&egrave;tes&nbsp;: <em>y a-t-il une menace&nbsp;? Ai-je une prise d&rsquo;action&nbsp;? Mes attentes doivent-elles changer&nbsp;?</em>
+                                </p>
+                            </article>
+                        </div>
+
+                        <div class="palier-card space-y-4">
+                            <h3 class="palier-card__title">Ancrage contemporain et exemple concret</h3>
+                            <p class="text-sm leading-relaxed">
+                                Cette lecture relie la dynamique pr&eacute;dictive aux <strong>sentiments hom&eacute;ostatiques</strong> que Damasio (2018, 2021) place au moteur des cultures, aux r&egrave;gles et pratiques sociales des &eacute;motions (Hochschild, 1983&nbsp;; Barrett &amp; Russell, 2015) ainsi qu&rsquo;&agrave; l&rsquo;ajustement t&eacute;l&eacute;ologique autour d&rsquo;une zone de viabilit&eacute; d&eacute;crit par le consortium <em>The Human Affectome</em> (Schiller et al., 2024).
+                            </p>
+                            <div class="carto-example-box space-y-1.5">
+                                <div class="font-semibold text-xs uppercase tracking-wider" style="color:#8c4a27">Illustration contemporaine &middot; L&rsquo;Intelligence Artificielle</div>
+                                <p class="text-sm leading-relaxed" style="margin:0;">
+                                    Notre rapport collectif &agrave; l&rsquo;Intelligence Artificielle illustre parfaitement ce circuit. L&rsquo;irruption rapide d&rsquo;outils g&eacute;n&eacute;ratifs bouscule nos r&eacute;cits culturels sur le travail et la cr&eacute;ativit&eacute;&nbsp;: elle d&eacute;clenche d&rsquo;abord une <strong>Surprise</strong>, puis se d&eacute;ploie en sentiments partag&eacute;s (m&eacute;fiance, enthousiasme, curiosit&eacute;, inqui&eacute;tude) qui permettent aux groupes humains de n&eacute;gocier l&rsquo;incertitude, d&rsquo;ajuster leurs r&egrave;gles et de d&eacute;cider o&ugrave; agir.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- D. CHAPITRE 3 : GENÈSE ET MÉCANIQUE v3.0.0           -->
+                <!-- ==================================================== -->
+                <section id="ch3-genese" class="page-section palier-section">
+                    <div class="palier-stack">
+                        <header class="palier-header">
+                            <span class="palier-step-label">Chapitre 3 sur 3 &middot; Gen&egrave;se et m&eacute;canique v3.0.0</span>
+                            <h2 class="palier-title">
+                                Comment CARTOGRAFFECT s&rsquo;est &eacute;labor&eacute;
+                            </h2>
+                            <p class="palier-lead">
+                                Une construction par &eacute;puration autant que par formalisation, afin de distinguer clairement le noyau v&eacute;rifi&eacute;, les entr&eacute;es canoniques et la carte interactive.
+                            </p>
+                        </header>
+
+                        <!-- Frise visuelle en 4 étapes -->
+                        <ol class="carto-steps-grid" aria-label="Quatre étapes d'élaboration de CARTOGRAFFECT">
+                            <li class="carto-step-card">
+                                <span class="carto-step-card__num">&Eacute;tape 1 &middot; Origines</span>
+                                <h3 class="carto-step-card__title">Matrice Affective 1.0 &rarr; Cartograffect 2.0</h3>
+                                <p class="carto-step-card__desc">
+                                    Premiers axes fonctionnels et mise en correspondance avec les contingences de renforcement de Rolls (2005, 2014, 2025).
+                                </p>
+                            </li>
+                            <li class="carto-step-card">
+                                <span class="carto-step-card__num">&Eacute;tape 2 &middot; Tournant</span>
+                                <h3 class="carto-step-card__title">Clarification &eacute;pist&eacute;mologique</h3>
+                                <p class="carto-step-card__desc">
+                                    Abandon du neuro-localisationnisme et du jargon excessif pour &eacute;viter l&rsquo;erreur m&eacute;r&eacute;ologique (Gauld et al., 2021) et situer le mod&egrave;le au niveau fonctionnel (Marr, 1982/2010&nbsp;: la plume n&rsquo;explique pas le vol).
+                                </p>
+                            </li>
+                            <li class="carto-step-card">
+                                <span class="carto-step-card__num">&Eacute;tape 3 &middot; v1.0.0</span>
+                                <h3 class="carto-step-card__title">Premi&egrave;re m&eacute;canisation</h3>
+                                <p class="carto-step-card__desc">
+                                    176 entr&eacute;es exploratoires sur 7 strates (Z=0..7) et premiers 17 th&eacute;or&egrave;mes v&eacute;rifi&eacute;s m&eacute;caniquement sous Lean&nbsp;4.
+                                </p>
+                            </li>
+                            <li class="carto-step-card carto-step-card--active">
+                                <span class="carto-step-card__num">&Eacute;tape 4 &middot; v3.0.0</span>
+                                <h3 class="carto-step-card__title">Consolidation canonique</h3>
+                                <p class="carto-step-card__desc">
+                                    Architecture embo&icirc;t&eacute;e <strong>11 &sub; 86 &sub; 246</strong>&nbsp;: 11 &eacute;tats du noyau formel Lean&nbsp;4 (Z&isin;{0,1,2}, <span data-payload="normative_modules_count">8</span> modules, <span data-payload="theorems_substantial">148</span> th&eacute;or&egrave;mes substantiels / <span data-payload="exported_declarations">169</span> d&eacute;clarations, <span data-payload="sorry_count">0</span> <em>sorry</em>, <code>Classical.choice</code>), 86 entr&eacute;es canoniques (Z=0..5), et 246 positions sans collision (Voie&nbsp;B).
+                                </p>
+                            </li>
+                        </ol>
+
+                        <!-- Les 3 interfaces en langage simple -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <article class="palier-card space-y-2.5" style="border-top: 3px solid #2b3a67;">
+                                <span class="editorial-kicker editorial-kicker--accent">Axe Y &middot; Contr&ocirc;le</span>
+                                <h3 class="palier-card__title">Interface Perceptive</h3>
+                                <p class="text-sm leading-relaxed">
+                                    Elle mesure la <strong>contr&ocirc;labilit&eacute; instrumentale</strong> de la situation&nbsp;: une prise d&rsquo;action est-elle disponible (+Y), le contr&ocirc;le est-il incertain ou hors d&rsquo;atteinte (&minus;Y), ou encore ambigu (Y=0)&nbsp;?
+                                </p>
+                            </article>
+
+                            <article class="palier-card space-y-2.5" style="border-top: 3px solid #1f6f54;">
+                                <span class="editorial-kicker editorial-kicker--accent">Axe X &middot; Attente</span>
+                                <h3 class="palier-card__title">Interface Subjective</h3>
+                                <p class="text-sm leading-relaxed">
+                                    Elle mesure la <strong>r&eacute;visabilit&eacute; des attentes</strong> et la valence&nbsp;: les &eacute;carts se r&eacute;sorbent-ils favorablement (+X), ou une tension durable et une menace dominent-elles (&minus;X)&nbsp;?
+                                </p>
+                            </article>
+
+                            <article class="palier-card space-y-2.5" style="border-top: 3px solid #8c4a27;">
+                                <span class="editorial-kicker editorial-kicker--warm">Strates Z &middot; Pr&eacute;cision</span>
+                                <h3 class="palier-card__title">Interface Attentionnelle</h3>
+                                <p class="text-sm leading-relaxed">
+                                    Elle pond&egrave;re le poids accord&eacute; aux signaux ascendants face aux mod&egrave;les descendants, du r&eacute;flexe corporel imm&eacute;diat (Z=1..2) aux sentiments r&eacute;flexifs et durables (Z=4..5).
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Deux paradoxes cliniques éclairés par la géométrie -->
+                        <div class="palier-card space-y-4">
+                            <div>
+                                <span class="editorial-kicker editorial-kicker--accent">Lecture g&eacute;om&eacute;trique</span>
+                                <h3 class="palier-card__title mt-1">Deux paradoxes cliniques &eacute;clair&eacute;s</h3>
+                            </div>
+                            <div class="carto-paradox-grid">
+                                <div class="ed-paper-box p-4 space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <strong class="text-sm text-slate-900">La Peur</strong>
+                                        <span class="carto-coord-pill">(&minus;2, 0, 2)</span>
+                                    </div>
+                                    <p class="text-sm leading-relaxed" style="margin:0;">
+                                        Une valence n&eacute;gative marqu&eacute;e (&minus;X) combin&eacute;e &agrave; un <strong>contr&ocirc;le ambigu (Y=0)</strong>. Cette position explique pourquoi la peur face &agrave; une menace impr&eacute;visible peut figer l&rsquo;action (sid&eacute;ration) avant m&ecirc;me qu&rsquo;une fuite ou une lutte ne s&rsquo;engage.
+                                    </p>
+                                </div>
+                                <div class="ed-paper-box p-4 space-y-2">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <strong class="text-sm text-slate-900">La Col&egrave;re</strong>
+                                        <span class="carto-coord-pill">(&minus;1, +1, 2)</span>
+                                    </div>
+                                    <p class="text-sm leading-relaxed" style="margin:0;">
+                                        Une dissociation entre X et Y&nbsp;: une <strong>valence n&eacute;gative (&minus;X)</strong> (une attente contredite) associ&eacute;e &agrave; une <strong>prise d&rsquo;action disponible (+Y)</strong>. Loin d&rsquo;&ecirc;tre un simple d&eacute;bordement, la col&egrave;re cherche &agrave; modifier le monde pour restaurer la coh&eacute;rence.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Encadré dépliable fermé par défaut : formalisme -->
+                        <details class="enc-drawer enc-drawer--formal" aria-labelledby="formal-drawer-heading">
+                            <summary class="enc-drawer__summary">
+                                <span class="enc-drawer__meta">
+                                    <span class="enc-drawer__tag">Formalisme &middot; Optionnel</span>
+                                    <span id="formal-drawer-heading" class="enc-drawer__title">Pour aller plus loin (formalisme)</span>
+                                </span>
+                                <svg class="enc-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                            </summary>
+                            <div class="enc-drawer__body space-y-4">
+                                <p class="text-sm leading-relaxed">
+                                    Cette note technique rassemble les &eacute;quations de r&eacute;f&eacute;rence du noyau normatif v3.0.0 sans modifier la lecture grand public ci-dessus.
+                                </p>
+                                <div class="carto-formal-math">
+                                    <div><strong>Couronnes en norme L&#8321; (Z &ge; 2)&nbsp;:</strong> |X| + |Y| = 2Z &minus; 2</div>
+                                    <div class="mt-2"><strong>Antagonisme involutif A(X, Y, Z) (d&eacute;finition par morceaux)&nbsp;:</strong></div>
+                                    <div>&bull; Si XY = 0 ou |X| = |Y|&nbsp;: A(X, Y, Z) = (&minus;X, &minus;Y, Z)</div>
+                                    <div>&bull; Si XY &ne; 0 et |X| &ne; |Y|&nbsp;: A(X, Y, Z) = (&minus;sgn(X)&middot;|Y|, &minus;sgn(Y)&middot;|X|, Z) &nbsp;(avec &eacute;change |X| &harr; |Y|)</div>
+                                </div>
+                                <ul class="list-disc pl-5 text-sm leading-relaxed space-y-1.5 text-slate-700">
+                                    <li><strong>11 &eacute;tats (noyau formel Lean&nbsp;4)&nbsp;:</strong> Z &isin; {0, 1, 2} et lois g&eacute;om&eacute;triques v&eacute;rifi&eacute;es dans <span data-payload="normative_modules_count">8</span> modules normatifs (<span data-payload="theorems_substantial">148</span> th&eacute;or&egrave;mes substantiels / <span data-payload="exported_declarations">169</span> d&eacute;clarations export&eacute;es, <span data-payload="sorry_count">0</span> <em>sorry</em>, logique classique utilisant <code>Classical.choice</code>).</li>
+                                    <li><strong>86 entr&eacute;es canoniques enti&egrave;res (Z = 0..5)&nbsp;:</strong> 6 op&eacute;rateurs centraux (Point de Veille, Surprise, Anticipation, &Eacute;moi, R&eacute;serve, Recul) et 80 positions p&eacute;riph&eacute;riques enti&egrave;res.</li>
+                                    <li><strong>246 positions de la carte interactive (Voie&nbsp;B)&nbsp;:</strong> extension sans collision permettant la navigation 2D / 3D sur 5 couches (Z=0..5). La projection interm&eacute;diaire historique de 198 &eacute;tats (Voie&nbsp;A) et l&rsquo;archive exploratoire <code>Lexicon176</code> (176 entr&eacute;es, Z=0..7) sont conserv&eacute;es &agrave; titre de tra&ccedil;abilit&eacute; documentaire.</li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- E. CLÔTURE : GARDE-FOUS, ŒUVRE ET CITATIONS          -->
+                <!-- ==================================================== -->
+                <section id="cloture-oeuvre" class="page-section palier-section">
+                    <div class="palier-stack">
+                        <header class="palier-header">
+                            <span class="palier-step-label">Cl&ocirc;ture &middot; Garde-fous &amp; ressources</span>
+                            <h2 class="palier-title">
+                                Rep&egrave;res &eacute;pist&eacute;mologiques et acc&egrave;s &agrave; l&rsquo;&oelig;uvre
+                            </h2>
+                        </header>
+
+                        <!-- Triple balise épistémologique permanente -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <article class="palier-card space-y-2" style="border-top: 3px solid #2b3a67;">
+                                <span class="editorial-kicker editorial-kicker--accent">Balise 1</span>
+                                <h3 class="palier-card__title text-base">La carte n&rsquo;est pas le territoire</h3>
+                                <p class="text-sm leading-relaxed">
+                                    Dans l&rsquo;esprit de Korzybski (1933), une coordonn&eacute;e n&rsquo;enferme jamais la singularit&eacute; d&rsquo;un v&eacute;cu humain. Elle offre un rep&egrave;re pour dialoguer, jamais une &eacute;tiquette d&eacute;finitive.
+                                </p>
+                            </article>
+
+                            <article class="palier-card space-y-2" style="border-top: 3px solid #1f6f54;">
+                                <span class="editorial-kicker editorial-kicker--accent">Balise 2</span>
+                                <h3 class="palier-card__title text-base">Coh&eacute;rence interne vs preuve empirique</h3>
+                                <p class="text-sm leading-relaxed">
+                                    La v&eacute;rification Lean&nbsp;4 certifie l&rsquo;absence de contradiction interne entre les r&egrave;gles. Elle intervient en amont des protocoles exp&eacute;rimentaux (&Eacute;tude&nbsp;1 portant sur Z=3..5), qui restent &agrave; r&eacute;aliser.
+                                </p>
+                            </article>
+
+                            <article class="palier-card space-y-2" style="border-top: 3px solid #8c4a27;">
+                                <span class="editorial-kicker editorial-kicker--warm">Balise 3</span>
+                                <h3 class="palier-card__title text-base">La sant&eacute; affective comme souplesse</h3>
+                                <p class="text-sm leading-relaxed">
+                                    La souffrance renvoie moins &agrave; la pr&eacute;sence d&rsquo;&eacute;motions d&eacute;sagr&eacute;ables qu&rsquo;au gel prolong&eacute; dans une r&eacute;gion de la carte, lorsque les boucles de r&eacute;vision ou d&rsquo;action se figent.
+                                </p>
+                            </article>
+                        </div>
+
+                        <!-- Horizon clinique sobre -->
+                        <div class="ed-paper-box p-5 space-y-1.5" style="border-left: 3px solid #2b3a67;">
+                            <div class="font-semibold text-xs uppercase tracking-wider" style="color:#2b3a67">Horizon clinique (en pr&eacute;paration)</div>
+                            <p class="text-sm leading-relaxed" style="margin:0;">
+                                Des prolongements conceptuels sont en cours d&rsquo;&eacute;laboration autour des comportements symptomatiques (programme <strong>CRIMES</strong>) et de l&rsquo;intervention th&eacute;rapeutique (programme <strong>MIRACLES</strong>). Ils constituent des chantiers de recherche ouverts et ne font encore l&rsquo;objet d&rsquo;aucune validation empirique ou clinique.
+                            </p>
+                        </div>
+
+                        <!-- 4 portes d'accès (migrées d'index.html, 4e carte adaptée) -->
+                        <div class="space-y-5 pt-2">
+                            <div class="max-w-3xl space-y-1.5">
+                                <span class="editorial-kicker editorial-kicker--accent">Vers une boussole commune</span>
+                                <h2 class="palier-title">
+                                    CARTOGRAFFECT&nbsp;: explorer l&rsquo;ensemble de l&rsquo;&oelig;uvre
+                                </h2>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                                <!-- Carte 1 : Carte interactive -->
+                                <div class="palier-card flex flex-col justify-between gap-4">
+                                    <div class="space-y-3">
+                                        <span class="editorial-kicker editorial-kicker--accent">Exploration visuelle</span>
+                                        <h3 class="palier-card__title">La Carte 2D / 3D</h3>
+                                        <p class="text-xs leading-relaxed">
+                                            Naviguez dans chaque composante du mod&egrave;le&nbsp;: <a href="moteur-predictif.html" class="underline font-medium">Moteur</a>, <a href="noyau-affectif.html" class="underline font-medium">Noyau</a>, <a href="matrice-affective.html" class="underline font-medium">Matrice</a> et <a href="taxonomie-affective.html" class="underline font-medium">Taxonomie</a>.
+                                        </p>
+                                    </div>
+                                    <a href="taxonomie-affective.html#carte-interactive" class="ed-btn-primary w-full text-center">
+                                        Explorer la Carte &rarr;
+                                    </a>
+                                </div>
+
+                                <!-- Carte 2 : L'Article Théorique -->
+                                <div class="palier-card flex flex-col justify-between gap-4">
+                                    <div class="space-y-3">
+                                        <span class="editorial-kicker editorial-kicker--accent">Monographie fondatrice</span>
+                                        <h3 class="palier-card__title">L&rsquo;Article th&eacute;orique</h3>
+                                        <p class="text-xs leading-relaxed">
+                                            Expos&eacute; complet unifiant les grandes traditions de l&rsquo;&eacute;motion autour de l&rsquo;inf&eacute;rence active, accompagn&eacute; de <span data-payload="predictions_count">5</span> pr&eacute;dictions exp&eacute;rimentales testables.
+                                        </p>
+                                    </div>
+                                    <div class="space-y-2 w-full">
+                                        <a href="article.html" class="ed-btn-secondary w-full text-center block">
+                                            Lire l&rsquo;article &rarr;
+                                        </a>
+                                        <a href="assets/Cartograffect_v3.0.0_preprint.pdf?v=3.15.0" target="_blank" rel="noopener noreferrer" class="block text-center text-[11px] font-mono text-emerald-700 hover:underline">
+                                            Pr&eacute;publication (PDF) &darr;
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Carte 3 : Corpus & Preuves -->
+                                <div class="palier-card flex flex-col justify-between gap-4">
+                                    <div class="space-y-3">
+                                        <span class="editorial-kicker editorial-kicker--accent">Sp&eacute;cifications &amp; archives</span>
+                                        <h3 class="palier-card__title">Corpus &amp; Preuves</h3>
+                                        <p class="text-xs leading-relaxed">
+                                            Acc&eacute;dez aux d&eacute;tails math&eacute;matiques, &agrave; la v&eacute;rification formelle, &agrave; l&rsquo;historique complet des r&eacute;visions et aux d&eacute;p&ocirc;ts scientifiques ouverts.
+                                        </p>
+                                    </div>
+                                    <a href="scholar_drive.html#noyau-formel-v3" class="ed-btn-secondary w-full text-center">
+                                        Ouvrir Corpus &amp; Preuves &rarr;
+                                    </a>
+                                </div>
+
+                                <!-- Carte 4 (adaptée) : Généalogie en 9 chapitres -->
+                                <div class="palier-card flex flex-col justify-between gap-4">
+                                    <div class="space-y-3">
+                                        <span class="editorial-kicker editorial-kicker--warm">Histoire &amp; traditions</span>
+                                        <h3 class="palier-card__title">G&eacute;n&eacute;alogie en 9 chapitres</h3>
+                                        <p class="text-xs leading-relaxed">
+                                            Parcourez deux mill&eacute;naires d&rsquo;enqu&ecirc;tes, des saveurs indiennes et du souffle vital chinois jusqu&rsquo;au cerveau pr&eacute;dictif et aux 198 r&eacute;f&eacute;rences APA&nbsp;7.
+                                        </p>
+                                    </div>
+                                    <a href="index.html" class="ed-btn-secondary w-full text-center">
+                                        Lire la g&eacute;n&eacute;alogie &rarr;
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Synthèses illustrées (migrées d'index.html) -->
+                        <div id="syntheses-visuelles" class="parcours-closing-section pt-4">
+                            <div class="space-y-6">
+                                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                                    <div class="max-w-2xl space-y-2">
+                                        <span class="editorial-kicker editorial-kicker--accent">Cahiers de synth&egrave;se</span>
+                                        <h2 class="palier-title">
+                                            Synth&egrave;ses illustr&eacute;es de l&rsquo;architecture
+                                        </h2>
+                                        <p class="text-sm leading-relaxed">
+                                            Deux supports compl&eacute;mentaires pour saisir l&rsquo;ensemble du mod&egrave;le d&rsquo;un seul regard&nbsp;: un expos&eacute; structur&eacute; en huit planches et quatre sch&eacute;mas annot&eacute;s.
+                                        </p>
+                                    </div>
+                                    <a href="syntheses.html" class="ed-btn-secondary self-start md:self-auto shrink-0">
+                                        <span>Ouvrir les Synth&egrave;ses</span>
+                                        <span>&rarr;</span>
+                                    </a>
+                                </div>
+
+                                <div class="syn-home-triptych">
+                                    <a href="syntheses.html#presentation" class="syn-home-card">
+                                        <div class="syn-home-card__thumb">
+                                            <img src="assets/diagrams/planche-couronne-rolls.svg" width="800" height="600" alt="Schéma de la couronne des huit émotions de base selon les renforçateurs de Rolls (2014)" loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="syn-home-card__body">
+                                            <span class="syn-home-card__kicker">01 &middot; Expos&eacute; structur&eacute;</span>
+                                            <h3 class="syn-home-card__title">Pr&eacute;sentation en 8 planches</h3>
+                                            <p class="syn-home-card__desc">Parcours visuel pas &agrave; pas, notes p&eacute;dagogiques et version imprimable.</p>
+                                            <span class="syn-home-card__cta">Consulter la pr&eacute;sentation &rarr;</span>
+                                        </div>
+                                    </a>
+
+                                    <a href="syntheses.html#planches" class="syn-home-card">
+                                        <div class="syn-home-card__thumb">
+                                            <img src="assets/diagrams/planche-circuit-affectif.svg" width="960" height="540" alt="Schéma horizontal du circuit affectif de Cartograffect" loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="syn-home-card__body">
+                                            <span class="syn-home-card__kicker">02 &middot; Planches annot&eacute;es</span>
+                                            <h3 class="syn-home-card__title">4 planches sch&eacute;matiques</h3>
+                                            <p class="syn-home-card__desc">Circuit complet, correspondance avec Rolls (2014), dynamique d&rsquo;&eacute;volution et port&eacute;e scientifique.</p>
+                                            <span class="syn-home-card__cta">Consulter les planches &rarr;</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Citation académique (migrée d'index.html) -->
+                        <div id="section-applications-citation" class="parcours-closing-section pt-4">
+                            <div class="palier-card palier-card--tinted space-y-4">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div>
+                                        <span class="editorial-kicker editorial-kicker--accent block mb-1">
+                                            Citation scientifique
+                                        </span>
+                                        <h3 class="ed-serif-title text-xl">
+                                            Comment citer les travaux Cartograffect&nbsp;?
+                                        </h3>
+                                    </div>
+                                    <button type="button" id="btnCopyCitation" onclick="copyApaCitations()" class="ed-btn-primary self-start sm:self-center shrink-0">
+                                        <span id="copyIcon" class="inline-flex items-center"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+                                        <span id="copyText">Copier la citation APA</span>
+                                    </button>
+                                </div>
+
+                                <div class="relative ed-white-box p-4 font-mono text-xs leading-relaxed overflow-x-auto select-all space-y-3" id="citationBox">
+                                    <div>
+                                        <div class="font-semibold mb-1" style="color:#2b3a67">Article th&eacute;orique&nbsp;:</div>
+                                        <div>Cabelguen, M. (2026). <em>Cartographie des affects&nbsp;: une architecture hi&eacute;rarchique de l&rsquo;exp&eacute;rience affective fond&eacute;e sur le traitement pr&eacute;dictif</em> (Version 3.0.0) [Manuscrit th&eacute;orique]. Zenodo. https://doi.org/10.5281/zenodo.24022794 (v3.0.0&nbsp;: https://doi.org/10.5281/zenodo.25551357)</div>
+                                        <div class="text-slate-500 mt-1">OSF&nbsp;: https://osf.io/z89sg</div>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold mb-1" style="color:#1f6f54">Compendium Formel (<span data-payload="theorems_substantial">148</span> th&eacute;or&egrave;mes substantiels / <span data-payload="exported_declarations">169</span> d&eacute;clarations, Lean <span data-payload="prover_version">4.35.0</span>)&nbsp;:</div>
+                                        <div>Cabelguen, M. (2026). <em>CARTOGRAFFECT: Architecture math&eacute;matique et taxonomique v&eacute;rifi&eacute;e sous Lean 4</em> (version <span data-payload="tag">v3.0.1</span>) [Logiciel et preuves formelles]. Zenodo. https://doi.org/10.5281/zenodo.23833938</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="section-nav-footer section-nav-footer--end">
+                                <a href="#ouverture-reperes">
+                                    <span>Retour en haut</span> <span aria-hidden="true">&uarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div><!-- /.encyclopedia-flow -->
+        </div><!-- /.encyclopedia-layout -->
     </main>
 
+    <!-- Unified Editorial Footer -->
+    <footer class="border-t border-slate-800/90 bg-cosmic-950 py-12 text-slate-400 text-sm mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <div class="md:col-span-5 space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <img src="assets/logo-96.png" width="96" height="96" alt="Cartograffect" class="h-7 w-auto" loading="lazy">
+                    <span class="font-heading font-bold text-white tracking-wider">CARTOGRAFFECT</span>
+                </div>
+                <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+                    Architecture computationnelle et taxonomique des affects fond&eacute;e sur le traitement pr&eacute;dictif, l&rsquo;inf&eacute;rence active et la r&eacute;gulation allostatique.
+                </p>
+                <div class="text-[11px] text-slate-400 leading-relaxed">
+                    <strong class="text-slate-300">Manuel Cabelguen, Ph.&nbsp;D.</strong> &middot; <span data-payload="author_affiliation">Psychologue clinicien, chercheur indépendant en psychologie, Sainte-Agathe-des-Monts, Québec, Canada</span>
+                </div>
+                <div class="text-[11px] text-slate-500">
+                    &copy; 2024-2026 Manuel Cabelguen, Ph. D.
+                </div>
+            </div>
+
+            <div class="md:col-span-4 space-y-2.5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">Architecture &amp; Navigation</div>
+                <div class="grid grid-cols-2 gap-y-1.5 gap-x-4 text-xs">
+                    <a href="index.html" class="text-slate-300 hover:text-white transition-colors">Accueil</a>
+                    <a href="voyage.html" class="text-indigo-300 font-semibold transition-colors">Cartographie des affects</a>
+                    <a href="syntheses.html" class="text-slate-300 hover:text-white transition-colors">Synth&egrave;ses Visuelles</a>
+                    <a href="moteur-predictif.html" class="text-slate-300 hover:text-white transition-colors">1. Moteur Pr&eacute;dictif</a>
+                    <a href="noyau-affectif.html" class="text-slate-300 hover:text-white transition-colors">2. Noyau Affectif</a>
+                    <a href="matrice-affective.html" class="text-slate-300 hover:text-white transition-colors">3. Matrice Affective</a>
+                    <a href="taxonomie-affective.html" class="text-slate-300 hover:text-white transition-colors">4. Taxonomie (Z=0..5)</a>
+                    <a href="article.html" class="text-slate-300 hover:text-white transition-colors">L'Article</a>
+                    <a href="scholar_drive.html" class="text-slate-300 hover:text-white transition-colors">Corpus &amp; Preuves</a>
+                    <a href="mentions-legales.html" class="text-slate-300 hover:text-white transition-colors col-span-2 pt-1">Mentions l&eacute;gales</a>
+                    <div class="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[11px] text-slate-400">
+                        <a href="voyage.html#statut-epistemique" class="hover:text-indigo-300 transition-colors">Port&eacute;e &amp; limites scientifiques</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-3 space-y-2.5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">R&eacute;f&eacute;rences &amp; Archives</div>
+                <div class="space-y-1.5 text-xs">
+                    <div class="text-slate-300">
+                        <span>Article th&eacute;orique&nbsp;:</span>
+                        <a href="https://doi.org/10.5281/zenodo.24022794" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.24022794</a>
+                    </div>
+                    <div class="text-slate-300">
+                        <span>Compendium formel&nbsp;:</span>
+                        <a href="https://doi.org/10.5281/zenodo.23833938" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline font-mono">zenodo.23833938</a>
+                    </div>
+                    <div class="flex items-center gap-3 pt-1 text-[11px] text-slate-400">
+                        <a href="https://osf.io/z89sg" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">OSF: z89sg</a>
+                        <span>&middot;</span>
+                        <a href="https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- Scripts : citation APA et scrollspy du sommaire latéral -->
+    <script>
+        function copyApaCitations() {
+            const P = window.CartograffectPayload;
+            const ver = P ? P.get('release.version', '3.0.0') : '3.0.0';
+            const tag = P ? P.get('release.tag', 'v3.0.1') : 'v3.0.1';
+            const artDoi = P ? P.get('identifiers.zenodo_article_doi', '10.5281/zenodo.24022794') : '10.5281/zenodo.24022794';
+            const codeDoi = P ? P.get('identifiers.zenodo_code_doi', '10.5281/zenodo.23833938') : '10.5281/zenodo.23833938';
+            const en = Boolean(window.CartograffectI18n && window.CartograffectI18n.getLang() === 'en');
+            const text =
+                `Cabelguen, M. (2026). Cartographie des affects : une architecture hiérarchique de l’expérience affective fondée sur le traitement prédictif (Version ${ver}) [Manuscrit théorique]. Zenodo. https://doi.org/${artDoi}\n\n` +
+                `Cabelguen, M. (2026). CARTOGRAFFECT: Architecture mathématique et taxonomique vérifiée sous Lean 4 (version ${tag}) [Logiciel et preuves formelles sous AGPL-3.0-or-later ; textes sous CC-BY-4.0]. Zenodo. https://doi.org/${codeDoi}`;
+            const checkSvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+            const copySvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const copyText = document.getElementById('copyText');
+                    const copyIcon = document.getElementById('copyIcon');
+                    if (copyText && copyIcon) {
+                        copyText.textContent = en ? 'Copied successfully' : 'Copié avec succès';
+                        copyIcon.innerHTML = checkSvg;
+                        setTimeout(() => {
+                            copyText.textContent = en ? 'Copy APA citation' : 'Copier la citation APA';
+                            copyIcon.innerHTML = copySvg;
+                        }, 2500);
+                    }
+                }).catch(fallbackSelectCitation);
+            } else {
+                fallbackSelectCitation();
+            }
+        }
+
+        function fallbackSelectCitation() {
+            const box = document.getElementById('citationBox');
+            if (box) {
+                const range = document.createRange();
+                range.selectNodeContents(box);
+                const sel = window.getSelection();
+                sel.removeAllRanges();
+                sel.addRange(range);
+            }
+        }
+
+        (function () {
+            const links = Array.from(document.querySelectorAll('.chrono-toc-link[data-chrono-target]'));
+            const bar = document.getElementById('cartoTocProgressBar');
+            if (!links.length) return;
+            const targets = links.map(l => ({ id: l.dataset.chronoTarget, link: l, el: document.getElementById(l.dataset.chronoTarget) })).filter(t => t.el);
+
+            function update() {
+                const y = window.scrollY + 180;
+                let active = targets[0];
+                for (const t of targets) {
+                    if (t.el.offsetTop <= y) active = t;
+                }
+                links.forEach(l => {
+                    const isAct = active && l === active.link;
+                    l.classList.toggle('is-active', isAct);
+                    if (isAct) l.setAttribute('aria-current', 'location');
+                    else l.removeAttribute('aria-current');
+                });
+                if (bar) {
+                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                    bar.style.width = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)).toFixed(1) + '%';
+                }
+            }
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update, { passive: true });
+            update();
+        })();
+    </script>
+
+    <!-- Core Scripts -->
+    <script src="js/compendium_payload.js"></script>
     <script src="cartograffect_model.js"></script>
-    <script src="voyage.js"></script>
+    <script src="cartograffect_theory.js"></script>
+    <script src="script.js"></script>
+    <script src="command_palette.js"></script>
+    <script src="js/i18n.js?v=3.19.0"></script>
+    <script src="voyage.js?v=3.19.0"></script>
+
+    <!-- Register Service Worker -->
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
@@ -332,5 +1254,4 @@
         }
     </script>
 </body>
-
 </html>

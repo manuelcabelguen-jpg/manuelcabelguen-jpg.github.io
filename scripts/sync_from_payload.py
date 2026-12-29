@@ -344,7 +344,7 @@ def check_js_model_and_theory() -> list[str]:
 
 def check_required_markers() -> list[str]:
     issues: list[str] = []
-    for name in ["index.html", "scholar_drive.html", "article.html", "mentions-legales.html"]:
+    for name in ["index.html", "voyage.html", "scholar_drive.html", "article.html", "mentions-legales.html"]:
         p = ROOT / name
         if not p.exists():
             issues.append(f"Missing {name}")
@@ -352,9 +352,9 @@ def check_required_markers() -> list[str]:
         txt = p.read_text(encoding="utf-8")
         if "styles.min.css" not in txt:
             issues.append(f"{name}: missing static assets/styles.min.css link")
-        if "FR | EN (UI only)" not in txt and name in ("index.html", "scholar_drive.html", "article.html", "mentions-legales.html"):
+        if "FR | EN (UI only)" not in txt and name in ("index.html", "voyage.html", "scholar_drive.html", "article.html", "mentions-legales.html"):
             issues.append(f"{name}: language selector must clearly say 'FR | EN (UI only)'")
-    for name in ["index.html", "scholar_drive.html"]:
+    for name in ["voyage.html", "scholar_drive.html"]:
         txt = (ROOT / name).read_text(encoding="utf-8")
         if "statut-epistemique" not in txt:
             issues.append(f"{name}: missing V1/V2/V3 epistemic status box (#statut-epistemique)")

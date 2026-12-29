@@ -25,8 +25,8 @@
             <details class="enc-drawer enc-drawer--method" data-reading-layer="deep" aria-labelledby="orig-comp-heading">
                 <summary class="enc-drawer__summary">
                     <span class="enc-drawer__meta">
-                        <span class="enc-drawer__tag">Tableau comparatif &middot; 5 dimensions</span>
-                        <span id="orig-comp-heading" class="enc-drawer__title">Conscience du Mouvement vs Mouvement de la Conscience</span>
+                        <span class="enc-drawer__tag">Tableau synth&eacute;tique &middot; Traitement pr&eacute;dictif</span>
+                        <span id="orig-comp-heading" class="enc-drawer__title">Flux ascendant (bottom-up) vs Flux descendant (top-down)</span>
                     </span>
                     <svg class="enc-drawer__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
@@ -35,17 +35,17 @@
                         <!-- Vue tableau responsive (desktop & tablette large) -->
                         <div class="orig-comp-table-wrap">
                             <table class="orig-comp-table">
-                                <caption class="orig-sr-only">Comparaison entre Conscience du Mouvement (circuit ascendant) et Mouvement de la Conscience (circuit descendant) sur 5 dimensions</caption>
+                                <caption class="orig-sr-only">Comparaison synthétique entre le flux ascendant (bottom-up) et le flux descendant (top-down) dans la littérature du Traitement Prédictif (Friston, 2010 ; Clark, 2013 ; Parr, Pezzulo, &amp; Friston, 2022)</caption>
                                 <thead>
                                     <tr>
                                         <th scope="col" class="orig-comp-table__dim">Dimension</th>
                                         <th scope="col" class="orig-comp-table__col orig-comp-table__col--terra">
-                                            <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Circuit ascendant (bottom-up)</span>
-                                            <strong>Conscience du Mouvement</strong>
+                                            <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Flux ascendant (bottom-up)</span>
+                                            <strong>Signaux &amp; erreurs de pr&eacute;diction</strong>
                                         </th>
                                         <th scope="col" class="orig-comp-table__col orig-comp-table__col--indigo">
-                                            <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Circuit descendant (top-down)</span>
-                                            <strong>Mouvement de la Conscience</strong>
+                                            <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Flux descendant (top-down)</span>
+                                            <strong>Pr&eacute;dictions &amp; inf&eacute;rence active</strong>
                                         </th>
                                     </tr>
                                 </thead>
@@ -68,17 +68,21 @@
                                     <h5 class="orig-comp-mobile-card__dim">${escapeHtml(row.dimension)}</h5>
                                     <div class="orig-comp-mobile-card__cols">
                                         <div class="orig-comp-mobile-pane orig-comp-mobile-pane--terra">
-                                            <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Conscience du Mouvement (bottom-up)</span>
+                                            <span class="orig-flow-badge orig-flow-badge--terra">&uarr; Flux ascendant (bottom-up)</span>
                                             <p>${escapeHtml(row.bottomUp)}</p>
                                         </div>
                                         <div class="orig-comp-mobile-pane orig-comp-mobile-pane--indigo">
-                                            <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Mouvement de la Conscience (top-down)</span>
+                                            <span class="orig-flow-badge orig-flow-badge--indigo">&darr; Flux descendant (top-down)</span>
                                             <p>${escapeHtml(row.topDown)}</p>
                                         </div>
                                     </div>
                                 </article>
                             `).join('')}
                         </div>
+
+                        <p class="p8-normo-note">
+                            Synth&egrave;se issue de la litt&eacute;rature du Traitement Pr&eacute;dictif (Friston, 2010&nbsp;; Clark, 2013&nbsp;; Parr, Pezzulo, &amp; Friston, 2022). Pour la formulation propre au mod&egrave;le (articulation entre flux ascendant visc&eacute;ral et r&eacute;gulation descendante r&eacute;flexive), consulter le chapitre&nbsp;2 de la <a href="voyage.html#ch2-concept" class="ed-link">Cartographie des affects &rarr;</a>
+                        </p>
                     </div>
                 </div>
             </details>
