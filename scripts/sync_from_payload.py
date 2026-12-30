@@ -706,7 +706,7 @@ def check_origines_pretheoretical_decoupling(
     return issues
 
 
-PDF_3A_SHA256 = "f50fdb067ee7afb3eacfc8438cc199259373279ce15ec3e97421dda3391df76c"
+PDF_3A_SHA256 = "0d649bc8a803a5045ff232a5c03d1f3df89ec4faf6b2b3658a4767c6f1017204"
 
 
 def check_pdf_3a_integrity() -> list[str]:
